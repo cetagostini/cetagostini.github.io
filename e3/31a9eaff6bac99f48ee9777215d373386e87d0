@@ -1,0 +1,14 @@
+.gitignore
+  h_d36ca8649a0e95 51-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "e331a9eaff6bac99f48ee9777215d373386e87d0",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
