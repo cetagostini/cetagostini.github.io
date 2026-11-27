@@ -1,0 +1,878 @@
+.gitignore
+  h_d36ca8649a0e95 51-68
+AGENTS.md
+  h_d36ca8649a0e95 25,27-28,31-34,39-47,49-60,67-69,75,77-81,83-84,86-90,92,118,125-132,134-146,163-186,203-206,215-221,230-237,240-243,248-256,263-297,303-320,335-498
+_freeze/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery/execute-results/html.json
+  h_d36ca8649a0e95 2,5,15
+_freeze/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery/figure-html/cell-13-output-1.svg
+  h_d36ca8649a0e95 1,3,7-8,13-14,19-20,25-26,31-32,37-38,43-44,49-50,55-56
+_freeze/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery/figure-html/cell-3-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87
+_freeze/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization/execute-results/html.json
+  h_d36ca8649a0e95 2,5,15
+_freeze/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization/figure-html/cell-4-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51
+_freeze/articles/cross_city_media_spillovers/cross_city_media_spillovers/execute-results/html.json
+  h_d36ca8649a0e95 2,5,15
+_freeze/articles/cross_city_media_spillovers/cross_city_media_spillovers/figure-html/fig-pymc-dependency-graph-output-1.svg
+  h_d36ca8649a0e95 4,7-10,12-14,17-19,22-24,27-29,32-34,37-39,42-44,47-49,52-54,57-59,61,63-67,69-75,77-81,83-89,91-109,112,114-117,120,122-125,128,130-153,156,158-161,164,166-169,172,174-175,177-183,185-191,193-197,199-203,205-209,211-215,218,220-223,225-231,233-245,248,250-251,254,256-259,262,264-265,267,269-273,275-279,281-285,287,289-293,295-299,301-307,309-313,315,317-319,321-325
+_freeze/articles/cross_city_media_spillovers/cross_city_media_spillovers/figure-html/fig-route-map-output-1.svg
+  h_d36ca8649a0e95 1,6-7,12-14,19-20,25-27,32-34,39-40,45-46,51-53,58-60,65-66,71-72,77-79,84-85,90-91,96-97,102-103,108-109
+_freeze/articles/decision_making_under_contradictions/decision_making_under_contradictions/execute-results/html.json
+  h_d36ca8649a0e95 2,5
+_freeze/articles/from_experiments_to_priors/from_experiments_to_priors/execute-results/html.json
+  h_d36ca8649a0e95 2,5,15
+_freeze/articles/nomore_experiments_without_causality/nomore_experiments_without_causality/execute-results/html.json
+  h_d36ca8649a0e95 2,5,15
+_freeze/articles/nomore_experiments_without_causality/nomore_experiments_without_causality/figure-html/cell-12-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87,92-93,98-99,104-105,110-111,116-117,122-123,128-129,134-135,140-141,146-147,152-153,158-159,164-165,170-171,176-177,182-183
+_freeze/articles/nomore_experiments_without_causality/nomore_experiments_without_causality/figure-html/cell-16-output-1.svg
+  h_d36ca8649a0e95 4,7-10,13-14,18-19,23-24,28-29,33-34,39-42,45,47-50,54-56,59,61-64,67,69-84,89-92,95,97-98,100,102-109,111-114,117,119-122,127-128,133-136,141-142,145,147-150,155-156,161-164,169-170,175-178,181,183-186,191-192,194,196-228,233-234,239-240,245-246,248-252,254-264,269-270,273,275-278,283-284,289-292,295,297-300,304-306,309,311-312,317-332
+_freeze/articles/nomore_experiments_without_causality/nomore_experiments_without_causality/figure-html/cell-23-output-1.svg
+  h_d36ca8649a0e95 4,7-10,13-14,18-19,23-24,28-29,33-34,38-39,44-47,50,52-55,58,60-61,63,65-69,71-75,80-83,85,87-89,91,93-97,99-103,105,107-109,114-117,120,122-123,125,127-134,136-139,142,144-147,152-153,158-161,166-167,170,172-175,180-181,186-189,194-195,200-203,206,208-211,216-217,219,221-253,258-259,264-265,270-271,273-277,279-289,294-295,298,300-303,308-309,314-317,320,322-325,329-331,334,336-337,342-357
+_freeze/articles/nomore_experiments_without_causality/nomore_experiments_without_causality/figure-html/cell-28-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87,92-93,98-99,104-105,110-111,116-117,122-123,128-129,134-135,140-141,146-147,152-153,158-159,164-165,170-171,176-177,182-183
+_freeze/articles/nomore_experiments_without_causality/nomore_experiments_without_causality/figure-html/cell-7-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87,92-93,98-99,104-105,110-111,116-117
+_freeze/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments/execute-results/html.json
+  h_d36ca8649a0e95 2,5
+_includes/before-body.html
+  h_d36ca8649a0e95 1-3
+_quarto-es-dump.yml
+  h_d36ca8649a0e95 1-18
+_quarto-es.yml
+  h_d36ca8649a0e95 1-37
+_quarto-pt-dump.yml
+  h_d36ca8649a0e95 1-18
+_quarto-pt.yml
+  h_d36ca8649a0e95 1-40
+_quarto.yml
+  h_d36ca8649a0e95 9-12,14-28,30-32,34-36,38-39,44-48,51-54,56,79-105
+about.qmd
+  h_d36ca8649a0e95 5-11,14-92,95-359,361-362
+articles.qmd
+  h_d36ca8649a0e95 5-11,14-60,63-100
+articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.qmd
+  h_d36ca8649a0e95 12
+articles/alchemize_pytensor_mlx_gemma_3n/environment.yml
+  h_d36ca8649a0e95 1-5,8,10-55,57-167
+articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.qmd
+  h_d36ca8649a0e95 7,9
+articles/baby_steps_for_causal_discovery/environment.yml
+  h_d36ca8649a0e95 1-327
+articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.qmd
+  h_d36ca8649a0e95 7,9
+articles/bayesian_models_and_risk_optimization/environment.yml
+  h_d36ca8649a0e95 1-327
+articles/cross_city_media_spillovers/cross_city_media_spillovers.qmd
+  h_d36ca8649a0e95 9
+articles/cross_city_media_spillovers/environment.yml
+  h_d36ca8649a0e95 1-368
+articles/decision_making_under_contradictions/decision_making_under_contradictions.qmd
+  h_d36ca8649a0e95 7,9
+articles/decision_making_under_contradictions/environment.yml
+  h_d36ca8649a0e95 1-327
+articles/from_experiments_to_priors/environment.yml
+  h_d36ca8649a0e95 1-327
+articles/from_experiments_to_priors/from_experiments_to_priors.qmd
+  h_d36ca8649a0e95 7,9
+articles/nomore_experiments_without_causality/environment.yml
+  h_d36ca8649a0e95 1-327
+articles/nomore_experiments_without_causality/nomore_experiments_without_causality.qmd
+  h_d36ca8649a0e95 7,9
+articles/placebo_bayesian_quasi_experiments/environment.yml
+  h_d36ca8649a0e95 1-327
+articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd
+  h_d36ca8649a0e95 9,11
+docs/about.html
+  h_d36ca8649a0e95 92,129-147,156,159,161-164,187,200-548,550,554,966
+docs/about.html.md
+  h_d36ca8649a0e95 1,3,5,7,9,11,13,15-16,18,20,22,24,26,28,30,32,34,36,38-40,42,44,46,48,50-53,55,63,65,67-71,73,75-78,80,82,84,86,88-90,92,94,96,98,100,102,104-106,108,110-112,114,116,118,120,122-125,127,129,133,137,139,141,143,145,147,149,151,153,155-160,162,164-169,171,173-178,180,182,184
+docs/articles-network.json
+  h_d36ca8649a0e95 1-300
+docs/articles.html
+  h_d36ca8649a0e95 85,88,125-143,152,155,157-160,183,196-230,232-265,268-277,283,695
+docs/articles.html.md
+  h_d36ca8649a0e95 1,3,5,7,9,11,13,15,17,19,21,23,25,27-31,33,35-37,39,41,43
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 210-228,265-267,324-327,395,408,536,551,565,597,622,949,1415-1801
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html.md
+  h_d36ca8649a0e95 1,3,5,7,25-27,80,97-100,102-103,134,136,140-143,161,295-300,312-323,331-332,336
+docs/articles/alchemize_pytensor_mlx_gemma_3n/environment.yml
+  h_d36ca8649a0e95 1-5,8,10-55,57-167
+docs/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html
+  h_d36ca8649a0e95 167,172,214-232,278-280,341-344,349,421,457,490,545,585,622,695,722,803,842,853,1240,1243,1246,1258,1265,1286,1290,1363,1406,1539,1603,1654,1695,1707,1719,1731,1754,1796,1808,1820,1833,1868,1979,1994,2006,2019,2038,2081,2094,2332,2371,2416,2434,2718,2754,2780,2821,2832,2840,2927,2962,2973,3078,3109,3145,3151,3158,3167-3170,3174-3175,3177-3178,3180,3191,3197,3655,3657
+docs/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html.md
+  h_d36ca8649a0e95 1,3,5,7,78-81,114-116,150,152,198-200,206,208,223-225,229,231,233,235,237,239,241,342-344,352,354,375-377,465,473,475-476,478,480,482,484-487,489,491,493,495,497,499,501,503,505,507,509,511,513-525,527,529,531-538,540-542,544-565,567,569-570,572-573,575-576,578-579,646-648,679-681,889-891,907,1023-1025,1027,1029,1031,1033,1035,1103-1105,1107,1266-1268,1270,1315-1317,1323,1325,1327,1605,1654-1656,1935-1936,1984-1986,1996-1998,2002,2008-2010,2138-2140,2189-2196,2211-2213,2263-2265,2276,2285-2288,2292-2293,2295-2296,2298
+docs/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery_files/figure-html/cell-13-output-1.svg
+  h_d36ca8649a0e95 1,3,7-8,13-14,19-20,25-26,31-32,37-38,43-44,49-50,55-56
+docs/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery_files/figure-html/cell-3-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87
+docs/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html
+  h_d36ca8649a0e95 167,172,214-232,277-279,338-341,349,378,413,441,464,510,566,693,865,894,1045,1059,1138,1151,1162,1347,1355,1743,1746,1772,1784,1796,1809,1830,1834,1844,1871,1905,1998,2015,2028,2053,2079,2124,2157,2213,2246,2285,2309,2317,2356,2394,2411,2480,2533,2614,2642,2685,2723,2802,2855,2875,2958,2964,3422,3424
+docs/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html.md
+  h_d36ca8649a0e95 1,3,5,7,66,70-75,97-99,161-163,214-216,251-257,311-317,342-344,359-365,375-377,393-399,452,454,456,460,487,490,495,497-645,647-648,680-682,711-712,714-715,717-719,721-722,724-726,734,736,740,742,746-747,753,755,757,759,761,763,765,767,771,773-774,776,780,833-835,857-859,861,899-901,926-928,930,988-990,1005-1007,1058-1060,1163-1165,1231-1233,1359-1361,1365,1395,1431-1433,1435,1437,1468-1470,1586-1588,1608-1610,1612,1616,1646-1648,1656-1661,1665,1677-1678
+docs/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization_files/figure-html/cell-4-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51
+docs/articles/cross_city_media_spillovers/cross_city_media_spillovers.html
+  h_d36ca8649a0e95 218-236,294-296,351-354,360,431,697,806,809,812,817,819,822-823,826-828,833-835,838-840,843-845,848-850,853-855,858-860,863-865,868-870,873-875,878-880,883-885,888-890,893-895,898-900,903-905,916,937,940,943,948,950,953-954,957-964,969-976,979-986,989-996,999-1006,1181,1279,1393,1415,1486,1490,1512,1515,1518,1523,1525,1528-1529,1532-1533,1538-1539,1542-1543,1546-1547,1550-1551,1595,1612,1619,1657,1660,1663,1668,1670,1673-1674,1677-1680,1685-1688,1691-1694,1697-1700,1703-1706,1717,1744,1747,1750,1755,1757,1760-1761,1764-1765,1770-1771,1774-1775,1778-1779,1792,1842,1845,1848,1853,1855,1858-1859,1862-1866,1871-1875,1878-1882,1885-1889,1892-1896,1899-1903,1906-1910,1954,1997,2000,2003,2008,2010,2013-2014,2017-2021,2026-2030,2033-2037,2040-2044,2093,2132,2135,2138,2143,2145,2148-2149,2152-2156,2161-2165,2168-2172,2300,2307,2317,2338,2345,2805
+docs/articles/cross_city_media_spillovers/cross_city_media_spillovers.html.md
+  h_d36ca8649a0e95 1,3,5,7,27-30,38,40,44-47,49,57,59,67,69,71,73,75,77,79,193-195,340-343,453-541,567-625,629,631,659-662,666,668,676,680-684,758-761,823-826,839,844,846,951,1052,1077-1105,1122-1125,1191-1231,1261-1285,1340-1397,1418-1421,1469-1505,1530-1533,1579-1608,1633-1636,1648,1652,1654-1656,1666-1670,1676,1686-1690,1707,1720,1730
+docs/articles/cross_city_media_spillovers/cross_city_media_spillovers_files/figure-html/fig-pymc-dependency-graph-output-1.svg
+  h_d36ca8649a0e95 4,7-10,12-14,17-19,22-24,27-29,32-34,37-39,42-44,47-49,52-54,57-59,61,63-67,69-75,77-81,83-89,91-109,112,114-117,120,122-125,128,130-153,156,158-161,164,166-169,172,174-175,177-183,185-191,193-197,199-203,205-209,211-215,218,220-223,225-231,233-245,248,250-251,254,256-259,262,264-265,267,269-273,275-279,281-285,287,289-293,295-299,301-307,309-313,315,317-319,321-325
+docs/articles/cross_city_media_spillovers/cross_city_media_spillovers_files/figure-html/fig-route-map-output-1.svg
+  h_d36ca8649a0e95 1,6-7,12-14,19-20,25-27,32-34,39-40,45-46,51-53,58-60,65-66,71-72,77-79,84-85,90-91,96-97,102-103,108-109
+docs/articles/decision_making_under_contradictions/decision_making_under_contradictions.html
+  h_d36ca8649a0e95 163,168,210-228,281-283,341-344,423,442,485,505,556,668,707,747,785,825,871,907,967,1164,1176,1254,1315,1392,1460,1538,1645,1652,1659,1661,1666-1667,1669,1680,2142,2144
+docs/articles/decision_making_under_contradictions/decision_making_under_contradictions.html.md
+  h_d36ca8649a0e95 1,3,5,7,27-32,38-42,102,106-107,130,280,312-314,346-348,422-424,481,483,485,555-557,711-713,729-731,733,735,737,739,743,765,836-838,842-845,855,859,994-996,1059-1061,1113-1115,1117,1128,1154-1157,1165,1169,1175-1177,1179-1180,1186-1188,1192-1193,1232,1239,1241,1246-1247,1249
+docs/articles/from_experiments_to_priors/from_experiments_to_priors.html
+  h_d36ca8649a0e95 167,172,214-232,271-273,332-335,524,596,643,665,732,780,803,844,892,986,1080,1143,1173,1181,1233,1278,1283,1307,1353,1404,1477,1535,1565,1609,1643,1694,1708,1716,1723,1808,1864,1873,1891,1972,2040,2107,2114,2121,2123,2125,2128-2130,2132-2133,2145,2152,2610,2612
+docs/articles/from_experiments_to_priors/from_experiments_to_priors.html.md
+  h_d36ca8649a0e95 1,3,5,7,25,27,33-37,49,53-55,57,59-60,82-83,160-162,166,170-171,278-280,296-300,327-329,407-409,415,419,429,431,433,435,437,481,485,487,530-532,534,538,540,574,618-620,622,661-663,729-731,778-780,786,818,822,850-853,879-881,920-922,1006-1008,1044-1049,1096-1098,1173-1175,1177,1255-1257,1286,1317,1324,1326,1328,1331-1333,1335-1336
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html
+  h_d36ca8649a0e95 167,172,214-232,265-267,326-329,417,453,455-456,460,476,532,603,666,701,815,837,863,915,973,1034,1161,1248,1264,1277,1284,1291,1302,1687,1689,1692,1695-1700,1702-1707,1714,1735,1739,1957,1976,1987,1995,2036,2110,2151,2212,2232,2239,2245,2256,2644,2646,2649,2652-2658,2660-2665,2672,2693,2697,2740,2755,2797,2864,2906,2929,2940,2951,3336,3338,3341,3344-3349,3351-3356,3363,3384,3388,3442,3453,3482,3489,3496,3498-3502,3506-3508,3520,3526,3984,3986
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html.md
+  h_d36ca8649a0e95 1,3,5,7,23-25,33,35,39-43,45,47,51-53,55,57,61-63,75,77,121-123,193-195,260-262,266,268,325-327,358-360,460-462,481-483,605-607,609,611,666-668,695-701,791-793,811,833,835,838,843,845-846,848,850,852,854-857,859,861,863,865,867,869,871,873,875,877,879,881,883-895,897,899,901-908,910-912,914-935,937,939-940,942-943,945-946,948-949,951,953,955-959,961-971,973,975-992,994,996,998-1000,1002-1004,1056-1058,1128-1130,1165-1167,1169,1215-1217,1223,1240-1241,1243-1244,1246-1248,1250-1251,1253,1255-1256,1258-1276,1278,1280,1282-1284,1286,1288,1290,1292,1294,1296,1298-1301,1303,1305,1307,1309,1311,1313,1315,1317,1319,1321,1323,1325,1327-1328,1330,1332,1334-1346,1348,1350,1352,1354,1356-1363,1365-1367,1369-1390,1392,1394-1395,1397-1398,1400-1401,1403-1404,1452-1454,1492-1494,1537-1539,1561-1563,1571-1573,1593,1642,1644,1647,1652,1654-1655,1657,1659,1661,1663-1666,1668,1670,1672,1674,1676,1678,1680,1682,1684,1686,1688,1690,1692-1704,1706,1708,1710-1717,1719-1721,1723-1744,1746,1748-1749,1751-1752,1754-1755,1757-1758,1822-1824,1832-1834,1851,1858,1860-1864,1868-1870
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-12-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87,92-93,98-99,104-105,110-111,116-117,122-123,128-129,134-135,140-141,146-147,152-153,158-159,164-165,170-171,176-177,182-183
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-16-output-1.svg
+  h_d36ca8649a0e95 4,7-10,13-14,18-19,23-24,28-29,33-34,39-42,45,47-50,54-56,59,61-64,67,69-84,89-92,95,97-98,100,102-109,111-114,117,119-122,127-128,133-136,141-142,145,147-150,155-156,161-164,169-170,175-178,181,183-186,191-192,194,196-228,233-234,239-240,245-246,248-252,254-264,269-270,273,275-278,283-284,289-292,295,297-300,304-306,309,311-312,317-332
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-23-output-1.svg
+  h_d36ca8649a0e95 4,7-10,13-14,18-19,23-24,28-29,33-34,38-39,44-47,50,52-55,58,60-61,63,65-69,71-75,80-83,85,87-89,91,93-97,99-103,105,107-109,114-117,120,122-123,125,127-134,136-139,142,144-147,152-153,158-161,166-167,170,172-175,180-181,186-189,194-195,200-203,206,208-211,216-217,219,221-253,258-259,264-265,270-271,273-277,279-289,294-295,298,300-303,308-309,314-317,320,322-325,329-331,334,336-337,342-357
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-28-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87,92-93,98-99,104-105,110-111,116-117,122-123,128-129,134-135,140-141,146-147,152-153,158-159,164-165,170-171,176-177,182-183
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-7-output-1.svg
+  h_d36ca8649a0e95 4,7-8,10,14-15,20-21,26-27,32-33,38-39,44-45,50-51,56-57,62-63,68-69,74-75,80-81,86-87,92-93,98-99,104-105,110-111,116-117
+docs/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html
+  h_d36ca8649a0e95 164,169,211-229,279-281,337-340,383,490-492,501,504-534,548,551-616,651,654-866,872,875-892,896,899-933,944,947-951,954-955,959,962-978,1006,1009-1017,1024-1025,1030,1033-1080,1097,1100-1114,1122,1125-1149,1172,1175-1203,1238,1241-1251,1255,1257-1258,1262,1265-1315,1368,1371-1399,1405,1414,1418,1421-1492,1515,1518-1600,1620,1623-1737,1770,1773-1838,1858,1861-1987,2021,2476-4055
+docs/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html.md
+  h_d36ca8649a0e95 1,3,5,7,21-23,28,155,200-202,206,279-281,293-294,298-299,598-600,614-615,641-643,645,653,655,659,661-662,664,668,687-688,746-748,754,815-817,823,825-828,866-868,878,880-882,904,906-907,967-969,971-976,1025,1033,1114-1116,1126-1127,1131,1225-1227,1233,1355-1357,1359,1369,1381,1383,1456-1458,1462-1463,1603-1605,1613,1615
+docs/diary.html
+  h_d36ca8649a0e95 204-222,239-241,277-280,286,291,329,363
+docs/diary.html.md
+  h_d36ca8649a0e95 1,3,5,13,17,21,25,29,33
+docs/diary.xml
+  h_d36ca8649a0e95 24-25,41-44,164,183-184,200-203,218,234-235,251-254,267
+docs/diary/2026-07-05.html
+  h_d36ca8649a0e95 165-183,200-202,255-258,271
+docs/diary/2026-07-05.html.md
+  h_d36ca8649a0e95 1,3,5,7
+docs/diary/2026-07-06.html
+  h_d36ca8649a0e95 165-183,200-202,255-258,273
+docs/diary/2026-07-06.html.md
+  h_d36ca8649a0e95 1,3,5,7
+docs/diary/2026-08-09.html
+  h_d36ca8649a0e95 165-183,214-216,271-274,394
+docs/diary/2026-08-09.html.md
+  h_d36ca8649a0e95 1,3,5,7,29-32,40-43,51-54,72-75,83-86,100-102
+docs/es/.nojekyll
+  h_d36ca8649a0e95 1
+docs/es/about.html
+  h_d36ca8649a0e95 1-1008
+docs/es/about.html.md
+  h_d36ca8649a0e95 1-184
+docs/es/articles-network.json
+  h_d36ca8649a0e95 1-300
+docs/es/articles.html
+  h_d36ca8649a0e95 1-737
+docs/es/articles.html.md
+  h_d36ca8649a0e95 1-43
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 1-1861
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html.md
+  h_d36ca8649a0e95 1-376
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/environment.yml
+  h_d36ca8649a0e95 1-167
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/gemma3n_e4b_symbolic_pytensor_inference.html
+  h_d36ca8649a0e95 1-14
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_mlx_lm_oracle.json
+  h_d36ca8649a0e95 1-225
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_c.json
+  h_d36ca8649a0e95 1-1272
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_generation.json
+  h_d36ca8649a0e95 1-3737
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_mlx.json
+  h_d36ca8649a0e95 1-1288
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_numba.json
+  h_d36ca8649a0e95 1-1272
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_report_validation.json
+  h_d36ca8649a0e95 1-7484
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_test_summary.json
+  h_d36ca8649a0e95 1-41
+docs/es/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html
+  h_d36ca8649a0e95 1-5629
+docs/es/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html.md
+  h_d36ca8649a0e95 1-2300
+docs/es/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery_files/figure-html/cell-13-output-1.svg
+  h_d36ca8649a0e95 1-59
+docs/es/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery_files/figure-html/cell-3-output-1.svg
+  h_d36ca8649a0e95 1-90
+docs/es/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html
+  h_d36ca8649a0e95 1-4767
+docs/es/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html.md
+  h_d36ca8649a0e95 1-1680
+docs/es/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization_files/figure-html/cell-4-output-1.svg
+  h_d36ca8649a0e95 1-54
+docs/es/articles/cross_city_media_spillovers/audio/overview_narrative.txt
+  h_d36ca8649a0e95 1-15
+docs/es/articles/cross_city_media_spillovers/cross_city_media_spillovers.html
+  h_d36ca8649a0e95 1-4236
+docs/es/articles/cross_city_media_spillovers/cross_city_media_spillovers.html.md
+  h_d36ca8649a0e95 1-1742
+docs/es/articles/cross_city_media_spillovers/cross_city_media_spillovers_files/figure-html/fig-pymc-dependency-graph-output-1.svg
+  h_d36ca8649a0e95 1-328
+docs/es/articles/cross_city_media_spillovers/cross_city_media_spillovers_files/figure-html/fig-route-map-output-1.svg
+  h_d36ca8649a0e95 1-112
+docs/es/articles/decision_making_under_contradictions/decision_making_under_contradictions.html
+  h_d36ca8649a0e95 1-3408
+docs/es/articles/decision_making_under_contradictions/decision_making_under_contradictions.html.md
+  h_d36ca8649a0e95 1-1251
+docs/es/articles/from_experiments_to_priors/from_experiments_to_priors.html
+  h_d36ca8649a0e95 1-3904
+docs/es/articles/from_experiments_to_priors/from_experiments_to_priors.html.md
+  h_d36ca8649a0e95 1-1339
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html
+  h_d36ca8649a0e95 1-5253
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html.md
+  h_d36ca8649a0e95 1-1873
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-12-output-1.svg
+  h_d36ca8649a0e95 1-186
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-16-output-1.svg
+  h_d36ca8649a0e95 1-335
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-23-output-1.svg
+  h_d36ca8649a0e95 1-360
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-28-output-1.svg
+  h_d36ca8649a0e95 1-186
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-7-output-1.svg
+  h_d36ca8649a0e95 1-120
+docs/es/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html
+  h_d36ca8649a0e95 1-4115
+docs/es/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html.md
+  h_d36ca8649a0e95 1-1631
+docs/es/diary.html
+  h_d36ca8649a0e95 1-857
+docs/es/diary.html.md
+  h_d36ca8649a0e95 1-33
+docs/es/diary.xml
+  h_d36ca8649a0e95 1-279
+docs/es/diary/2026-07-05.html
+  h_d36ca8649a0e95 1-805
+docs/es/diary/2026-07-05.html.md
+  h_d36ca8649a0e95 1-21
+docs/es/diary/2026-07-06.html
+  h_d36ca8649a0e95 1-818
+docs/es/diary/2026-07-06.html.md
+  h_d36ca8649a0e95 1-21
+docs/es/diary/2026-08-09.html
+  h_d36ca8649a0e95 1-1011
+docs/es/diary/2026-08-09.html.md
+  h_d36ca8649a0e95 1-116
+docs/es/diary/audio/2026-08-09.txt
+  h_d36ca8649a0e95 1-53
+docs/es/index.html
+  h_d36ca8649a0e95 1-853
+docs/es/index.html.md
+  h_d36ca8649a0e95 1-42
+docs/es/js/articles-network.js
+  h_d36ca8649a0e95 1-1468
+docs/es/js/career-rail.js
+  h_d36ca8649a0e95 1-380
+docs/es/js/cookie-consent.js
+  h_d36ca8649a0e95 1-81
+docs/es/js/hero-dag.js
+  h_d36ca8649a0e95 1-292
+docs/es/js/language-switcher.js
+  h_d36ca8649a0e95 1-141
+docs/es/js/site-i18n.js
+  h_d36ca8649a0e95 1-170
+docs/es/js/video-carousel.js
+  h_d36ca8649a0e95 1-132
+docs/es/listings.json
+  h_d36ca8649a0e95 1-10
+docs/es/llms.txt
+  h_d36ca8649a0e95 1-35
+docs/es/robots.txt
+  h_d36ca8649a0e95 1-46
+docs/es/search.json
+  h_d36ca8649a0e95 1-555
+docs/es/site_libs/bootstrap/bootstrap-7dc88c0e4071ecedd75eb36a363dad2b.min.css
+  h_d36ca8649a0e95 1-12
+docs/es/site_libs/bootstrap/bootstrap-fc539113232677d296c547e50173fa21.min.css
+  h_d36ca8649a0e95 1-12
+docs/es/site_libs/bootstrap/bootstrap-icons.css
+  h_d36ca8649a0e95 1-2078
+docs/es/site_libs/bootstrap/bootstrap.min.js
+  h_d36ca8649a0e95 1-7
+docs/es/site_libs/clipboard/clipboard.min.js
+  h_d36ca8649a0e95 1-7
+docs/es/site_libs/quarto-html/anchor.min.js
+  h_d36ca8649a0e95 1-9
+docs/es/site_libs/quarto-html/popper.min.js
+  h_d36ca8649a0e95 1-6
+docs/es/site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css
+  h_d36ca8649a0e95 1-236
+docs/es/site_libs/quarto-html/quarto.js
+  h_d36ca8649a0e95 1-845
+docs/es/site_libs/quarto-html/tabsets/tabsets.js
+  h_d36ca8649a0e95 1-95
+docs/es/site_libs/quarto-html/tippy.css
+  h_d36ca8649a0e95 1
+docs/es/site_libs/quarto-html/tippy.umd.min.js
+  h_d36ca8649a0e95 1-2
+docs/es/site_libs/quarto-listing/list.min.js
+  h_d36ca8649a0e95 1-2
+docs/es/site_libs/quarto-listing/quarto-listing.js
+  h_d36ca8649a0e95 1-254
+docs/es/site_libs/quarto-nav/headroom.min.js
+  h_d36ca8649a0e95 1-7
+docs/es/site_libs/quarto-nav/quarto-nav.js
+  h_d36ca8649a0e95 1-325
+docs/es/site_libs/quarto-search/autocomplete.umd.js
+  h_d36ca8649a0e95 1-3
+docs/es/site_libs/quarto-search/fuse.min.js
+  h_d36ca8649a0e95 1-9
+docs/es/site_libs/quarto-search/quarto-search.js
+  h_d36ca8649a0e95 1-1290
+docs/es/sitemap.xml
+  h_d36ca8649a0e95 2-3,6,9-32,36-56,59-62,66,69-92,96,99-102,105-106,109-122,126-146,149-152,156-176,179-182,186,189-212,216,219-242,246-266,269-272,276-296,299-302,306,309-332,336,339-362,366-386,389-392,396-416,419-422,426,429-452,456-476,479-482,484
+docs/es/styles.css
+  h_d36ca8649a0e95 1-1437
+docs/es/talks.html
+  h_d36ca8649a0e95 1-808
+docs/es/talks.html.md
+  h_d36ca8649a0e95 1-19
+docs/index.html
+  h_d36ca8649a0e95 92,129-147,156,159,161-164,179-393,399,811
+docs/index.html.md
+  h_d36ca8649a0e95 1,3,5,7,9,11,13,15,17-18,20,22,24,26,28,30,34,36,38,40,42
+docs/js/articles-network.js
+  h_d36ca8649a0e95 1-1468
+docs/js/career-rail.js
+  h_d36ca8649a0e95 1-380
+docs/js/cookie-consent.js
+  h_d36ca8649a0e95 22,25-26,28-29
+docs/js/hero-dag.js
+  h_d36ca8649a0e95 1,3,6-39,41-58,60-96,98-114,116-149,152-197,199-228,231-275,277-279,281-287,290-291
+docs/js/language-switcher.js
+  h_d36ca8649a0e95 1-141
+docs/js/site-i18n.js
+  h_d36ca8649a0e95 1-170
+docs/js/video-carousel.js
+  h_d36ca8649a0e95 30,38,86
+docs/llms.txt
+  h_d36ca8649a0e95 14
+docs/pt/.nojekyll
+  h_d36ca8649a0e95 1
+docs/pt/about.html
+  h_d36ca8649a0e95 1-1008
+docs/pt/about.html.md
+  h_d36ca8649a0e95 1-184
+docs/pt/articles-network.json
+  h_d36ca8649a0e95 1-300
+docs/pt/articles.html
+  h_d36ca8649a0e95 1-737
+docs/pt/articles.html.md
+  h_d36ca8649a0e95 1-43
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 1-1861
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html.md
+  h_d36ca8649a0e95 1-376
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/environment.yml
+  h_d36ca8649a0e95 1-167
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/gemma3n_e4b_symbolic_pytensor_inference.html
+  h_d36ca8649a0e95 1-14
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_mlx_lm_oracle.json
+  h_d36ca8649a0e95 1-225
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_c.json
+  h_d36ca8649a0e95 1-1272
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_generation.json
+  h_d36ca8649a0e95 1-3737
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_mlx.json
+  h_d36ca8649a0e95 1-1288
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_pytensor_numba.json
+  h_d36ca8649a0e95 1-1272
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_report_validation.json
+  h_d36ca8649a0e95 1-7484
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/results/gemma3n_test_summary.json
+  h_d36ca8649a0e95 1-41
+docs/pt/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html
+  h_d36ca8649a0e95 1-5629
+docs/pt/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html.md
+  h_d36ca8649a0e95 1-2300
+docs/pt/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery_files/figure-html/cell-13-output-1.svg
+  h_d36ca8649a0e95 1-59
+docs/pt/articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery_files/figure-html/cell-3-output-1.svg
+  h_d36ca8649a0e95 1-90
+docs/pt/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html
+  h_d36ca8649a0e95 1-4767
+docs/pt/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html.md
+  h_d36ca8649a0e95 1-1680
+docs/pt/articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization_files/figure-html/cell-4-output-1.svg
+  h_d36ca8649a0e95 1-54
+docs/pt/articles/cross_city_media_spillovers/audio/overview_narrative.txt
+  h_d36ca8649a0e95 1-15
+docs/pt/articles/cross_city_media_spillovers/cross_city_media_spillovers.html
+  h_d36ca8649a0e95 1-4236
+docs/pt/articles/cross_city_media_spillovers/cross_city_media_spillovers.html.md
+  h_d36ca8649a0e95 1-1742
+docs/pt/articles/cross_city_media_spillovers/cross_city_media_spillovers_files/figure-html/fig-pymc-dependency-graph-output-1.svg
+  h_d36ca8649a0e95 1-328
+docs/pt/articles/cross_city_media_spillovers/cross_city_media_spillovers_files/figure-html/fig-route-map-output-1.svg
+  h_d36ca8649a0e95 1-112
+docs/pt/articles/decision_making_under_contradictions/decision_making_under_contradictions.html
+  h_d36ca8649a0e95 1-3408
+docs/pt/articles/decision_making_under_contradictions/decision_making_under_contradictions.html.md
+  h_d36ca8649a0e95 1-1251
+docs/pt/articles/from_experiments_to_priors/from_experiments_to_priors.html
+  h_d36ca8649a0e95 1-3904
+docs/pt/articles/from_experiments_to_priors/from_experiments_to_priors.html.md
+  h_d36ca8649a0e95 1-1339
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html
+  h_d36ca8649a0e95 1-5253
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html.md
+  h_d36ca8649a0e95 1-87,112,114-116,121-130,143-147,181-189,193-202,207,212-214,216-218,222-224,226-228,230-231,233,237-238,240-242,244,246-247,249-256,260-266,268-275,300-310,314-321,325-366,373-374,377,380,392,394,410-411,419,434-456,460-513,537-538,542,549,556,562-613,615,620,632-634,648,650,656-662,666-668,670,672-689,691-692,695-701,703,705,707-710,713,732-748,769,771-772,778,781-788,791-801,804-815,817-960,962,973-1008,1011-1013,1016,1018-1019,1021-1054,1056-1058,1060-1098,1100-1125,1128-1169,1171-1197,1199-1200,1206-1212,1215-1217,1219,1221,1223,1225,1227-1230,1232-1235,1237-1241,1243,1246-1248,1250,1253,1255,1258-1276,1278-1488,1492-1494,1496-1500,1502-1506,1510-1533,1537-1558,1561-1563,1565-1613,1616-1808,1810-1873
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-12-output-1.svg
+  h_d36ca8649a0e95 1-186
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-16-output-1.svg
+  h_d36ca8649a0e95 1-335
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-23-output-1.svg
+  h_d36ca8649a0e95 1-360
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-28-output-1.svg
+  h_d36ca8649a0e95 1-186
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality_files/figure-html/cell-7-output-1.svg
+  h_d36ca8649a0e95 1-120
+docs/pt/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html
+  h_d36ca8649a0e95 1-4115
+docs/pt/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html.md
+  h_d36ca8649a0e95 1-1631
+docs/pt/diary.html
+  h_d36ca8649a0e95 1-857
+docs/pt/diary.html.md
+  h_d36ca8649a0e95 1-33
+docs/pt/diary.xml
+  h_d36ca8649a0e95 1-279
+docs/pt/diary/2026-07-05.html
+  h_d36ca8649a0e95 1-805
+docs/pt/diary/2026-07-05.html.md
+  h_d36ca8649a0e95 1-21
+docs/pt/diary/2026-07-06.html
+  h_d36ca8649a0e95 1-818
+docs/pt/diary/2026-07-06.html.md
+  h_d36ca8649a0e95 1-21
+docs/pt/diary/2026-08-09.html
+  h_d36ca8649a0e95 1-1011
+docs/pt/diary/2026-08-09.html.md
+  h_d36ca8649a0e95 1-116
+docs/pt/diary/audio/2026-08-09.txt
+  h_d36ca8649a0e95 1-53
+docs/pt/index.html
+  h_d36ca8649a0e95 1-853
+docs/pt/index.html.md
+  h_d36ca8649a0e95 1-42
+docs/pt/js/articles-network.js
+  h_d36ca8649a0e95 1-1468
+docs/pt/js/career-rail.js
+  h_d36ca8649a0e95 1-380
+docs/pt/js/cookie-consent.js
+  h_d36ca8649a0e95 1-81
+docs/pt/js/hero-dag.js
+  h_d36ca8649a0e95 1-292
+docs/pt/js/language-switcher.js
+  h_d36ca8649a0e95 1-141
+docs/pt/js/site-i18n.js
+  h_d36ca8649a0e95 1-170
+docs/pt/js/video-carousel.js
+  h_d36ca8649a0e95 1-132
+docs/pt/listings.json
+  h_d36ca8649a0e95 1-10
+docs/pt/llms.txt
+  h_d36ca8649a0e95 1-35
+docs/pt/robots.txt
+  h_d36ca8649a0e95 1-46
+docs/pt/search.json
+  h_d36ca8649a0e95 1-555
+docs/pt/site_libs/bootstrap/bootstrap-7dc88c0e4071ecedd75eb36a363dad2b.min.css
+  h_d36ca8649a0e95 1-12
+docs/pt/site_libs/bootstrap/bootstrap-fc539113232677d296c547e50173fa21.min.css
+  h_d36ca8649a0e95 1-12
+docs/pt/site_libs/bootstrap/bootstrap-icons.css
+  h_d36ca8649a0e95 1-2078
+docs/pt/site_libs/bootstrap/bootstrap.min.js
+  h_d36ca8649a0e95 1-7
+docs/pt/site_libs/clipboard/clipboard.min.js
+  h_d36ca8649a0e95 1-7
+docs/pt/site_libs/quarto-html/anchor.min.js
+  h_d36ca8649a0e95 1-9
+docs/pt/site_libs/quarto-html/popper.min.js
+  h_d36ca8649a0e95 1-6
+docs/pt/site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css
+  h_d36ca8649a0e95 1-236
+docs/pt/site_libs/quarto-html/quarto.js
+  h_d36ca8649a0e95 1-845
+docs/pt/site_libs/quarto-html/tabsets/tabsets.js
+  h_d36ca8649a0e95 1-95
+docs/pt/site_libs/quarto-html/tippy.css
+  h_d36ca8649a0e95 1
+docs/pt/site_libs/quarto-html/tippy.umd.min.js
+  h_d36ca8649a0e95 1-2
+docs/pt/site_libs/quarto-listing/list.min.js
+  h_d36ca8649a0e95 1-2
+docs/pt/site_libs/quarto-listing/quarto-listing.js
+  h_d36ca8649a0e95 1-254
+docs/pt/site_libs/quarto-nav/headroom.min.js
+  h_d36ca8649a0e95 1-7
+docs/pt/site_libs/quarto-nav/quarto-nav.js
+  h_d36ca8649a0e95 1-325
+docs/pt/site_libs/quarto-search/autocomplete.umd.js
+  h_d36ca8649a0e95 1-3
+docs/pt/site_libs/quarto-search/fuse.min.js
+  h_d36ca8649a0e95 1-9
+docs/pt/site_libs/quarto-search/quarto-search.js
+  h_d36ca8649a0e95 1-1290
+docs/pt/sitemap.xml
+  h_d36ca8649a0e95 1-484
+docs/pt/styles.css
+  h_d36ca8649a0e95 1-1437
+docs/pt/talks.html
+  h_d36ca8649a0e95 1-808
+docs/pt/talks.html.md
+  h_d36ca8649a0e95 1-19
+docs/robots.txt
+  h_d36ca8649a0e95 1-5,9-45
+docs/search.json
+  h_d36ca8649a0e95 98,126,133,147,154,217,259,266,273,280,287,329,332-334,339-343,346-350,353-357,360-364,525,532,539,546,553
+docs/sitemap.xml
+  h_d36ca8649a0e95 2-3,5-12,15-22,25-32,35-42,45-52,55-62,66-72,75-82,85-92,96-122,126-182,186-242,246-302,306-362,366-472,475-482
+docs/styles.css
+  h_d36ca8649a0e95 97-101,104,124,166-167,184-194,197,200-202,226,238,241,252,257,262,446-448,543-1437
+docs/talks.html
+  h_d36ca8649a0e95 130-148,165-167,203-206,347
+docs/talks.html.md
+  h_d36ca8649a0e95 1,3,5,11,19
+environment.yml
+  h_d36ca8649a0e95 1-10,15-89
+filters/llm-seo.lua
+  h_d36ca8649a0e95 13-16,22-52,106-147,186-188,197-199,201-205,207,210-226,230-238,242-243,245,253-255,258-259,278-281,287-288,290,295-299,306-307,314-316,324-327,330-344,349,353-355,359,363-365,379
+filters/translate.lua
+  h_d36ca8649a0e95 1-703
+generate_articles_network.py
+  h_d36ca8649a0e95 1-436
+generate_sitemap.py
+  h_d36ca8649a0e95 2-17,19-254
+i18n/ADDING-A-LANGUAGE.md
+  h_d36ca8649a0e95 1-237
+i18n/es/_extracted/articles/alchemize_pytensor_mlx_gemma_3n.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/alchemize_pytensor_mlx_gemma_3n.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/baby_steps_for_causal_discovery.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/baby_steps_for_causal_discovery.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/bayesian_models_and_risk_optimization.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/bayesian_models_and_risk_optimization.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/cross_city_media_spillovers.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/cross_city_media_spillovers.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/decision_making_under_contradictions.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/decision_making_under_contradictions.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/from_experiments_to_priors.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/from_experiments_to_priors.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/nomore_experiments_without_causality.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/nomore_experiments_without_causality.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/placebo_bayesian_quasi_experiments.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/placebo_bayesian_quasi_experiments.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/diary/2026-07-05.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/diary/2026-07-05.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/diary/2026-07-06.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/diary/2026-07-06.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/diary/2026-08-09.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/diary/2026-08-09.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/about.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/about.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/articles.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/articles.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/diary.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/diary.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/index.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/index.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/talks.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/talks.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/articles/alchemize_pytensor_mlx_gemma_3n.yml
+  h_d36ca8649a0e95 1-1041
+i18n/es/articles/baby_steps_for_causal_discovery.yml
+  h_d36ca8649a0e95 1-1532
+i18n/es/articles/bayesian_models_and_risk_optimization.yml
+  h_d36ca8649a0e95 1-1460
+i18n/es/articles/cross_city_media_spillovers.yml
+  h_d36ca8649a0e95 1-1624
+i18n/es/articles/decision_making_under_contradictions.yml
+  h_d36ca8649a0e95 1-1659
+i18n/es/articles/from_experiments_to_priors.yml
+  h_d36ca8649a0e95 1-1624
+i18n/es/articles/nomore_experiments_without_causality.yml
+  h_d36ca8649a0e95 1-1074
+i18n/es/articles/placebo_bayesian_quasi_experiments.yml
+  h_d36ca8649a0e95 1-1489
+i18n/es/diary/2026-07-05.yml
+  h_d36ca8649a0e95 1-165
+i18n/es/diary/2026-07-06.yml
+  h_d36ca8649a0e95 1-186
+i18n/es/diary/2026-08-09.yml
+  h_d36ca8649a0e95 1-589
+i18n/es/pages/about.yml
+  h_d36ca8649a0e95 1-788
+i18n/es/pages/about/raw-html-52d03a67e20b.en.html
+  h_d36ca8649a0e95 1-347
+i18n/es/pages/about/raw-html-52d03a67e20b.es.html
+  h_d36ca8649a0e95 1-347
+i18n/es/pages/articles.yml
+  h_d36ca8649a0e95 1-245
+i18n/es/pages/articles/raw-html-46efd62089ef.en.html
+  h_d36ca8649a0e95 1-31
+i18n/es/pages/articles/raw-html-46efd62089ef.es.html
+  h_d36ca8649a0e95 1-31
+i18n/es/pages/articles/raw-html-82f216063968.en.html
+  h_d36ca8649a0e95 1-20
+i18n/es/pages/articles/raw-html-82f216063968.es.html
+  h_d36ca8649a0e95 1-20
+i18n/es/pages/articles/raw-html-e3fa5a7bfea1.en.html
+  h_d36ca8649a0e95 1-11
+i18n/es/pages/articles/raw-html-e3fa5a7bfea1.es.html
+  h_d36ca8649a0e95 1-11
+i18n/es/pages/diary.yml
+  h_d36ca8649a0e95 1-168
+i18n/es/pages/index.yml
+  h_d36ca8649a0e95 1-520
+i18n/es/pages/index/raw-html-ec43875ebebe.en.html
+  h_d36ca8649a0e95 1-213
+i18n/es/pages/index/raw-html-ec43875ebebe.es.html
+  h_d36ca8649a0e95 1-213
+i18n/es/pages/talks.yml
+  h_d36ca8649a0e95 1-374
+i18n/es/pages/talks/raw-html-77a5b72fa871.en.html
+  h_d36ca8649a0e95 1-118
+i18n/es/pages/talks/raw-html-77a5b72fa871.es.html
+  h_d36ca8649a0e95 1-118
+i18n/es/site.yml
+  h_d36ca8649a0e95 1-50
+i18n/pt/_extracted/articles/alchemize_pytensor_mlx_gemma_3n.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/alchemize_pytensor_mlx_gemma_3n.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/baby_steps_for_causal_discovery.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/baby_steps_for_causal_discovery.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/bayesian_models_and_risk_optimization.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/bayesian_models_and_risk_optimization.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/cross_city_media_spillovers.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/cross_city_media_spillovers.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/decision_making_under_contradictions.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/decision_making_under_contradictions.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/from_experiments_to_priors.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/from_experiments_to_priors.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/nomore_experiments_without_causality.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/nomore_experiments_without_causality.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/placebo_bayesian_quasi_experiments.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/placebo_bayesian_quasi_experiments.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/diary/2026-07-05.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/diary/2026-07-05.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/diary/2026-07-06.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/diary/2026-07-06.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/diary/2026-08-09.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/diary/2026-08-09.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/about.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/about.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/articles.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/articles.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/diary.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/diary.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/index.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/index.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/talks.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/talks.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/articles/alchemize_pytensor_mlx_gemma_3n.yml
+  h_d36ca8649a0e95 1-1152
+i18n/pt/articles/baby_steps_for_causal_discovery.yml
+  h_d36ca8649a0e95 1-1534
+i18n/pt/articles/bayesian_models_and_risk_optimization.yml
+  h_d36ca8649a0e95 1-1306
+i18n/pt/articles/cross_city_media_spillovers.yml
+  h_d36ca8649a0e95 1-1616
+i18n/pt/articles/decision_making_under_contradictions.yml
+  h_d36ca8649a0e95 1-1870
+i18n/pt/articles/from_experiments_to_priors.yml
+  h_d36ca8649a0e95 1-1617
+i18n/pt/articles/nomore_experiments_without_causality.yml
+  h_d36ca8649a0e95 1-1057
+i18n/pt/articles/placebo_bayesian_quasi_experiments.yml
+  h_d36ca8649a0e95 1-1489
+i18n/pt/diary/2026-07-05.yml
+  h_d36ca8649a0e95 1-151
+i18n/pt/diary/2026-07-06.yml
+  h_d36ca8649a0e95 1-172
+i18n/pt/diary/2026-08-09.yml
+  h_d36ca8649a0e95 1-518
+i18n/pt/pages/about.yml
+  h_d36ca8649a0e95 1-785
+i18n/pt/pages/about/raw-html-52d03a67e20b.en.html
+  h_d36ca8649a0e95 1-347
+i18n/pt/pages/about/raw-html-52d03a67e20b.es.html
+  h_d36ca8649a0e95 1-347
+i18n/pt/pages/articles.yml
+  h_d36ca8649a0e95 1-237
+i18n/pt/pages/articles/raw-html-46efd62089ef.en.html
+  h_d36ca8649a0e95 1-31
+i18n/pt/pages/articles/raw-html-82f216063968.en.html
+  h_d36ca8649a0e95 1-20
+i18n/pt/pages/articles/raw-html-82f216063968.es.html
+  h_d36ca8649a0e95 1-20
+i18n/pt/pages/articles/raw-html-e3fa5a7bfea1.en.html
+  h_d36ca8649a0e95 1-11
+i18n/pt/pages/articles/raw-html-e3fa5a7bfea1.es.html
+  h_d36ca8649a0e95 1-11
+i18n/pt/pages/diary.yml
+  h_d36ca8649a0e95 1-156
+i18n/pt/pages/index.yml
+  h_d36ca8649a0e95 1-517
+i18n/pt/pages/index/raw-html-ec43875ebebe.en.html
+  h_d36ca8649a0e95 1-213
+i18n/pt/pages/index/raw-html-ec43875ebebe.es.html
+  h_d36ca8649a0e95 1-213
+i18n/pt/pages/talks.yml
+  h_d36ca8649a0e95 1-370
+i18n/pt/pages/talks/raw-html-77a5b72fa871.en.html
+  h_d36ca8649a0e95 1-118
+i18n/pt/pages/talks/raw-html-77a5b72fa871.es.html
+  h_d36ca8649a0e95 1-118
+i18n/pt/site.yml
+  h_d36ca8649a0e95 1-54
+index.qmd
+  h_d36ca8649a0e95 7-10,13-184,186-202,204-207,209-225,227
+js/articles-network.js
+  h_d36ca8649a0e95 1-1468
+js/build-llms-md.py
+  h_d36ca8649a0e95 4-6,11-13,16,18,22,26-37,39,48-157,161-162,166-168,171,174-184,189-200,209-213,215-219,221-222,224,226,228-232,234-245,251,255
+js/career-rail.js
+  h_d36ca8649a0e95 1-380
+js/cookie-consent.js
+  h_d36ca8649a0e95 22,25-26,28-29
+js/hero-dag.js
+  h_d36ca8649a0e95 1,3,6-39,41-58,60-96,98-114,116-149,152-197,199-228,231-275,277-279,281-287,290-291
+js/language-switcher.js
+  h_d36ca8649a0e95 1-141
+js/site-i18n.js
+  h_d36ca8649a0e95 1-170
+js/video-carousel.js
+  h_d36ca8649a0e95 30,38,86
+llms-es.txt
+  h_d36ca8649a0e95 1-35
+llms-pt.txt
+  h_d36ca8649a0e95 1-35
+llms.txt
+  h_d36ca8649a0e95 14
+quarto-rebuild.sh
+  h_d36ca8649a0e95 3,6-10,12-13,15-20,23,25-26
+robots.txt
+  h_d36ca8649a0e95 1-5,9-45
+scripts/assert_bilingual_tree.py
+  h_d36ca8649a0e95 1-69
+scripts/check_kernels.py
+  h_d36ca8649a0e95 1-67
+scripts/export_envs.py
+  h_d36ca8649a0e95 1-118
+scripts/i18n_coverage_gate.py
+  h_d36ca8649a0e95 1-234
+scripts/i18n_extract.py
+  h_d36ca8649a0e95 1-1146
+scripts/i18n_listing_rewrite.py
+  h_d36ca8649a0e95 1-302
+scripts/render-all.sh
+  h_d36ca8649a0e95 1-170
+scripts/setup_envs.sh
+  h_d36ca8649a0e95 1-54
+scripts/tests/fixtures/i18n/_extracted/pages/test_page.json
+  h_d36ca8649a0e95 1-84
+scripts/tests/test_build_llms_md.py
+  h_d36ca8649a0e95 1-127
+scripts/tests/test_generate_articles_network.py
+  h_d36ca8649a0e95 1-223
+scripts/tests/test_generate_sitemap.py
+  h_d36ca8649a0e95 1-219
+scripts/tests/test_i18n_extract.py
+  h_d36ca8649a0e95 1-875
+scripts/tests/test_i18n_listing_rewrite.py
+  h_d36ca8649a0e95 1-275
+scripts/write_i18n_marker.py
+  h_d36ca8649a0e95 1-49
+styles.css
+  h_d36ca8649a0e95 97-101,104,124,166-167,184-194,197,200-202,226,238,241,252,257,262,446-448,543-1437
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "7ce4c1fa4c2aaf1d859ddfdb06ddc9a9355a6632",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
