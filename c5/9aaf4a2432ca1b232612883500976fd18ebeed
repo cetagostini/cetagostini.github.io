@@ -1,0 +1,20 @@
+.gitignore
+  h_d36ca8649a0e95 51-54
+articles.qmd
+  h_d36ca8649a0e95 68
+articles/bayesian_cpdag_graph_discovery/bayesian_cpdag_graph_discovery.qmd
+  h_d36ca8649a0e95 9
+styles.css
+  h_d36ca8649a0e95 104-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "c59aaf4a2432ca1b232612883500976fd18ebeed",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
