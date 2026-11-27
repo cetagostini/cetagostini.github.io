@@ -1,0 +1,20 @@
+docs/articles-network.json
+  h_d36ca8649a0e95 188,193,221-222
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 395,408,536,551,565,597,622
+docs/diary.html
+  h_d36ca8649a0e95 291,329,363
+docs/search.json
+  h_d36ca8649a0e95 332-334,339-343,346-350,353-357,360-364
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "fb63c958c08ccb6729b0bb0d2c6d3f86cde153b1",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
