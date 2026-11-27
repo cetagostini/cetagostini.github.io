@@ -1,0 +1,18 @@
+docs/es/sitemap.xml
+  h_d36ca8649a0e95 124-131
+docs/pt/sitemap.xml
+  h_d36ca8649a0e95 124-131
+docs/sitemap.xml
+  h_d36ca8649a0e95 124-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "dcc3b1a73025a38a7b29c0765808bcb509a8738f",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
