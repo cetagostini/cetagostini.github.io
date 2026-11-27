@@ -1,0 +1,60 @@
+_freeze/articles/bayesian_cpdag_graph_discovery/bayesian_cpdag_graph_discovery/execute-results/html.json
+  h_d36ca8649a0e95 1-16
+_freeze/articles/bayesian_cpdag_graph_discovery/bayesian_cpdag_graph_discovery/figure-html/fig-pymc-graph-model-output-1.svg
+  h_d36ca8649a0e95 1-81
+docs/articles-network.json
+  h_d36ca8649a0e95 2,4-24,209,214,236-240,247-248,271-275
+docs/articles.html
+  h_d36ca8649a0e95 251
+docs/articles.html.md
+  h_d36ca8649a0e95 27
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 395,408,536,551,565,597,622
+docs/articles/bayesian_cpdag_graph_discovery/bayesian_cpdag_graph_discovery.html
+  h_d36ca8649a0e95 1-4350
+docs/articles/bayesian_cpdag_graph_discovery/bayesian_cpdag_graph_discovery.html.md
+  h_d36ca8649a0e95 1-1907
+docs/articles/bayesian_cpdag_graph_discovery/bayesian_cpdag_graph_discovery_files/figure-html/fig-pymc-graph-model-output-1.svg
+  h_d36ca8649a0e95 1-81
+docs/articles/bayesian_cpdag_graph_discovery/graph_checks.py
+  h_d36ca8649a0e95 1-564
+docs/articles/bayesian_cpdag_graph_discovery/graph_math.py
+  h_d36ca8649a0e95 1-308
+docs/articles/bayesian_cpdag_graph_discovery/graph_sampling.py
+  h_d36ca8649a0e95 1-415
+docs/articles/bayesian_cpdag_graph_discovery/images/dag-to-cpdag.svg
+  h_d36ca8649a0e95 1-160
+docs/articles/bayesian_cpdag_graph_discovery/images/model-to-dag.svg
+  h_d36ca8649a0e95 1-73
+docs/articles/bayesian_cpdag_graph_discovery/images/uncertainty-map.svg
+  h_d36ca8649a0e95 1-77
+docs/diary.html
+  h_d36ca8649a0e95 291,329,363
+docs/es/sitemap.xml
+  h_d36ca8649a0e95 6,36,66,96,124-131,134,164,194,224,254,284,314,344,374,404,434,464
+docs/es/styles.css
+  h_d36ca8649a0e95 104-115
+docs/llms.txt
+  h_d36ca8649a0e95 20
+docs/pt/sitemap.xml
+  h_d36ca8649a0e95 6,36,66,96,124-131,134,164,194,224,254,284,314,344,374,404,434,464
+docs/pt/styles.css
+  h_d36ca8649a0e95 104-115
+docs/search.json
+  h_d36ca8649a0e95 332-334,339-343,346-350,353-357,360-413,450-484
+docs/sitemap.xml
+  h_d36ca8649a0e95 6,36,66,96,124-131,134,164,194,224,254,284,314,344,374,404,434,464
+docs/styles.css
+  h_d36ca8649a0e95 104-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f3993547b9fe21ec8c22112692467af49f81f0fc",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
