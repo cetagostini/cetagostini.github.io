@@ -2,7 +2,7 @@ schema_version: 4
 language: es
 source: articles/nomore_experiments_without_causality/nomore_experiments_without_causality.qmd
 source_sha256: e2d28908d130ddecbdcd58733e392a3183ce264f83d8c90d558df25d04f0ed24
-qmd_sha256: a46a8e9eeaff9c17407b3e21b2f035c4e9aeea01fce66c1e264fb4cac399bc6f
+qmd_sha256: 2d39abfdd48596bc99f7f27b1af09d7be85eb0d11a5e7014b4997c65bc7f668e
 quarto_version: 1.7.31
 meta:
   title:
@@ -18,8 +18,8 @@ meta:
       en PyData DE Darmstadt 2025.
   image-alt:
     en: Illustration of media mix model calibration requiring causal knowledge for valid inference
-    es: Ilustración de la calibración del modelo de mezcla de medios que requiere conocimiento causal
-      para una inferencia válida
+    es: Boceto de un niño de espaldas que señala la única flecha sólida de un grafo causal; los demás
+      nodos y flechas son fantasmas punteados entre nubes
   categories:
     en:
     - python

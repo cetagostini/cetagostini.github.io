@@ -77,6 +77,7 @@ talks.qmd              # Talks (single-card infinite video carousel + lightbox)
 cv/carlos-trujillo.typ # CV source (Typst) → files/cv_carlos.pdf, linked from About
 diary.qmd              # Diary listing (contents: diary)
 diary/<YYYY-MM-DD>.qmd # diary entries (auto-listed, newest first)
+diary/<YYYY-MM-DD>/portrait/  # vector cover source (same files as an article portrait; no .qmd inside)
 diary/_metadata.yml    # defaults for diary entries
 filters/translate.lua  # render-time translation (dump + translate modes)
 filters/llm-seo.lua    # JSON-LD structured-data filter (Article/Person/Video/...)
@@ -157,7 +158,11 @@ Wiring an article into the Articles page:
 A vector cover keeps its source in `articles/<slug>/portrait/`: `shape_data.py` holds the
 geometry, and `draw.py` writes `portrait.svg` and exports the article's `image:` file at
 800 × 800. The original bitmap is not needed to redraw it. Quarto does not publish the
-`portrait/` folder. After rerunning `draw.py`, repeat step 2.
+`portrait/` folder. After rerunning `draw.py`, repeat step 2. Every article and diary cover
+is drawn this way: a diary entry keeps its source in `diary/<YYYY-MM-DD>/portrait/` (no
+`.qmd` in that folder) and `draw.py` exports the entry's `image:` file under `images/`.
+Run any of them with
+`conda run -n cross_city_media_spillovers python <folder>/portrait/draw.py`.
 
 ### Diary entry
 Create `diary/YYYY-MM-DD.qmd`:

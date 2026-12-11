@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "articles": [
   {
    "slug": "cross_city_media_spillovers",
@@ -63,7 +63,7 @@
    ],
    "image": "images/network/placebo_bayesian_quasi_experiments.jpg",
    "imageSource": "images/placebo_bayesian_quasi_experiments.jpg",
-   "imageAlt": "Diagrama que muestra un marco de pruebas placebo Bayesiano para auditar estimaciones causales cuasi-experimentales",
+   "imageAlt": "Boceto de un matraz agrietado con suero verde sobre una serie temporal: tras la grieta el líquido sube más; una línea punteada mantiene el nivel anterior",
    "audio": null
   },
   {
@@ -86,7 +86,7 @@
    ],
    "image": "images/network/decision_making_under_contradictions.jpg",
    "imageSource": "images/decision_making_under_contradictions.jpg",
-   "imageAlt": "Ilustración de asignación robusta de presupuesto cuando múltiples modelos de medición de marketing no acuerdan",
+   "imageAlt": "Boceto a lápiz de un mochilero en una bifurcación que se rasca la cabeza bajo un poste cuyas tres flechas se contradicen, mientras un sendero punteado conduce a un coliseo lejano",
    "audio": null
   },
   {
@@ -110,7 +110,7 @@
    ],
    "image": "images/network/from_experiments_to_priors.jpg",
    "imageSource": "images/from_experiments_to_priors.jpg",
-   "imageAlt": "Diagrama de flujo que muestra cómo los resultados cuasi-experimentales se traducen en priors bayesianos para modelos de mezcla de marketing",
+   "imageAlt": "Boceto a lápiz de dos excursionistas junto a un cartel de cumbre en blanco sobre una montaña con forma de campana, con una campana ancha punteada detrás y un sendero de puntos que sube desde un pequeño nodo",
    "audio": null
   },
   {
@@ -132,7 +132,7 @@
    ],
    "image": "images/network/bayesian_models_and_risk_optimization.jpg",
    "imageSource": "images/bayesian_models_and_risk_optimization.jpg",
-   "imageAlt": "Visualización de optimización de riesgo con modelo Bayesiano para asignación de presupuesto de marketing",
+   "imageAlt": "Boceto a lápiz de un niño con una manzana en la cabeza; un abanico de posibles trayectorias de flecha, disparadas desde un arco dibujado, se curva hacia ella y las más bajas llegan a su frente",
    "audio": null
   },
   {
@@ -154,7 +154,7 @@
    ],
    "image": "images/network/nomore_experiments_without_causality.jpg",
    "imageSource": "images/nomore_experiments_without_causality.jpg",
-   "imageAlt": "Ilustración de la calibración del modelo de mezcla de medios que requiere conocimiento causal para una inferencia válida",
+   "imageAlt": "Boceto de un niño de espaldas que señala la única flecha sólida de un grafo causal; los demás nodos y flechas son fantasmas punteados entre nubes",
    "audio": null
   },
   {
@@ -177,7 +177,7 @@
    ],
    "image": "images/network/baby_steps_for_causal_discovery.jpg",
    "imageSource": "images/baby_steps_for_causal_discovery.jpg",
-   "imageAlt": "Gráfico introductorio de descubrimiento causal para aplicaciones en marketing y ciencia de datos",
+   "imageAlt": "Boceto a lápiz de un bebé sentado que alcanza el primer nodo beige de un pequeño grafo causal que sale de una calculadora verde salvia; una arista punteada sigue siendo desconocida",
    "audio": null
   }
  ],

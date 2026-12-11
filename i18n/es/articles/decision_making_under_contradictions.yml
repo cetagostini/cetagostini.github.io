@@ -2,7 +2,7 @@ schema_version: 4
 language: es
 source: articles/decision_making_under_contradictions/decision_making_under_contradictions.qmd
 source_sha256: c77550a1c33176c70b1a0435113dce281fbcd00fe62057e7a342a265f814181f
-qmd_sha256: 7c39c1650b7a7f189b9389f85cbf1921ddafcba6f5809e0a634e98c1d29d5bb3
+qmd_sha256: 102b258738e1190e3fec7b8a24166d7f618d21398c3b3db85ca40a95a3573c85
 quarto_version: 1.7.31
 meta:
   title:
@@ -19,8 +19,8 @@ meta:
       experimentos, atribución) dan consejos contradictorios.
   image-alt:
     en: Illustration of robust budget allocation when multiple marketing measurement models disagree
-    es: Ilustración de asignación robusta de presupuesto cuando múltiples modelos de medición de marketing
-      no acuerdan
+    es: Boceto a lápiz de un mochilero en una bifurcación que se rasca la cabeza bajo un poste cuyas tres
+      flechas se contradicen, mientras un sendero punteado conduce a un coliseo lejano
   categories:
     en:
     - MMM

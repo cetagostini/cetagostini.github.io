@@ -2,7 +2,7 @@ schema_version: 4
 language: es
 source: articles/from_experiments_to_priors/from_experiments_to_priors.qmd
 source_sha256: 90f6d96dbe2214b3b537be14c66c0d353dfebe2549e02ca4ad2c81c374999251
-qmd_sha256: 8fb270d43afbc2d98f2e69de2ca4a5b7382832a7cec9343a9c50e9154745c796
+qmd_sha256: 55bed4851145a583864378861c61abb09450cd4cc4d42d3497d03e242763484e
 quarto_version: 1.7.31
 meta:
   title:
@@ -19,8 +19,9 @@ meta:
   image-alt:
     en: Flow diagram showing how quasi-experimental results are translated into Bayesian priors for marketing
       mix models
-    es: Diagrama de flujo que muestra cómo los resultados cuasi-experimentales se traducen en priors bayesianos
-      para modelos de mezcla de marketing
+    es: Boceto a lápiz de dos excursionistas junto a un cartel de cumbre en blanco sobre una montaña con
+      forma de campana, con una campana ancha punteada detrás y un sendero de puntos que sube desde un
+      pequeño nodo
   categories:
     en:
     - MMM

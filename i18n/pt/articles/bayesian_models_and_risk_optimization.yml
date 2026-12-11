@@ -2,7 +2,7 @@ schema_version: 4
 language: pt
 source: articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.qmd
 source_sha256: 9231a4667d00f145a3057502df3e095c5a2155eaa6b8e3577d3570e78cb8c45d
-qmd_sha256: 818651968dce10787fbfb779e644c53bf1f97ab3053f82eb379d5856f001185b
+qmd_sha256: a6f48bc89d7513335d3e50936a0f4ff6dcf4d9184b4b64ab2b8f047aa89ccc2a
 quarto_version: 1.7.31
 meta:
   title:
@@ -17,7 +17,8 @@ meta:
       2025.
   image-alt:
     en: Bayesian model risk optimization visualization for marketing budget allocation
-    es: Visualização de modelo bayesiano de otimização do risco para alocação de orçamento de marketing
+    es: Esboço a lápis de um rapaz com uma maçã na cabeça; um leque de possíveis trajetórias de flecha,
+      disparadas de um arco desenhado, curva-se em direção a ela e as mais baixas chegam à sua testa
   categories:
     en:
     - MMM
