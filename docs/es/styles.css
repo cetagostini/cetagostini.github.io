@@ -28,6 +28,60 @@
   --maxw:        1140px;
 }
 
+/* Interactive secret-sharing figure */
+.share-lab {
+  margin-block: 1.5rem;
+  font: 500 .9rem/1.5 Inter, sans-serif;
+  color: var(--ink);
+}
+.share-lab img { width: 100%; height: auto; }
+.share-boards, .share-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.share-boards > div {
+  width: 33.333%;
+  text-align: center;
+  font: 600 1rem Manrope, sans-serif;
+  color: var(--brown-strong);
+}
+.share-boards canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+.share-controls {
+  margin-top: 1.25rem;
+  padding-block: .85rem;
+  border-block: 1px solid var(--brown);
+  gap: .75rem 1.4rem;
+}
+.share-controls button {
+  background: var(--green-strong);
+  border: none;
+  padding: .6rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--surface);
+  font: inherit;
+}
+.share-controls button:hover { background: var(--ink); }
+.share-controls label { display: flex; align-items: center; gap: .5rem; }
+.share-controls input { accent-color: var(--green-strong); width: 7rem; }
+.share-controls output { font-variant-numeric: tabular-nums; }
+.share-lab :focus-visible { outline: 2px solid var(--green-strong); outline-offset: 3px; }
+.share-lab #share-help { margin-top: .75rem; color: var(--ink-muted); font-size: .86rem; }
+@media (max-width: 575px) {
+  .share-boards > div { width: 50%; }
+  .share-boards > div:last-child { width: 60%; }
+}
+@media print {
+  .share-lab .share-live { display: none; }
+  .share-lab img[hidden] { display: block !important; }
+}
+
 /* -------------------------------------------------------------------------
    Callouts — match site design tokens
    ------------------------------------------------------------------------- */

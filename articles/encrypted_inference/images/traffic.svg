@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 342" role="img" aria-labelledby="title desc">
+  <title id="title">One agent session, three very different bills</title>
+  <desc id="desc">For a greeting, a read request, and the answer after reading, the simulated peer link counts 31.24, 178.41 and 308.90 GiB. One worker returns just 160, 272 and 184 bytes of token shares to the client.</desc>
+  <style>
+    text{font:18px Inter,Helvetica,Arial,sans-serif;fill:#2B2A26}
+    .h{font:600 19px Manrope,Helvetica,Arial,sans-serif;fill:#6B5A48}
+    .n{font-variant-numeric:tabular-nums;fill:#4F6B4A;font-weight:600}
+    .sub{font-size:16px;fill:#6B665C}
+  </style>
+  <path fill="#FDF6ED" d="M0 0H760V342H0Z"/>
+  <text class="h" x="12" y="34">Model call</text>
+  <text class="h" x="218" y="34">Between workers</text>
+  <text class="h" x="742" y="34" text-anchor="end">To client</text>
+  <text class="sub" x="12" y="59">Input → output IDs</text>
+  <text class="sub" x="218" y="59">GiB · both directions</text>
+  <text class="sub" x="742" y="59" text-anchor="end">Bytes each</text>
+  <path d="M12 78H748M12 164H748M12 250H748" stroke="#DCCFC0"/>
+  <g transform="translate(0 122)">
+    <text x="12" y="-3">Greeting</text><text class="sub" x="12" y="20">63 → 20</text>
+    <rect x="218" y="-14" width="34.364" height="28" fill="#A1BC98"/>
+    <text class="n" x="263" y="6">31.24</text><text x="742" y="6" text-anchor="end">160</text>
+  </g>
+  <g transform="translate(0 208)">
+    <text x="12" y="-3">Request a file</text><text class="sub" x="12" y="20">339 → 34</text>
+    <rect x="218" y="-14" width="196.251" height="28" fill="#778873"/>
+    <text class="n" x="425" y="6">178.41</text><text x="742" y="6" text-anchor="end">272</text>
+  </g>
+  <g transform="translate(0 294)">
+    <text x="12" y="-3">Answer with file</text><text class="sub" x="12" y="20">570 → 23</text>
+    <rect x="218" y="-14" width="339.79" height="28" fill="#4F6B4A"/>
+    <text class="n" x="569" y="6">308.90</text><text x="742" y="6" text-anchor="end">184</text>
+  </g>
+</svg>

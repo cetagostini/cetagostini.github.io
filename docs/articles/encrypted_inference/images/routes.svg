@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" role="img" aria-labelledby="title desc">
+  <title id="title">Where does the next calculation happen?</title>
+  <desc id="desc">The client-assisted protocol returns to the laptop four times per transformer block. In the thin-client simulation, the workers interact with each other instead.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Helvetica,Arial,sans-serif;fill:#2B2A26;font-size:18px}
+      .head{font-family:Manrope,Helvetica,Arial,sans-serif;font-weight:600;font-size:23px;fill:#6B5A48}
+      .note{fill:#4F6B4A;font-size:17px}.worker{text-anchor:middle;dominant-baseline:central;font-weight:600}
+      .pair{stroke:#778873;stroke-width:2.4;fill:none;stroke-linecap:round;marker-start:url(#tip);marker-end:url(#tip)}
+    </style>
+    <marker id="tip" orient="auto-start-reverse" refX="6" refY="4" markerWidth="8" markerHeight="8"><path d="M1 1 6 4 1 7" fill="none" stroke="#4F6B4A" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <g id="client" stroke="#4F6B4A" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="-38" y="-29" width="76" height="50" rx="4" fill="#F2EDE3"/>
+      <path d="M-38 21  -50 31H50L38 21Z" fill="#DCCFC0"/>
+      <path d="m-21 -12 9 8-9 8m16 0h19" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="server">
+      <circle r="24" fill="#FDF6ED" stroke="#4F6B4A" stroke-width="2.4"/>
+      <circle r="30" fill="none" stroke="#A1BC98" stroke-dasharray="3 5"/>
+    </g>
+    <g id="split">
+      <use href="#client" x="94"/>
+      <path d="M155 -11 Q230 -52 354 -52H488" class="pair"/>
+      <path d="M155 11 Q230 52 354 52H488" class="pair"/>
+      <use href="#server" x="530" y="-52"/><use href="#server" x="530" y="52"/>
+      <text class="worker" x="530" y="-52">A</text><text class="worker" x="530" y="52">B</text>
+    </g>
+  </defs>
+  <path fill="#FDF6ED" d="M0 0H760V458H0Z"/>
+  <text class="head" x="16" y="34">The laptop runs attention and gates</text>
+  <g transform="translate(0 133)">
+    <use href="#split"/>
+    <text x="88" y="63" text-anchor="middle">Client</text>
+    <text class="note" x="345" y="6" text-anchor="middle">113 rounds per token</text>
+    <text x="584" y="-46">Projection</text><text x="584" y="58">Projection</text>
+  </g>
+  <path d="M16 228H744" stroke="#DCCFC0" stroke-width="1.5"/>
+  <text class="head" x="16" y="267">The workers run the whole model</text>
+  <g transform="translate(0 367)">
+    <use href="#split"/>
+    <text x="94" y="63" text-anchor="middle">Thin client</text>
+    <text class="note" x="345" y="6" text-anchor="middle">One exchange per turn</text>
+    <path d="M567 -52H602Q618 -52 618 -36V36Q618 52 602 52H567" class="pair"/>
+    <text x="637" y="-8">Peer</text><text x="637" y="16">rounds</text>
+  </g>
+</svg>

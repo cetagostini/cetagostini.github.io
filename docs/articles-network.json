@@ -1,6 +1,26 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "articles": [
+  {
+   "slug": "encrypted_inference",
+   "title": "Can AI Keep a Secret? How Encrypted LLM Inference Protects Your Prompts",
+   "shortTitle": "Can AI Keep a Secret? How Encrypted LLM Inference Protects Your Prompts",
+   "url": "articles/encrypted_inference/encrypted_inference.html",
+   "date": "2026-12-11",
+   "year": 2026,
+   "month": "December 2026",
+   "description": "Can a provider answer a private question without seeing it? Follow a coding agent’s file read through two servers and measure the cost of keeping prompts private.",
+   "topics": [
+    "llm",
+    "mlx",
+    "python",
+    "privacy"
+   ],
+   "image": "images/network/encrypted_inference.jpg",
+   "imageSource": "images/encrypted_inference.jpg",
+   "imageAlt": "A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle.",
+   "audio": null
+  },
   {
    "slug": "cross_city_media_spillovers",
    "title": "Media Does Not Stop at the City Border: Cross-City Spillovers with PyMC-Marketing",
@@ -185,7 +205,7 @@
   {
    "id": "python",
    "label": "Python",
-   "count": 8
+   "count": 9
   },
   {
    "id": "bayesian",
@@ -211,6 +231,16 @@
    "id": "talk",
    "label": "Talk",
    "count": 3
+  },
+  {
+   "id": "llm",
+   "label": "LLM",
+   "count": 2
+  },
+  {
+   "id": "mlx",
+   "label": "MLX",
+   "count": 2
   },
   {
    "id": "optimization",
@@ -243,16 +273,6 @@
    "count": 1
   },
   {
-   "id": "llm",
-   "label": "LLM",
-   "count": 1
-  },
-  {
-   "id": "mlx",
-   "label": "MLX",
-   "count": 1
-  },
-  {
    "id": "marketing",
    "label": "Marketing",
    "count": 1
@@ -265,6 +285,11 @@
   {
    "id": "priors",
    "label": "Priors",
+   "count": 1
+  },
+  {
+   "id": "privacy",
+   "label": "Privacy",
    "count": 1
   },
   {
