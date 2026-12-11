@@ -54,7 +54,8 @@ inside each article folder, and registered as Jupyter kernels with the same name
   the source of truth: `python3 scripts/export_envs.py [<slug> ...]`.
   Exports strip machine-specific content (editable installs, local paths) and keep
   `git+https` pip deps as URLs.
-- Articles are self-contained folders: `.qmd` + `environment.yml` + data/images/audio.
+- Articles are self-contained folders: `.qmd` + `environment.yml` + data/images/audio,
+  plus `portrait/` when the cover image is drawn as a vector (see §4).
 - `execute: freeze: true` — Quarto caches computed outputs in `_freeze/`. Most renders
   reuse the cache and never start an article kernel. Use `--clean` only when you must
   re-execute. Render from any shell; Quarto picks the kernel per page.
@@ -70,6 +71,7 @@ index.qmd              # Home (causal-field hero + selected writing)
 about.qmd              # About (editorial hero, career DAG rail, line-delimited lists)
 articles.qmd           # Articles index (interactive topic network + year list)
 articles/<slug>/<slug>.qmd   # individual articles (notebooks)
+articles/<slug>/portrait/    # vector cover image: reference, measure.py, draw.py, portrait.svg
 articles/_metadata.yml    # defaults for article pages (article-page body class)
 talks.qmd              # Talks (single-card infinite video carousel + lightbox)
 cv/carlos-trujillo.typ # CV source (Typst) → files/cv_carlos.pdf, linked from About
@@ -151,6 +153,12 @@ Wiring an article into the Articles page:
 3. Add the article to the year list in `articles.qmd` (the section between the network
    and the closing strip). The network itself picks the article up from frontmatter.
 4. Normal render (`quarto render`) regenerates `docs/articles-network.json` only.
+
+A cover image drawn as a vector keeps its source in `articles/<slug>/portrait/`:
+`reference.*` (the original it was measured from), `measure.py` (writes the measured
+geometry to `shape_data.py`), `draw.py` (writes `portrait.svg` and exports the article's
+`image:` file at 800 × 800) and `portrait.svg`. Quarto renders only `.qmd`, so the folder
+never reaches `docs/`. After rerunning `draw.py`, repeat step 2.
 
 ### Diary entry
 Create `diary/YYYY-MM-DD.qmd`:
