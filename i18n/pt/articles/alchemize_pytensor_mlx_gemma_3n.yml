@@ -1,8 +1,8 @@
 schema_version: 4
 language: pt
 source: articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.qmd
-source_sha256: d07d4a796b3a6af7eeee7ec301dc0b3fda9e619a46a056abe2d41a457402b39a
-qmd_sha256: 2b2270a01f7990baea3e32d4a93a8896d821918e15a793e8d5793f530c21cd61
+source_sha256: 81066a1290c8f1ea69e22581b325eff3399d6feeacd8c956247315a1044f5092
+qmd_sha256: a6c0897998af5f3555bace3d02aafcfed77584792a8c00edab582798bf7278aa
 quarto_version: 1.7.31
 meta:
   title:
@@ -18,8 +18,10 @@ meta:
       de Python de grafos simbólicos, pesos GGUF, C, Numba, MLX, e o caminho para um tempo de execução
       de LLM composável.
   image-alt:
-    en: Alchemize logo over PyTensor and MLX symbols representing LLM inference in Python
-    es: Logótipo do Alchemize sobre símbolos de PyTensor e MLX a representar inferência de LLM em Python
+    en: Pencil-scribbled head in profile speaking a stream of marks that becomes a hand-drawn causal graph
+      of circles and arrows.
+    es: Cabeça de perfil feita de traços de lápis que emite uma corrente de marcas que se transforma num
+      grafo causal desenhado à mão, com círculos e setas.
   categories:
     en:
     - python
