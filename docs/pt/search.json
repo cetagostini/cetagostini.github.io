@@ -21,6 +21,13 @@
     "text": "Interessado em Colaboração?\nTem uma conferência ou workshop onde gostaria que eu falasse? Vamos contactar-nos!\n\n\nContacte-me\n\n\nReservar 30 Minutos"
   },
   {
+    "objectID": "preprints.html",
+    "href": "preprints.html",
+    "title": "Preprints",
+    "section": "",
+    "text": "Skip to content\n\n\n\n\n\n\n\n\n\n\nTrabalhos de investigação de Carlos Trujillo e dos seus colaboradores. Leia os manuscritos aqui ou abra os PDF originais no GitHub.\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n      \n      \n        Bayesian Design Analysis for Time-Series Quasi-Experiments: A Placebo-Calibrated Framework\n        Anton Bugaev, Carlos Trujillo\n      \n      \n        \n      \n    \n  \n\n\nNenhum item correspondente"
+  },
+  {
     "objectID": "diary/2026-08-09.html",
     "href": "diary/2026-08-09.html",
     "title": "a faturação por hora morreu, viva o modelo híbrido",
@@ -551,5 +558,12 @@
     "title": "Blog de ciência do marketing",
     "section": "",
     "text": "Skip to content\n\n\n\n\n\n\n\n\n\n\n\n  \n    \n    \n      \n        \n        \n      \n      \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n      \n      \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n      \n      \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n      \n    \n  \n\n  \n    \n      Ciência de marketing, com uma lente causal\n      Carlos Trujillo.\n      Bayesiano de coração. Pensador causal.\n      Estudo o que impulsiona os resultados e como tomar melhores decisões quando a resposta é incerta.\n      \n        Explorar artigos ↗\n        Falemos ↗\n      \n      \n        \n        A liderar investigação na PyMC LabsInferência bayesiana · Modelação causal\n      \n    \n    Alguns temas sobre os quais tenho refletido ↓\n  \n\n  \n    Um campo causal ilustrativo\n    Enviar impulso ↗Pausar movimento\n  \n\n  \n    Notas do trabalhoQuestões que merecemo nosso tempo.Todos os artigos ↗\n    \n      \n        julho 2026 PyTensor · LLM\n        PyTensor além do PyMC ↗\n        Uma pilha de LLM local inspecionável com um único grafo simbólico compilado por C, Numba e MLX.\n      \n      \n        abril 2026 Bayesiano · Causal\n        Pode confiar no seu quase-experimento? ↗\n        Testes de placebo e inferência bayesiana para uma questão mais difícil: a sua estimativa causal é robusta?\n      \n    \n  \n  As ideias florescem em conversa.Palestras e apresentações ↗ Contactar ↗"
+  },
+  {
+    "objectID": "preprints/placebo-in-time.html",
+    "href": "preprints/placebo-in-time.html",
+    "title": "Bayesian Design Analysis for Time-Series Quasi-Experiments: A Placebo-Calibrated Framework",
+    "section": "",
+    "text": "Skip to content\n\n\n\n\n\n\n\n\n\n\n\n\nTodos os preprints\nPDF no GitHub\nDescarregar PDF\n\n\n\n\n\n  \n    \n      \n        \n      \n      \n      / \n      \n        \n      \n    \n    \n      \n        \n      \n      \n        \n        Fit width"
   }
 ]

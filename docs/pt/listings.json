@@ -1,5 +1,11 @@
 [
   {
+    "listing": "/preprints.html",
+    "items": [
+      "/preprints/placebo-in-time.html"
+    ]
+  },
+  {
     "listing": "/diary.html",
     "items": [
       "/diary/2026-08-09.html",

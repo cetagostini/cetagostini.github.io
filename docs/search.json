@@ -21,6 +21,13 @@
     "text": "Interested in Collaboration?\nHave a conference or workshop where you’d like me to speak? Let’s connect!\n\n\nContact Me\n\n\nBook 30 Minutes"
   },
   {
+    "objectID": "preprints.html",
+    "href": "preprints.html",
+    "title": "Preprints",
+    "section": "",
+    "text": "Skip to content\n\n\n\n\n\n\n\n\n\n\nResearch papers by Carlos Trujillo and collaborators. Read the manuscripts here or open the original PDFs on GitHub.\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n      \n      \n        Bayesian Design Analysis for Time-Series Quasi-Experiments: A Placebo-Calibrated Framework\n        Anton Bugaev, Carlos Trujillo\n      \n      \n        \n      \n    \n  \n\n\nNo matching items"
+  },
+  {
     "objectID": "diary/2026-08-09.html",
     "href": "diary/2026-08-09.html",
     "title": "hourly billing is dead, long live the hybrid",
@@ -551,5 +558,12 @@
     "title": "Marketing Science Blog",
     "section": "",
     "text": "Skip to content\n\n\n\n\n\n\n\n\n\n\n\n  \n    \n    \n      \n        \n        \n      \n      \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n      \n      \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n      \n      \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n        \n          \n          \n        \n      \n    \n  \n\n  \n    \n      Marketing science, with a causal lens\n      Carlos Trujillo.\n      Bayesian at heart. Causal thinker.\n      I study what drives outcomes, and how to make better decisions when the answer is uncertain.\n      \n        Explore articles ↗\n        Let's talk ↗\n      \n      \n        \n        Leading research at PyMC LabsBayesian inference · Causal modeling\n      \n    \n    A few things I've been thinking about ↓\n  \n\n  \n    An illustrative causal field\n    Send a pulse ↗Pause motion\n  \n\n  \n    Notes from the workQuestions worthspending time on.All articles ↗\n    \n      \n        July 2026 PyTensor · LLM\n        PyTensor beyond PyMC ↗\n        An inspectable local-LLM stack with one symbolic graph compiled through C, Numba, and MLX.\n      \n      \n        April 2026 Bayesian · Causal\n        Can you trust your quasi-experiment? ↗\n        Placebo tests and Bayesian inference for a harder question: does your causal estimate hold up?\n      \n    \n  \n  Ideas are better in conversation.Talks & presentations ↗ Get in touch ↗"
+  },
+  {
+    "objectID": "preprints/placebo-in-time.html",
+    "href": "preprints/placebo-in-time.html",
+    "title": "Bayesian Design Analysis for Time-Series Quasi-Experiments: A Placebo-Calibrated Framework",
+    "section": "",
+    "text": "Skip to content\n\n\n\n\n\n\n\n\n\n\n\n\nAll preprints\nPDF on GitHub\nDownload PDF\n\n\n\n\n\n  \n    \n      \n        \n      \n      \n      / \n      \n        \n      \n    \n    \n      \n        \n      \n      \n        \n        Fit width"
   }
 ]

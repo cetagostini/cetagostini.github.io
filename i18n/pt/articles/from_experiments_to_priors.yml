@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/from_experiments_to_priors/from_experiments_to_priors.qmd
-source_sha256: 90f6d96dbe2214b3b537be14c66c0d353dfebe2549e02ca4ad2c81c374999251
+source_sha256: daf5ab26689ec09c6c237016bf99c131574b3d28df6edddb07d9b6afb808ddb9
 qmd_sha256: 8fb270d43afbc2d98f2e69de2ca4a5b7382832a7cec9343a9c50e9154745c796
 quarto_version: 1.7.31
 meta:
@@ -1594,6 +1594,9 @@ envelope:
   cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
     en: Português
     es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Preprints
   cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
     en: Talks
     es: Palestras

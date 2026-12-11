@@ -100,6 +100,33 @@
                           es: "Progreso de lectura: {pct}%",
                           pt: "Progresso de leitura: {pct}%" },
 
+    // Preprint reader
+    "pdf.download": { en: "Download PDF", es: "Descargar PDF", pt: "Descarregar PDF" },
+    "pdf.goToPage": { en: "Go to page", es: "Ir a la página", pt: "Ir para a página" },
+    "pdf.previousPage": { en: "Previous page", es: "Página anterior", pt: "Página anterior" },
+    "pdf.nextPage": { en: "Next page", es: "Página siguiente", pt: "Página seguinte" },
+    "pdf.pageNumber": { en: "Page number", es: "Número de página", pt: "Número de página" },
+    "pdf.zoom": { en: "Zoom", es: "Zoom", pt: "Zoom" },
+    "pdf.zoomOut": { en: "Zoom out", es: "Reducir zoom", pt: "Reduzir o zoom" },
+    "pdf.zoomIn": { en: "Zoom in", es: "Aumentar zoom", pt: "Aumentar o zoom" },
+    "pdf.fitWidth": { en: "Fit width", es: "Ajustar ancho", pt: "Ajustar largura" },
+    "pdf.search": { en: "Search the PDF", es: "Buscar en el PDF", pt: "Pesquisar no PDF" },
+    "pdf.findInPaper": { en: "Find in paper", es: "Buscar en el texto", pt: "Pesquisar no texto" },
+    "pdf.previousMatch": { en: "Previous match", es: "Resultado anterior", pt: "Resultado anterior" },
+    "pdf.nextMatch": { en: "Next match", es: "Resultado siguiente", pt: "Resultado seguinte" },
+    "pdf.pages": { en: "PDF pages", es: "Páginas del PDF", pt: "Páginas do PDF" },
+    "pdf.loading": { en: "Loading PDF…", es: "Cargando el PDF…", pt: "A carregar o PDF…" },
+    "pdf.loadingProgress": { en: "Loading PDF… {percent}%", es: "Cargando el PDF… {percent}%",
+                             pt: "A carregar o PDF… {percent}%" },
+    "pdf.error": { en: "The reader could not open this PDF. Open the original on GitHub.",
+                   es: "El lector no pudo abrir el PDF. Abre el original en GitHub.",
+                   pt: "O leitor não conseguiu abrir o PDF. Abra o original no GitHub." },
+    "pdf.renderError": { en: "This page could not be displayed. Open the original on GitHub.",
+                         es: "No se pudo mostrar esta página. Abre el original en GitHub.",
+                         pt: "Não foi possível apresentar esta página. Abra o original no GitHub." },
+    "pdf.matches": { en: "{current} of {total}", es: "{current} de {total}", pt: "{current} de {total}" },
+    "pdf.noMatches": { en: "No matches", es: "Sin resultados", pt: "Sem resultados" },
+
     // Skip link
     "skip.toContent": { en: "Skip to content", es: "Ir al contenido",
                         pt: "Saltar para o conteúdo" }

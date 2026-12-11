@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: diary.qmd
-source_sha256: 6d56f752bb7b4bfebee4df6db49ecead2a17967f720e520ccaff126a140e1e62
+source_sha256: fe0b4941ec1178b9e948217f1b40e37dc07cfe1cf8c6b8031ee915c8938f4604
 qmd_sha256: 4da6e6b4b748a5f6926f177d8d1d335c7f119cd5a4d15a2ca92315fe21e372b0
 quarto_version: 1.7.31
 meta:
@@ -144,6 +144,9 @@ envelope:
   cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
     en: Português
     es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Prepublicaciones
   cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
     en: Talks
     es: Charlas

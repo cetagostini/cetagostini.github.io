@@ -159,6 +159,18 @@ geometry, and `draw.py` writes `portrait.svg` and exports the article's `image:`
 800 × 800. The original bitmap is not needed to redraw it. Quarto does not publish the
 `portrait/` folder. After rerunning `draw.py`, repeat step 2.
 
+### Preprint
+
+Copy `preprints/placebo-in-time.qmd` to `preprints/<slug>.qmd`. Update the title,
+authors, manuscript language, description and `PDF on GitHub` link. Use a public
+GitHub file URL (`https://github.com/<owner>/<repo>/blob/<ref>/<path>.pdf`); a
+commit ref keeps the cited PDF fixed, while a branch ref tracks changes. The
+archive lists the new page automatically. The source link still works without
+the reader. Follow the multilingual workflow in §11 to publish the page.
+
+The reader uses self-hosted PDF.js under `vendor/pdfjs/`; keep the viewer,
+library and worker on the same release when updating it.
+
 ### Diary entry
 Create `diary/YYYY-MM-DD.qmd`:
 ```yaml

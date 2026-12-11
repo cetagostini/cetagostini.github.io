@@ -14,6 +14,7 @@ Notes:
 - [Articles index](https://cetagostini.github.io/articles.html.md): All articles — an interactive topic network on the page, with the year-by-year list underneath.
 - [Diary](https://cetagostini.github.io/diary.html.md): Daily progress notes and random stuff (Bayesian methods, causal inference, side quests). Newest first.
 - [Talks](https://cetagostini.github.io/talks.html.md): Recorded conference talks and webinars.
+- [Preprints](https://cetagostini.github.io/preprints.html.md): Research manuscripts by Carlos Trujillo and collaborators, with links to the original PDFs.
 
 ## Articles
 

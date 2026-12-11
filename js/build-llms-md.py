@@ -42,6 +42,7 @@ ROOT_PAGES = [
     "articles.html",
     "talks.html",
     "diary.html",
+    "preprints.html",
 ]
 
 MAIN_RE = re.compile(r"<main\b[^>]*>(.*)</main>", re.S)
@@ -90,7 +91,7 @@ def output_dir(lang: str, env) -> Path:
 
 
 def targets(docs: Path) -> list:
-    """Pages to mirror, relative to `docs`: the key pages, articles and diary.
+    """Pages to mirror, relative to `docs`: key pages, articles, diary and preprints.
 
     Every glob is anchored under `docs`, so the English pass cannot reach into
     the Spanish tree nested inside it.
@@ -98,6 +99,7 @@ def targets(docs: Path) -> list:
     found = [rel for rel in ROOT_PAGES if (docs / rel).is_file()]
     found += [str(p.relative_to(docs)) for p in sorted((docs / "articles").glob("*/*.html"))]
     found += [str(p.relative_to(docs)) for p in sorted((docs / "diary").glob("*.html"))]
+    found += [str(p.relative_to(docs)) for p in sorted((docs / "preprints").glob("*.html"))]
     return found
 
 
@@ -179,6 +181,9 @@ def html_main_to_gfm(pandoc: list, html: str, site_title: str) -> str:
     # talks cards and the About career-rail roles — so removing them emptied
     # those mirrors.
     body = strip_element(body, 'id="title-block-header"')
+    body = strip_element(body, 'class="preprint-frame"')
+    body = strip_element(body, 'class="preprint-download"')
+    body = strip_element(body, 'class="listing-no-matching ')
     body = re.sub(r'<a\b[^>]*class="[^"]*skip-link[^"]*"[^>]*>.*?</a>', "", body, flags=re.S)
     body = re.sub(r'<a\b[^>]*href="javascript:[^"]*"[^>]*>.*?</a>', "", body, flags=re.S)
 

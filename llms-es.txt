@@ -15,6 +15,7 @@ Notas:
 - [Índice de artículos](https://cetagostini.github.io/es/articles.html.md): Todos los artículos — una red interactiva de temas en la página, con el listado año por año debajo.
 - [Diario](https://cetagostini.github.io/es/diary.html.md): Notas diarias de progreso y cosas sueltas (métodos bayesianos, inferencia causal, desvíos varios). Lo más reciente primero.
 - [Charlas](https://cetagostini.github.io/es/talks.html.md): Charlas de conferencias y webinars grabados.
+- [Prepublicaciones](https://cetagostini.github.io/es/preprints.html.md): Trabajos de investigación de Carlos Trujillo y sus colaboradores, con enlaces a los PDF originales.
 
 ## Artículos
 

@@ -1,0 +1,89 @@
+schema_version: 4
+language: es
+source: preprints.qmd
+source_sha256: 81f19a5e0f393c435da73aca8febd80ec82f06d8dcfb62eaaa56a658fc588036
+qmd_sha256: 6bf188a6385fe77e5d2d34162de788bc23d7ed157f8ab69ca0d79d5b64a92ec8
+quarto_version: 1.7.31
+meta:
+  title:
+    en: Preprints
+    es: Prepublicaciones
+  pagetitle:
+    en: Preprints — Carlos Trujillo
+    es: Prepublicaciones — Carlos Trujillo
+  description:
+    en: An archive of research preprints by Carlos Trujillo and collaborators.
+    es: Un archivo de prepublicaciones científicas de Carlos Trujillo y sus colaboradores.
+  image-alt:
+    en: ''
+    es: ''
+  categories:
+    en: []
+    es: []
+blocks:
+  para-25e4a0263274:
+    kind: para
+    context: body
+    en: |-
+      Research papers by Carlos Trujillo and collaborators. Read the
+      manuscripts here or open the original PDFs on GitHub.
+    es: Trabajos de investigación de Carlos Trujillo y sus colaboradores. Lee los manuscritos aquí o abre
+      los PDF originales en GitHub.
+raw_blocks: {}
+envelope:
+  cXVhcnRvLW1ldGF0aXRsZQ==:
+    en: Preprints — Carlos Trujillo
+    es: Prepublicaciones — Carlos Trujillo
+  cXVhcnRvLW1ldGFzaXRlbmFtZQ==:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLW9nY2FyZGRkZXNj:
+    en: An archive of research preprints by Carlos Trujillo and collaborators.
+    es: Un archivo de prepublicaciones científicas de Carlos Trujillo y sus colaboradores.
+  cXVhcnRvLW9nY2FyZHRpdGxl:
+    en: Preprints — Carlos Trujillo
+    es: Prepublicaciones — Carlos Trujillo
+  cXVhcnRvLWludC1uYXZiYXI6QWJvdXQ=:
+    en: About
+    es: Acerca de
+  cXVhcnRvLWludC1uYXZiYXI6QXJ0aWNsZXM=:
+    en: Articles
+    es: Artículos
+  cXVhcnRvLWludC1uYXZiYXI6RGlhcnk=:
+    en: Diary
+    es: Diario
+  cXVhcnRvLWludC1uYXZiYXI6RW5nbGlzaA==:
+    en: English
+    es: ''
+  cXVhcnRvLWludC1uYXZiYXI6RXNwYcOxb2w=:
+    en: Español
+    es: ''
+  cXVhcnRvLWludC1uYXZiYXI6SG9tZQ==:
+    en: Home
+    es: Inicio
+  cXVhcnRvLWludC1uYXZiYXI6TGFuZ3VhZ2U=:
+    en: Language
+    es: Idioma
+  cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
+    en: Português
+    es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Prepublicaciones
+  cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
+    en: Talks
+    es: Charlas
+  cXVhcnRvLWludC1uYXZiYXItdGl0bGU=:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLXR3aXR0ZXJjYXJkZGVzYw==:
+    en: An archive of research preprints by Carlos Trujillo and collaborators.
+    es: Un archivo de prepublicaciones científicas de Carlos Trujillo y sus colaboradores.
+  cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU=:
+    en: Preprints — Carlos Trujillo
+    es: Prepublicaciones — Carlos Trujillo
+overrides: []
+obsolete: {}

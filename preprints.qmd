@@ -1,0 +1,17 @@
+---
+title: Preprints
+pagetitle: "Preprints — Carlos Trujillo"
+description: "An archive of research preprints by Carlos Trujillo and collaborators."
+body-classes: preprints-page
+format:
+  html:
+    page-layout: full
+    toc: false
+    anchor-sections: false
+listing:
+  contents: preprints/*.qmd
+  template: _includes/preprints-list.ejs.md
+  sort: "title asc"
+---
+
+Research papers by Carlos Trujillo and collaborators. Read the manuscripts here or open the original PDFs on GitHub.

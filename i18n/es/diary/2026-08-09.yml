@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: diary/2026-08-09.qmd
-source_sha256: 7f6eb96ecf8fc8db95cc7e43fe60a2ba62584e5c91aba90e04b2d04e3de7effa
+source_sha256: a98659d20175c04bd0a3047ec156b13cf48498594b12b007f972ef93c3f96721
 qmd_sha256: 49f99e44d4a8cd9a19887e500dda31ed3cca367a53dd62bac3347f5d411b8f56
 quarto_version: 1.7.31
 meta:
@@ -570,6 +570,9 @@ envelope:
   cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
     en: Português
     es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Prepublicaciones
   cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
     en: Talks
     es: Charlas

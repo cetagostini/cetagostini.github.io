@@ -30,4 +30,4 @@ meta site design <a href="./diary/2026-07-05.html" class="no-external"></a>
 
 Rediseñé todo. Verde, marrón, DAGs por todos lados. Ahora se siente como yo.
 
-<a href="./diary/2026-07-05.html" class="no-external">5 jul 2026 Carlos Trujillo</a> No hay resultados
+<a href="./diary/2026-07-05.html" class="no-external">5 jul 2026 Carlos Trujillo</a>
