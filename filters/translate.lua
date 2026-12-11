@@ -100,13 +100,14 @@ if reldir == "/" then reldir = "" end
 local REL = (reldir == "") and (stem_out .. ".qmd") or (reldir .. "/" .. stem_out .. ".qmd")
 
 -- articles/<slug>/<slug>.qmd -> articles/<slug>.json ; diary/<date>.qmd -> diary/<date>.json
--- index|about|articles|talks|diary .qmd -> pages/<name>.json
+-- preprints/<slug>.qmd -> preprints/<slug>.json ; top-level pages -> pages/<name>.json
 local function record_rel()
   local dir, name = REL:match("^(.*)/([^/]+)$")
   local stem = (name or REL):gsub("%.qmd$", "")
   if not dir then return "pages/" .. stem .. ".json" end
   if dir == "articles" or dir:match("^articles/") then return "articles/" .. stem .. ".json" end
   if dir == "diary" or dir:match("^diary/") then return "diary/" .. stem .. ".json" end
+  if dir == "preprints" then return "preprints/" .. stem .. ".json" end
   return "pages/" .. stem .. ".json"
 end
 

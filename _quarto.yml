@@ -4,6 +4,7 @@ project:
   render:
     - "*.qmd"
     - "articles/**/*.qmd"
+    - "preprints/*.qmd"
     - "diary/**/*.qmd"
     - "!README.md"
   # NOTE: every glob is anchored with "./". Unanchored globs are depth-insensitive
@@ -19,6 +20,8 @@ project:
     - "./images/*.png"
     - "./images/icon/**"
     - "./images/network/**"
+    - "./js/preprint-reader.mjs"
+    - "./vendor/pdfjs/**"
   # Runs BEFORE the render: a bare `quarto render` would otherwise delete the
   # committed docs/<lang>/ trees (see scripts/assert_bilingual_tree.py). Profile
   # passes and the sanctioned wrapper exit cleanly.
@@ -76,6 +79,8 @@ website:
         text: Diary
       - href: talks.qmd
         text: Talks
+      - href: preprints.qmd
+        text: Preprints
       # Language switch. Server-rendered so every tree is reachable without JS:
       # one menu listing all of them, each entry labelled in its own language
       # (language names are not translated). js/language-switcher.js refines each

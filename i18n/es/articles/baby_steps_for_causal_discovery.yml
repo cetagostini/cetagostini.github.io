@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.qmd
-source_sha256: 94f06c5ee4bdd43323411634e99b2fb6ae70f44b690ce7c27e8e6061f055bfa6
+source_sha256: 7bfab60b2ea5dd13b18ac4acb656c86240a5389eace516ef1bacaeed67c84510
 qmd_sha256: 47317fe7118460a52cc13517858c7929b3e145f5c9443043c68cfa26452a96e6
 quarto_version: 1.7.31
 meta:
@@ -1511,6 +1511,9 @@ envelope:
   cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
     en: Português
     es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Prepublicaciones
   cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
     en: Talks
     es: Charlas

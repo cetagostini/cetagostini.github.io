@@ -30,4 +30,4 @@ meta site design <a href="./diary/2026-07-05.html" class="no-external"></a>
 
 Redesigned the whole thing. Green, brown, DAGs everywhere. It feels like me now.
 
-<a href="./diary/2026-07-05.html" class="no-external">Jul 5, 2026 Carlos Trujillo</a> No matching items
+<a href="./diary/2026-07-05.html" class="no-external">Jul 5, 2026 Carlos Trujillo</a>

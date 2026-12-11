@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.qmd
-source_sha256: 9231a4667d00f145a3057502df3e095c5a2155eaa6b8e3577d3570e78cb8c45d
+source_sha256: 0fce46e35b8fda7033f8f5955c73c9dff546ce0e14443349f27f3806b6926e7f
 qmd_sha256: 818651968dce10787fbfb779e644c53bf1f97ab3053f82eb379d5856f001185b
 quarto_version: 1.7.31
 meta:
@@ -1440,6 +1440,9 @@ envelope:
   cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
     en: Português
     es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Prepublicaciones
   cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
     en: Talks
     es: Charlas

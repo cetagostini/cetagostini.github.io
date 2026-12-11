@@ -1,0 +1,8 @@
+schema-section: preprint
+body-classes: preprint-page
+format:
+  html:
+    page-layout: full
+    toc: false
+    anchor-sections: false
+    title-block-categories: false

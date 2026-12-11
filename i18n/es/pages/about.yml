@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: about.qmd
-source_sha256: 4f250088e3c66a6aaa7f3d97079ae4aab04a311788825b6449aaf7808a1d3508
+source_sha256: 5e4ecfeb0130dd59ac78a44842f3cc60764edb9600a9807a8753a48295361090
 qmd_sha256: 67f75019c94d6b2e4cfb1e965cb9758a789190b5131e10e92df86e525f7d37d8
 quarto_version: 1.7.31
 meta:
@@ -763,6 +763,9 @@ envelope:
   cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
     en: Português
     es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Prepublicaciones
   cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
     en: Talks
     es: Charlas

@@ -30,4 +30,4 @@ meta site design <a href="./diary/2026-07-05.html" class="no-external"></a>
 
 Redesenhei o site todo. Verde, castanho, DAGs por todo o lado. Agora parece mesmo comigo.
 
-<a href="./diary/2026-07-05.html" class="no-external">5 de jul. de 2026 Carlos Trujillo</a> Nenhum item correspondente
+<a href="./diary/2026-07-05.html" class="no-external">5 de jul. de 2026 Carlos Trujillo</a>

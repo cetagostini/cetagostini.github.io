@@ -94,9 +94,11 @@ body {
   line-height: 1.65;
 }
 
-/* Keep editorial typography independent of Litera on Home and About. */
+/* Keep editorial typography independent of Litera. */
 body.home-page p, body.home-page li, body.home-page .home-card-meta,
-body.about-page p, body.about-page li {
+body.about-page p, body.about-page li,
+body:is(.preprints-page, .preprint-page) main.content,
+body:is(.preprints-page, .preprint-page) main.content p {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
 }
@@ -1669,4 +1671,214 @@ body.article-page #quarto-margin-sidebar .toc-actions a {
 
 body.article-page #quarto-margin-sidebar .toc-actions a:hover {
   color: var(--green-strong) !important; /* same theme !important as above */
+}
+
+/* Preprints — catalogue and PDF reading surface. */
+html:root:has(body.preprint-page) { color-scheme: light; }
+
+body:is(.preprints-page, .preprint-page) #quarto-content {
+  display: block;
+  padding-inline: clamp(0.75rem, 4vw, 3rem);
+}
+
+body:is(.preprints-page, .preprint-page) main.content {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 4rem) 0 clamp(3rem, 7vw, 6rem);
+}
+
+body.preprints-page main.content { max-width: 62rem; }
+body.preprint-page main.content { max-width: 64rem; }
+
+body:is(.preprints-page, .preprint-page) .quarto-title-block .title {
+  color: var(--ink);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+body.preprints-page .quarto-title-block .title { font-size: clamp(2.6rem, 6vw, 4.65rem); }
+body.preprint-page .quarto-title-block .title { font-size: clamp(1.55rem, 3.2vw, 2.85rem); }
+body.preprint-page .quarto-title-meta-heading { display: none; }
+body.preprint-page #title-block-header.quarto-title-block .quarto-title-meta {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.preprint-page .quarto-title-meta-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .45rem;
+  color: var(--ink-muted);
+  font-size: .9rem;
+}
+
+body.preprint-page #title-block-header .quarto-title-meta-contents p { margin: 0; }
+body.preprint-page .quarto-title-meta-contents p + p::before { content: "·"; margin-inline-end: .45rem; }
+
+body.preprints-page main.content > p {
+  max-width: 64ch;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.preprints-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  border-top: 1px solid var(--brown);
+}
+
+.preprints-list > li { border-bottom: 1px solid var(--brown); }
+
+.preprint-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 2rem);
+  padding: clamp(1.35rem, 4vw, 2.65rem) clamp(.25rem, 1.8vw, 1.25rem);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.preprint-entry:hover { background: var(--surface-2); color: var(--green-strong); }
+
+.preprint-entry-title {
+  display: block;
+  max-width: 37ch;
+  font: 600 clamp(1.2rem, 2.6vw, 1.85rem)/1.3 Manrope, sans-serif;
+  text-wrap: balance;
+}
+
+.preprint-entry-authors {
+  display: block;
+  margin-top: .5rem;
+  color: var(--ink-muted);
+  font-size: .9rem;
+}
+
+.preprint-entry-icon { width: clamp(1.6rem, 4vw, 2.5rem); color: var(--brown-strong); }
+.preprint-entry-arrow { width: 1.4rem; color: var(--green-strong); }
+
+.preprint-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem 1.3rem;
+  margin: 0 0 1.25rem;
+  font-size: .9rem;
+}
+
+.preprint-links p { margin: 0; }
+.preprint-links p:has(> a[hidden]) { display: none; }
+.preprint-links p:first-child { margin-inline-end: auto; }
+.preprint-links a { color: var(--green-strong); text-underline-offset: .2em; }
+.preprint-status { padding: .8rem 1rem; border-inline-start: 1px solid var(--brown-strong); }
+
+.preprint-frame { border: 1px solid var(--brown); background: var(--surface-2); }
+.preprint-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .5rem;
+  border-bottom: 1px solid var(--brown);
+  background: var(--bg);
+  font-size: .875rem;
+}
+
+.preprint-toolbar :is(form, .preprint-zoom) {
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  margin: 0;
+}
+
+.preprint-toolbar :is(button, input) {
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+}
+
+.preprint-toolbar button {
+  min-width: 2.75rem;
+  padding: .25rem .4rem;
+  white-space: nowrap;
+}
+
+.preprint-toolbar button:hover:not(:disabled) {
+  border-color: var(--brown);
+  background: var(--surface-2);
+}
+
+.preprint-toolbar button:disabled { opacity: .46; }
+
+.preprint-toolbar button svg {
+  display: block;
+  width: 1.15rem;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.preprint-toolbar [data-pdf-fit] svg { display: none; }
+
+.preprint-toolbar input {
+  border-color: var(--brown);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.preprint-toolbar input[type="number"] {
+  width: 3.25rem;
+  padding-inline: .25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.preprint-toolbar input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+
+.preprint-toolbar input[type="search"] {
+  width: 10rem;
+  min-width: 0;
+  padding-inline: .6rem;
+}
+
+.preprint-toolbar input::placeholder { color: var(--ink-muted); }
+
+.preprint-page-count,
+.preprint-matches { color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.preprint-page-count { min-width: 2.5ch; }
+.preprint-matches:not(:empty) { margin-inline-end: .4rem; }
+
+.preprint-stage { position: relative; height: clamp(22rem, 76svh, 58rem); }
+.preprint-scroll { position: absolute; inset: 0; overflow: auto; scrollbar-color: var(--green) var(--surface-2); }
+.preprint-scroll .pdfViewer { --page-margin: .65rem auto; }
+
+.preprint-entry:focus-visible,
+.preprint-reader :is(button, input, a, .preprint-scroll):focus-visible {
+  outline: 2px solid var(--green-strong);
+  outline-offset: -2px;
+}
+
+@media (max-width: 48rem) {
+  .preprint-toolbar { column-gap: .25rem; }
+  .preprint-toolbar button { min-width: 2.5rem; }
+  .preprint-toolbar [data-pdf-fit] svg { display: block; }
+  .preprint-toolbar [data-pdf-fit] span { display: none; }
+  .preprint-toolbar input[type="number"] { width: 2.75rem; }
+  .preprint-toolbar .preprint-find { flex: 1 1 100%; }
+  .preprint-toolbar input[type="search"] { flex: 1 1 7rem; }
+}
+
+@media (max-width: 30rem) {
+  .preprint-links { justify-content: flex-start; }
+  .preprint-links p:first-child { flex-basis: 100%; }
 }

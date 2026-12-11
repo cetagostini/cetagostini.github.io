@@ -1,0 +1,20 @@
+---
+title: "Bayesian Design Analysis for Time-Series Quasi-Experiments: A Placebo-Calibrated Framework"
+author:
+  - Anton Bugaev
+  - Carlos Trujillo
+manuscript-language: en
+description: "A Bayesian framework that uses placebo-in-time windows to assess the reliability of quasi-experimental estimates before an intervention."
+---
+
+::: {.preprint-reader data-pdf-reader="true"}
+::: {.preprint-links}
+[All preprints](../preprints.qmd){.preprint-back}
+
+[PDF on GitHub](https://github.com/cetagostini/placebo-in-time-quasi-experiment/blob/main/pdf/paper.pdf){.preprint-source data-pdf-source="true"}
+
+<a class="preprint-download" data-pdf-download data-i18n="pdf.download" hidden>Download PDF</a>
+:::
+
+{{< include ../_includes/preprint-reader.md >}}
+:::

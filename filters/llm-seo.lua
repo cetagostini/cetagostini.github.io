@@ -7,6 +7,8 @@
 --   articles/**/*.qmd  -> Article + BreadcrumbList
 --   diary.qmd          -> CollectionPage
 --   diary/*.qmd        -> Article + BreadcrumbList
+--   preprints.qmd      -> CollectionPage
+--   preprints/*.qmd    -> ScholarlyArticle + WebPage + BreadcrumbList
 --   talks.qmd          -> VideoObject per embedded video
 -- Google ignores llms.txt but uses structured data, so this is the
 -- high-leverage move for AI Overviews / rich results.
@@ -42,11 +44,11 @@ local TAG = HREFLANG[LANG]
 -- ── Localized labels ─────────────────────────────────────────────────
 local LABELS = {
   en = { home = "Home", articles = "Articles", diary = "Diary", talks = "Talks",
-         blog_name = "Marketing Science Blog" },
+         preprints = "Preprints", blog_name = "Marketing Science Blog" },
   es = { home = "Inicio", articles = "Artículos", diary = "Diario", talks = "Charlas",
-         blog_name = "Blog de ciencia del marketing" },
+         preprints = "Prepublicaciones", blog_name = "Blog de ciencia del marketing" },
   pt = { home = "Início", articles = "Artigos", diary = "Diário", talks = "Palestras",
-         blog_name = "Blog de ciência do marketing" },
+         preprints = "Preprints", blog_name = "Blog de ciência do marketing" },
 }
 local L = LABELS[LANG]
 
@@ -169,14 +171,18 @@ local function build_talk_videos(doc)
   return videos
 end
 
-local function canonical_url(base)
-  if base == "index" then
-    return SITE
-  elseif base == "about" or base == "articles" or base == "talks" or base == "diary" then
-    return SITE .. base .. ".html"
+local function canonical_route(base, section)
+  if section == "preprint" then
+    return "preprints/" .. base .. ".html"
+  elseif base == "index" then
+    return ""
+  elseif base == "about" or base == "articles" or base == "talks"
+      or base == "diary" or base == "preprints" then
+    return base .. ".html"
+  elseif section == "diary" then
+    return "diary/" .. base .. ".html"
   else
-    -- article or diary entry
-    return nil  -- caller provides the full path
+    return "articles/" .. base .. "/" .. base .. ".html"
   end
 end
 
@@ -196,18 +202,8 @@ function Pandoc(doc)
 
   -- ── Language-neutral route + localized URLs ────────────────────────
   -- One route per page, then prefix for each language.
-  local route
-  local canon = canonical_url(base)
-  if canon then
-    route = canon:gsub("^" .. SITE:gsub("%.", "%%.") , "")
-  else
-    if meta_str(meta, "schema-section") == "diary" then
-      route = "diary/" .. base .. ".html"
-    else
-      route = "articles/" .. base .. "/" .. base .. ".html"
-    end
-  end
-
+  local section = meta_str(meta, "schema-section")
+  local route = canonical_route(base, section)
   local en_url = SITE .. route
   local cur_url = SITE .. PREFIX .. route
 
@@ -236,7 +232,45 @@ function Pandoc(doc)
     inLanguage = TAG
   }
 
-  if base == "index" then
+  if section == "preprint" then
+    local article_id = cur_url .. "#preprint"
+    local manuscript_language = meta_str(meta, "manuscript-language")
+    if manuscript_language and meta.title then
+      meta.title = pandoc.Inlines({
+        pandoc.Span(meta.title, pandoc.Attr("", {}, { lang = manuscript_language }))
+      })
+    end
+    table.insert(graph, {
+      ["@type"] = "ScholarlyArticle",
+      ["@id"] = article_id,
+      headline = title,
+      url = cur_url,
+      author = meta.author and authors_list(meta),
+      description = desc,
+      inLanguage = manuscript_language,
+      datePublished = date_iso,
+      dateModified = date_mod,
+      mainEntityOfPage = { ["@id"] = cur_url }
+    })
+    table.insert(graph, {
+      ["@type"] = "WebPage",
+      ["@id"] = cur_url,
+      name = title,
+      url = cur_url,
+      inLanguage = TAG,
+      mainEntity = { ["@id"] = article_id }
+    })
+    table.insert(graph, {
+      ["@type"] = "BreadcrumbList",
+      itemListElement = {
+        { ["@type"] = "ListItem", position = 1, name = L.home, item = SITE .. PREFIX },
+        { ["@type"] = "ListItem", position = 2, name = L.preprints,
+          item = SITE .. PREFIX .. "preprints.html" },
+        { ["@type"] = "ListItem", position = 3, name = title, item = cur_url }
+      }
+    })
+
+  elseif base == "index" then
     table.insert(graph, {
       ["@type"] = "WebSite",
       name = (LANG ~= "en" and L.blog_name) or (title or "Marketing Science Blog"),
@@ -291,7 +325,7 @@ function Pandoc(doc)
       publisher = { ["@type"] = "Person", name = "Carlos Trujillo" }
     })
 
-  elseif meta_str(meta, "schema-section") == "diary" then
+  elseif section == "diary" then
     local url = cur_url
     local article = {
       ["@type"] = "Article", headline = title, url = url,
@@ -318,10 +352,10 @@ function Pandoc(doc)
       }
     })
 
-  elseif base == "diary" then
+  elseif base == "diary" or base == "preprints" then
     table.insert(graph, {
       ["@type"] = "CollectionPage",
-      name = L.diary,
+      name = L[base],
       url = cur_url,
       description = desc,
       inLanguage = TAG
@@ -334,8 +368,8 @@ function Pandoc(doc)
     end
 
   else
-    -- Fallback: anything that is not a known top-level page and not a diary
-    -- entry is an article. Quarto invokes pandoc with the output *basename*,
+    -- Fallback: anything that is not a known top-level page, diary entry, or
+    -- preprint is an article. Quarto invokes pandoc with the output *basename*,
     -- so `base` is the bare slug while the served path is
     -- articles/<slug>/<slug>.html (the canonical fallback above relies on the
     -- same shape). Do not test for an "articles/" prefix here — it never

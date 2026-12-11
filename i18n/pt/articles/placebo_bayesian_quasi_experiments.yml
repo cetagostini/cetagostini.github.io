@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd
-source_sha256: 8bf72149c14ae80f3a187e9f6dc94f5e6417165c4409617e68d6b6a1c86eeae9
+source_sha256: d75fe6982694ecf6d6ec3287a2f294dbdc2c13d6ab058f0e603a7a2fb9dce9ab
 qmd_sha256: ebefa5bab2a2bc253edb54b0aabb73b7ac83d4ba6420601f6e16231db5171439
 quarto_version: 1.7.31
 meta:
@@ -1466,6 +1466,9 @@ envelope:
   cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
     en: Português
     es: ''
+  cXVhcnRvLWludC1uYXZiYXI6UHJlcHJpbnRz:
+    en: Preprints
+    es: Preprints
   cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
     en: Talks
     es: Palestras
