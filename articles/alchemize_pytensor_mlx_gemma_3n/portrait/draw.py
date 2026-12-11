@@ -5,12 +5,11 @@ causal graph.
 Writes portrait.svg next to this file (plain SVG shapes: paths, circles, ellipses, one
 gradient mask; no embedded raster, no filters) and exports it with rsvg-convert to the
 article's image, images/alchemize_pytensor_mlx_gemma_3n.jpg (800 x 800). All measured
-geometry comes from shape_data.py, which measure.py writes from reference.jpg.
+geometry comes from shape_data.py.
 
 Needs numpy, scipy, matplotlib and Pillow (the cross_city_media_spillovers conda env has
 them) plus rsvg-convert:
 
-    conda run -n cross_city_media_spillovers python articles/alchemize_pytensor_mlx_gemma_3n/portrait/measure.py
     conda run -n cross_city_media_spillovers python articles/alchemize_pytensor_mlx_gemma_3n/portrait/draw.py
 """
 

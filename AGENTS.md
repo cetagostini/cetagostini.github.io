@@ -71,7 +71,7 @@ index.qmd              # Home (causal-field hero + selected writing)
 about.qmd              # About (editorial hero, career DAG rail, line-delimited lists)
 articles.qmd           # Articles index (interactive topic network + year list)
 articles/<slug>/<slug>.qmd   # individual articles (notebooks)
-articles/<slug>/portrait/    # vector cover image: reference, measure.py, draw.py, portrait.svg
+articles/<slug>/portrait/    # vector cover image: shape_data.py, draw.py, portrait.svg
 articles/_metadata.yml    # defaults for article pages (article-page body class)
 talks.qmd              # Talks (single-card infinite video carousel + lightbox)
 cv/carlos-trujillo.typ # CV source (Typst) → files/cv_carlos.pdf, linked from About
@@ -154,11 +154,10 @@ Wiring an article into the Articles page:
    and the closing strip). The network itself picks the article up from frontmatter.
 4. Normal render (`quarto render`) regenerates `docs/articles-network.json` only.
 
-A cover image drawn as a vector keeps its source in `articles/<slug>/portrait/`:
-`reference.*` (the original it was measured from), `measure.py` (writes the measured
-geometry to `shape_data.py`), `draw.py` (writes `portrait.svg` and exports the article's
-`image:` file at 800 × 800) and `portrait.svg`. Quarto renders only `.qmd`, so the folder
-never reaches `docs/`. After rerunning `draw.py`, repeat step 2.
+A vector cover keeps its source in `articles/<slug>/portrait/`: `shape_data.py` holds the
+geometry, and `draw.py` writes `portrait.svg` and exports the article's `image:` file at
+800 × 800. The original bitmap is not needed to redraw it. Quarto does not publish the
+`portrait/` folder. After rerunning `draw.py`, repeat step 2.
 
 ### Diary entry
 Create `diary/YYYY-MM-DD.qmd`:

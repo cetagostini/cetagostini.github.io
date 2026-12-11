@@ -5,13 +5,10 @@ A border road, two trucks, dashed routes crossing it, ripples where the routes t
 border, and a toy car among scattered pencil dust. Writes portrait.svg next to this file
 (plain SVG shapes: paths, circles, ellipses, one clip path; no embedded raster, no
 filters) and exports it with rsvg-convert to the article's image,
-images/cross_city_media_spillovers.png (800 x 800). All geometry comes from shape_data.py,
-which measure.py writes from reference.png.
+images/cross_city_media_spillovers.png (800 x 800). All geometry comes from shape_data.py.
 
-Needs numpy, scipy, matplotlib and Pillow (the article's conda env has them) plus
-rsvg-convert:
+Needs numpy, scipy and Pillow (the article's conda env has them) plus rsvg-convert:
 
-    conda run -n cross_city_media_spillovers python articles/cross_city_media_spillovers/portrait/measure.py
     conda run -n cross_city_media_spillovers python articles/cross_city_media_spillovers/portrait/draw.py
 """
 
