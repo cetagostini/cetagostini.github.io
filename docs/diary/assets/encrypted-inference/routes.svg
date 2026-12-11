@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" role="img" aria-labelledby="title desc">
   <title id="title">Where does the next calculation happen?</title>
-  <desc id="desc">The client-assisted protocol returns to the laptop four times per transformer block. In the thin-client simulation, the workers interact with each other instead.</desc>
+  <desc id="desc">In the client-assisted design, the user's device handles nonlinear layers and must talk to both workers 113 times per token. In the cluster design, the client sends one request per turn and the workers coordinate directly.</desc>
   <defs>
     <style>
       text{font-family:Inter,Helvetica,Arial,sans-serif;fill:#2B2A26;font-size:18px}
@@ -27,20 +27,20 @@
     </g>
   </defs>
   <path fill="#FDF6ED" d="M0 0H760V458H0Z"/>
-  <text class="head" x="16" y="34">The laptop runs attention and gates</text>
+  <text class="head" x="16" y="34">1. Client-assisted: user device runs nonlinear layers</text>
   <g transform="translate(0 133)">
     <use href="#split"/>
-    <text x="88" y="63" text-anchor="middle">Client</text>
+    <text x="94" y="63" text-anchor="middle">User device</text>
     <text class="note" x="345" y="6" text-anchor="middle">113 rounds per token</text>
-    <text x="584" y="-46">Projection</text><text x="584" y="58">Projection</text>
+    <text x="584" y="-46">Linear ops</text><text x="584" y="58">Linear ops</text>
   </g>
   <path d="M16 228H744" stroke="#DCCFC0" stroke-width="1.5"/>
-  <text class="head" x="16" y="267">The workers run the whole model</text>
+  <text class="head" x="16" y="267">2. Pure cluster: workers run the whole model</text>
   <g transform="translate(0 367)">
     <use href="#split"/>
     <text x="94" y="63" text-anchor="middle">Thin client</text>
-    <text class="note" x="345" y="6" text-anchor="middle">One exchange per turn</text>
+    <text class="note" x="345" y="6" text-anchor="middle">1 request per turn</text>
     <path d="M567 -52H602Q618 -52 618 -36V36Q618 52 602 52H567" class="pair"/>
-    <text x="637" y="-8">Peer</text><text x="637" y="16">rounds</text>
+    <text x="637" y="-8">Direct</text><text x="637" y="16">link</text>
   </g>
 </svg>

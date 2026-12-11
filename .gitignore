@@ -54,14 +54,6 @@ Thumbs.db
 # Local research data & prototypes — never publish
 /research/
 
-# Model checkpoints belong outside the site, including during article execution.
-*.safetensors
-*.gguf
-*.onnx
-pytorch_model*.bin
-**/.cache/huggingface/
-/articles/encrypted_inference/models/
-
 # Stale article notebook exports — the .qmd is the source of truth
 articles/*/*.ipynb
 

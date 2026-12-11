@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 476" role="img" aria-labelledby="title desc">
+  <title id="title">Matching cluster topology to model architecture</title>
+  <desc id="desc">Dense models fit a 2-node split-trust cluster over an unmetered cross-connect once nonlinear layers are simplified. Sparse Mixture-of-Experts models fit a 3-node cluster that shuffles expert slots so each node runs only active parameters.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Helvetica,Arial,sans-serif;fill:#2B2A26;font-size:16px}
+      .head{font-family:Manrope,Helvetica,Arial,sans-serif;font-weight:600;font-size:21px;fill:#6B5A48}
+      .sub{fill:#6B665C;font-size:15px}
+      .tag{fill:#4F6B4A;font-size:15px;font-weight:600}
+      .node-title{font-family:Manrope,Helvetica,Arial,sans-serif;font-weight:600;font-size:16px;fill:#2B2A26;text-anchor:middle}
+      .node-sub{font-size:13.5px;fill:#6B665C;text-anchor:middle}
+      .link{stroke:#778873;stroke-width:2.4;fill:none;stroke-linecap:round;marker-start:url(#arr);marker-end:url(#arr)}
+      .cycle{stroke:#4F6B4A;stroke-width:2.2;fill:none;stroke-linecap:round;marker-end:url(#arr)}
+      .box{fill:#FFFFFF;stroke:#778873;stroke-width:2;rx:10}
+      .box-soft{fill:#F2EDE3;stroke:#DCCFC0;stroke-width:1.6;rx:10}
+    </style>
+    <marker id="arr" orient="auto-start-reverse" refX="6" refY="4" markerWidth="8" markerHeight="8">
+      <path d="M1 1 6 4 1 7" fill="none" stroke="#4F6B4A" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <path fill="#FDF6ED" d="M0 0H760V476H0Z"/>
+
+  <!-- Section 1: Dense -> 2-node cluster -->
+  <text class="head" x="16" y="34">Dense models → 2-node cluster (2PC)</text>
+  <text class="sub" x="16" y="58">Every weight runs on every token, so execution pattern reveals nothing.</text>
+
+  <rect class="box" x="28" y="84" width="216" height="82" rx="10"/>
+  <text class="node-title" x="136" y="118">Operator A</text>
+  <text class="node-sub" x="136" y="142">Ordinary GPUs · Share A</text>
+
+  <line class="link" x1="254" y1="125" x2="496" y2="125"/>
+  <text class="tag" x="375" y="113" text-anchor="middle">Unmetered local fiber</text>
+  <text class="sub" x="375" y="147" text-anchor="middle">Linear attn + quadratic gates</text>
+
+  <rect class="box" x="506" y="84" width="226" height="82" rx="10"/>
+  <text class="node-title" x="619" y="118">Operator B</text>
+  <text class="node-sub" x="619" y="142">Partner or Customer VPC · Share B</text>
+
+  <text class="sub" x="28" y="194">Total compute: 2× dense weights · No single operator holds plaintext</text>
+
+  <!-- Divider -->
+  <path d="M16 218H744" stroke="#DCCFC0" stroke-width="1.5"/>
+
+  <!-- Section 2: Sparse MoE -> 3-node cluster -->
+  <text class="head" x="16" y="254">Sparse MoE models → 3-node cluster (3PC)</text>
+  <text class="sub" x="16" y="278">Three nodes shuffle expert slots in a ring so nobody learns which experts fired.</text>
+
+  <rect class="box" x="28" y="304" width="194" height="74" rx="10"/>
+  <text class="node-title" x="125" y="335">Node A</text>
+  <text class="node-sub" x="125" y="357">Operator 1</text>
+
+  <rect class="box" x="283" y="304" width="194" height="74" rx="10"/>
+  <text class="node-title" x="380" y="335">Node B</text>
+  <text class="node-sub" x="380" y="357">Partner / VPC</text>
+
+  <rect class="box-soft" x="538" y="304" width="194" height="74" rx="10"/>
+  <text class="node-title" x="635" y="335">Node C</text>
+  <text class="node-sub" x="635" y="357">3rd host or attested TEE</text>
+
+  <!-- 3-hop ring arrows -->
+  <line class="cycle" x1="228" y1="341" x2="275" y2="341"/>
+  <line class="cycle" x1="483" y1="341" x2="530" y2="341"/>
+  <path class="cycle" d="M635 384 V412 Q635 424 623 424 H137 Q125 424 125 412 V386"/>
+  <text class="tag" x="380" y="413" text-anchor="middle">3-hop oblivious expert shuffle</text>
+
+  <text class="sub" x="28" y="456">Example (35B MoE, 3.8B active): 3 × 3.8B = 11.4B ops/tok vs. 70B in 2PC (~6× cheaper)</text>
+</svg>

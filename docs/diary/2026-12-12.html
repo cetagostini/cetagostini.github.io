@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carlos Trujillo">
+<meta name="dcterms.date" content="2026-12-12">
+<meta name="description" content="Early prototype notes on additive secret sharing for private LLM inference, why nonlinear layers create the real bottleneck, and how 2-node and 3-node clusters could make encrypted AI practical.">
+
+<title>cheap encryption for LLM clusters – Marketing Science Blog</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/icon/fav.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fc539113232677d296c547e50173fa21.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  .navbar-title { background: none; -webkit-text-fill-color: initial; }
+</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="cheap encryption for LLM clusters – Marketing Science Blog">
+<meta property="og:description" content="Early prototype notes on additive secret sharing for private LLM inference, why nonlinear layers create the real bottleneck, and how 2-node and 3-node clusters could make encrypted AI practical.">
+<meta property="og:image" content="https://cetagostini.github.io/images/encrypted_inference.jpg">
+<meta property="og:site_name" content="Marketing Science Blog">
+<meta property="og:image:alt" content="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle.">
+<meta name="twitter:title" content="cheap encryption for LLM clusters – Marketing Science Blog">
+<meta name="twitter:description" content="Early prototype notes on additive secret sharing for private LLM inference, why nonlinear layers create the real bottleneck, and how 2-node and 3-node clusters could make encrypted AI practical.">
+<meta name="twitter:image" content="https://cetagostini.github.io/images/encrypted_inference.jpg">
+<meta name="twitter:image:alt" content="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Marketing Science Blog</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../articles.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../diary.html"> 
+<span class="menu-text">Diary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Language</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="https://cetagostini.github.io/">
+ <span class="dropdown-text">English</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://cetagostini.github.io/es/">
+ <span class="dropdown-text">Español</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://cetagostini.github.io/pt/">
+ <span class="dropdown-text">Português</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#splitting-a-secret-instead-of-encrypting-it-heavily" id="toc-splitting-a-secret-instead-of-encrypting-it-heavily" class="nav-link active" data-scroll-target="#splitting-a-secret-instead-of-encrypting-it-heavily">splitting a secret instead of encrypting it heavily</a></li>
+  <li><a href="#what-happened-when-i-wired-it-into-a-coding-agent" id="toc-what-happened-when-i-wired-it-into-a-coding-agent" class="nav-link" data-scroll-target="#what-happened-when-i-wired-it-into-a-coding-agent">what happened when I wired it into a coding agent</a></li>
+  <li><a href="#what-this-could-mean-for-cheap-encrypted-clusters" id="toc-what-this-could-mean-for-cheap-encrypted-clusters" class="nav-link" data-scroll-target="#what-this-could-mean-for-cheap-encrypted-clusters">what this could mean for cheap encrypted clusters</a></li>
+  <li><a href="#where-i-want-to-take-this-next" id="toc-where-i-want-to-take-this-next" class="nav-link" data-scroll-target="#where-i-want-to-take-this-next">where I want to take this next</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/cetagostini/cetagostini.github.io/edit/main/diary/2026-12-12.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/cetagostini/cetagostini.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+<a class="skip-link" href="#quarto-document-content" data-i18n="skip.toContent">Skip to content</a>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">cheap encryption for LLM clusters</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+  <div class="quarto-categories">
+    <div class="quarto-category">llm</div>
+    <div class="quarto-category">privacy</div>
+    <div class="quarto-category">cryptography</div>
+    <div class="quarto-category">clusters</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Early prototype notes on additive secret sharing for private LLM inference, why nonlinear layers create the real bottleneck, and how 2-node and 3-node clusters could make encrypted AI practical.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carlos Trujillo </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 12, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<link rel="canonical" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-12.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-12.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<p>so I have been digging into encrypted LLM inference lately, and something finally clicked. these are early prototype notes from my own exploration, not a hardened system or a finished paper. I am writing them down now because the underlying idea feels too big to ignore, and it is clearly an area where I am going to spend a lot more time.</p>
+<p>every developer lives inside encrypted pipes all day: SSH, TLS, encrypted Git remotes, private messaging. that chain snaps the second you point an AI coding agent at a private repository. TLS protects your files on the wire, not inside the inference server. even with a zero-data-retention policy, your prompt, local files, and model replies still sit in plaintext inside GPU memory while the model runs.</p>
+<p>most people write off cryptographic inference because they equate it with single-server Fully Homomorphic Encryption (FHE). <a href="https://bel.belfortlabs.com/about/appendix">Belfort’s Bel-0</a> proved FHE can run Llama 3.1 8B end to end, which is genuinely impressive, but it took eight NVIDIA B200 GPUs to hit roughly 1.7 tokens per second, needed about <a href="https://bel.belfortlabs.com/about/limitations">45 GB of evaluation keys per user</a>, and cost around 600× plaintext compute. looking at those numbers, private AI feels a decade away.</p>
+<p>I started wondering: what if the mistake is trying to do it on <em>one</em> server?</p>
+<section id="splitting-a-secret-instead-of-encrypting-it-heavily" class="level2">
+<h2 class="anchored" data-anchor-id="splitting-a-secret-instead-of-encrypting-it-heavily">splitting a secret instead of encrypting it heavily</h2>
+<p>if FHE is too heavy, people usually jump to shortcuts like scrambling the vocabulary or multiplying embeddings by a secret rotation matrix. against open-weight models, those fall apart fast. token permutations preserve word frequencies and repetition; fixed rotations preserve inner products between tokens, leaking structure right back against public embedding tables. real privacy means every tensor a server sees has to look like fresh uniform noise.</p>
+<p>that is where additive secret sharing comes in. start with a binary image instead of a prompt. each tile holds one bit (raised for 1, flat for 0). for every tile, you pick a random bit for Share A and set Share B so the two bits add up to the original image modulo 2.</p>
+<div class="share-lab">
+  <img src="assets/encrypted-inference/shares.png" width="1800" height="608" alt="Two random tile patterns sum modulo two to reveal a padlock.">
+  <div class="share-live" hidden="">
+    <div class="share-boards">
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Share A" aria-describedby="share-help"></canvas>Share A</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Share B" aria-describedby="share-help"></canvas>Share B</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Reconstructed padlock" aria-describedby="share-help"></canvas>Client sum</div>
+    </div>
+    <div class="share-controls">
+      <button type="button">New mask</button>
+      <label>View angle <input type="range" min="38" max="90" value="60" aria-label="View angle in degrees"></label>
+      <output aria-live="polite"></output>
+    </div>
+    <p id="share-help">Select a tile or use the arrow keys to inspect the same position on all three boards. Change the mask to split the image again.</p>
+  </div>
+</div>
+<script src="assets/encrypted-inference/shares.js"></script>
+<p>click <strong>New mask</strong> and both shares scramble completely while their sum restores the padlock. either board alone is pure static. even an attacker with infinite compute learns nothing from seeing one share.</p>
+<p>now swap mod 2 for a standard unsigned integer ring, like <span class="math inline">Q = 2^{24}</span> or <span class="math inline">2^{64}</span>. quantize an activation vector into integers <span class="math inline">x_q</span>, draw fresh uniform randomness <span class="math inline">r</span>, and split it between two independent workers:</p>
+<p><span class="math display">
+a = r, \qquad b = (x_q - r) \bmod Q.
+</span></p>
+<p>here is the breakthrough that makes this cheap: matrix multiplication is linear. because the model weights <span class="math inline">W</span> are public, each worker can multiply its random share by <span class="math inline">W</span> completely locally, with zero coordination:</p>
+<p><span class="math display">
+(aW^\top + bW^\top) \bmod Q = (x_q W^\top) \bmod Q.
+</span></p>
+<p>roughly 95% of an LLM’s arithmetic is linear projection like this. under secret sharing, all of it runs as ordinary integer math on regular GPUs, with zero evaluation keys and zero inter-server messages.</p>
+<p>the catch only shows up when a layer multiplies two <em>secret</em> values together, like attention scores or gated activations. multiplying shares locally misses the cross terms (<span class="math inline">a_1 a_2 + b_1 b_2 \neq (a_1 + b_1)(a_2 + b_2)</span>). to handle a private product <span class="math inline">xy</span>, the workers consume a pre-shared random <strong>Beaver triple</strong> <span class="math inline">(u, v, uv)</span>, exchange only the masked offsets <span class="math inline">d = x - u</span> and <span class="math inline">e = y - v</span> in one round, and form shares of <span class="math inline">xy = uv + dv + eu + de</span>. comparisons and exponentials (<code>Softmax</code>, <code>SiLU</code>, <code>Argmax</code>) take even more rounds.</p>
+<p>so on paper, encryption is almost free for 95% of the model and interactive for the remaining 5%. I wanted to see what that actually felt like on a real task.</p>
+</section>
+<section id="what-happened-when-i-wired-it-into-a-coding-agent" class="level2">
+<h2 class="anchored" data-anchor-id="what-happened-when-i-wired-it-into-a-coding-agent">what happened when I wired it into a coding agent</h2>
+<p>toy prompts hide almost everything that breaks in practice, so I hooked this prototype into a local coding agent (<code>pi</code>) backed by <code>Qwen3-0.6B</code> and gave it a real job:</p>
+<blockquote class="blockquote">
+<p>“Call the <code>read</code> tool on <code>environment.yml</code> and tell me the conda environment name and python version.”</p>
+</blockquote>
+<p>that takes two model calls: emitting a valid <code>&lt;tool_call&gt;</code> JSON request, reading the file locally on my machine, secret-sharing its contents into fresh random masks, and decoding the final answer.</p>
+<p>below is what each worker saw during that run (decoded from the top entry of its own share) next to what the local client reconstructed after summing the raw numeric shares.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true">Worker A</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Worker B</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false">Local agent</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Tool request, first characters:</p>
+<pre class="text"><code>市场 aşkGRAYqualified癃_cmprades:a十三条t</code></pre>
+<p>After the file read:</p>
+<pre class="text"><code>_bug铷就被 nonselerurat indu－ Socialis</code></pre>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Tool request, first characters:</p>
+<pre class="text"><code>ﻡ firma☪plus speedPoorTEMPLATE핸_APP</code></pre>
+<p>After the file read:</p>
+<pre class="text"><code>alienльн Буд想去pet outras Length副教</code></pre>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Tool request:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"read"</span><span class="fu">,</span> <span class="dt">"arguments"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"path"</span><span class="fu">:</span> <span class="st">"environment.yml"</span><span class="fu">}}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>After the file read:</p>
+<blockquote class="blockquote">
+<p>The conda environment name is <strong>eu-project</strong>, and the Python version is <strong>3.11</strong>.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<p>watching a coding agent inspect a local file and answer cleanly while both servers see pure gibberish is wild. and the raw compute numbers were encouraging: the encrypted linear layers ran at <strong>53–61 tokens per second</strong> on a single GPU (about a third of plaintext speed), using roughly 570 MB of RAM per worker in 8-bit weights. encryption math itself was nowhere near the bottleneck.</p>
+<p>the bottleneck showed up the moment I looked at where those remaining 5% nonlinear layers (<code>RMSNorm</code>, <code>Softmax</code>, <code>SiLU</code>, <code>Argmax</code>) live.</p>
+<div id="fig-routes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Client-assisted design with 113 rounds per token versus pure cluster design with one client request per turn and direct peer communication between workers A and B.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/encrypted-inference/routes.svg" class="img-fluid figure-img" style="width:100.0%" alt="Client-assisted design with 113 rounds per token versus pure cluster design with one client request per turn and direct peer communication between workers A and B.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: In the first topology, the user device handles nonlinear layers over 113 round trips per token. In the second, the client sends one request per turn and the workers handle the whole model together.
+</figcaption>
+</figure>
+</div>
+<p>at first, I kept nonlinearities on the client side. over local processes that still ran around 10–12 tok/s, which looked great until I counted the network hops. a 28-layer model hits four nonlinear boundaries per block plus the final head: <span class="math inline">28 \times 4 + 1 = 113</span> round trips per generated token. on a normal 20 ms internet connection, that is 2.26 seconds per token in pure latency before any GPU does work. dead on arrival over WAN.</p>
+<p>so I flipped the topology and moved 100% of the model onto the two workers using 64-bit fixed-point shares, Beaver triples, piecewise <code>SiLU</code> splines, and comparison trees for <code>Softmax</code> and <code>Argmax</code>. suddenly the user’s device did almost nothing: <strong>0 MB of model weights, zero neural math, 1 request per turn, and 8 bytes downloaded per token per worker</strong> (160–272 bytes for an entire reply). Wi-Fi ping stopped mattering completely.</p>
+<p>and that is when I hit the second wall.</p>
+<div id="fig-traffic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Simulated peer traffic: 31.24 GiB greeting, 178.41 GiB file request, 308.90 GiB final answer. Client receives 160, 272, and 184 bytes per worker.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-traffic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/encrypted-inference/traffic.svg" class="img-fluid figure-img" style="width:100.0%" alt="Simulated peer traffic: 31.24 GiB greeting, 178.41 GiB file request, 308.90 GiB final answer. Client receives 160, 272, and 184 bytes per worker.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-traffic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Inter-worker traffic grows sharply with context length while client replies stay under 300 bytes.
+</figcaption>
+</figure>
+</div>
+<p>counting the bytes in our local simulation (excluding framing and offline triple setup), that single file-read task generated <strong>487 GiB</strong> of chatter between Worker A and Worker B on a stock 0.6B Transformer, pulling throughput down to roughly 0.8–1.0 tok/s.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Setup</th>
+<th style="text-align: left;">Client overhead</th>
+<th style="text-align: right;">Speed</th>
+<th style="text-align: left;">Main bottleneck</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Single-server FHE (<code>Bel-0</code>, Llama 8B, 8× B200)</td>
+<td style="text-align: left;">~45 GB eval keys, 1 RPC</td>
+<td style="text-align: right;">~1.7 tok/s</td>
+<td style="text-align: left;">Bootstrapping (~600× compute)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Client-assisted 2PC (<code>Qwen3-0.6B</code>)</td>
+<td style="text-align: left;">Local embeddings, 113 RPCs/tok</td>
+<td style="text-align: right;">~10–12 tok/s local (&lt;0.5 WAN)</td>
+<td style="text-align: left;">Client round trips (<code>113 × RTT</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pure 2-worker 2PC (<code>Qwen3-0.6B</code>, stock)</td>
+<td style="text-align: left;"><strong>0 MB weights, 1 RPC (~200 B)</strong></td>
+<td style="text-align: right;">~0.8–1.0 tok/s</td>
+<td style="text-align: left;">Worker traffic on <code>Softmax</code> &amp; <code>SiLU</code> (<code>31–309 GiB</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>almost none of that 309 GiB came from matrix multiplication. nearly all of it came from pushing stock <code>Softmax</code> (context-length max trees and exponentials) and <code>SiLU</code> (multi-threshold piecewise splines across every hidden coordinate) through bitwise comparison circuits.</p>
+</section>
+<section id="what-this-could-mean-for-cheap-encrypted-clusters" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-could-mean-for-cheap-encrypted-clusters">what this could mean for cheap encrypted clusters</h2>
+<p>stepping back from the prototype numbers, this is the part that got me genuinely excited.</p>
+<p>of course this is still an early exploration: real privacy requires two genuinely independent operators rather than two local processes, and turning a prototype into production crypto means tightening a few protocol shortcuts (like replacing heuristic blinding and inline triple setup with standard MPC primitives). none of that changes the structural takeaway, though.</p>
+<p>if linear layers are already cheap on ordinary GPUs and the only real wall is inter-node traffic on nonlinear layers, private AI stops being a custom-FHE-hardware problem. it becomes a <strong>cluster and model design</strong> problem.</p>
+<p>first, look at the cluster side. running two nodes across metered public clouds kills the economics immediately: at $0.05/GB between AWS and GCP, 300 GB of chatter would cost over $15 per message in egress alone. put two independent operators inside the same carrier-neutral colocation facility connected by a flat-rate 100 GbE cross-connect (around $300/month unmetered, sub-millisecond latency), or pair an AI host’s Node A with a customer’s own same-region VPC as Node B (like Apple’s Private Relay, applied to inference). neither operator holds plaintext, neither needs specialized FHE hardware, and peer bandwidth stops being a per-token tax.</p>
+<p>second, look at where model architectures are already heading. stock Transformers were designed in 2017 for <code>fp16</code> GPUs, not modular integer rings. under secret sharing, linear projections cost zero communication and degree-2 polynomial gates (<span class="math inline">x^2</span> or <span class="math inline">u \odot v</span>) cost one Beaver round. bitwise comparisons are orders of magnitude heavier.</p>
+<p>modern models are quietly deleting those exact bottlenecks anyway:</p>
+<ul>
+<li><strong>hybrid linear attention:</strong> I tested packed 4-bit and 8-bit ring projections on a 9B hybrid model (<code>MiMo-V2.6-Distill-Qwen-9B</code>, with 24 <code>Gated DeltaNet</code> linear-attention layers and only 8 full-attention layers). both shares fit in ~8.1 GiB of active RAM with zero weight decompression, ran at ~6.4 tok/s on a single GPU, and handled multi-turn code inspection accurately. dropping <code>Softmax</code> out of 75% of layers removes most context-scaling comparison trees right away.</li>
+<li><strong>quadratic activations via distillation:</strong> replacing <code>SiLU</code> with degree-2 gated MLPs (<code>QuadGLU</code>) turns multi-round carry trees into single-round multiplies. extrapolating from our traffic breakdown, pairing linear attention with quadratic gates should cut inter-worker chatter by more than 10×, opening a path from ~1 tok/s toward interactive 20–50+ tok/s with zero client math.</li>
+<li><strong>multi-token prediction (MTP):</strong> over sub-millisecond fiber, latency is gated by sequential round count. drafting and verifying several tokens together spreads those rounds across 2–3× more output tokens.</li>
+</ul>
+<p>and once you extrapolate to frontier Mixture-of-Experts models (like <code>Qwen4-35B-A3B</code>, which activates roughly 3.8B of 35B parameters per token across 256 experts), an interesting split appears between two cluster shapes:</p>
+<div id="fig-clusters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="2-node split-trust cluster for dense models versus 3-node cluster with a 3-hop oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per token.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/encrypted-inference/clusters.svg" class="img-fluid figure-img" style="width:100.0%" alt="2-node split-trust cluster for dense models versus 3-node cluster with a 3-hop oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per token.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Dense models fit a 2-node split-trust cluster over unmetered fiber. Sparse MoEs fit a 3-node cluster that shuffles expert slots so each node runs only active parameters.
+</figcaption>
+</figure>
+</div>
+<p><strong>dense models belong on 2-node clusters (<code>2PC</code>).</strong> every weight fires on every token, so the execution pattern leaks nothing about the prompt. once <code>Softmax</code> and <code>SiLU</code> are simplified, two independent nodes can run near native integer speed at 2× total cluster compute.</p>
+<p><strong>sparse MoEs belong on 3-node clusters (<code>3PC</code>).</strong> on two nodes, revealing which experts fired leaks domain and token fingerprints; hiding it forces both nodes to run all 256 experts (<span class="math inline">2 \times 35\text{B} = 70\text{B}</span> weight-ops per token), wiping out the MoE advantage. add a third independent node (even a stateless hardware-attested enclave alongside two operators), and the three nodes can run a <strong>3-hop oblivious expert shuffle</strong> where nobody knows which real expert sits in which slot. each node only evaluates active weights (<span class="math inline">3 \times 3.8\text{B} = 11.4\text{B}</span> ops per token, roughly 6× cheaper than 2PC), and 3-party replicated secret sharing cuts multiplication traffic sharply without a separate triple dealer. (n-gram lookup tables like <code>Engram</code> raise the same access-pattern question, pointing toward private lookups like Function Secret Sharing.)</p>
+</section>
+<section id="where-i-want-to-take-this-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-i-want-to-take-this-next">where I want to take this next</h2>
+<p>this feels like one of those rare moments where cryptography, distributed systems, and new model architectures are all pulling in the same direction. you do not need 600× FHE supercomputers to hide prompts. you can build split-trust clusters out of ordinary GPUs, and the newest architectures are already moving toward the exact primitives secret sharing loves.</p>
+<p>I am definitely going to keep pushing on this. the next two things I want to test are distilling <code>Softmax</code> and <code>SiLU</code> out of a dense model into linear attention plus quadratic gates, and prototyping a 3-node oblivious MoE shuffle on the same coding-agent task to see how close cheap encrypted clusters can get to plaintext speed.</p>
+<hr>
+<p><em>these are early prototype notes from my own exploration, not a production blueprint. if you are working on MPC, linear-attention distillation, or private inference clusters, I would love to compare notes and hear what I am missing.</em></p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"llm","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-12","description":"Early prototype notes on additive secret sharing for private LLM inference, why nonlinear layers create the real bottleneck, and how 2-node and 3-node clusters could make encrypted AI practical.","headline":"cheap encryption for LLM clusters","inLanguage":"en","keywords":["llm","privacy","cryptography","clusters"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-12.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-12.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-12.html","name":"cheap encryption for LLM clusters","position":3}]}]}
+</script>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cetagostini\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb6" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "cheap encryption for LLM clusters"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-12"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Early prototype notes on additive secret sharing for private LLM inference, why nonlinear layers create the real bottleneck, and how 2-node and 3-node clusters could make encrypted AI practical."</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> "../images/encrypted_inference.jpg"</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="an">image-alt:</span><span class="co"> "A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle."</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [llm, privacy, cryptography, clusters]</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="an">schema-section:</span><span class="co"> diary</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="an">resources:</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">  - assets/encrypted-inference/shares.js</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">  - assets/encrypted-inference/shares.png</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">  - assets/encrypted-inference/routes.svg</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co">  - assets/encrypted-inference/traffic.svg</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co">  - assets/encrypted-inference/clusters.svg</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>so I have been digging into encrypted LLM inference lately, and something finally clicked. these are early prototype notes from my own exploration, not a hardened system or a finished paper. I am writing them down now because the underlying idea feels too big to ignore, and it is clearly an area where I am going to spend a lot more time.</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>every developer lives inside encrypted pipes all day: SSH, TLS, encrypted Git remotes, private messaging. that chain snaps the second you point an AI coding agent at a private repository. TLS protects your files on the wire, not inside the inference server. even with a zero-data-retention policy, your prompt, local files, and model replies still sit in plaintext inside GPU memory while the model runs.</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>most people write off cryptographic inference because they equate it with single-server Fully Homomorphic Encryption (FHE). <span class="co">[</span><span class="ot">Belfort's Bel-0</span><span class="co">](https://bel.belfortlabs.com/about/appendix)</span> proved FHE can run Llama 3.1 8B end to end, which is genuinely impressive, but it took eight NVIDIA B200 GPUs to hit roughly 1.7 tokens per second, needed about <span class="co">[</span><span class="ot">45 GB of evaluation keys per user</span><span class="co">](https://bel.belfortlabs.com/about/limitations)</span>, and cost around 600× plaintext compute. looking at those numbers, private AI feels a decade away.</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>I started wondering: what if the mistake is trying to do it on *one* server?</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## splitting a secret instead of encrypting it heavily</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>if FHE is too heavy, people usually jump to shortcuts like scrambling the vocabulary or multiplying embeddings by a secret rotation matrix. against open-weight models, those fall apart fast. token permutations preserve word frequencies and repetition; fixed rotations preserve inner products between tokens, leaking structure right back against public embedding tables. real privacy means every tensor a server sees has to look like fresh uniform noise.</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>that is where additive secret sharing comes in. start with a binary image instead of a prompt. each tile holds one bit (raised for 1, flat for 0). for every tile, you pick a random bit for Share A and set Share B so the two bits add up to the original image modulo 2.</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;div class="share-lab"&gt;</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;img src="assets/encrypted-inference/shares.png" width="1800" height="608" alt="Two random tile patterns sum modulo two to reveal a padlock."&gt;</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;div class="share-live" hidden&gt;</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;div class="share-boards"&gt;</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;div&gt;&lt;canvas width="600" height="600" tabindex="0" aria-label="Share A" aria-describedby="share-help"&gt;&lt;/canvas&gt;Share A&lt;/div&gt;</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;div&gt;&lt;canvas width="600" height="600" tabindex="0" aria-label="Share B" aria-describedby="share-help"&gt;&lt;/canvas&gt;Share B&lt;/div&gt;</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;div&gt;&lt;canvas width="600" height="600" tabindex="0" aria-label="Reconstructed padlock" aria-describedby="share-help"&gt;&lt;/canvas&gt;Client sum&lt;/div&gt;</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/div&gt;</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;div class="share-controls"&gt;</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;button type="button"&gt;New mask&lt;/button&gt;</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;label&gt;View angle &lt;input type="range" min="38" max="90" value="60" aria-label="View angle in degrees"&gt;&lt;/label&gt;</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;output aria-live="polite"&gt;&lt;/output&gt;</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/div&gt;</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;p id="share-help"&gt;Select a tile or use the arrow keys to inspect the same position on all three boards. Change the mask to split the image again.&lt;/p&gt;</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/div&gt;</span></span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/div&gt;</span></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;script src="assets/encrypted-inference/shares.js"&gt;&lt;/script&gt;</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>click **New mask** and both shares scramble completely while their sum restores the padlock. either board alone is pure static. even an attacker with infinite compute learns nothing from seeing one share.</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>now swap mod 2 for a standard unsigned integer ring, like $Q = 2^{24}$ or $2^{64}$. quantize an activation vector into integers $x_q$, draw fresh uniform randomness $r$, and split it between two independent workers:</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>a = r, \qquad b = (x_q - r) \bmod Q.</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>here is the breakthrough that makes this cheap: matrix multiplication is linear. because the model weights $W$ are public, each worker can multiply its random share by $W$ completely locally, with zero coordination:</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>(aW^\top + bW^\top) \bmod Q = (x_q W^\top) \bmod Q.</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>roughly 95% of an LLM's arithmetic is linear projection like this. under secret sharing, all of it runs as ordinary integer math on regular GPUs, with zero evaluation keys and zero inter-server messages.</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>the catch only shows up when a layer multiplies two *secret* values together, like attention scores or gated activations. multiplying shares locally misses the cross terms ($a_1 a_2 + b_1 b_2 \neq (a_1 + b_1)(a_2 + b_2)$). to handle a private product $xy$, the workers consume a pre-shared random **Beaver triple** $(u, v, uv)$, exchange only the masked offsets $d = x - u$ and $e = y - v$ in one round, and form shares of $xy = uv + dv + eu + de$. comparisons and exponentials (<span class="in">`Softmax`</span>, <span class="in">`SiLU`</span>, <span class="in">`Argmax`</span>) take even more rounds.</span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>so on paper, encryption is almost free for 95% of the model and interactive for the remaining 5%. I wanted to see what that actually felt like on a real task.</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## what happened when I wired it into a coding agent</span></span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>toy prompts hide almost everything that breaks in practice, so I hooked this prototype into a local coding agent (<span class="in">`pi`</span>) backed by <span class="in">`Qwen3-0.6B`</span> and gave it a real job:</span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; "Call the </span><span class="in">`read`</span><span class="at"> tool on </span><span class="in">`environment.yml`</span><span class="at"> and tell me the conda environment name and python version."</span></span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a>that takes two model calls: emitting a valid <span class="in">`&lt;tool_call&gt;`</span> JSON request, reading the file locally on my machine, secret-sharing its contents into fresh random masks, and decoding the final answer.</span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a>below is what each worker saw during that run (decoded from the top entry of its own share) next to what the local client reconstructed after summing the raw numeric shares.</span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a>::: {.panel-tabset}</span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worker A</span></span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>Tool request, first characters:</span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a><span class="in">市场 aşkGRAYqualified癃_cmprades:a十三条t</span></span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a>After the file read:</span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a><span class="in">_bug铷就被 nonselerurat indu－ Socialis</span></span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worker B</span></span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>Tool request, first characters:</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a><span class="in">ﻡ firma☪plus speedPoorTEMPLATE핸_APP</span></span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a>After the file read:</span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a><span class="in">alienльн Буд想去pet outras Length副教</span></span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Local agent</span></span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a>Tool request:</span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a><span class="in">```json</span></span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a>{<span class="st">"name"</span><span class="op">:</span> <span class="st">"read"</span><span class="op">,</span> <span class="st">"arguments"</span><span class="op">:</span> {<span class="st">"path"</span><span class="op">:</span> <span class="st">"environment.yml"</span>}}</span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a>After the file read:</span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; The conda environment name is **eu-project**, and the Python version is **3.11**.</span></span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a><span class="at">:::</span></span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a>watching a coding agent inspect a local file and answer cleanly while both servers see pure gibberish is wild. and the raw compute numbers were encouraging: the encrypted linear layers ran at **53–61 tokens per second** on a single GPU (about a third of plaintext speed), using roughly 570 MB of RAM per worker in 8-bit weights. encryption math itself was nowhere near the bottleneck.</span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a>the bottleneck showed up the moment I looked at where those remaining 5% nonlinear layers (<span class="in">`RMSNorm`</span>, <span class="in">`Softmax`</span>, <span class="in">`SiLU`</span>, <span class="in">`Argmax`</span>) live.</span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a><span class="al">![In the first topology, the user device handles nonlinear layers over 113 round trips per token. In the second, the client sends one request per turn and the workers handle the whole model together.](assets/encrypted-inference/routes.svg)</span>{#fig-routes width=100% fig-alt="Client-assisted design with 113 rounds per token versus pure cluster design with one client request per turn and direct peer communication between workers A and B."}</span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a>at first, I kept nonlinearities on the client side. over local processes that still ran around 10–12 tok/s, which looked great until I counted the network hops. a 28-layer model hits four nonlinear boundaries per block plus the final head: $28 \times 4 + 1 = 113$ round trips per generated token. on a normal 20 ms internet connection, that is 2.26 seconds per token in pure latency before any GPU does work. dead on arrival over WAN.</span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a>so I flipped the topology and moved 100% of the model onto the two workers using 64-bit fixed-point shares, Beaver triples, piecewise <span class="in">`SiLU`</span> splines, and comparison trees for <span class="in">`Softmax`</span> and <span class="in">`Argmax`</span>. suddenly the user's device did almost nothing: **0 MB of model weights, zero neural math, 1 request per turn, and 8 bytes downloaded per token per worker** (160–272 bytes for an entire reply). Wi-Fi ping stopped mattering completely.</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>and that is when I hit the second wall.</span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a><span class="al">![Inter-worker traffic grows sharply with context length while client replies stay under 300 bytes.](assets/encrypted-inference/traffic.svg)</span>{#fig-traffic width=100% fig-alt="Simulated peer traffic: 31.24 GiB greeting, 178.41 GiB file request, 308.90 GiB final answer. Client receives 160, 272, and 184 bytes per worker."}</span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a>counting the bytes in our local simulation (excluding framing and offline triple setup), that single file-read task generated **487 GiB** of chatter between Worker A and Worker B on a stock 0.6B Transformer, pulling throughput down to roughly 0.8–1.0 tok/s.</span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Setup <span class="pp">|</span> Client overhead <span class="pp">|</span> Speed <span class="pp">|</span> Main bottleneck <span class="pp">|</span></span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>--:<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Single-server FHE (<span class="in">`Bel-0`</span>, Llama 8B, 8× B200) <span class="pp">|</span> ~45 GB eval keys, 1 RPC <span class="pp">|</span> ~1.7 tok/s <span class="pp">|</span> Bootstrapping (~600× compute) <span class="pp">|</span></span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Client-assisted 2PC (<span class="in">`Qwen3-0.6B`</span>) <span class="pp">|</span> Local embeddings, 113 RPCs/tok <span class="pp">|</span> ~10–12 tok/s local (&lt;0.5 WAN) <span class="pp">|</span> Client round trips (<span class="in">`113 × RTT`</span>) <span class="pp">|</span></span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Pure 2-worker 2PC (<span class="in">`Qwen3-0.6B`</span>, stock) <span class="pp">|</span> **0 MB weights, 1 RPC (~200 B)** <span class="pp">|</span> ~0.8–1.0 tok/s <span class="pp">|</span> Worker traffic on <span class="in">`Softmax`</span> &amp; <span class="in">`SiLU`</span> (<span class="in">`31–309 GiB`</span>) <span class="pp">|</span></span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a>almost none of that 309 GiB came from matrix multiplication. nearly all of it came from pushing stock <span class="in">`Softmax`</span> (context-length max trees and exponentials) and <span class="in">`SiLU`</span> (multi-threshold piecewise splines across every hidden coordinate) through bitwise comparison circuits.</span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## what this could mean for cheap encrypted clusters</span></span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>stepping back from the prototype numbers, this is the part that got me genuinely excited.</span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>of course this is still an early exploration: real privacy requires two genuinely independent operators rather than two local processes, and turning a prototype into production crypto means tightening a few protocol shortcuts (like replacing heuristic blinding and inline triple setup with standard MPC primitives). none of that changes the structural takeaway, though.</span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a>if linear layers are already cheap on ordinary GPUs and the only real wall is inter-node traffic on nonlinear layers, private AI stops being a custom-FHE-hardware problem. it becomes a **cluster and model design** problem.</span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a>first, look at the cluster side. running two nodes across metered public clouds kills the economics immediately: at $0.05/GB between AWS and GCP, 300 GB of chatter would cost over $15 per message in egress alone. put two independent operators inside the same carrier-neutral colocation facility connected by a flat-rate 100 GbE cross-connect (around $300/month unmetered, sub-millisecond latency), or pair an AI host's Node A with a customer's own same-region VPC as Node B (like Apple's Private Relay, applied to inference). neither operator holds plaintext, neither needs specialized FHE hardware, and peer bandwidth stops being a per-token tax.</span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a>second, look at where model architectures are already heading. stock Transformers were designed in 2017 for <span class="in">`fp16`</span> GPUs, not modular integer rings. under secret sharing, linear projections cost zero communication and degree-2 polynomial gates ($x^2$ or $u \odot v$) cost one Beaver round. bitwise comparisons are orders of magnitude heavier.</span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a>modern models are quietly deleting those exact bottlenecks anyway:</span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**hybrid linear attention:** I tested packed 4-bit and 8-bit ring projections on a 9B hybrid model (<span class="in">`MiMo-V2.6-Distill-Qwen-9B`</span>, with 24 <span class="in">`Gated DeltaNet`</span> linear-attention layers and only 8 full-attention layers). both shares fit in ~8.1 GiB of active RAM with zero weight decompression, ran at ~6.4 tok/s on a single GPU, and handled multi-turn code inspection accurately. dropping <span class="in">`Softmax`</span> out of 75% of layers removes most context-scaling comparison trees right away.</span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**quadratic activations via distillation:** replacing <span class="in">`SiLU`</span> with degree-2 gated MLPs (<span class="in">`QuadGLU`</span>) turns multi-round carry trees into single-round multiplies. extrapolating from our traffic breakdown, pairing linear attention with quadratic gates should cut inter-worker chatter by more than 10×, opening a path from ~1 tok/s toward interactive 20–50+ tok/s with zero client math.</span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**multi-token prediction (MTP):** over sub-millisecond fiber, latency is gated by sequential round count. drafting and verifying several tokens together spreads those rounds across 2–3× more output tokens.</span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a>and once you extrapolate to frontier Mixture-of-Experts models (like <span class="in">`Qwen4-35B-A3B`</span>, which activates roughly 3.8B of 35B parameters per token across 256 experts), an interesting split appears between two cluster shapes:</span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a><span class="al">![Dense models fit a 2-node split-trust cluster over unmetered fiber. Sparse MoEs fit a 3-node cluster that shuffles expert slots so each node runs only active parameters.](assets/encrypted-inference/clusters.svg)</span>{#fig-clusters width=100% fig-alt="2-node split-trust cluster for dense models versus 3-node cluster with a 3-hop oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per token."}</span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a>**dense models belong on 2-node clusters (`2PC`).** every weight fires on every token, so the execution pattern leaks nothing about the prompt. once <span class="in">`Softmax`</span> and <span class="in">`SiLU`</span> are simplified, two independent nodes can run near native integer speed at 2× total cluster compute.</span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a>**sparse MoEs belong on 3-node clusters (`3PC`).** on two nodes, revealing which experts fired leaks domain and token fingerprints; hiding it forces both nodes to run all 256 experts ($2 \times 35\text{B} = 70\text{B}$ weight-ops per token), wiping out the MoE advantage. add a third independent node (even a stateless hardware-attested enclave alongside two operators), and the three nodes can run a **3-hop oblivious expert shuffle** where nobody knows which real expert sits in which slot. each node only evaluates active weights ($3 \times 3.8\text{B} = 11.4\text{B}$ ops per token, roughly 6× cheaper than 2PC), and 3-party replicated secret sharing cuts multiplication traffic sharply without a separate triple dealer. (n-gram lookup tables like <span class="in">`Engram`</span> raise the same access-pattern question, pointing toward private lookups like Function Secret Sharing.)</span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## where I want to take this next</span></span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a>this feels like one of those rare moments where cryptography, distributed systems, and new model architectures are all pulling in the same direction. you do not need 600× FHE supercomputers to hide prompts. you can build split-trust clusters out of ordinary GPUs, and the newest architectures are already moving toward the exact primitives secret sharing loves.</span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a>I am definitely going to keep pushing on this. the next two things I want to test are distilling <span class="in">`Softmax`</span> and <span class="in">`SiLU`</span> out of a dense model into linear attention plus quadratic gates, and prototyping a 3-node oblivious MoE shuffle on the same coding-agent task to see how close cheap encrypted clusters can get to plaintext speed.</span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a>*these are early prototype notes from my own exploration, not a production blueprint. if you are working on MPC, linear-attention distillation, or private inference clusters, I would love to compare notes and hear what I am missing.*</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+ Connect with me:
+  </li>  
+</ul>
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+ © 2026 Carlos Trujillo
+  </li>  
+</ul>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/cetagostini/cetagostini.github.io/edit/main/diary/2026-12-12.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/cetagostini/cetagostini.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/cetagostini">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/cetagostini">
+      <i class="bi bi-twitter" role="img" aria-label="Twitter">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://linkedin.com/in/cetagostini">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://instagram.com/cetagostini">
+      <i class="bi bi-instagram" role="img" aria-label="Instagram">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="mailto:carlos.trujillo.agostini@gmail.com">
+      <i class="bi bi-envelope" role="img" aria-label="Email">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script src="../js/cookie-consent.js"></script>
+<script src="../js/reading-tree.js"></script>
+
+
+
+
+</body></html>
