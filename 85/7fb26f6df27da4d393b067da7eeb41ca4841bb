@@ -1,0 +1,16 @@
+diary/assets/encrypted-inference/routes.svg
+  h_d36ca8649a0e95 1-3,6-20,22-57,59-68,71-170
+docs/diary/assets/encrypted-inference/routes.svg
+  h_d36ca8649a0e95 1-3,6-20,22-57,59-68,71-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "857fb26f6df27da4d393b067da7eeb41ca4841bb",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
