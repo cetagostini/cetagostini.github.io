@@ -1,0 +1,32 @@
+diary/2026-12-12.qmd
+  h_d36ca8649a0e95 14-15,161,163,175,177-179,183-184
+diary/assets/encrypted-inference/bottleneck-breakdown.svg
+  h_d36ca8649a0e95 1-95
+diary/assets/encrypted-inference/speed-ladder.svg
+  h_d36ca8649a0e95 1-91
+docs/diary.html
+  h_d36ca8649a0e95 291
+docs/diary.xml
+  h_d36ca8649a0e95 175-185,193-195,197-206,221
+docs/diary/2026-12-12.html
+  h_d36ca8649a0e95 428-438,446-448,450-459,474,960-963,965,967,969,971,973,975,977,979,981-1001,1003,1005-1006,1008-1009,1011-1012,1014-1015,1017,1019,1021,1023-1024,1026-1027,1029,1031,1033,1035,1037,1039,1041,1043,1045,1047,1049-1052,1054-1058,1060-1064,1066,1068-1072,1074-1078,1080,1082-1086,1088-1091,1093,1095,1097,1099,1101,1103,1105,1107-1111,1113,1115,1117,1119,1121,1123,1125,1129,1131-1135,1137,1139,1141,1143,1145,1147,1149,1151,1153-1155
+docs/diary/2026-12-12.html.md
+  h_d36ca8649a0e95 137,139-142,154-156,158,162-166,179
+docs/diary/assets/encrypted-inference/bottleneck-breakdown.svg
+  h_d36ca8649a0e95 1-95
+docs/diary/assets/encrypted-inference/speed-ladder.svg
+  h_d36ca8649a0e95 1-91
+docs/search.json
+  h_d36ca8649a0e95 56,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f8ca65ffd2e20df5ac7a87e47c1f1e55c1bf42ad",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
