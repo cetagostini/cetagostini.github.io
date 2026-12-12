@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 584" role="img" aria-labelledby="title desc">
+  <title id="title">Client-assisted vs. pure cluster topology</title>
+  <desc id="desc">Top: A local pi terminal handles nonlinear layers and must exchange 113 round trips per token with Server A and Server B. Bottom: The thin pi client sends one request per turn while Server A and Server B run the entire model over a direct peer link.</desc>
+  <defs>
+    <style>
+      .bg      { fill: #FDF6ED; }
+      .sec-num { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .05em; text-transform: uppercase; }
+      .head    { font: 600 20px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .sub     { font: 400 13px Inter, sans-serif; fill: #6B665C; }
+      .mono    { font: 500 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; }
+      .mono-m  { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; }
+      .mono-b  { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B5A48; }
+      .mono-g  { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; }
+      .pill-t  { font: 600 13px Inter, sans-serif; fill: #4F6B4A; text-anchor: middle; }
+      .pill-w  { font: 600 13px Inter, sans-serif; fill: #6B5A48; text-anchor: middle; }
+      .srv-h   { font: 600 15px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .srv-id  { font: 700 12px Manrope, Inter, sans-serif; fill: #FDF6ED; text-anchor: middle; dominant-baseline: central; }
+      .wire    { fill: none; stroke: #778873; stroke-width: 2; stroke-linecap: round; }
+      .wire-w  { fill: none; stroke: #6B5A48; stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 5 4; }
+      .wire-f  { fill: none; stroke: #4F6B4A; stroke-width: 2.3; stroke-linecap: round; }
+    </style>
+
+    <filter id="card-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2B2A26" flood-opacity="0.08"/>
+    </filter>
+    <filter id="srv-shadow" x="-20%" y="-18%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#2B2A26" flood-opacity="0.10"/>
+    </filter>
+
+    <marker id="arr-g" orient="auto-start-reverse" refX="6" refY="4" markerWidth="8" markerHeight="8">
+      <path d="M1.2 1.2 6.2 4 1.2 6.8" fill="none" stroke="#4F6B4A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-s" orient="auto-start-reverse" refX="6" refY="4" markerWidth="8" markerHeight="8">
+      <path d="M1.2 1.2 6.2 4 1.2 6.8" fill="none" stroke="#778873" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-b" orient="auto-start-reverse" refX="6" refY="4" markerWidth="8" markerHeight="8">
+      <path d="M1.2 1.2 6.2 4 1.2 6.8" fill="none" stroke="#6B5A48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Minimalistic isometric 3D 2-blade server chassis -->
+    <g id="server-3d" filter="url(#srv-shadow)">
+      <!-- Bottom blade -->
+      <polygon points="0,4 44,-14 88,4 44,22" fill="#E6DFD2" stroke="#6B5A48" stroke-width="1.2" stroke-linejoin="round"/>
+      <polygon points="0,4 44,22 44,36 0,18" fill="#F2EDE3" stroke="#6B5A48" stroke-width="1.2" stroke-linejoin="round"/>
+      <polygon points="44,22 88,4 88,18 44,36" fill="#DCCFC0" stroke="#6B5A48" stroke-width="1.2" stroke-linejoin="round"/>
+      <line x1="9" y1="15" x2="27" y2="22.4" stroke="#6B5A48" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+      <circle cx="36" cy="26.2" r="2.1" fill="#A1BC98"/>
+
+      <!-- Top blade -->
+      <polygon points="0,-16 44,-34 88,-16 44,2" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="0,-16 44,2 44,16 0,-2" fill="#F2EDE3" stroke="#4F6B4A" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="44,2 88,-16 88,-2 44,16" fill="#778873" stroke="#4F6B4A" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="15,-16 44,-28 73,-16 44,-4" fill="#FDF6ED" opacity="0.7"/>
+      <line x1="9" y1="-5" x2="27" y2="2.4" stroke="#4F6B4A" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="36" cy="6.2" r="2.3" fill="#4F6B4A"/>
+      <line x1="54" y1="4.5" x2="64" y2="0.4" stroke="#FDF6ED" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+      <line x1="69" y1="-1.6" x2="79" y2="-5.7" stroke="#FDF6ED" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+    </g>
+
+    <!-- Reusable pi terminal window frame (246 x 122) -->
+    <g id="pi-window" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="246" height="122" rx="10" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+      <path d="M10,0 H236 Q246,0 246,10 V27 H0 V10 Q0,0 10,0 Z" fill="#F2EDE3"/>
+      <line x1="0" y1="27" x2="246" y2="27" stroke="#E6DFD2" stroke-width="1"/>
+      <circle cx="15" cy="13.5" r="3.6" fill="#DCCFC0"/>
+      <circle cx="27" cy="13.5" r="3.6" fill="#A1BC98"/>
+      <circle cx="39" cy="13.5" r="3.6" fill="#778873"/>
+      <text class="mono-m" x="232" y="17.5" text-anchor="end">pi · local</text>
+    </g>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect class="bg" width="840" height="584"/>
+
+  <!-- ================= BAND 1: CLIENT-ASSISTED ================= -->
+  <text class="sec-num" x="24" y="30">Topology 1</text>
+  <text class="head" x="24" y="54">Client-assisted: your device runs the nonlinear layers</text>
+
+  <!-- pi terminal (Band 1) -->
+  <g transform="translate(24, 104)">
+    <use href="#pi-window"/>
+    <text class="mono-g" x="15" y="51">›</text>
+    <text class="mono" x="27" y="51">read environment.yml</text>
+    <rect x="15" y="63" width="216" height="1" fill="#E6DFD2"/>
+    <text class="mono-m" x="15" y="81">local: RMSNorm · Softmax · SiLU</text>
+    <rect x="15" y="92" width="166" height="20" rx="5" fill="#F2EDE3"/>
+    <text class="mono-b" x="23" y="106">sync: 113 hops / token</text>
+  </g>
+
+  <!-- Bidirectional dashed wires (bow cleanly above and below the center label) -->
+  <path class="wire-w" d="M 280,142 C 340,98 440,98 530,104" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+  <path class="wire-w" d="M 280,188 C 340,232 440,232 530,226" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+
+  <!-- Center callout pill (Band 1) -->
+  <g transform="translate(405, 160)">
+    <rect x="-86" y="-17" width="172" height="32" rx="16" fill="#F2EDE3" stroke="#DCCFC0" stroke-width="1.3"/>
+    <text class="pill-w" x="0" y="4">113 rounds per token</text>
+    <text class="sub" x="0" y="33" text-anchor="middle">2.26 s/tok on a 20 ms link</text>
+  </g>
+
+  <!-- Server A (Band 1) -->
+  <g transform="translate(544, 106)">
+    <use href="#server-3d"/>
+    <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
+    <text class="srv-id" x="44" y="-16">A</text>
+    <text class="srv-h" x="104" y="-4">Server A</text>
+    <text class="sub" x="104" y="15">Share A · Linear ops</text>
+  </g>
+
+  <!-- Server B (Band 1) -->
+  <g transform="translate(544, 222)">
+    <use href="#server-3d"/>
+    <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
+    <text class="srv-id" x="44" y="-16">B</text>
+    <text class="srv-h" x="104" y="-4">Server B</text>
+    <text class="sub" x="104" y="15">Share B · Linear ops</text>
+  </g>
+
+  <!-- Hairline divider -->
+  <line x1="24" y1="290" x2="816" y2="290" stroke="#DCCFC0" stroke-width="1.2"/>
+
+  <!-- ================= BAND 2: PURE CLUSTER ================= -->
+  <text class="sec-num" x="24" y="322">Topology 2</text>
+  <text class="head" x="24" y="346">Pure cluster: servers run the whole model together</text>
+
+  <!-- pi terminal (Band 2) -->
+  <g transform="translate(24, 396)">
+    <use href="#pi-window"/>
+    <text class="mono-g" x="15" y="51">›</text>
+    <text class="mono" x="27" y="51">read environment.yml</text>
+    <rect x="15" y="63" width="216" height="1" fill="#E6DFD2"/>
+    <text class="mono-m" x="15" y="81">0 MB weights · 0 neural ops</text>
+    <rect x="15" y="92" width="166" height="20" rx="5" fill="#FDF6ED" stroke="#A1BC98" stroke-width="1"/>
+    <text class="mono-g" x="23" y="106">~200 B reply · 1 RPC</text>
+  </g>
+
+  <!-- Clean solid wires (bow cleanly above and below the center label) -->
+  <path class="wire" d="M 280,434 C 340,390 440,390 530,396" marker-start="url(#arr-s)" marker-end="url(#arr-s)"/>
+  <path class="wire" d="M 280,480 C 340,524 440,524 530,518" marker-start="url(#arr-s)" marker-end="url(#arr-s)"/>
+
+  <!-- Center callout pill (Band 2) -->
+  <g transform="translate(405, 452)">
+    <rect x="-80" y="-17" width="160" height="32" rx="16" fill="#FFFFFF" stroke="#A1BC98" stroke-width="1.4"/>
+    <text class="pill-t" x="0" y="4">1 request per turn</text>
+    <text class="sub" x="0" y="33" text-anchor="middle">8 B / token back per server</text>
+  </g>
+
+  <!-- Server A (Band 2) -->
+  <g transform="translate(544, 398)">
+    <use href="#server-3d"/>
+    <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
+    <text class="srv-id" x="44" y="-16">A</text>
+    <text class="srv-h" x="104" y="-4">Server A</text>
+    <text class="sub" x="104" y="15">Full model</text>
+  </g>
+
+  <!-- Server B (Band 2) -->
+  <g transform="translate(544, 514)">
+    <use href="#server-3d"/>
+    <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
+    <text class="srv-id" x="44" y="-16">B</text>
+    <text class="srv-h" x="104" y="-4">Server B</text>
+    <text class="sub" x="104" y="15">Full model</text>
+  </g>
+
+  <!-- Direct fiber peer link connecting Server A and Server B -->
+  <path class="wire-f" d="M 730,398 H 750 Q 762,398 762,410 V 502 Q 762,514 750,514 H 730" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+  <g transform="translate(772, 456)">
+    <text class="mono-g" x="0" y="-4">Direct</text>
+    <text class="mono-g" x="0" y="11">fiber</text>
+  </g>
+</svg>
