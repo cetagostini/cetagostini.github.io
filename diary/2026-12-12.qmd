@@ -62,7 +62,7 @@ $$
 a = r, \qquad b = (x_q - r) \bmod Q.
 $$
 
-Here is the breakthrough that makes this cheap: matrix multiplication is linear. Because the model weights $W$ are public, each worker can multiply its random share by $W$ completely locally, with zero coordination:
+Here is the property from secure multi-party computation (MPC) that makes this cheap: matrix multiplication is linear. Because the model weights $W$ are public, each worker can multiply its random share by $W$ completely locally, with zero coordination:
 
 $$
 (aW^\top + bW^\top) \bmod Q = (x_q W^\top) \bmod Q.
@@ -196,7 +196,17 @@ And once you extrapolate to frontier Mixture-of-Experts models (like `Qwen4-35B-
 
 **Dense models belong on 2-node clusters (`2PC`).** Every weight fires on every token, so the execution pattern leaks nothing about the prompt. Once `Softmax` and `SiLU` are simplified, two separate machines (AWS plus Google Cloud, a local machine plus a cloud server, or two boxes on your desk) can run near native integer speed at 2× total cluster compute.
 
-**Sparse MoEs belong on 3-node clusters (`3PC`).** On two nodes, revealing which experts fired leaks domain and token fingerprints; hiding it forces both nodes to run all 256 experts ($2 \times 35\text{B} = 70\text{B}$ weight-ops per token), wiping out the MoE advantage. Split the setup across three nodes instead (whether that is three separate cloud providers like AWS, Google Cloud, and a third host, a local-plus-cloud mix, or three home servers in a local lab), and those three machines can run a **3-hop oblivious expert shuffle** where no single provider or box knows which real expert sits in which slot. Each node only evaluates active weights ($3 \times 3.8\text{B} = 11.4\text{B}$ ops per token, roughly 6× cheaper than 2PC), and 3-party replicated secret sharing cuts multiplication traffic sharply without a separate triple dealer. (N-gram lookup tables like `Engram` raise the same access-pattern question, pointing toward private lookups like Function Secret Sharing.)
+**Sparse MoEs are harder on 2 nodes and naturally invite 3-node clusters (`3PC`) or specialized selection protocols.** On two naive nodes, revealing which experts fired leaks domain and token fingerprints; hiding it forces both nodes to run all 256 experts ($2 \times 35\text{B} = 70\text{B}$ weight-ops per token), wiping out the MoE advantage. Recent 2PC work like [SecMoE](https://arxiv.org/abs/2601.06790) attacks this with oblivious select-then-compute protocols; another path is splitting the setup across three nodes (whether that is three separate cloud providers like AWS, Google Cloud, and a third host, a local-plus-cloud mix, or three home servers in a local lab) so those three machines can run a **3-hop oblivious expert shuffle** where no single provider or box knows which real expert sits in which slot. Each node only evaluates active weights ($3 \times 3.8\text{B} = 11.4\text{B}$ ops per token, roughly 6× cheaper than naive 2PC), and 3-party replicated secret sharing cuts multiplication traffic sharply without a separate triple dealer. (N-gram lookup tables like `Engram` raise the same access-pattern question, pointing toward private lookups like Function Secret Sharing.)
+
+## What already exists (and what I am trying to connect)
+
+I want to be completely transparent here: I did not invent inexpensive secret sharing, and I am nowhere near the first person to notice the inter-server communication wall. Every individual building block in this note sits on active, serious research:
+
+- **Outsourcing open-weight LLMs to non-colluding servers:** [Private and Verifiable Outsourcing of Open-Weight LLM Inference](https://eprint.iacr.org/2026/1849) (Gupta, Katz, and Miers, 2026) already investigates running large open-weight models across two non-colluding servers—and adds cryptographic verifiability so a server cannot silently swap in a weaker model behind your back (which ties straight back to the silent-downgrading frustration I opened with).
+- **MPC-friendly distillation and caching:** [MPCFormer](https://arxiv.org/abs/2211.01452) showed early on that replacing heavy Transformer nonlinearities with polynomial approximations plus knowledge distillation dramatically speeds up private inference, and [MPCache](https://arxiv.org/abs/2501.06807) tackles private KV-cache communication during autoregressive decoding.
+- **Private MoE routing and cluster economics:** [SecMoE](https://arxiv.org/abs/2601.06790) studies private expert selection without running every expert, and comparative reports like [RBlock's 2026 TEE / MPC / FHE analysis](https://rblocklabs.com/reports/rblock-tee-mpc-fhe-2026.pdf) already flag inter-server communication as a major economic constraint for MPC deployments.
+
+So what actually feels interesting—and potentially novel—in what I am exploring is **collecting these pieces together into one practical end-to-end combination**: testing how recent hybrid open-weight architectures (`Gated DeltaNet` linear attention, quadratic gates, multi-token prediction, and sparse MoEs) behave under 2PC/3PC when wired into a real local coding agent (`pi`) across everyday multi-cloud or home setups. This is still an early, exploratory draft direction, not a claim that it beats existing protocols. I just want to see how far this specific combination can go in practice.
 
 ## Where I want to take this next
 
