@@ -1,0 +1,24 @@
+diary/2026-12-12.qmd
+  h_d36ca8649a0e95 65,199-209
+docs/diary.html
+  h_d36ca8649a0e95 291
+docs/diary.xml
+  h_d36ca8649a0e95 75,226-236
+docs/diary/2026-12-12.html
+  h_d36ca8649a0e95 250,349,480-490,1022,1156,1158,1160,1162-1164,1166-1176
+docs/diary/2026-12-12.html.md
+  h_d36ca8649a0e95 43,184-194
+docs/search.json
+  h_d36ca8649a0e95 35,63-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0bc9a77519261fc7fe488ca6d08279375346519d",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
