@@ -172,14 +172,14 @@ Figure&nbsp;2: Inter-worker traffic grows sharply with context length while clie
 </figcaption>
 </figure>
 </div>
-<p>Counting the bytes in our local simulation (excluding framing and offline triple setup), that single file-read task generated <strong>487 GiB</strong> of chatter between Worker A and Worker B on a stock 0.6B Transformer, pulling throughput down to roughly 0.8–1.0 tok/s. Putting every stage of the <code>Qwen3-0.6B</code> prototype side by side makes the whole speed story concrete:</p>
-<div id="fig-speed" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s plaintext native, ~106-121 tok/s projected 2-GPU encrypted linear ceiling, 53-61 tok/s encrypted linear layers on 1 GPU, 9.7-12.1 tok/s live pi client-assisted over local TCP, 0.8-1.0 tok/s live pi pure 2-server on stock Softmax/SiLU, and <0.44 tok/s client-assisted over 20 ms internet.">
+<p>Counting the bytes in our local simulation (excluding framing and offline triple setup), that single file-read task generated <strong>487 GiB</strong> of chatter between Worker A and Worker B on a stock 0.6B Transformer, pulling throughput down to roughly 0.8–1.0 tok/s. Contrast that with how fast the encrypted linear layers themselves run underneath:</p>
+<div id="fig-speed" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s plaintext native, ~106-121 tok/s projected 2-GPU encrypted linear ceiling (70-80% native), and 53-61 tok/s measured encrypted linear layers on 1 GPU.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/speed-ladder.svg" class="img-fluid figure-img" style="width:100.0%" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s plaintext native, ~106-121 tok/s projected 2-GPU encrypted linear ceiling, 53-61 tok/s encrypted linear layers on 1 GPU, 9.7-12.1 tok/s live pi client-assisted over local TCP, 0.8-1.0 tok/s live pi pure 2-server on stock Softmax/SiLU, and <0.44 tok/s client-assisted over 20 ms internet.">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/speed-ladder.svg" class="img-fluid figure-img" style="width:100.0%" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s plaintext native, ~106-121 tok/s projected 2-GPU encrypted linear ceiling (70-80% native), and 53-61 tok/s measured encrypted linear layers on 1 GPU.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Measured speed ladder on Qwen3-0.6B from 152 tok/s native plaintext down through the live pi coding-agent runs, plus the 2-GPU linear ceiling and 20 ms internet bound.
+Figure&nbsp;3: Native vs.&nbsp;encrypted linear throughput on Qwen3-0.6B: 152 tok/s plaintext, ~106–121 tok/s across two dedicated GPUs (70–80% of native), and 53–61 tok/s with both workers sharing one GPU.
 </figcaption>
 </figure>
 </div>
