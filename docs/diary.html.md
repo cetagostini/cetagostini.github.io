@@ -8,7 +8,7 @@ just random thoughts, things I’m working on, stuff I find interesting. no stru
 
 <a href="./diary/2026-12-12.html" class="no-external"><img src="./images/encrypted_inference.jpg" class="thumbnail-image" alt="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle." /></a>
 
-### <a href="./diary/2026-12-12.html" class="no-external">cheap encryption for LLM clusters</a>
+### <a href="./diary/2026-12-12.html" class="no-external">Cheap encryption for LLM clusters</a>
 
 llm privacy cryptography clusters <a href="./diary/2026-12-12.html" class="no-external"></a>
 
