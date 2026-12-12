@@ -225,6 +225,65 @@ Figure&nbsp;5: Dense models fit a 2-node cluster across two cloud providers, loc
 <p><strong>Dense models belong on 2-node clusters (<code>2PC</code>).</strong> Every weight fires on every token, so the execution pattern leaks nothing about the prompt. Once <code>Softmax</code> and <code>SiLU</code> are simplified, two separate machines (AWS plus Google Cloud, a local machine plus a cloud server, or two boxes on your desk) can run near native integer speed at 2× total cluster compute.</p>
 <p><strong>Sparse MoEs are harder on 2 nodes and naturally invite 3-node clusters (<code>3PC</code>) or specialized selection protocols.</strong> On two naive nodes, revealing which experts fired leaks domain and token fingerprints; hiding it forces both nodes to run all 256 experts (<img src="https://latex.codecogs.com/png.latex?2%20%5Ctimes%2035%5Ctext%7BB%7D%20=%2070%5Ctext%7BB%7D"> weight-ops per token), wiping out the MoE advantage. Recent 2PC work like <a href="https://arxiv.org/abs/2601.06790">SecMoE</a> attacks this with oblivious select-then-compute protocols; another path is splitting the setup across three nodes (whether that is three separate cloud providers like AWS, Google Cloud, and a third host, a local-plus-cloud mix, or three home servers in a local lab) so those three machines can run a <strong>3-hop oblivious expert shuffle</strong> where no single provider or box knows which real expert sits in which slot. Each node only evaluates active weights (<img src="https://latex.codecogs.com/png.latex?3%20%5Ctimes%203.8%5Ctext%7BB%7D%20=%2011.4%5Ctext%7BB%7D"> ops per token, roughly 6× cheaper than naive 2PC), and 3-party replicated secret sharing cuts multiplication traffic sharply without a separate triple dealer. (N-gram lookup tables like <code>Engram</code> raise the same access-pattern question, pointing toward private lookups like Function Secret Sharing.)</p>
 </section>
+<section id="putting-a-price-tag-on-privacy-and-intelligence" class="level2">
+<h2 class="anchored" data-anchor-id="putting-a-price-tag-on-privacy-and-intelligence">Putting a price tag on privacy (and intelligence)</h2>
+<p>To make the economics concrete, I ran rough back-of-the-envelope estimates for self-hosting an uncensored <code>Qwen4-35B-A3B</code> (4-bit, ~30 GB) across four setups, using published Northern Virginia cloud GPU and managed cross-cloud link rates (Dec 2026) on a 4,096-input / 512-output request. These are <strong>theoretical estimates from public pricing</strong>, not real billed invoices, and the multi-cloud MPC rows use a gate-only communication floor (omitting attention, norms, and truncation overhead, so full end-to-end costs will sit higher).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><code>Qwen4-35B-A3B</code> hosting setup</th>
+<th style="text-align: center;">Hourly rate</th>
+<th style="text-align: center;">Est. Input / Output ($/1M)</th>
+<th style="text-align: left;">Privacy trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Regular single cloud GPU</strong> (1× L40S, plaintext)</td>
+<td style="text-align: center;">~$1.86/h</td>
+<td style="text-align: center;"><strong>~$0.21 / ~$7.40</strong> <em>(~$0.74 out batched)</em></td>
+<td style="text-align: left;">Uncensored weights; provider sees plaintext</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Provider confidential GPU VM</strong> (1× H100 TEE)</td>
+<td style="text-align: center;">~$6.98/h</td>
+<td style="text-align: center;"><strong>~$0.48 / ~$18.50</strong> <em>(~$1.85 out batched)</em></td>
+<td style="text-align: left;">Hardware-encrypted RAM; trusts vendor silicon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Multi-cloud secret sharing <em>as-is</em></strong> (naive 2PC, 256 experts, 10G link)</td>
+<td style="text-align: center;">~$35.05/h</td>
+<td style="text-align: center;"><strong>~$1,970 / ~$3,020</strong> <em>(floor)</em></td>
+<td style="text-align: left;">No single host sees text, yet completely unviable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Hypothetical best-case 3PC <em>with all workarounds</em></strong> (3× L40S, oblivious MoE + MTP, max speed)</td>
+<td style="text-align: center;">~$15.60/h <em>(1G)</em> · ~$75/h <em>(10G)</em></td>
+<td style="text-align: center;"><strong>~$102 / ~$117</strong> <em>(1G)</em> · <strong>~$49 / ~$49</strong> <em>(10G saturated)</em></td>
+<td style="text-align: left;">Split across 3 clouds; wire-limited floor (<code>~$3.65</code> GPU-only)</td>
+</tr>
+</tbody>
+</table>
+<p><em>(For reference: single-server FHE at <code>Bel-0</code> scale on 8× B200 GPUs works out to roughly <code>$18,570 / 1M</code> output tokens. In the best-case 3PC cloud scenario, renting 3× L40S + 1G links for a 40-hour private week is roughly <code>~$625</code>. On three local Thunderbolt boxes you already own—40 Gbit/s, sub-0.1 ms RTT, no cloud link fee—that same best-case 3PC ceiling drops to roughly <code>~$0.50–$0.63 / 1M</code> tokens amortized over three years, or <code>~$0.06</code> in electricity alone.)</em></p>
+<p>That brings up the most important caveat of all: <strong>models like <code>Qwen4-35B-A3B</code> are mid-level, far from the frontier.</strong> Even if you bring the hosting bill down to something reasonable, you are not getting frontier reasoning for free. Comparing published API prices and <a href="https://artificialanalysis.ai/">Artificial Analysis</a> Intelligence Index scores makes the trade-off impossible to miss:</p>
+<div id="fig-price" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of Artificial Analysis Intelligence Index scores and USD per million input/output prices: GPT-6.3 Astra 64 ($8/$40), Claude Opus 5.5 59.1 ($4/$20), Kimi K3.1 Pro ~51 ($2/$10), MiMo-V2.6-Pro 30 ($0.44/$0.87), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, vs. estimated private output costs of $7.4-$0.7 on 1 GPU, $18.5-$1.9 on TEE VM, ~$49 best-case 10G 3PC cloud floor, and ~$0.5-$0.6 on 3 local Thunderbolt boxes).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/price-of-privacy.svg" class="img-fluid figure-img" style="width:100.0%" alt="Comparison of Artificial Analysis Intelligence Index scores and USD per million input/output prices: GPT-6.3 Astra 64 ($8/$40), Claude Opus 5.5 59.1 ($4/$20), Kimi K3.1 Pro ~51 ($2/$10), MiMo-V2.6-Pro 30 ($0.44/$0.87), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, vs. estimated private output costs of $7.4-$0.7 on 1 GPU, $18.5-$1.9 on TEE VM, ~$49 best-case 10G 3PC cloud floor, and ~$0.5-$0.6 on 3 local Thunderbolt boxes).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Artificial Analysis Intelligence Index (Dec 2026) and published API prices for GPT-6.3 Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro, and Qwen4-35B-A3B, contrasted with estimated self-hosted private Qwen4-35B-A3B output costs.
+</figcaption>
+</figure>
+</div>
+<p>At an Intelligence Index of <strong>25</strong>, <code>Qwen4-35B-A3B</code> trails <strong>MiMo-V2.6-Pro (30)</strong> and sits a long way behind <strong>Kimi K3.1 Pro (~51)</strong>, <strong>Claude Opus 5.5 (59.1)</strong>, and <strong>GPT-6.3 Astra (64)</strong>. When you move to a private, uncensored 35B setup, you are paying for privacy and freedom from censorship, and part of that payment is a real <strong>cost in intelligence</strong> (plus higher per-token cost than a cheap shared API). Whether that trade is worth making depends completely on the problem in front of you.</p>
+</section>
 <section id="what-already-exists-and-what-i-am-trying-to-connect" class="level2">
 <h2 class="anchored" data-anchor-id="what-already-exists-and-what-i-am-trying-to-connect">What already exists (and what I am trying to connect)</h2>
 <p>I want to be completely transparent here: I did not invent inexpensive secret sharing, and I am nowhere near the first person to notice the inter-server communication wall. Every individual building block in this note sits on active, serious research:</p>

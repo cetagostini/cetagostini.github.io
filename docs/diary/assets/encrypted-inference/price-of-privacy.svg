@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 486" role="img" aria-labelledby="title desc">
+  <title id="title">Intelligence vs. price: frontier hosted APIs compared with Qwen4-35B-A3B</title>
+  <desc id="desc">Horizontal intelligence bars on the Artificial Analysis Intelligence Index paired with published API prices per million input and output tokens: GPT-6.3 Astra at 64 ($8/$40), Claude Opus 5.5 at 59.1 ($4/$20), Kimi K3.1 Pro around 51 ($2/$10), MiMo-V2.6-Pro at 30 ($0.44/$0.87), and Qwen4-35B-A3B at 25 ($0.06/$0.36 public API, vs. ~$49 on a best-case saturated 10G 3PC cloud floor and ~$0.5-$0.6 on 3 local Thunderbolt boxes).</desc>
+  <defs>
+    <style>
+      .bg      { fill: #FDF6ED; }
+      .eyebrow { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .05em; text-transform: uppercase; }
+      .head    { font: 600 20px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .sub     { font: 400 13.5px Inter, sans-serif; fill: #6B665C; }
+      .col-h   { font: 600 11.5px Manrope, Inter, sans-serif; fill: #6B5A48; letter-spacing: .04em; text-transform: uppercase; }
+      .lbl     { font: 600 13.5px Inter, sans-serif; fill: #2B2A26; }
+      .lbl-sub { font: 400 11.5px Inter, sans-serif; fill: #6B665C; }
+      .score   { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; }
+      .score-g { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; }
+      .price   { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; text-anchor: end; }
+      .price-g { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; text-anchor: end; }
+      .price-s { font: 400 11px Inter, sans-serif; fill: #6B665C; text-anchor: end; }
+      .grid    { stroke: #E6DFD2; stroke-width: 1; }
+      .note    { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="840" height="486"/>
+
+  <!-- Header -->
+  <text class="eyebrow" x="24" y="30">The intelligence trade-off · Artificial Analysis Intelligence Index (Dec 2026)</text>
+  <text class="head" x="24" y="54">Privacy and uncensored access still carry a gap in intelligence</text>
+  <text class="sub" x="24" y="76">Public API prices (USD / 1M input · output tokens) vs. estimated private Qwen4-35B-A3B setups.</text>
+
+  <!-- Column headers -->
+  <text class="col-h" x="24" y="106">Model</text>
+  <text class="col-h" x="236" y="106">Intelligence Index (0–70)</text>
+  <text class="col-h" x="816" y="106" text-anchor="end">Input / Output ($/1M)</text>
+  <line x1="24" y1="114" x2="816" y2="114" stroke="#DCCFC0" stroke-width="1.2"/>
+
+  <!-- Vertical gridlines for index bar (x=236 is 0, scale = 5.0 px/point -> 70 = 350px -> x=586) -->
+  <line class="grid" x1="236" y1="120" x2="236" y2="378"/>
+  <line class="grid" x1="336" y1="120" x2="336" y2="378" stroke-dasharray="3 4"/>
+  <line class="grid" x1="436" y1="120" x2="436" y2="378" stroke-dasharray="3 4"/>
+  <line class="grid" x1="536" y1="120" x2="536" y2="378" stroke-dasharray="3 4"/>
+
+  <!-- Row 1: GPT-6.3 Astra (64 -> 320px) -->
+  <g transform="translate(0, 128)">
+    <text class="lbl" x="24" y="14">GPT-6.3 Astra</text>
+    <text class="lbl-sub" x="24" y="30">Closed frontier · Max effort</text>
+    <rect x="236" y="5" width="320" height="22" rx="4" fill="#DCCFC0"/>
+    <text class="score" x="564" y="21">64</text>
+    <text class="price" x="816" y="15">$8.00 / $40.00</text>
+    <text class="price-s" x="816" y="30">Hosted API</text>
+  </g>
+
+  <!-- Row 2: Claude Opus 5.5 (59.1 -> 295.5px) -->
+  <g transform="translate(0, 178)">
+    <text class="lbl" x="24" y="14">Claude Opus 5.5</text>
+    <text class="lbl-sub" x="24" y="30">Closed frontier</text>
+    <rect x="236" y="5" width="295.5" height="22" rx="4" fill="#DCCFC0"/>
+    <text class="score" x="540" y="21">59.1</text>
+    <text class="price" x="816" y="15">$4.00 / $20.00</text>
+    <text class="price-s" x="816" y="30">Hosted API</text>
+  </g>
+
+  <!-- Row 3: Kimi K3.1 Pro (~51 -> 255px, 47-55 range) -->
+  <g transform="translate(0, 228)">
+    <text class="lbl" x="24" y="14">Kimi K3.1 Pro</text>
+    <text class="lbl-sub" x="24" y="30">Open weights · 2.8T MoE</text>
+    <rect x="236" y="5" width="255" height="22" rx="4" fill="#A1BC98"/>
+    <text class="score" x="500" y="21">~51</text>
+    <text class="price" x="816" y="15">$2.00 / $10.00</text>
+    <text class="price-s" x="816" y="30">Hosted API (std)</text>
+  </g>
+
+  <!-- Row 4: MiMo-V2.6-Pro (30 -> 150px) -->
+  <g transform="translate(0, 278)">
+    <text class="lbl" x="24" y="14">MiMo-V2.6-Pro</text>
+    <text class="lbl-sub" x="24" y="30">Open weights · MIT MoE</text>
+    <rect x="236" y="5" width="150" height="22" rx="4" fill="#778873"/>
+    <text class="score" x="395" y="21">30</text>
+    <text class="price" x="816" y="15">$0.44 / $0.87</text>
+    <text class="price-s" x="816" y="30">Hosted API</text>
+  </g>
+
+  <!-- Row 5: Qwen4-35B-A3B (25 -> 125px) highlighted -->
+  <g transform="translate(0, 328)">
+    <rect x="12" y="-4" width="816" height="44" rx="7" fill="#FFFFFF" stroke="#A1BC98" stroke-width="1.3"/>
+    <text class="lbl" x="24" y="14">Qwen4-35B-A3B</text>
+    <text class="lbl-sub" x="24" y="30">Open Apache 2.0 · 3.8B active</text>
+    <rect x="236" y="5" width="125" height="22" rx="4" fill="#4F6B4A"/>
+    <text class="score-g" x="370" y="21">25</text>
+    <text class="price-g" x="812" y="15">$0.06 / $0.36</text>
+    <text class="price-s" x="812" y="30">Public API (unencrypted)</text>
+  </g>
+
+  <!-- Scale labels -->
+  <text class="note" x="236" y="394" text-anchor="middle">0</text>
+  <text class="note" x="336" y="394" text-anchor="middle">20</text>
+  <text class="note" x="436" y="394" text-anchor="middle">40</text>
+  <text class="note" x="536" y="394" text-anchor="middle">60</text>
+
+  <!-- Bottom callout box comparing private Qwen4-35B-A3B configs -->
+  <rect x="24" y="410" width="792" height="60" rx="8" fill="#F2EDE3"/>
+  <text class="lbl" x="38" y="432">Same Qwen4-35B-A3B (Index 25), self-hosted privately (est. $/1M output, solo → max speed):</text>
+  <text class="note" x="420" y="454" text-anchor="middle">1× GPU plain: $7.4→$0.7 · TEE VM: $18.5→$1.9 · 3PC best-case 10G: ~$49 · Local 3-box: ~$0.5–$0.6</text>
+</svg>
