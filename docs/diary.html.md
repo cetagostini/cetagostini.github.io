@@ -12,7 +12,7 @@ just random thoughts, things I’m working on, stuff I find interesting. no stru
 
 llm privacy cryptography clusters <a href="./diary/2026-12-12.html" class="no-external"></a>
 
-Early prototype notes on balancing uncensored models, quantum-safe security, and interactive velocity using additive secret sharing and split-trust GPU clusters.
+Early prototype notes on balancing uncensored models, quantum-safe security, and interactive velocity using additive secret sharing across local and cloud GPU clusters.
 
 <a href="./diary/2026-12-12.html" class="no-external">Dec 12, 2026 Carlos Trujillo</a> <a href="./diary/2026-08-09.html" class="no-external"><img src="./images/hours_for_article_image.jpg" class="thumbnail-image" /></a>
 

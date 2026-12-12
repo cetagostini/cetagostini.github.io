@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 632" role="img" aria-labelledby="title desc">
   <title id="title">Matching cluster topology to model architecture</title>
-  <desc id="desc">Top: Dense models run on a 2-node split-trust cluster of Operator A and Operator B over an unmetered local link. Bottom: Sparse Mixture-of-Experts models run on a 3-node cluster of Nodes A, B, and C performing a 3-hop oblivious expert shuffle, cutting compute from 70B to 11.4B ops per token.</desc>
+  <desc id="desc">Top: Dense models run on a 2-node cluster of local or cloud machines over a fast link. Bottom: Sparse Mixture-of-Experts models run on a 3-node cluster of Nodes A, B, and C performing a 3-hop oblivious expert shuffle, cutting compute from 70B to 11.4B ops per token.</desc>
   <defs>
     <style>
       .bg      { fill: #FDF6ED; }
@@ -46,7 +46,7 @@
       <line x1="69" y1="-1.6" x2="79" y2="-5.7" stroke="#FDF6ED" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
     </g>
 
-    <!-- Warm-enclave variant for Node C (3rd host or attested TEE) -->
+    <!-- Warm-tinted variant for Node C (3rd home server or cloud node) -->
     <g id="server-3d-tee" filter="url(#srv-shadow)">
       <polygon points="0,4 44,-14 88,4 44,22" fill="#E6DFD2" stroke="#6B5A48" stroke-width="1.2" stroke-linejoin="round"/>
       <polygon points="0,4 44,22 44,36 0,18" fill="#F2EDE3" stroke="#6B5A48" stroke-width="1.2" stroke-linejoin="round"/>
@@ -70,38 +70,38 @@
 
   <!-- ================= BAND 1: DENSE -> 2PC ================= -->
   <text class="sec-num" x="24" y="30">Cluster 1 · 2PC</text>
-  <text class="head" x="24" y="54">Dense models → 2-node split-trust cluster</text>
+  <text class="head" x="24" y="54">Dense models → 2-node encrypted cluster</text>
   <text class="sub" x="24" y="76">Every weight runs on every token, so the execution pattern reveals nothing.</text>
 
-  <!-- Operator A server -->
+  <!-- Node A server -->
   <g transform="translate(106, 146)">
     <use href="#server-3d"/>
     <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
     <text class="srv-id" x="44" y="-16">A</text>
-    <text class="srv-h" x="44" y="64">Operator A</text>
-    <text class="sub-c" x="44" y="83">Ordinary GPUs · Share A</text>
+    <text class="srv-h" x="44" y="64">Node A</text>
+    <text class="sub-c" x="44" y="83">Cloud 1 (e.g. AWS) or local box</text>
   </g>
 
-  <!-- Bidirectional fiber link + pill -->
+  <!-- Bidirectional fast link + pill -->
   <line class="wire" x1="210" y1="146" x2="630" y2="146" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
   <g transform="translate(420, 146)">
-    <rect x="-120" y="-38" width="240" height="30" rx="15" fill="#FFFFFF" stroke="#A1BC98" stroke-width="1.4"/>
-    <text class="pill-t" x="0" y="-18">Unmetered fiber / Thunderbolt</text>
+    <rect x="-136" y="-38" width="272" height="30" rx="15" fill="#FFFFFF" stroke="#A1BC98" stroke-width="1.4"/>
+    <text class="pill-t" x="0" y="-18">Multi-cloud, hybrid, or Thunderbolt</text>
     <text class="sub-c" x="0" y="24">Linear attention + quadratic gates</text>
   </g>
 
-  <!-- Operator B server -->
+  <!-- Node B server -->
   <g transform="translate(646, 146)">
     <use href="#server-3d"/>
     <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
     <text class="srv-id" x="44" y="-16">B</text>
-    <text class="srv-h" x="44" y="64">Operator B</text>
-    <text class="sub-c" x="44" y="83">Partner, VPC, or 2nd desk box</text>
+    <text class="srv-h" x="44" y="64">Node B</text>
+    <text class="sub-c" x="44" y="83">Cloud 2 (e.g. GCP) or local box</text>
   </g>
 
   <!-- Band 1 summary strip -->
   <rect x="24" y="246" width="792" height="30" rx="6" fill="#F2EDE3"/>
-  <text class="mono-m" x="420" y="265" text-anchor="middle">Total compute: <tspan class="mono-g">2× dense weights</tspan> · No single operator holds plaintext</text>
+  <text class="mono-m" x="420" y="265" text-anchor="middle">Total compute: <tspan class="mono-g">2× dense weights</tspan> · No single provider or box holds plaintext</text>
 
   <!-- Hairline divider -->
   <line x1="24" y1="296" x2="816" y2="296" stroke="#DCCFC0" stroke-width="1.2"/>
@@ -117,7 +117,7 @@
     <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
     <text class="srv-id" x="44" y="-16">A</text>
     <text class="srv-h" x="44" y="62">Node A</text>
-    <text class="sub-c" x="44" y="80">Operator 1</text>
+    <text class="sub-c" x="44" y="80">AWS or local server</text>
   </g>
 
   <!-- Hop A -> B -->
@@ -130,20 +130,20 @@
     <circle cx="44" cy="-16" r="10.5" fill="#4F6B4A"/>
     <text class="srv-id" x="44" y="-16">B</text>
     <text class="srv-h" x="44" y="62">Node B</text>
-    <text class="sub-c" x="44" y="80">Partner / VPC</text>
+    <text class="sub-c" x="44" y="80">Google Cloud or 2nd box</text>
   </g>
 
   <!-- Hop B -> C -->
   <line class="wire-s" x1="480" y1="444" x2="628" y2="444" marker-end="url(#arr-s)"/>
   <text class="mono-m" x="554" y="433" text-anchor="middle">shuffle 2</text>
 
-  <!-- Node C (TEE / 3rd host) -->
+  <!-- Node C (3rd home server or cloud node) -->
   <g transform="translate(646, 444)">
     <use href="#server-3d-tee"/>
     <circle cx="44" cy="-16" r="10.5" fill="#6B5A48"/>
     <text class="srv-id" x="44" y="-16">C</text>
     <text class="srv-h" x="44" y="62">Node C</text>
-    <text class="sub-c" x="44" y="80">3rd host or attested TEE</text>
+    <text class="sub-c" x="44" y="80">3rd provider or 3rd box</text>
   </g>
 
   <!-- Return hop C -> A below labels -->
