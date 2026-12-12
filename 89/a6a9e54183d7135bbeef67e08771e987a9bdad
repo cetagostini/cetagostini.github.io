@@ -1,0 +1,28 @@
+diary/2026-12-12.qmd
+  h_d36ca8649a0e95 161,163
+diary/assets/encrypted-inference/speed-ladder.svg
+  h_d36ca8649a0e95 1-3,20,23-25,29-36,47,64-65
+docs/diary.html
+  h_d36ca8649a0e95 291
+docs/diary.xml
+  h_d36ca8649a0e95 175-176,179,182
+docs/diary/2026-12-12.html
+  h_d36ca8649a0e95 428-429,432,435,1107,1109
+docs/diary/2026-12-12.html.md
+  h_d36ca8649a0e95 137,140-141
+docs/diary/assets/encrypted-inference/speed-ladder.svg
+  h_d36ca8649a0e95 1-3,20,23-25,29-36,47,64-65
+docs/search.json
+  h_d36ca8649a0e95 56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "89a6a9e54183d7135bbeef67e08771e987a9bdad",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
