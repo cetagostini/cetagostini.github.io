@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 436" role="img" aria-labelledby="title desc">
+  <title id="title">Measured speed ladder on Qwen3-0.6B with the pi coding agent</title>
+  <desc id="desc">Horizontal bar chart comparing tokens per second on Qwen3-0.6B: 152 tok/s native plaintext, 106 to 121 tok/s projected encrypted linear ceiling across two GPUs, 53 to 61 tok/s encrypted linear layers sharing one GPU, 9.7 to 12.1 tok/s live pi agent over local TCP, 0.8 to 1.0 tok/s pure two-server 2PC on stock Softmax and SiLU, and 0.44 tok/s client-assisted over a 20 ms WAN link.</desc>
+  <defs>
+    <style>
+      .bg      { fill: #FDF6ED; }
+      .eyebrow { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .05em; text-transform: uppercase; }
+      .head    { font: 600 20px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .sub     { font: 400 13.5px Inter, sans-serif; fill: #6B665C; }
+      .lbl     { font: 600 13.5px Inter, sans-serif; fill: #2B2A26; }
+      .lbl-sub { font: 400 11.5px Inter, sans-serif; fill: #6B665C; }
+      .val     { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; }
+      .val-g   { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; }
+      .val-b   { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B5A48; }
+      .axis    { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; text-anchor: middle; }
+      .grid    { stroke: #E6DFD2; stroke-width: 1; }
+      .note    { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="840" height="436"/>
+
+  <!-- Header -->
+  <text class="eyebrow" x="24" y="30">Bottom-up benchmarks · Qwen3-0.6B</text>
+  <text class="head" x="24" y="54">Where the speed goes from native inference to full 2PC</text>
+  <text class="sub" x="24" y="76">Measured tokens/sec on one GPU, plus the 2-GPU parallel linear ceiling and 20 ms WAN calculation.</text>
+
+  <!-- Vertical gridlines (x=280 is 0 tok/s, scale = 2.75 px per tok/s -> 152 tok/s = 418px -> x=698) -->
+  <g>
+    <line class="grid" x1="280" y1="96" x2="280" y2="366"/>
+    <line class="grid" x1="417.5" y1="96" x2="417.5" y2="366" stroke-dasharray="3 4"/>
+    <line class="grid" x1="555" y1="96" x2="555" y2="366" stroke-dasharray="3 4"/>
+    <line class="grid" x1="692.5" y1="96" x2="692.5" y2="366" stroke-dasharray="3 4"/>
+    <text class="axis" x="280" y="384">0</text>
+    <text class="axis" x="417.5" y="384">50</text>
+    <text class="axis" x="555" y="384">100</text>
+    <text class="axis" x="692.5" y="384">150 tok/s</text>
+  </g>
+
+  <!-- Row 1: Plaintext baseline (152.0 tok/s -> 418px) -->
+  <g transform="translate(0, 108)">
+    <text class="lbl" x="24" y="13">Plaintext native (fp16)</text>
+    <text class="lbl-sub" x="24" y="29">Unencrypted baseline · ~1,200 MB</text>
+    <rect x="280" y="3" width="418" height="24" rx="5" fill="#DCCFC0"/>
+    <text class="val" x="708" y="20">152.0 tok/s</text>
+  </g>
+
+  <!-- Row 2: 2-GPU encrypted linear ceiling (~106-121 tok/s -> 312px midpoint, dashed outline for projection) -->
+  <g transform="translate(0, 152)">
+    <text class="lbl" x="24" y="13">Encrypted linear ceiling (2 GPUs)</text>
+    <text class="lbl-sub" x="24" y="29">Each GPU runs 1 share · 70–80% native</text>
+    <rect x="280" y="3" width="312" height="24" rx="5" fill="#A1BC98" fill-opacity="0.35" stroke="#4F6B4A" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text class="val-g" x="602" y="20">~106–121 tok/s</text>
+  </g>
+
+  <!-- Row 3: Encrypted linear layers sharing 1 GPU (53.1-60.7 tok/s -> 157px) -->
+  <g transform="translate(0, 196)">
+    <text class="lbl" x="24" y="13">Encrypted linear layers (1 GPU)</text>
+    <text class="lbl-sub" x="24" y="29">Both workers on 1 GPU · 570 MB/node</text>
+    <rect x="280" y="3" width="157" height="24" rx="5" fill="#4F6B4A"/>
+    <text class="val-g" x="447" y="20">53–61 tok/s</text>
+  </g>
+
+  <!-- Row 4: Live pi agent, local TCP (9.7-12.1 tok/s -> 30px) -->
+  <g transform="translate(0, 240)">
+    <text class="lbl" x="24" y="13">Live pi agent · client-assisted (local)</text>
+    <text class="lbl-sub" x="24" y="29">2 OS processes over TCP · 113 RPCs/tok</text>
+    <rect x="280" y="3" width="30" height="24" rx="4" fill="#778873"/>
+    <text class="val" x="320" y="20">9.7–12.1 tok/s</text>
+  </g>
+
+  <!-- Row 5: Pure 2-server 2PC stock Softmax/SiLU (0.8-1.0 tok/s -> 4px min visible) -->
+  <g transform="translate(0, 284)">
+    <text class="lbl" x="24" y="13">Live pi agent · pure 2-server (stock)</text>
+    <text class="lbl-sub" x="24" y="29">0 MB client · 1 RPC · Softmax/SiLU wall</text>
+    <rect x="280" y="3" width="5" height="24" rx="2.5" fill="#6B5A48"/>
+    <text class="val-b" x="295" y="20">0.8–1.0 tok/s  (31–309 GiB peer traffic)</text>
+  </g>
+
+  <!-- Row 6: Client-assisted over 20 ms WAN (<0.44 tok/s -> 3px min visible) -->
+  <g transform="translate(0, 328)">
+    <text class="lbl" x="24" y="13">Client-assisted over 20 ms internet</text>
+    <text class="lbl-sub" x="24" y="29">113 round trips × 20 ms = 2.26 s/tok ping</text>
+    <rect x="280" y="3" width="3" height="24" rx="1.5" fill="#6B5A48" opacity="0.6"/>
+    <text class="val-b" x="293" y="20">&lt; 0.44 tok/s  (latency bound)</text>
+  </g>
+
+  <!-- Footer comparison strip -->
+  <rect x="24" y="398" width="792" height="28" rx="6" fill="#F2EDE3"/>
+  <text class="note" x="420" y="416" text-anchor="middle">Ref: single-server FHE (Bel-0, Llama 8B, 8× B200) → ~1.7 tok/s · ~45 GB keys/user · ~600× compute</text>
+</svg>

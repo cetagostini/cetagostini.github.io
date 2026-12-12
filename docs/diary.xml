@@ -172,43 +172,17 @@ Figure&nbsp;2: Inter-worker traffic grows sharply with context length while clie
 </figcaption>
 </figure>
 </div>
-<p>Counting the bytes in our local simulation (excluding framing and offline triple setup), that single file-read task generated <strong>487 GiB</strong> of chatter between Worker A and Worker B on a stock 0.6B Transformer, pulling throughput down to roughly 0.8–1.0 tok/s.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Setup</th>
-<th style="text-align: left;">Client overhead</th>
-<th style="text-align: right;">Speed</th>
-<th style="text-align: left;">Main bottleneck</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Single-server FHE (<code>Bel-0</code>, Llama 8B, 8× B200)</td>
-<td style="text-align: left;">~45 GB eval keys, 1 RPC</td>
-<td style="text-align: right;">~1.7 tok/s</td>
-<td style="text-align: left;">Bootstrapping (~600× compute)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Client-assisted 2PC (<code>Qwen3-0.6B</code>)</td>
-<td style="text-align: left;">Local embeddings, 113 RPCs/tok</td>
-<td style="text-align: right;">~10–12 tok/s local (&lt;0.5 WAN)</td>
-<td style="text-align: left;">Client round trips (<code>113 × RTT</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Pure 2-worker 2PC (<code>Qwen3-0.6B</code>, stock)</td>
-<td style="text-align: left;"><strong>0 MB weights, 1 RPC (~200 B)</strong></td>
-<td style="text-align: right;">~0.8–1.0 tok/s</td>
-<td style="text-align: left;">Worker traffic on <code>Softmax</code> &amp; <code>SiLU</code> (<code>31–309 GiB</code>)</td>
-</tr>
-</tbody>
-</table>
+<p>Counting the bytes in our local simulation (excluding framing and offline triple setup), that single file-read task generated <strong>487 GiB</strong> of chatter between Worker A and Worker B on a stock 0.6B Transformer, pulling throughput down to roughly 0.8–1.0 tok/s. Putting every stage of the <code>Qwen3-0.6B</code> prototype side by side makes the whole speed story concrete:</p>
+<div id="fig-speed" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s plaintext native, ~106-121 tok/s projected 2-GPU encrypted linear ceiling, 53-61 tok/s encrypted linear layers on 1 GPU, 9.7-12.1 tok/s live pi client-assisted over local TCP, 0.8-1.0 tok/s live pi pure 2-server on stock Softmax/SiLU, and <0.44 tok/s client-assisted over 20 ms internet.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/speed-ladder.svg" class="img-fluid figure-img" style="width:100.0%" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s plaintext native, ~106-121 tok/s projected 2-GPU encrypted linear ceiling, 53-61 tok/s encrypted linear layers on 1 GPU, 9.7-12.1 tok/s live pi client-assisted over local TCP, 0.8-1.0 tok/s live pi pure 2-server on stock Softmax/SiLU, and <0.44 tok/s client-assisted over 20 ms internet.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Measured speed ladder on Qwen3-0.6B from 152 tok/s native plaintext down through the live pi coding-agent runs, plus the 2-GPU linear ceiling and 20 ms internet bound.
+</figcaption>
+</figure>
+</div>
 <p>Almost none of that 309 GiB came from matrix multiplication. Nearly all of it came from pushing stock <code>Softmax</code> (context-length max trees and exponentials) and <code>SiLU</code> (multi-threshold piecewise splines across every hidden coordinate) through bitwise comparison circuits.</p>
 </section>
 <section id="what-this-could-mean-for-cheap-encrypted-clusters" class="level2">
@@ -216,9 +190,20 @@ Figure&nbsp;2: Inter-worker traffic grows sharply with context length while clie
 <p>Stepping back from the prototype numbers, this is the part that got me genuinely excited.</p>
 <p>Of course this is still an early exploration: real separation means running shares across genuinely isolated machines rather than two processes in the same memory space, and turning a prototype into production crypto means tightening a few shortcuts (like replacing heuristic blinding and inline triple setup with standard MPC primitives). None of that changes the structural takeaway, though.</p>
 <p>If linear layers are already cheap on ordinary GPUs and the only real wall is inter-node traffic on nonlinear layers, hitting all three cornerstones (uncensored models, real security, and interactive velocity) stops being a custom-FHE-hardware problem. It becomes a <strong>cluster and model design</strong> problem.</p>
-<p>First, look at the cluster side. Frontier uncensored open-weight models (27B dense checkpoints, or 35B+ MoEs) are too large for a single laptop, so people usually end up renting cloud GPUs where one provider sees every turn. With secret sharing, you can split the cluster across <strong>separate cloud providers</strong> (say, one server on AWS, a second on Google Cloud, and even a third provider for larger setups), running everything in the cloud so none of those providers can ever see your prompts, your files, or what the model replies. (With stock Transformers, 300 GB of cross-cloud chatter would still get expensive in egress fees, which is why shrinking nonlinear traffic matters so much.)</p>
-<p>You can also mix local and cloud, or stay completely at home. If you have a local workstation or home server, you can pair your machine with one or two cloud servers so one share never even leaves your desk. And if you already run local LLMs on multiple boxes, the numbers look even better: in our <code>Qwen3-0.6B</code> measurements, plaintext ran at 152 tok/s on one machine while running <em>both</em> encrypted workers on that same GPU hit 53–61 tok/s. Put those two workers on <strong>two separate Mac Studios linked over Thunderbolt</strong> (or two local boxes on a fast home LAN) so each GPU computes only its own share in parallel, and the raw linear ceiling doubles to <strong>~106–121 tok/s</strong>, or roughly <strong>70–80% of native speed</strong>. (On the 9B packed-4-bit hybrid, two dedicated machines start closer to ~30% of native before kernel tuning.) No single provider or machine holds plaintext, nothing needs specialized FHE hardware, and a local cluster stays protected, mathematically split, incorruptible, and fully yours, whether you are figuring out how to distill an LLM or diving deep into human biology without anyone watching or shutting you down.</p>
+<p>First, look at the economics of where people run models today. A lot of people are buying expensive local servers because they feel owning hardware at home is the only way to get privacy. Today you <em>can</em> cram up to 2 TB of RAM into a mini home server to run giant open models locally, yet that easily means spending around <strong>$15,000</strong> or more. Almost nobody is going to drop $15,000 on a home rig just for fun, or just because they need one private week researching a sensitive topic freely with an uncensored model that hosted providers will not let them explore.</p>
+<p>Multi-cloud secret sharing gives people who stopped trusting the cloud a real reason to rent cheap cloud compute again. Instead of buying $15,000 of hardware up front, you can spin up inexpensive GPU instances across <strong>separate cloud providers</strong> (say, one server on AWS, a second on Google Cloud, and a third provider for larger setups) for a single week and shut them down when you finish. Because no single provider ever sees more than uniform noise, you get mathematical certainty that none of them know what you are asking, what files you read, or what the model answers. (With stock Transformers, 300 GB of cross-cloud chatter would still get expensive in egress fees, which is why shrinking nonlinear traffic is the key piece.)</p>
+<p>You can also mix local and cloud, or stay completely at home if you already own the machines. Pairing a local workstation with one or two cloud servers keeps one share right on your desk while borrowing cloud GPUs for the rest. And if you already run local LLMs on multiple boxes, the numbers look even better: in our <code>Qwen3-0.6B</code> measurements, plaintext ran at 152 tok/s on one machine while running <em>both</em> encrypted workers on that same GPU hit 53–61 tok/s. Put those two workers on <strong>two separate Mac Studios linked over Thunderbolt</strong> (or two local boxes on a fast home LAN) so each GPU computes only its own share in parallel, and the raw linear ceiling doubles to <strong>~106–121 tok/s</strong>, or roughly <strong>70–80% of native speed</strong>. (On the 9B packed-4-bit hybrid, two dedicated machines start closer to ~30% of native before kernel tuning.) No single provider or machine holds plaintext, nothing needs specialized FHE hardware, and a local cluster stays protected, mathematically split, incorruptible, and fully yours, whether you are figuring out how to distill an LLM or diving deep into human biology without anyone watching or shutting you down.</p>
 <p>Second, look at where the math and architectures are heading. Stock Transformers were designed in 2017 for <code>fp16</code> GPUs, not modular integer rings. Under secret sharing, linear projections cost zero communication and degree-2 polynomial gates (<img src="https://latex.codecogs.com/png.latex?x%5E2"> or <img src="https://latex.codecogs.com/png.latex?u%20%5Codot%20v">) cost one Beaver round. Bitwise comparisons are orders of magnitude heavier.</p>
+<div id="fig-bottleneck" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Stacked breakdown showing linear projections cost 0 GB while SiLU (~52%) and Softmax (~42%) consume over 94% of server-to-server traffic, followed by before-and-after bars showing QuadGLU cutting MLP traffic from 9.98 MB to 0.15 MB per token per layer (68x) and full-turn traffic dropping from 31-309 GiB to ~1-10.5 GiB (15-35x).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bottleneck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/bottleneck-breakdown.svg" class="img-fluid figure-img" style="width:100.0%" alt="Stacked breakdown showing linear projections cost 0 GB while SiLU (~52%) and Softmax (~42%) consume over 94% of server-to-server traffic, followed by before-and-after bars showing QuadGLU cutting MLP traffic from 9.98 MB to 0.15 MB per token per layer (68x) and full-turn traffic dropping from 31-309 GiB to ~1-10.5 GiB (15-35x).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bottleneck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Breakdown of pure 2PC server-to-server traffic: linear layers use ~95% of math for 0 bytes, while bitwise comparisons in SiLU and Softmax consume &gt;94% of traffic. Replacing them cuts MLP traffic ~68× and full-turn traffic 15–35×.
+</figcaption>
+</figure>
+</div>
 <p>The good news is that the math side already has clear workarounds:</p>
 <ul>
 <li><strong>Hybrid linear attention:</strong> I tested packed 4-bit and 8-bit ring projections on a 9B hybrid model (<code>MiMo-V2.6-Distill-Qwen-9B</code>, with 24 <code>Gated DeltaNet</code> linear-attention layers and only 8 full-attention layers). Both shares fit in ~8.1 GiB of active RAM with zero weight decompression, ran at ~6.4 tok/s on a single GPU (against 40.3 tok/s plaintext), and handled multi-turn code inspection accurately. Dropping <code>Softmax</code> out of 75% of layers removes most context-scaling comparison trees right away.</li>
@@ -233,7 +218,7 @@ Figure&nbsp;2: Inter-worker traffic grows sharply with context length while clie
 <img src="https://cetagostini.github.io/diary/assets/encrypted-inference/clusters.svg" class="img-fluid figure-img" style="width:100.0%" alt="2-node cluster across cloud or local machines for dense models versus 3-node cluster with a 3-hop oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per token.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Dense models fit a 2-node cluster across two cloud providers, local boxes, or a hybrid pair. Sparse MoEs fit a 3-node cluster that shuffles expert slots so each node runs only active parameters.
+Figure&nbsp;5: Dense models fit a 2-node cluster across two cloud providers, local boxes, or a hybrid pair. Sparse MoEs fit a 3-node cluster that shuffles expert slots so each node runs only active parameters.
 </figcaption>
 </figure>
 </div>
