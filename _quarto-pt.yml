@@ -4,7 +4,7 @@
 # (navbar.right, page-footer, filters, post-render) and appends profile entries
 # AFTER base entries — so this file deliberately declares no navbar, no
 # page-footer and no filters:
-#   * filters           -> translate.lua is base-declared first (ordering matters)
+#   * filters           -> translate.lua is base-declared before llm-seo.lua (ordering matters)
 #   * post-render       -> base scripts self-dispatch on QUARTO_PROFILE; the one
 #                          entry below is genuinely Portuguese-only
 #   * navbar/page-footer-> one base config; labels are rewritten server-side by

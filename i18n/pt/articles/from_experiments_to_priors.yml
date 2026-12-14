@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/from_experiments_to_priors/from_experiments_to_priors.qmd
-source_sha256: 90f6d96dbe2214b3b537be14c66c0d353dfebe2549e02ca4ad2c81c374999251
+source_sha256: c4c00c0f95d995bb24246c702034540e84ef1dfc283615af0c91eab87a7d4f31
 qmd_sha256: 510afc2f763dd374c33f777804e3baef3f527ea7ec3cc4a1146048daaa55b34f
 quarto_version: 1.7.31
 meta:
@@ -17,8 +17,8 @@ meta:
     es: Como traduzir resultados quase-experimentais em priors bayesianas informativas para o seu MMM
       utilizando CausalPy e PyMC-Marketing.
   image-alt:
-    en: Flow diagram showing how quasi-experimental results are translated into Bayesian priors for marketing
-      mix models
+    en: Pencil sketch of a wide dashed bell curve sweeping right through narrower, taller bells into one
+      solid peak topped by a brown dot, a few dots falling onto it
     es: Esboço a lápis de um sino largo tracejado que avança para a direita através de sinos mais estreitos
       e altos até um pico contínuo coroado por um ponto castanho, com alguns pontos a cair sobre ele
   categories:

@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd
-source_sha256: 8bf72149c14ae80f3a187e9f6dc94f5e6417165c4409617e68d6b6a1c86eeae9
+source_sha256: 262facf281e0814cdb5d94b77a317c356a14b2c260ca58300065d099348007dd
 qmd_sha256: 6d05aa39011e4edaa6a746b372d103387d6fd2fdabcc3ac66560bcfb4c32b4c0
 quarto_version: 1.7.31
 meta:
@@ -18,7 +18,8 @@ meta:
     es: Uma abordagem bayesiana baseada em testes placebo e inferência ROPE para auditar se as suas estimativas
       causais quase-experimentais são fiáveis.
   image-alt:
-    en: Diagram showing a Bayesian placebo test framework for auditing quasi-experimental causal estimates
+    en: Sketch of many faint pencil lines fanning along a pale brown band; one firm line climbs far above
+      it to a beige dot, one faint line slips out to a dashed circle
     es: Esboço de muitas linhas de lápis ténues que se abrem ao longo de uma faixa castanha pálida; uma
       linha firme sobe muito acima até um ponto bege e uma linha ténue escapa para um círculo tracejado
   categories:

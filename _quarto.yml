@@ -48,11 +48,14 @@ execute:
   conda: cetagostini_site
   freeze: true
 
-# translate.lua MUST stay first: profile-declared filter lists APPEND, so a
+# source-meta.lua runs first: frozen pages replay their front matter from
+# _freeze/, and it restores the current .qmd header into doc.meta for the
+# filters below. translate.lua MUST come next: profile-declared filter lists APPEND, so a
 # profile-declared translation filter would run after llm-seo.lua and leave the
 # structured data English. It is a strict no-op unless QUARTO_PROFILE names a
 # language (`pt`, translate) or a language dump pass (`pt-dump`, extraction).
 filters:
+  - filters/source-meta.lua
   - filters/translate.lua
   - filters/llm-seo.lua
 

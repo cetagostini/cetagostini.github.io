@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.qmd
-source_sha256: 9231a4667d00f145a3057502df3e095c5a2155eaa6b8e3577d3570e78cb8c45d
+source_sha256: d9152d1d98b74b239b3bef628b640f00df563277413821e1e09f9085ba18a2f5
 qmd_sha256: 0aff542d70dd4a9fb4e98df3e8c8c6c3184b505991aaf85086d17c6b9bdc7f8a
 quarto_version: 1.7.31
 meta:
@@ -16,7 +16,8 @@ meta:
     es: Modelos bayesianos e otimização do risco para orçamentos de marketing, apresentado na PyData Berlim
       2025.
   image-alt:
-    en: Bayesian model risk optimization visualization for marketing budget allocation
+    en: 'Pencil sketch: a sheaf of curved lines arcs from a small ring toward a brown dot with a stem;
+      three dashed lines drop below a faint dashed line'
     es: 'Esboço a lápis: um feixe de linhas curvas parte de um pequeno anel em direção a um ponto castanho
       com haste; três linhas tracejadas caem abaixo de uma ténue linha tracejada'
   categories:

@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/decision_making_under_contradictions/decision_making_under_contradictions.qmd
-source_sha256: c77550a1c33176c70b1a0435113dce281fbcd00fe62057e7a342a265f814181f
+source_sha256: 84309280751a43591dd272218e35faeb7bd150c86941ca097ec215082afe7495
 qmd_sha256: ad8674e39c54ceb89d7f8b57ef988b29da1273b38b23cb4c0c18656963971f09
 quarto_version: 1.7.31
 meta:
@@ -17,7 +17,8 @@ meta:
     es: Como tomar decisões robustas de alocação de orçamento quando os seus modelos de medição (MMM,
       experimentos, atribuição) dão conselhos contraditórios.
   image-alt:
-    en: Illustration of robust budget allocation when multiple marketing measurement models disagree
+    en: Pencil sketch of three sets of nested rings, drawn in solid lines, dashes and dots, around a small
+      beige dot resting in the gap between them
     es: Esboço a lápis de três conjuntos de anéis concêntricos, desenhados com linhas contínuas, traços
       e pontos, em torno de um pequeno ponto bege que repousa no espaço entre eles
   categories:

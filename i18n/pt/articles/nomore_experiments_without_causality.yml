@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/nomore_experiments_without_causality/nomore_experiments_without_causality.qmd
-source_sha256: e2d28908d130ddecbdcd58733e392a3183ce264f83d8c90d558df25d04f0ed24
+source_sha256: 8650f22ceebc77210f4a29a28085854a1ec8cc39c0cff2d679759fcc66893483
 qmd_sha256: 3c169ffc6314f8fbba9b39aae8d6b9c060c0b0eb4098bf64ab679f2d667f0947
 quarto_version: 1.7.31
 meta:
@@ -17,7 +17,8 @@ meta:
     es: Por que a calibração de modelos de media mix é inútil sem conhecimento causal, apresentado no
       PyData DE Darmstadt 2025.
   image-alt:
-    en: Illustration of media mix model calibration requiring causal knowledge for valid inference
+    en: Pencil sketch of a loose knot in a three-strand thread; one end is pulled straight into a ticked
+      line to a beige dot, the other trails off to a dashed circle
     es: Esboço a lápis de um nó solto num fio de três fios; uma ponta é esticada numa linha com marcas
       até um ponto bege e a outra desvanece-se para um círculo tracejado
   categories:

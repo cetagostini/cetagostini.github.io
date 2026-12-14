@@ -9,8 +9,10 @@
 -- normalizer, so a dictionary key cannot diverge between extraction and
 -- translation; only the i18n/<lang>/ directory it reads carries the language.
 --
--- Registration: BASE _quarto.yml, BEFORE filters/llm-seo.lua. Profile-declared
--- filter lists APPEND, so declaring this in _quarto-es.yml would run it too late.
+-- Registration: BASE _quarto.yml, after filters/source-meta.lua (which restores
+-- the current front matter on frozen pages) and BEFORE filters/llm-seo.lua.
+-- Profile-declared filter lists APPEND, so declaring this in _quarto-es.yml would
+-- run it too late.
 --
 -- Verified mechanics relied on here (Quarto 1.7.31 / pandoc 3.6.3):
 --   * PANDOC_STATE.input_files[1] is a temp .md; identity comes from
