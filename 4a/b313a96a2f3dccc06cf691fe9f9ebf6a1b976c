@@ -1,0 +1,72 @@
+AGENTS.md
+  h_d36ca8649a0e95 82,400-408
+_quarto-es.yml
+  h_d36ca8649a0e95 7
+_quarto-pt.yml
+  h_d36ca8649a0e95 7
+_quarto.yml
+  h_d36ca8649a0e95 51-53,58
+filters/source-meta.lua
+  h_d36ca8649a0e95 1-55
+filters/translate.lua
+  h_d36ca8649a0e95 12-15
+i18n/es/_extracted/articles/baby_steps_for_causal_discovery.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/bayesian_models_and_risk_optimization.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/decision_making_under_contradictions.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/from_experiments_to_priors.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/nomore_experiments_without_causality.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/placebo_bayesian_quasi_experiments.json
+  h_d36ca8649a0e95 1
+i18n/es/articles/baby_steps_for_causal_discovery.yml
+  h_d36ca8649a0e95 4,20-21
+i18n/es/articles/bayesian_models_and_risk_optimization.yml
+  h_d36ca8649a0e95 4,19-20
+i18n/es/articles/decision_making_under_contradictions.yml
+  h_d36ca8649a0e95 4,21-22
+i18n/es/articles/from_experiments_to_priors.yml
+  h_d36ca8649a0e95 4,20-21
+i18n/es/articles/nomore_experiments_without_causality.yml
+  h_d36ca8649a0e95 4,20-21
+i18n/es/articles/placebo_bayesian_quasi_experiments.yml
+  h_d36ca8649a0e95 4,21-22
+i18n/pt/_extracted/articles/baby_steps_for_causal_discovery.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/bayesian_models_and_risk_optimization.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/decision_making_under_contradictions.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/from_experiments_to_priors.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/nomore_experiments_without_causality.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/placebo_bayesian_quasi_experiments.json
+  h_d36ca8649a0e95 1
+i18n/pt/articles/baby_steps_for_causal_discovery.yml
+  h_d36ca8649a0e95 4,20-21
+i18n/pt/articles/bayesian_models_and_risk_optimization.yml
+  h_d36ca8649a0e95 4,19-20
+i18n/pt/articles/decision_making_under_contradictions.yml
+  h_d36ca8649a0e95 4,20-21
+i18n/pt/articles/from_experiments_to_priors.yml
+  h_d36ca8649a0e95 4,20-21
+i18n/pt/articles/nomore_experiments_without_causality.yml
+  h_d36ca8649a0e95 4,20-21
+i18n/pt/articles/placebo_bayesian_quasi_experiments.yml
+  h_d36ca8649a0e95 4,21-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4ab313a96a2f3dccc06cf691fe9f9ebf6a1b976c",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
