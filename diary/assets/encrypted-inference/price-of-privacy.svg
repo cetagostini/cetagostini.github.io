@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 518" role="img" aria-labelledby="title desc">
-  <title id="title">Intelligence vs. price: hosted APIs and estimated encrypted MPC costs</title>
-  <desc id="desc">Artificial Analysis Intelligence Index bars paired with published hosted API prices and rough estimated multi-cloud 2PC encrypted costs (10G link gate-only floors) in bold red: GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$12k/$35.7k encrypted floor), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$1.6k/$11.2k encrypted floor), and Qwen4-35B-A3B 25 ($0.06/$0.36, ~$2.0k/$3.0k naive 2PC vs. ~$49 best-case 3PC 10G and ~$0.5-$0.6 local 3-box).</desc>
+  <title id="title">Intelligence vs. price: hosted APIs and best-case 3PC encrypted MoE floors</title>
+  <desc id="desc">Artificial Analysis Intelligence Index bars paired with published hosted API prices and best-case saturated 3PC multi-cloud gate-only floors in bold red: GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/1M 3PC 100G floor), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/1M 3PC 100G floor), and Qwen4-35B-A3B 25 ($0.06/$0.36, ~$51-$57/1M 3PC 10G-100G floor, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).</desc>
   <defs>
     <style>
       .bg      { fill: #FDF6ED; }
@@ -30,13 +30,13 @@
   <!-- Header -->
   <text class="eyebrow" x="24" y="30">The intelligence &amp; encryption trade-off · Artificial Analysis (Dec 2026)</text>
   <text class="head" x="24" y="54">Privacy and uncensored access still carry a gap in intelligence</text>
-  <text class="sub" x="24" y="76">Hosted API prices vs. estimated multi-cloud 2PC encryption costs (USD / 1M input · output tokens).</text>
+  <text class="sub" x="24" y="76">Published hosted API prices (in / out) vs. best-case saturated 3PC MoE encryption floors (USD / 1M tokens).</text>
 
   <!-- Column headers -->
   <text class="col-h" x="24" y="106">Model</text>
   <text class="col-h" x="220" y="106">Intelligence Index</text>
-  <text class="col-h" x="670" y="106" text-anchor="end">Hosted API</text>
-  <text class="col-hr" x="856" y="106" text-anchor="end">Est. Encrypted*</text>
+  <text class="col-h" x="674" y="106" text-anchor="end">Hosted API</text>
+  <text class="col-hr" x="856" y="106" text-anchor="end">Best-Case 3PC*</text>
   <line x1="24" y1="114" x2="856" y2="114" stroke="#DCCFC0" stroke-width="1.2"/>
 
   <!-- Vertical gridlines for index bar (x=220 is 0, scale = 4.2 px/point -> 70 = 294px -> x=514) -->
@@ -51,8 +51,8 @@
     <text class="lbl-sub" x="24" y="30">Closed frontier · Max</text>
     <rect x="220" y="5" width="268.8" height="22" rx="4" fill="#DCCFC0"/>
     <text class="score" x="497" y="21">64</text>
-    <text class="price" x="670" y="15">$8.00 / $40.00</text>
-    <text class="price-s" x="670" y="29">Unencrypted API</text>
+    <text class="price" x="674" y="15">$8.00 / $40.00</text>
+    <text class="price-s" x="674" y="29">Unencrypted API</text>
     <text class="price-m" x="856" y="15">Closed weights</text>
     <text class="price-s" x="856" y="29">Cannot self-split</text>
   </g>
@@ -63,8 +63,8 @@
     <text class="lbl-sub" x="24" y="30">Closed frontier</text>
     <rect x="220" y="5" width="248.2" height="22" rx="4" fill="#DCCFC0"/>
     <text class="score" x="476" y="21">59.1</text>
-    <text class="price" x="670" y="15">$4.00 / $20.00</text>
-    <text class="price-s" x="670" y="29">Unencrypted API</text>
+    <text class="price" x="674" y="15">$4.00 / $20.00</text>
+    <text class="price-s" x="674" y="29">Unencrypted API</text>
     <text class="price-m" x="856" y="15">Closed weights</text>
     <text class="price-s" x="856" y="29">Cannot self-split</text>
   </g>
@@ -75,10 +75,10 @@
     <text class="lbl-sub" x="24" y="30">Open · 2.8T / 104B act.</text>
     <rect x="220" y="5" width="214.2" height="22" rx="4" fill="#A1BC98"/>
     <text class="score" x="442" y="21">~51</text>
-    <text class="price" x="670" y="15">$2.00 / $10.00</text>
-    <text class="price-s" x="670" y="29">Hosted API (std)</text>
-    <text class="price-r" x="856" y="15">~$12k / ~$35.7k</text>
-    <text class="price-s" x="856" y="29">10G 2PC active floor</text>
+    <text class="price" x="674" y="15">$2.00 / $10.00</text>
+    <text class="price-s" x="674" y="29">Hosted API (std)</text>
+    <text class="price-r" x="856" y="15">~$1,466 / 1M</text>
+    <text class="price-s" x="856" y="29">3PC 100G saturated</text>
   </g>
 
   <!-- Row 4: MiMo-V2.6-Pro (30 -> 126px) -->
@@ -87,10 +87,10 @@
     <text class="lbl-sub" x="24" y="30">Open · 1.0T / 42B act.</text>
     <rect x="220" y="5" width="126" height="22" rx="4" fill="#778873"/>
     <text class="score" x="354" y="21">30</text>
-    <text class="price" x="670" y="15">$0.44 / $0.87</text>
-    <text class="price-s" x="670" y="29">Hosted API</text>
-    <text class="price-r" x="856" y="15">~$1.6k / ~$11.2k</text>
-    <text class="price-s" x="856" y="29">10G 2PC active floor</text>
+    <text class="price" x="674" y="15">$0.44 / $0.87</text>
+    <text class="price-s" x="674" y="29">Hosted API</text>
+    <text class="price-r" x="856" y="15">~$247 / 1M</text>
+    <text class="price-s" x="856" y="29">3PC 100G saturated</text>
   </g>
 
   <!-- Row 5: Qwen4-35B-A3B (25 -> 105px) highlighted -->
@@ -100,10 +100,10 @@
     <text class="lbl-sub" x="24" y="30">Open · 35B / 3.8B act.</text>
     <rect x="220" y="5" width="105" height="22" rx="4" fill="#4F6B4A"/>
     <text class="score-g" x="333" y="21">25</text>
-    <text class="price-g" x="670" y="15">$0.06 / $0.36</text>
-    <text class="price-s" x="670" y="29">Public API</text>
-    <text class="price-r" x="856" y="15">~$2.0k / ~$3.0k</text>
-    <text class="price-s" x="856" y="29">Today's naive 2PC (10G)</text>
+    <text class="price-g" x="674" y="15">$0.06 / $0.36</text>
+    <text class="price-s" x="674" y="29">Public API</text>
+    <text class="price-r" x="856" y="15">~$51–$57 / 1M</text>
+    <text class="price-s" x="856" y="29">3PC 10G–100G sat.</text>
   </g>
 
   <!-- Scale labels -->
@@ -114,9 +114,9 @@
 
   <!-- Bottom callout box comparing private Qwen4-35B-A3B configs -->
   <rect x="24" y="408" width="832" height="58" rx="8" fill="#F2EDE3"/>
-  <text class="lbl" x="38" y="430">Qwen4-35B-A3B (Index 25) with workarounds (est. $/1M output, solo → max speed):</text>
-  <text class="note" x="440" y="451" text-anchor="middle">1× GPU plain: $7.4→$0.7 · TEE VM: $18.5→$1.9 · 3PC best-case 10G: ~$49 · Local 3-box: ~$0.5–$0.6</text>
+  <text class="lbl" x="38" y="430">Qwen4-35B-A3B (Index 25), self-hosted options (est. $/1M tokens, solo → max speed):</text>
+  <text class="note" x="440" y="451" text-anchor="middle">1× GPU plain: $7.4→$0.7 · TEE VM: $18.5→$1.9 · 3PC cloud best-case: ~$51–$57 · Local 3-box: ~$0.5–$0.6</text>
 
   <!-- Footnote for red column -->
-  <text class="foot" x="24" y="492"><tspan class="foot-r">*Red bold estimates:</tspan> rough multi-cloud 2PC gate-only floors from our demo &amp; method (AWS+GCP 10G, 2.1 ms RTT); not billed invoices.</text>
+  <text class="foot" x="24" y="492"><tspan class="foot-r">*Red bold estimates:</tspan> optimistic 3-cloud ABY3 gate-only floors (active experts, saturated 10G–100G links, no truncation/norms); not invoices.</text>
 </svg>

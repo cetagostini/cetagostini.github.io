@@ -264,21 +264,21 @@ Figure&nbsp;5: Dense models fit a 2-node cluster across two cloud providers, loc
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>4. Hypothetical best-case 3PC <em>with all workarounds</em></strong> (3× L40S, oblivious MoE + MTP, max speed)</td>
-<td style="text-align: center;">~$15.60/h <em>(1G)</em> · ~$75/h <em>(10G)</em></td>
-<td style="text-align: center;"><strong>~$102 / ~$117</strong> <em>(1G)</em> · <strong>~$49 / ~$49</strong> <em>(10G saturated)</em></td>
+<td style="text-align: center;">~$15.60/h <em>(1G)</em> · ~$87.60/h <em>(10G)</em></td>
+<td style="text-align: center;"><strong>~$102 / ~$117</strong> <em>(1G)</em> · <strong>~$57 / ~$57</strong> <em>(10G sat.; ~$51 on 100G)</em></td>
 <td style="text-align: left;">Split across 3 clouds; wire-limited floor (<code>~$3.65</code> GPU-only)</td>
 </tr>
 </tbody>
 </table>
 <p><em>(For reference: single-server FHE at <code>Bel-0</code> scale on 8× B200 GPUs works out to roughly <code>$18,570 / 1M</code> output tokens. In the best-case 3PC cloud scenario, renting 3× L40S + 1G links for a 40-hour private week is roughly <code>~$625</code>. On three local Thunderbolt boxes you already own—40 Gbit/s, sub-0.1 ms RTT, no cloud link fee—that same best-case 3PC ceiling drops to roughly <code>~$0.50–$0.63 / 1M</code> tokens amortized over three years, or <code>~$0.06</code> in electricity alone.)</em></p>
 <p>That brings up the most important caveat of all: <strong>models like <code>Qwen4-35B-A3B</code> are mid-level, far from the frontier.</strong> Even if you bring the hosting bill down to something reasonable, you are not getting frontier reasoning for free. Comparing published API prices and <a href="https://artificialanalysis.ai/">Artificial Analysis</a> Intelligence Index scores makes the trade-off impossible to miss:</p>
-<div id="fig-price" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and red bold estimated multi-cloud 2PC encryption floors (USD per million input/output): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$12k/$35.7k 10G 2PC floor), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$1.6k/$11.2k 10G 2PC floor), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, ~$2.0k/$3.0k naive 2PC, dropping to ~$49 best-case 10G 3PC and ~$0.5-$0.6 on 3 local boxes).">
+<div id="fig-price" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and red bold optimistic best-case 3PC multi-cloud saturated gate-only floors (USD per million tokens): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/1M 3PC 100G), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/1M 3PC 100G), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, ~$51-$57/1M best-case 3PC 10G-100G, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/price-of-privacy.svg" class="img-fluid figure-img" style="width:100.0%" alt="Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and red bold estimated multi-cloud 2PC encryption floors (USD per million input/output): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$12k/$35.7k 10G 2PC floor), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$1.6k/$11.2k 10G 2PC floor), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, ~$2.0k/$3.0k naive 2PC, dropping to ~$49 best-case 10G 3PC and ~$0.5-$0.6 on 3 local boxes).">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/price-of-privacy.svg" class="img-fluid figure-img" style="width:100.0%" alt="Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and red bold optimistic best-case 3PC multi-cloud saturated gate-only floors (USD per million tokens): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/1M 3PC 100G), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/1M 3PC 100G), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, ~$51-$57/1M best-case 3PC 10G-100G, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Artificial Analysis Intelligence Index (Dec 2026), published API prices, and rough multi-cloud 2PC encrypted cost floors (red bold) for GPT-6.3 Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro, and Qwen4-35B-A3B.
+Figure&nbsp;6: Artificial Analysis Intelligence Index (Dec 2026), published API prices, and optimistic best-case 3PC encrypted MoE floors (red bold) for GPT-6.3 Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro, and Qwen4-35B-A3B.
 </figcaption>
 </figure>
 </div>
