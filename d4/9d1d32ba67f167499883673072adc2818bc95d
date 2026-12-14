@@ -1,0 +1,48 @@
+articles/nomore_experiments_without_causality/nomore_experiments_without_causality.qmd
+  h_d36ca8649a0e95 8
+articles/nomore_experiments_without_causality/portrait/draw.py
+  h_d36ca8649a0e95 2-27,39,41-43,58-62,65-66,93,97-102,104,107-110,113,118,120,122,126,132-245,249-278,282-285,288-290,292-296,302-304,307-312,314-318
+articles/nomore_experiments_without_causality/portrait/portrait.svg
+  h_d36ca8649a0e95 2-3,5-27,29-33,35-53,55-72,74-76
+articles/nomore_experiments_without_causality/portrait/shape_data.py
+  h_d36ca8649a0e95 1,3-6,9-47
+docs/articles-network.json
+  h_d36ca8649a0e95 157
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 395,408,536,551,565,597,622
+docs/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html
+  h_d36ca8649a0e95 169,173,3985
+docs/diary.html
+  h_d36ca8649a0e95 291,329,363
+docs/es/articles-network.json
+  h_d36ca8649a0e95 157
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/es/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html
+  h_d36ca8649a0e95 168,172,3984
+docs/es/diary.html
+  h_d36ca8649a0e95 291,329,363
+docs/pt/articles-network.json
+  h_d36ca8649a0e95 157
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/pt/articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html
+  h_d36ca8649a0e95 168,172,3984
+docs/pt/diary.html
+  h_d36ca8649a0e95 291,329,363
+i18n/es/articles/nomore_experiments_without_causality.yml
+  h_d36ca8649a0e95 5,21-22
+i18n/pt/articles/nomore_experiments_without_causality.yml
+  h_d36ca8649a0e95 5,21-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d49d1d32ba67f167499883673072adc2818bc95d",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
