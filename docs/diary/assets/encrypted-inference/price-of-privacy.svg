@@ -114,9 +114,9 @@
 
   <!-- Bottom callout box comparing private Qwen4-35B-A3B configs -->
   <rect x="24" y="408" width="832" height="58" rx="8" fill="#F2EDE3"/>
-  <text class="lbl" x="38" y="430">Qwen4-35B-A3B (Index 25), self-hosted options (est. $/1M tokens, solo → max speed):</text>
+  <text class="lbl" x="440" y="430" text-anchor="middle">Qwen4-35B-A3B (Index 25), self-hosted options (est. $/1M tokens, solo → max speed):</text>
   <text class="note" x="440" y="451" text-anchor="middle">1× GPU plain: $7.4→$0.7 · TEE VM: $18.5→$1.9 · 3PC cloud best-case: ~$51–$57 · Local 3-box: ~$0.5–$0.6</text>
 
   <!-- Footnote for red column -->
-  <text class="foot" x="24" y="492"><tspan class="foot-r">*Red bold estimates:</tspan> optimistic 3-cloud ABY3 gate-only floors (active experts, saturated 10G–100G links, no truncation/norms); not invoices.</text>
+  <text class="foot" x="440" y="492" text-anchor="middle"><tspan class="foot-r">*Red bold estimates:</tspan> optimistic 3-cloud ABY3 gate-only floors (active experts, saturated 10G–100G links, no truncation/norms); not invoices.</text>
 </svg>
