@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 308" role="img" aria-labelledby="title desc">
+  <title id="title">Native vs. encrypted linear throughput on Qwen3-0.6B</title>
+  <desc id="desc">Horizontal bar chart comparing Qwen3-0.6B throughput: 152.0 tok/s measured plaintext baseline, 106 to 121 tok/s linear-only 2-GPU projection excluding nonlinear network traffic (70 to 80 percent of native), and 53 to 61 tok/s measured encrypted linear layers with both workers sharing one GPU.</desc>
+  <defs>
+    <style>
+      .bg      { fill: #FDF6ED; }
+      .eyebrow { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .05em; text-transform: uppercase; }
+      .head    { font: 600 20px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .sub     { font: 400 13.5px Inter, sans-serif; fill: #6B665C; }
+      .lbl     { font: 600 13.5px Inter, sans-serif; fill: #2B2A26; }
+      .lbl-sub { font: 400 11.5px Inter, sans-serif; fill: #6B665C; }
+      .val     { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; }
+      .val-g   { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; }
+      .axis    { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; text-anchor: middle; }
+      .grid    { stroke: #E6DFD2; stroke-width: 1; }
+      .note    { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="840" height="308"/>
+
+  <!-- Header -->
+  <text class="eyebrow" x="24" y="30">Linear compute ceiling · Qwen3-0.6B</text>
+  <text class="head" x="24" y="54">Encrypted matrix math stays close to native GPU speed</text>
+  <text class="sub" x="24" y="76">Measured 1-GPU linear layers vs. a linear-only 2-GPU projection (excluding nonlinear traffic).</text>
+
+  <!-- Vertical gridlines (x=280 is 0 tok/s, scale = 2.75 px per tok/s -> 152 tok/s = 418px -> x=698) -->
+  <g>
+    <line class="grid" x1="280" y1="96" x2="280" y2="236"/>
+    <line class="grid" x1="417.5" y1="96" x2="417.5" y2="236" stroke-dasharray="3 4"/>
+    <line class="grid" x1="555" y1="96" x2="555" y2="236" stroke-dasharray="3 4"/>
+    <line class="grid" x1="692.5" y1="96" x2="692.5" y2="236" stroke-dasharray="3 4"/>
+    <text class="axis" x="280" y="254">0</text>
+    <text class="axis" x="417.5" y="254">50</text>
+    <text class="axis" x="555" y="254">100</text>
+    <text class="axis" x="692.5" y="254">150 tok/s</text>
+  </g>
+
+  <!-- Row 1: Plaintext baseline (152.0 tok/s -> 418px) -->
+  <g transform="translate(0, 108)">
+    <text class="lbl" x="24" y="13">Plaintext native (fp16)</text>
+    <text class="lbl-sub" x="24" y="29">Unencrypted baseline · ~1,200 MB</text>
+    <rect x="280" y="3" width="418" height="24" rx="5" fill="#DCCFC0"/>
+    <text class="val" x="708" y="20">152.0 tok/s</text>
+  </g>
+
+  <!-- Row 2: 2-GPU encrypted linear ceiling (~106-121 tok/s -> 312px midpoint) -->
+  <g transform="translate(0, 152)">
+    <text class="lbl" x="24" y="13">Linear-only projection (2 GPUs)</text>
+    <text class="lbl-sub" x="24" y="29">70–80% native · excl. nonlinear traffic</text>
+    <rect x="280" y="3" width="312" height="24" rx="5" fill="#A1BC98" fill-opacity="0.35" stroke="#4F6B4A" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text class="val-g" x="602" y="20">~106–121 tok/s</text>
+  </g>
+
+  <!-- Row 3: Encrypted linear layers sharing 1 GPU (53.1-60.7 tok/s -> 157px) -->
+  <g transform="translate(0, 196)">
+    <text class="lbl" x="24" y="13">Encrypted linear layers (1 GPU)</text>
+    <text class="lbl-sub" x="24" y="29">Both workers on 1 GPU · 570 MB/node</text>
+    <rect x="280" y="3" width="157" height="24" rx="5" fill="#4F6B4A"/>
+    <text class="val-g" x="447" y="20">53–61 tok/s</text>
+  </g>
+
+  <!-- Footer comparison strip -->
+  <rect x="24" y="268" width="792" height="28" rx="6" fill="#F2EDE3"/>
+  <text class="note" x="420" y="286" text-anchor="middle">Ref: single-server FHE (Bel-0, Llama 8B, 8× B200) → ~1.7 tok/s · ~45 GB keys/user · ~600× compute</text>
+</svg>
