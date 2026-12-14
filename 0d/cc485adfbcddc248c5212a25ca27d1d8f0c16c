@@ -1,0 +1,16 @@
+diary/assets/encrypted-inference/price-of-privacy.svg
+  h_d36ca8649a0e95 117,121
+docs/diary/assets/encrypted-inference/price-of-privacy.svg
+  h_d36ca8649a0e95 117,121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0dcc485adfbcddc248c5212a25ca27d1d8f0c16c",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
