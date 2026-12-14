@@ -1,0 +1,76 @@
+diary/2026-12-12.qmd
+  h_d36ca8649a0e95 1-219
+diary/assets/encrypted-inference/bottleneck-breakdown.svg
+  h_d36ca8649a0e95 1-95
+diary/assets/encrypted-inference/clusters.svg
+  h_d36ca8649a0e95 1-159
+diary/assets/encrypted-inference/price-of-privacy.svg
+  h_d36ca8649a0e95 1-122
+diary/assets/encrypted-inference/routes.svg
+  h_d36ca8649a0e95 1-172
+diary/assets/encrypted-inference/shares.js
+  h_d36ca8649a0e95 1-135
+diary/assets/encrypted-inference/speed-ladder.svg
+  h_d36ca8649a0e95 1-66
+diary/assets/encrypted-inference/traffic.svg
+  h_d36ca8649a0e95 1-33
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 395,408,536,551,565,597,622
+docs/diary.html
+  h_d36ca8649a0e95 236,291-327,365,399
+docs/diary.html.md
+  h_d36ca8649a0e95 9-17
+docs/diary.xml
+  h_d36ca8649a0e95 18-311
+docs/diary/2026-12-12.html
+  h_d36ca8649a0e95 1-1285
+docs/diary/2026-12-12.html.md
+  h_d36ca8649a0e95 1-208
+docs/diary/assets/encrypted-inference/bottleneck-breakdown.svg
+  h_d36ca8649a0e95 1-95
+docs/diary/assets/encrypted-inference/clusters.svg
+  h_d36ca8649a0e95 1-159
+docs/diary/assets/encrypted-inference/price-of-privacy.svg
+  h_d36ca8649a0e95 1-122
+docs/diary/assets/encrypted-inference/routes.svg
+  h_d36ca8649a0e95 1-172
+docs/diary/assets/encrypted-inference/shares.js
+  h_d36ca8649a0e95 1-135
+docs/diary/assets/encrypted-inference/speed-ladder.svg
+  h_d36ca8649a0e95 1-66
+docs/diary/assets/encrypted-inference/traffic.svg
+  h_d36ca8649a0e95 1-33
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/es/sitemap.xml
+  h_d36ca8649a0e95 424-431
+docs/es/styles.css
+  h_d36ca8649a0e95 31-84
+docs/listings.json
+  h_d36ca8649a0e95 5
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/pt/sitemap.xml
+  h_d36ca8649a0e95 424-431
+docs/pt/styles.css
+  h_d36ca8649a0e95 31-84
+docs/search.json
+  h_d36ca8649a0e95 24-26,28,31-35,38-42,45-49,52-56,59-63,66-70,73-77,80-84,87-91,94-96,98,101-103,108-112,115-119,122-126,129-133,136-140,143-147,150-154,157-161,164-168,171-175,178-182,185-189,192-196,199-203,206-210,213-217,220-229,234-238,241-311,409-411,416-420,423-427,430-432,437-441,444-448,451-455,458-462,465-469,472-476,479-483,486-490,493-497,500-504,507-511,514-518,521-525,528-532,535-539,542-546,549-553,556-560,563-567,570-574,577-581,584-588,591-595,598-602
+docs/sitemap.xml
+  h_d36ca8649a0e95 424-431
+docs/styles.css
+  h_d36ca8649a0e95 31-84
+styles.css
+  h_d36ca8649a0e95 31-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2ff857291d5b0f7da6c5d966575d7b3bd9c198a0",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
