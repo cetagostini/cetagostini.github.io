@@ -1,0 +1,28 @@
+diary/2026-12-12.qmd
+  h_d36ca8649a0e95 211,217
+diary/assets/encrypted-inference/price-of-privacy.svg
+  h_d36ca8649a0e95 2-3,33,38-39,54-55,66-67,78-81,90-93,103-106,117-118,121
+docs/diary.html
+  h_d36ca8649a0e95 291
+docs/diary.xml
+  h_d36ca8649a0e95 267-268,275,278,281
+docs/diary/2026-12-12.html
+  h_d36ca8649a0e95 522-523,530,533,536,1227,1233
+docs/diary/2026-12-12.html.md
+  h_d36ca8649a0e95 195,202-203
+docs/diary/assets/encrypted-inference/price-of-privacy.svg
+  h_d36ca8649a0e95 2-3,33,38-39,54-55,66-67,78-81,90-93,103-106,117-118,121
+docs/search.json
+  h_d36ca8649a0e95 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b1a0eb243a28351542a562c8b8d522563527905b",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
