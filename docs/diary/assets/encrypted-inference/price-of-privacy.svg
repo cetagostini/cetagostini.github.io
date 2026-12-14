@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 518" role="img" aria-labelledby="title desc">
+  <title id="title">Intelligence vs. price: hosted APIs and best-case 3PC encrypted MoE floors</title>
+  <desc id="desc">Artificial Analysis Intelligence Index bars paired with published hosted API prices and best-case saturated 3PC multi-cloud gate-only floors in bold red (input / output USD per million tokens): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/~$1,466 3PC 100G floor), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/~$247 3PC 100G floor), and Qwen4-35B-A3B 25 ($0.06/$0.36, ~$51/~$51 3PC 100G floor, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).</desc>
+  <defs>
+    <style>
+      .bg      { fill: #FDF6ED; }
+      .eyebrow { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .05em; text-transform: uppercase; }
+      .head    { font: 600 20px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .sub     { font: 400 13.5px Inter, sans-serif; fill: #6B665C; }
+      .col-h   { font: 600 11.5px Manrope, Inter, sans-serif; fill: #6B5A48; letter-spacing: .04em; text-transform: uppercase; }
+      .col-hr  { font: 700 11.5px Manrope, Inter, sans-serif; fill: #A63A2B; letter-spacing: .04em; text-transform: uppercase; }
+      .lbl     { font: 600 13.5px Inter, sans-serif; fill: #2B2A26; }
+      .lbl-sub { font: 400 11.5px Inter, sans-serif; fill: #6B665C; }
+      .score   { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; }
+      .score-g { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; }
+      .price   { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; text-anchor: end; }
+      .price-g { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; text-anchor: end; }
+      .price-r { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #A63A2B; text-anchor: end; }
+      .price-m { font: 600 11.5px Inter, sans-serif; fill: #6B665C; text-anchor: end; }
+      .price-s { font: 400 10.5px Inter, sans-serif; fill: #6B665C; text-anchor: end; }
+      .grid    { stroke: #E6DFD2; stroke-width: 1; }
+      .note    { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; }
+      .foot    { font: 400 11.5px Inter, sans-serif; fill: #6B665C; }
+      .foot-r  { font: 700 11.5px Inter, sans-serif; fill: #A63A2B; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="880" height="518"/>
+
+  <!-- Header -->
+  <text class="eyebrow" x="24" y="30">The intelligence &amp; encryption trade-off · Artificial Analysis (Dec 2026)</text>
+  <text class="head" x="24" y="54">Privacy and uncensored access still carry a gap in intelligence</text>
+  <text class="sub" x="24" y="76">Both price columns show Input / Output in USD per 1M tokens (hosted API vs. best-case saturated 3PC floor).</text>
+
+  <!-- Column headers -->
+  <text class="col-h" x="24" y="106">Model</text>
+  <text class="col-h" x="220" y="106">Intelligence Index</text>
+  <text class="col-h" x="674" y="106" text-anchor="end">Hosted API (In / Out)</text>
+  <text class="col-hr" x="856" y="106" text-anchor="end">Best-Case 3PC* (In / Out)</text>
+  <line x1="24" y1="114" x2="856" y2="114" stroke="#DCCFC0" stroke-width="1.2"/>
+
+  <!-- Vertical gridlines for index bar (x=220 is 0, scale = 4.2 px/point -> 70 = 294px -> x=514) -->
+  <line class="grid" x1="220" y1="120" x2="220" y2="378"/>
+  <line class="grid" x1="304" y1="120" x2="304" y2="378" stroke-dasharray="3 4"/>
+  <line class="grid" x1="388" y1="120" x2="388" y2="378" stroke-dasharray="3 4"/>
+  <line class="grid" x1="472" y1="120" x2="472" y2="378" stroke-dasharray="3 4"/>
+
+  <!-- Row 1: GPT-6.3 Astra (64 -> 268.8px) -->
+  <g transform="translate(0, 128)">
+    <text class="lbl" x="24" y="14">GPT-6.3 Astra</text>
+    <text class="lbl-sub" x="24" y="30">Closed frontier · Max</text>
+    <rect x="220" y="5" width="268.8" height="22" rx="4" fill="#DCCFC0"/>
+    <text class="score" x="497" y="21">64</text>
+    <text class="price" x="674" y="15">$8.00 / $40.00</text>
+    <text class="price-s" x="674" y="29">Unencrypted API</text>
+    <text class="price-m" x="856" y="15">Closed weights</text>
+    <text class="price-s" x="856" y="29">Cannot self-split</text>
+  </g>
+
+  <!-- Row 2: Claude Opus 5.5 (59.1 -> 248.2px) -->
+  <g transform="translate(0, 178)">
+    <text class="lbl" x="24" y="14">Claude Opus 5.5</text>
+    <text class="lbl-sub" x="24" y="30">Closed frontier</text>
+    <rect x="220" y="5" width="248.2" height="22" rx="4" fill="#DCCFC0"/>
+    <text class="score" x="476" y="21">59.1</text>
+    <text class="price" x="674" y="15">$4.00 / $20.00</text>
+    <text class="price-s" x="674" y="29">Unencrypted API</text>
+    <text class="price-m" x="856" y="15">Closed weights</text>
+    <text class="price-s" x="856" y="29">Cannot self-split</text>
+  </g>
+
+  <!-- Row 3: Kimi K3.1 Pro (~51 -> 214.2px) -->
+  <g transform="translate(0, 228)">
+    <text class="lbl" x="24" y="14">Kimi K3.1 Pro</text>
+    <text class="lbl-sub" x="24" y="30">Open · 2.8T / 104B act.</text>
+    <rect x="220" y="5" width="214.2" height="22" rx="4" fill="#A1BC98"/>
+    <text class="score" x="442" y="21">~51</text>
+    <text class="price" x="674" y="15">$2.00 / $10.00</text>
+    <text class="price-s" x="674" y="29">Hosted API (std)</text>
+    <text class="price-r" x="856" y="15">~$1,466 / ~$1,466</text>
+    <text class="price-s" x="856" y="29">3PC 100G saturated</text>
+  </g>
+
+  <!-- Row 4: MiMo-V2.6-Pro (30 -> 126px) -->
+  <g transform="translate(0, 278)">
+    <text class="lbl" x="24" y="14">MiMo-V2.6-Pro</text>
+    <text class="lbl-sub" x="24" y="30">Open · 1.0T / 42B act.</text>
+    <rect x="220" y="5" width="126" height="22" rx="4" fill="#778873"/>
+    <text class="score" x="354" y="21">30</text>
+    <text class="price" x="674" y="15">$0.44 / $0.87</text>
+    <text class="price-s" x="674" y="29">Hosted API</text>
+    <text class="price-r" x="856" y="15">~$247 / ~$247</text>
+    <text class="price-s" x="856" y="29">3PC 100G saturated</text>
+  </g>
+
+  <!-- Row 5: Qwen4-35B-A3B (25 -> 105px) highlighted -->
+  <g transform="translate(0, 328)">
+    <rect x="12" y="-4" width="856" height="44" rx="7" fill="#FFFFFF" stroke="#A1BC98" stroke-width="1.3"/>
+    <text class="lbl" x="24" y="14">Qwen4-35B-A3B</text>
+    <text class="lbl-sub" x="24" y="30">Open · 35B / 3.8B act.</text>
+    <rect x="220" y="5" width="105" height="22" rx="4" fill="#4F6B4A"/>
+    <text class="score-g" x="333" y="21">25</text>
+    <text class="price-g" x="674" y="15">$0.06 / $0.36</text>
+    <text class="price-s" x="674" y="29">Public API</text>
+    <text class="price-r" x="856" y="15">~$51 / ~$51</text>
+    <text class="price-s" x="856" y="29">3PC 100G sat. (~$57 on 10G)</text>
+  </g>
+
+  <!-- Scale labels -->
+  <text class="note" x="220" y="394" text-anchor="middle">0</text>
+  <text class="note" x="304" y="394" text-anchor="middle">20</text>
+  <text class="note" x="388" y="394" text-anchor="middle">40</text>
+  <text class="note" x="472" y="394" text-anchor="middle">60</text>
+
+  <!-- Bottom callout box comparing private Qwen4-35B-A3B configs -->
+  <rect x="24" y="408" width="832" height="58" rx="8" fill="#F2EDE3"/>
+  <text class="lbl" x="440" y="430" text-anchor="middle">Qwen4-35B-A3B (Index 25), self-hosted options (est. $/1M tokens, solo → max speed):</text>
+  <text class="note" x="440" y="451" text-anchor="middle">1× GPU plain: $7.4→$0.7 · TEE VM: $18.5→$1.9 · 3PC cloud best-case: ~$51–$57 · Local 3-box: ~$0.5–$0.6</text>
+
+  <!-- Footnote for red column -->
+  <text class="foot" x="440" y="492" text-anchor="middle"><tspan class="foot-r">*Red bold estimates:</tspan> optimistic 3-cloud ABY3 gate-only floors (active experts, saturated 10G–100G links, no truncation/norms); not invoices.</text>
+</svg>

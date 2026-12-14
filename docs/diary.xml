@@ -15,7 +15,300 @@
 <link>https://cetagostini.github.io/diary.html</link>
 </image>
 <generator>quarto-1.7.31</generator>
-<lastBuildDate>Sat, 08 Aug 2026 21:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 22:00:00 GMT</lastBuildDate>
+<item>
+  <title>Cheap encryption for LLM clusters</title>
+  <dc:creator>Carlos Trujillo</dc:creator>
+  <link>https://cetagostini.github.io/diary/2026-12-12.html</link>
+  <description><![CDATA[ 
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+Skip to content
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+
+
+
+<link rel="canonical" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-12.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-12.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<p>This whole exploration started after I heard about a friend’s company getting hacked. While their cybersecurity team was trying to defend themselves, their AI provider banned them. That stuck with me. The internet is becoming a more dangerous place, and realizing you can lose access to a capable model right when you need to protect yourself feels genuinely scary, especially when the reason comes down to someone else’s policies or interests.</p>
+<p>It is not only cybersecurity, either. As a scientist, I am an explorer at heart. I love digging into chemistry, physics, deep learning math, and statistics, yet some of those topics get silently censored or quietly routed to a weaker model the moment you ask about them on a hosted API. Open-source, <strong>uncensored</strong> models feel more necessary than ever.</p>
+<p>Everything I have been exploring since then rotates around three cornerstones: <strong>uncensored access</strong> (running open, uncensored models that do not refuse or quietly downgrade serious technical questions), <strong>security</strong> (mathematical privacy so no single host can read, log, or flag what you send), and <strong>velocity</strong> (interactive speed for real work, without paying a 600× compute penalty). These are early prototype notes from my own exploration, not a hardened system or a finish line.</p>
+<p>Open uncensored weights solve the first piece, yet frontier checkpoints rarely fit on a regular laptop. The second you send a private repository or research question to a hosted GPU, TLS stops at the gateway. Even with a zero-data-retention policy, your prompt, local files, and replies still sit in plaintext inside someone else’s GPU memory while the model runs, exposed to logging, automated flagging, or sudden lockouts.</p>
+<p>Most people assume the only cryptographic way to get <strong>security</strong> is single-server Fully Homomorphic Encryption (FHE), which completely destroys <strong>velocity</strong>. <a href="https://bel.belfortlabs.com/about/appendix">Belfort’s Bel-0</a> proved FHE can run Llama 3.1 8B end to end, which is genuinely impressive, but it took eight NVIDIA B200 GPUs to hit roughly 1.7 tokens per second, needed about <a href="https://bel.belfortlabs.com/about/limitations">45 GB of evaluation keys per user</a>, and cost around 600× plaintext compute. Looking at those numbers, private AI feels a decade away.</p>
+<p>So, I started asking a different question: <strong>What if the mistake is trying to do it on <em>one</em> server?</strong></p>
+<section id="splitting-a-secret-instead-of-encrypting-it-heavily" class="level2">
+<h2 class="anchored" data-anchor-id="splitting-a-secret-instead-of-encrypting-it-heavily">Splitting a secret instead of encrypting it heavily</h2>
+<p>If FHE is too heavy, people usually jump to shortcuts like scrambling the vocabulary or multiplying embeddings by a secret rotation matrix. Against open-weight models, those fall apart fast. Token permutations preserve word frequencies and repetition; fixed rotations preserve inner products between tokens, leaking structure right back against public embedding tables. Real privacy means every tensor a server sees has to look like fresh uniform noise.</p>
+<p>That is where additive secret sharing comes in. Start with a binary image instead of a prompt. Each tile holds one bit (raised for 1, flat for 0). For every tile, you pick a random bit for Share A and set Share B so the two bits add up to the original image modulo 2.</p>
+<div class="share-lab">
+  <img src="https://cetagostini.github.io/diary/assets/encrypted-inference/shares.png" width="1800" height="608" alt="Two random tile patterns sum modulo two to reveal a padlock.">
+  <div class="share-live" hidden="">
+    <div class="share-boards">
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Share A" aria-describedby="share-help"></canvas>Share A</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Share B" aria-describedby="share-help"></canvas>Share B</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Reconstructed padlock" aria-describedby="share-help"></canvas>Client sum</div>
+    </div>
+    <div class="share-controls">
+      <button type="button">New mask</button>
+      <label>View angle <input type="range" min="38" max="90" value="60" aria-label="View angle in degrees"></label>
+      <output aria-live="polite"></output>
+    </div>
+    <p id="share-help">Select a tile or use the arrow keys to inspect the same position on all three boards. Change the mask to split the image again.</p>
+  </div>
+</div>
+<script src="assets/encrypted-inference/shares.js"></script>
+<p>Click <strong>New mask</strong> and both shares scramble completely while their sum restores the padlock. Either board alone is pure static. Even an attacker with infinite compute learns nothing from seeing one share.</p>
+<p>Now swap mod 2 for a standard unsigned integer ring, like <img src="https://latex.codecogs.com/png.latex?Q%20=%202%5E%7B24%7D"> or <img src="https://latex.codecogs.com/png.latex?2%5E%7B64%7D">. Quantize an activation vector into integers <img src="https://latex.codecogs.com/png.latex?x_q">, draw fresh uniform randomness <img src="https://latex.codecogs.com/png.latex?r">, and split it between two independent workers:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aa%20=%20r,%20%5Cqquad%20b%20=%20(x_q%20-%20r)%20%5Cbmod%20Q.%0A"></p>
+<p>Here is the property from secure multi-party computation (MPC) that makes this cheap: matrix multiplication is linear. Because the model weights <img src="https://latex.codecogs.com/png.latex?W"> are public, each worker can multiply its random share by <img src="https://latex.codecogs.com/png.latex?W"> completely locally, with zero coordination:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A(aW%5E%5Ctop%20+%20bW%5E%5Ctop)%20%5Cbmod%20Q%20=%20(x_q%20W%5E%5Ctop)%20%5Cbmod%20Q.%0A"></p>
+<p>Roughly 95% of an LLM’s raw <em>arithmetic</em> (FLOPs) is linear matrix multiplication like this. Under secret sharing, the matrix multiply itself runs as ordinary integer math on regular GPUs, with zero evaluation keys and zero inter-server messages. (In 64-bit fixed-point arithmetic, rescaling the product back down after a multiply still requires a lightweight truncation step, so the zero-message property belongs specifically to the matrix multiplication itself rather than the whole layer stack.)</p>
+<p>Because each share <img src="https://latex.codecogs.com/png.latex?a%20=%20r"> is drawn uniformly at random from the ring, one share alone carries zero mutual information about your prompt (<img src="https://latex.codecogs.com/png.latex?I(X;%20A)%20=%200">), just like a One-Time Pad. Every possible hidden vector has an equally valid counterpart sitting on the other server. That means neither classical brute force nor a quantum computer helps against a single share: Shor’s algorithm has no algebraic structure to factor, and Grover’s search has no oracle to confirm a guess. The real threat shifts from breaking the math to operational collusion (compromising or coordinating across every participating server at once). Just as important, single-share secrecy is a property of uniform random shares, not a blanket security guarantee for the whole prototype: turning an exploration like this into hardened crypto still means running shares on genuinely isolated machines and replacing prototype shortcuts (such as heuristic scalar blinding and inline triple setup) with standard, provably secure MPC primitives.</p>
+</section>
+<section id="where-the-interactive-cost-comes-from" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-interactive-cost-comes-from">Where the interactive cost comes from</h2>
+<p>The catch in the math shows up whenever a layer multiplies two <em>secret</em> values together, like attention scores or gated activations. Multiplying shares locally misses the cross terms (<img src="https://latex.codecogs.com/png.latex?a_1%20a_2%20+%20b_1%20b_2%20%5Cneq%20(a_1%20+%20b_1)(a_2%20+%20b_2)">). To handle a private product <img src="https://latex.codecogs.com/png.latex?xy">, the workers consume a pre-shared random <strong>Beaver triple</strong> <img src="https://latex.codecogs.com/png.latex?(u,%20v,%20uv)">, exchange only the masked offsets <img src="https://latex.codecogs.com/png.latex?d%20=%20x%20-%20u"> and <img src="https://latex.codecogs.com/png.latex?e%20=%20y%20-%20v"> in one round, and form shares of <img src="https://latex.codecogs.com/png.latex?xy%20=%20uv%20+%20dv%20+%20eu%20+%20de">. Comparisons and exponentials (<code>Softmax</code>, <code>SiLU</code>, <code>Argmax</code>) take even more rounds.</p>
+<p>So on paper, one share leaks nothing, roughly 95% of the model’s <em>arithmetic</em> is cheap linear projection, and only the remaining ~5% of arithmetic is interactive. The catch is that share of arithmetic and share of communication are two completely different things. I wanted to see what that actually felt like on a real task.</p>
+</section>
+<section id="what-happened-when-i-wired-it-into-a-coding-agent" class="level2">
+<h2 class="anchored" data-anchor-id="what-happened-when-i-wired-it-into-a-coding-agent">What happened when I wired it into a coding agent</h2>
+<p>Toy prompts hide almost everything that breaks in practice, so I hooked this prototype into a local coding agent (<code>pi</code>) backed by <code>Qwen3-0.6B</code> and gave it a real job:</p>
+<blockquote class="blockquote">
+<p>“Call the <code>read</code> tool on <code>environment.yml</code> and tell me the conda environment name and python version.”</p>
+</blockquote>
+<p>That takes two model calls: emitting a valid <code>&lt;tool_call&gt;</code> JSON request, reading the file locally on my machine, secret-sharing its contents into fresh random masks, and decoding the final answer.</p>
+<p>At every generated token, each worker outputs a share of the model’s vocabulary score vector (logits). Below is what you get if a worker naively decodes the highest-scoring token from its own share alone, next to what the local client reconstructs after summing both raw score vectors first and only then picking the winning token.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true">Worker A</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false">Worker B</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" aria-controls="tabset-1-3" aria-selected="false">Local agent</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<p>Tool request, first characters:</p>
+<pre class="text"><code>市场 aşkGRAYqualified癃_cmprades:a十三条t</code></pre>
+<p>After the file read:</p>
+<pre class="text"><code>_bug铷就被 nonselerurat indu－ Socialis</code></pre>
+</div>
+<div id="tabset-1-2" class="tab-pane" aria-labelledby="tabset-1-2-tab">
+<p>Tool request, first characters:</p>
+<pre class="text"><code>ﻡ firma☪plus speedPoorTEMPLATE핸_APP</code></pre>
+<p>After the file read:</p>
+<pre class="text"><code>alienльн Буд想去pet outras Length副教</code></pre>
+</div>
+<div id="tabset-1-3" class="tab-pane" aria-labelledby="tabset-1-3-tab">
+<p>Tool request:</p>
+<div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">{</span><span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">"name"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"read"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">"arguments"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">:</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">{</span><span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">"path"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"environment.yml"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">}}</span></span></code></pre></div>
+<p>After the file read:</p>
+<blockquote class="blockquote">
+<p>The conda environment name is <strong>eu-project</strong>, and the Python version is <strong>3.11</strong>.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<p>Watching a coding agent inspect a local file and answer cleanly while both servers see pure gibberish is wild. On the <strong>velocity</strong> side, the raw compute numbers were encouraging: the encrypted linear layers ran at <strong>53–61 tokens per second</strong> on a single GPU (about a third of plaintext speed), using roughly 570 MB of RAM per worker in 8-bit weights. Encryption math itself was nowhere near the bottleneck.</p>
+<p>The bottleneck showed up the moment I looked at where those remaining 5% nonlinear layers (<code>RMSNorm</code>, <code>Softmax</code>, <code>SiLU</code>, <code>Argmax</code>) live.</p>
+<div id="fig-routes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Client-assisted design with 113 rounds per token versus pure cluster design with one client request per turn and direct peer communication between workers A and B.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/routes.svg" class="img-fluid figure-img" style="width:100.0%" alt="Client-assisted design with 113 rounds per token versus pure cluster design with one client request per turn and direct peer communication between workers A and B.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: In the first topology, the user device handles nonlinear layers over 113 round trips per token. In the second, the client sends one request per turn and the workers handle the whole model together.
+</figcaption>
+</figure>
+</div>
+<p>At first, I kept nonlinearities on the client side. Over local processes that still ran around 10–12 tok/s, which looked great until I counted the network hops. A 28-layer model hits four nonlinear boundaries per block plus the final head: <img src="https://latex.codecogs.com/png.latex?28%20%5Ctimes%204%20+%201%20=%20113"> round trips per generated token. On a normal 20 ms internet connection, that is 2.26 seconds per token in pure latency before any GPU does work. Dead on arrival over WAN.</p>
+<p>So I flipped the topology and moved 100% of the model onto the two workers using 64-bit fixed-point shares, Beaver triples, piecewise <code>SiLU</code> splines, and comparison trees for <code>Softmax</code> and <code>Argmax</code>. Suddenly the user’s device did almost nothing: <strong>0 MB of model weights, zero neural math, 1 request per turn, and 8 bytes downloaded per token per worker</strong> (160–272 bytes for an entire reply). Wi-Fi ping stopped mattering completely.</p>
+<p>And that is when I hit the second wall.</p>
+<div id="fig-traffic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Simulated peer traffic: 31.24 GiB greeting, 178.41 GiB file request, 308.90 GiB final answer. Client receives 160, 272, and 184 bytes per worker.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-traffic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/traffic.svg" class="img-fluid figure-img" style="width:100.0%" alt="Simulated peer traffic: 31.24 GiB greeting, 178.41 GiB file request, 308.90 GiB final answer. Client receives 160, 272, and 184 bytes per worker.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-traffic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Inter-worker traffic grows sharply with context length while client replies stay under 300 bytes.
+</figcaption>
+</figure>
+</div>
+<p>Moving nonlinear work off the client killed the 113 round trips per token, yet exposed a much bigger wall on the wire. Counting the bytes in our local simulation (excluding framing and offline triple setup), that two-call file task generated <strong>487 GiB</strong> of worker-to-worker chatter on a stock 0.6B Transformer: <strong>178 GiB</strong> on the file request and <strong>309 GiB</strong> on the final answer alone, dragging end-to-end throughput down to roughly 0.8–1.0 tok/s.</p>
+<p>Almost none of that 309 GiB final answer (or the 487 GiB total) came from matrix multiplication. Nearly all of it came from pushing stock <code>Softmax</code> (context-length max trees and exponentials) and <code>SiLU</code> (multi-threshold piecewise splines across every hidden coordinate) through bitwise comparison circuits. Contrast that slow end-to-end run with how fast the encrypted linear layers themselves run underneath:</p>
+<div id="fig-speed" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s measured plaintext native, ~106-121 tok/s linear-only 2-GPU projection excluding nonlinear network traffic (70-80% native), and 53-61 tok/s measured encrypted linear layers on 1 GPU.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/speed-ladder.svg" class="img-fluid figure-img" style="width:100.0%" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s measured plaintext native, ~106-121 tok/s linear-only 2-GPU projection excluding nonlinear network traffic (70-80% native), and 53-61 tok/s measured encrypted linear layers on 1 GPU.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Measured Qwen3-0.6B throughput on one GPU (152 tok/s plaintext and 53–61 tok/s encrypted linear layers), alongside a linear-only 2-GPU projection (~106–121 tok/s, 70–80% of native, excluding nonlinear network traffic).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="how-to-shrink-the-communication-wall" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-shrink-the-communication-wall">How to shrink the communication wall</h2>
+<p>Stepping back from those two walls is where this stops feeling like a custom-FHE-hardware problem and turns into a <strong>model and cluster design</strong> problem.</p>
+<p>Stock Transformers were designed in 2017 for <code>fp16</code> GPUs, not modular integer rings. Under secret sharing, linear projections cost zero communication for the multiply itself, degree-2 polynomial gates (<img src="https://latex.codecogs.com/png.latex?x%5E2"> or <img src="https://latex.codecogs.com/png.latex?u%20%5Codot%20v">) cost one Beaver round, and bitwise comparisons are orders of magnitude heavier.</p>
+<div id="fig-bottleneck" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Stacked breakdown showing linear projections cost 0 GB while SiLU (~52%) and Softmax (~42%) consume over 94% of server-to-server traffic, followed by before-and-after bars showing QuadGLU cutting MLP traffic from 9.98 MB to 0.15 MB per token per layer (68x) and full-turn traffic dropping from 31-309 GiB to ~1-10.5 GiB (15-35x).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bottleneck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/bottleneck-breakdown.svg" class="img-fluid figure-img" style="width:100.0%" alt="Stacked breakdown showing linear projections cost 0 GB while SiLU (~52%) and Softmax (~42%) consume over 94% of server-to-server traffic, followed by before-and-after bars showing QuadGLU cutting MLP traffic from 9.98 MB to 0.15 MB per token per layer (68x) and full-turn traffic dropping from 31-309 GiB to ~1-10.5 GiB (15-35x).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bottleneck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Breakdown of pure 2PC server-to-server traffic: linear layers use ~95% of math for 0 bytes, while bitwise comparisons in SiLU and Softmax consume &gt;94% of traffic. Replacing them cuts MLP traffic ~68× and full-turn traffic 15–35×.
+</figcaption>
+</figure>
+</div>
+<p>The math side already has clear workarounds for that nonlinear wall:</p>
+<ul>
+<li><strong>Hybrid linear attention:</strong> I tested packed 4-bit and 8-bit ring projections on a 9B hybrid model (<code>MiMo-V2.6-Distill-Qwen-9B</code>, with 24 <code>Gated DeltaNet</code> linear-attention layers and only 8 full-attention layers). Measured on a single GPU, both shares fit in ~8.1 GiB of active RAM with zero weight decompression, ran at ~6.4 tok/s (against 40.3 tok/s plaintext), and handled multi-turn code inspection accurately. Dropping <code>Softmax</code> out of 75% of layers removes most context-scaling comparison trees right away.</li>
+<li><strong>Quadratic activations via distillation:</strong> Replacing <code>SiLU</code> with degree-2 gated MLPs (<code>QuadGLU</code>) turns multi-round carry trees into a single Beaver multiply, cutting MLP peer traffic by roughly 68× (from ~10 MB down to ~0.15 MB per token per layer). Combined with linear attention and standard 2PC workarounds for norms and offline triple expansion (like 2PC Newton-Raphson reciprocals and PRG/Silent-OT seeds), inter-worker traffic drops by an order of magnitude or more.</li>
+<li><strong>Multi-token prediction (MTP):</strong> Over sub-millisecond Thunderbolt or datacenter fiber, latency is gated by sequential round count. Drafting and verifying several tokens together spreads those rounds across 2–3× more output tokens.</li>
+</ul>
+<p>Put those two encrypted workers on <strong>two dedicated GPUs</strong> (for example, two Mac Studios linked over Thunderbolt or two boxes on a fast LAN) so each GPU runs only its own share in parallel, and the linear-only projection on <code>Qwen3-0.6B</code> doubles from the measured 53–61 tok/s on one GPU to <strong>~106–121 tok/s</strong> (70–80% of native; on the 9B packed-4-bit hybrid, two dedicated machines start closer to ~30% of native before kernel tuning). Once the nonlinear workarounds above are in place, closing the gap toward that linear ceiling reduces to systems engineering: tighter packed-integer GPU kernels, overlapping network exchanges with compute, and shaving down round-trip latency across the link.</p>
+<p>And once you extrapolate to frontier Mixture-of-Experts models (like <code>Qwen4-35B-A3B</code>, which activates roughly 3.8B of 35B parameters per token across 256 experts), an interesting split appears between two cluster shapes:</p>
+<div id="fig-clusters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="2-node cluster across cloud or local machines for dense models versus 3-node cluster with a 3-hop oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per token.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/clusters.svg" class="img-fluid figure-img" style="width:100.0%" alt="2-node cluster across cloud or local machines for dense models versus 3-node cluster with a 3-hop oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per token.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Dense models fit a 2-node cluster across two cloud providers, local boxes, or a hybrid pair. Sparse MoEs fit a 3-node cluster that shuffles expert slots so each node runs only active parameters.
+</figcaption>
+</figure>
+</div>
+<p><strong>Dense models belong on 2-node clusters (<code>2PC</code>).</strong> Every weight fires on every token, so the execution pattern leaks nothing about the prompt. Once <code>Softmax</code> and <code>SiLU</code> are simplified, two separate machines (AWS plus Google Cloud, a local machine plus a cloud server, or two boxes on your desk) can run at 2× total cluster compute without leaking activations to either side.</p>
+<p><strong>Sparse MoEs are harder on 2 nodes and naturally invite 3-node clusters (<code>3PC</code>) or specialized selection protocols.</strong> On two naive nodes, revealing which experts fired leaks domain and token fingerprints; hiding it forces both nodes to run all 256 experts (<img src="https://latex.codecogs.com/png.latex?2%20%5Ctimes%2035%5Ctext%7BB%7D%20=%2070%5Ctext%7BB%7D"> weight-ops per token), wiping out the MoE advantage. Recent 2PC work like <a href="https://arxiv.org/abs/2601.06790">SecMoE</a> attacks this with oblivious select-then-compute protocols; another path is splitting the setup across three nodes (whether that is three separate cloud providers like AWS, Google Cloud, and a third host, a local-plus-cloud mix, or three home servers in a local lab) so those three machines can run a <strong>3-hop oblivious expert shuffle</strong> where no single provider or box knows which real expert sits in which slot. Each node only evaluates active weights (<img src="https://latex.codecogs.com/png.latex?3%20%5Ctimes%203.8%5Ctext%7BB%7D%20=%2011.4%5Ctext%7BB%7D"> ops per token, roughly 6× cheaper than naive 2PC), and 3-party replicated secret sharing cuts multiplication traffic sharply without a separate triple dealer. (N-gram lookup tables like <code>Engram</code> raise the same access-pattern question, pointing toward private lookups like Function Secret Sharing.)</p>
+</section>
+<section id="putting-a-price-tag-on-privacy-and-intelligence" class="level2">
+<h2 class="anchored" data-anchor-id="putting-a-price-tag-on-privacy-and-intelligence">Putting a price tag on privacy (and intelligence)</h2>
+<p>Once the nonlinear traffic wall is cut down to size, the deployment trade-off changes too. Today, a lot of people buy expensive local hardware because owning the machine feels like the only way to get private, uncensored inference. You <em>can</em> cram up to 2 TB of RAM into a mini home server to host giant open models, yet that easily runs <strong>$15,000</strong> or more. Almost nobody is going to spend $15,000 up front just because they need one private week researching a sensitive topic freely with an uncensored model that hosted providers will not let them explore.</p>
+<p>Multi-cloud secret sharing offers a middle ground: spin up inexpensive GPU instances across <strong>separate cloud providers</strong> (say, AWS, Google Cloud, and a third host) for a single week and shut them down when you finish, or pair a local workstation on your desk with one or two rented cloud GPUs. As long as the providers do not collude, none of them sees more than uniform noise. And if you already run local LLMs across two or three boxes on Thunderbolt or a fast home LAN, you skip cloud link fees completely while keeping every share on hardware you control, whether you are figuring out how to distill an LLM or diving deep into human biology without anyone watching or shutting you down.</p>
+<blockquote class="blockquote">
+<p><strong>Measured vs.&nbsp;modeled:</strong> Everything above for <code>Qwen3-0.6B</code> and <code>MiMo-V2.6-Distill-Qwen-9B</code> was measured on a single GPU. The table and chart below are <strong>theoretical cost estimates from public cloud pricing</strong>, not billed invoices, and the multi-cloud MPC rows are <strong>gate-only communication floors</strong> (omitting attention, norms, and truncation overhead, so full end-to-end bills will sit higher).</p>
+</blockquote>
+<p>To put concrete numbers on that trade-off, I estimated self-hosting an uncensored <code>Qwen4-35B-A3B</code> (4-bit, ~30 GB) across four setups using published Northern Virginia cloud GPU and managed cross-cloud link rates (Dec 2026) on a 4,096-input / 512-output request:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><code>Qwen4-35B-A3B</code> hosting setup</th>
+<th style="text-align: center;">Hourly rate</th>
+<th style="text-align: center;">Est. Input / Output ($/1M)</th>
+<th style="text-align: left;">Privacy trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Regular single cloud GPU</strong> (1× L40S, plaintext)</td>
+<td style="text-align: center;">~$1.86/h</td>
+<td style="text-align: center;"><strong>~$0.21 / ~$7.40</strong> <em>(~$0.74 out batched)</em></td>
+<td style="text-align: left;">Uncensored weights; provider sees plaintext</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Provider confidential GPU VM</strong> (1× H100 TEE)</td>
+<td style="text-align: center;">~$6.98/h</td>
+<td style="text-align: center;"><strong>~$0.48 / ~$18.50</strong> <em>(~$1.85 out batched)</em></td>
+<td style="text-align: left;">Hardware-encrypted RAM; trusts vendor silicon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Multi-cloud secret sharing <em>as-is</em></strong> (naive 2PC, 256 experts, 10G link)</td>
+<td style="text-align: center;">~$35.05/h</td>
+<td style="text-align: center;"><strong>~$1,970 / ~$3,020</strong> <em>(floor)</em></td>
+<td style="text-align: left;">No single host sees text, yet completely unviable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Hypothetical best-case 3PC <em>with all workarounds</em></strong> (3× L40S, oblivious MoE + MTP, max speed)</td>
+<td style="text-align: center;">~$15.60/h <em>(1G)</em> · ~$87.60/h <em>(10G)</em></td>
+<td style="text-align: center;"><strong>~$102 / ~$117</strong> <em>(1G)</em> · <strong>~$57 / ~$57</strong> <em>(10G sat.; ~$51 on 100G)</em></td>
+<td style="text-align: left;">Split across 3 clouds; wire-limited floor (<code>~$3.65</code> GPU-only)</td>
+</tr>
+</tbody>
+</table>
+<p><em>(For reference: single-server FHE at <code>Bel-0</code> scale on 8× B200 GPUs works out to roughly <code>$18,570 / 1M</code> output tokens. In the best-case 3PC cloud scenario, renting 3× L40S + 1G links for a 40-hour private week is roughly <code>~$625</code>. On three local Thunderbolt boxes you already own—40 Gbit/s, sub-0.1 ms RTT, no cloud link fee—that same best-case 3PC ceiling drops to roughly <code>~$0.50–$0.63 / 1M</code> tokens amortized over three years, or <code>~$0.06</code> in electricity alone.)</em></p>
+<p>That brings up the most important caveat of all: <strong>models like <code>Qwen4-35B-A3B</code> are mid-level, far from the frontier.</strong> Even if you bring the hosting bill down to something reasonable, you are not getting frontier reasoning for free. Comparing published API prices and <a href="https://artificialanalysis.ai/">Artificial Analysis</a> Intelligence Index scores makes the trade-off impossible to miss:</p>
+<div id="fig-price" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and red bold optimistic best-case 3PC multi-cloud saturated gate-only floors (USD per million tokens): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/1M 3PC 100G), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/1M 3PC 100G), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, ~$51-$57/1M best-case 3PC 10G-100G, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/diary/assets/encrypted-inference/price-of-privacy.svg" class="img-fluid figure-img" style="width:100.0%" alt="Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and red bold optimistic best-case 3PC multi-cloud saturated gate-only floors (USD per million tokens): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/1M 3PC 100G), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/1M 3PC 100G), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, ~$51-$57/1M best-case 3PC 10G-100G, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Artificial Analysis Intelligence Index (Dec 2026), published API prices, and optimistic best-case 3PC encrypted MoE floors (red bold) for GPT-6.3 Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro, and Qwen4-35B-A3B.
+</figcaption>
+</figure>
+</div>
+<p>At an Intelligence Index of <strong>25</strong>, <code>Qwen4-35B-A3B</code> trails <strong>MiMo-V2.6-Pro (30)</strong> and sits a long way behind <strong>Kimi K3.1 Pro (~51)</strong>, <strong>Claude Opus 5.5 (59.1)</strong>, and <strong>GPT-6.3 Astra (64)</strong>. When you move to a private, uncensored 35B setup, you are paying for privacy and freedom from censorship, and part of that payment is a real <strong>cost in intelligence</strong> (plus higher per-token cost than a cheap shared API). Whether that trade is worth making depends completely on the problem in front of you.</p>
+</section>
+<section id="what-already-exists-and-what-i-am-trying-to-connect" class="level2">
+<h2 class="anchored" data-anchor-id="what-already-exists-and-what-i-am-trying-to-connect">What already exists (and what I am trying to connect)</h2>
+<p>I want to be completely transparent here: I did not invent inexpensive secret sharing, and I am nowhere near the first person to notice the inter-server communication wall. Every individual building block in this note sits on active, serious research:</p>
+<ul>
+<li><strong>Outsourcing open-weight LLMs to non-colluding servers:</strong> <a href="https://eprint.iacr.org/2026/1849">Private and Verifiable Outsourcing of Open-Weight LLM Inference</a> (Gupta, Katz, and Miers, 2026) already investigates running large open-weight models across two non-colluding servers—and adds cryptographic verifiability so a server cannot silently swap in a weaker model behind your back (which ties straight back to the silent-downgrading frustration I opened with).</li>
+<li><strong>MPC-friendly distillation and caching:</strong> <a href="https://arxiv.org/abs/2211.01452">MPCFormer</a> showed early on that replacing heavy Transformer nonlinearities with polynomial approximations plus knowledge distillation dramatically speeds up private inference, and <a href="https://arxiv.org/abs/2501.06807">MPCache</a> tackles private KV-cache communication during autoregressive decoding.</li>
+<li><strong>Private MoE routing and cluster economics:</strong> <a href="https://arxiv.org/abs/2601.06790">SecMoE</a> studies private expert selection without running every expert, and comparative reports like <a href="https://rblocklabs.com/reports/rblock-tee-mpc-fhe-2026.pdf">RBlock’s 2026 TEE / MPC / FHE analysis</a> already flag inter-server communication as a major economic constraint for MPC deployments.</li>
+</ul>
+<p>So what actually feels interesting—and potentially novel—in what I am exploring is <strong>collecting these pieces together into one practical end-to-end combination</strong>: testing how recent hybrid open-weight architectures (<code>Gated DeltaNet</code> linear attention, quadratic gates, multi-token prediction, and sparse MoEs) behave under 2PC/3PC when wired into a real local coding agent (<code>pi</code>) across everyday multi-cloud or home setups. This is still an early, exploratory draft direction, not a claim that it beats existing protocols. I just want to see how far this specific combination can go in practice.</p>
+</section>
+<section id="where-i-want-to-take-this-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-i-want-to-take-this-next">Where I want to take this next</h2>
+<p>This feels like one of those rare moments where cryptography, distributed systems, and new model architectures are all pulling in the same direction, and you should not have to pick between uncensored models, security, and velocity. Going forward, instead of only trying to patch massive off-the-shelf models after the fact, I want to research how far we can push architectural modifications (rethinking attention, caching, and gating blocks for the arithmetic) paired with creative training objectives. The goal is to see whether we can train a compact, practical mid-sized model that stays genuinely capable for real agentic workflows, like handling long contexts and reliable tool calls, while being orders of magnitude cheaper to encrypt under this kind of secret-sharing setup.</p>
+<hr>
+<p><em>These are early prototype notes from my own exploration, not a production blueprint. If you are working on MPC, linear-attention distillation, or private inference clusters, I would love to compare notes and hear what I am missing—feel free to <a href="https://calendar.app.google/z5LrWvnDCZermoQa9">grab 30 minutes on my calendar</a>.</em></p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"llm","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-12","description":"Early prototype notes on balancing uncensored models, split-trust privacy, and interactive velocity using additive secret sharing across local and cloud GPU clusters.","headline":"Cheap encryption for LLM clusters","inLanguage":"en","keywords":["llm","privacy","cryptography","clusters"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-12.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-12.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-12.html","name":"Cheap encryption for LLM clusters","position":3}]}]}
+</script>
+</section>
+
+ ]]></description>
+  <category>llm</category>
+  <category>privacy</category>
+  <category>cryptography</category>
+  <category>clusters</category>
+  <guid>https://cetagostini.github.io/diary/2026-12-12.html</guid>
+  <pubDate>Fri, 11 Dec 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://cetagostini.github.io/images/encrypted_inference.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>hourly billing is dead, long live the hybrid</title>
   <dc:creator>Carlos Trujillo</dc:creator>
