@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 308" role="img" aria-labelledby="title desc">
   <title id="title">Native vs. encrypted linear throughput on Qwen3-0.6B</title>
-  <desc id="desc">Horizontal bar chart comparing three Qwen3-0.6B throughput levels: 152.0 tok/s plaintext native baseline, 106 to 121 tok/s projected encrypted linear ceiling across two dedicated GPUs (70 to 80 percent of native), and 53 to 61 tok/s measured encrypted linear layers with both workers sharing one GPU.</desc>
+  <desc id="desc">Horizontal bar chart comparing Qwen3-0.6B throughput: 152.0 tok/s measured plaintext baseline, 106 to 121 tok/s linear-only 2-GPU projection excluding nonlinear network traffic (70 to 80 percent of native), and 53 to 61 tok/s measured encrypted linear layers with both workers sharing one GPU.</desc>
   <defs>
     <style>
       .bg      { fill: #FDF6ED; }
@@ -22,7 +22,7 @@
   <!-- Header -->
   <text class="eyebrow" x="24" y="30">Linear compute ceiling · Qwen3-0.6B</text>
   <text class="head" x="24" y="54">Encrypted matrix math stays close to native GPU speed</text>
-  <text class="sub" x="24" y="76">Measured plaintext vs. encrypted linear layers on one GPU, and the 2-GPU parallel ceiling.</text>
+  <text class="sub" x="24" y="76">Measured 1-GPU linear layers vs. a linear-only 2-GPU projection (excluding nonlinear traffic).</text>
 
   <!-- Vertical gridlines (x=280 is 0 tok/s, scale = 2.75 px per tok/s -> 152 tok/s = 418px -> x=698) -->
   <g>
@@ -46,8 +46,8 @@
 
   <!-- Row 2: 2-GPU encrypted linear ceiling (~106-121 tok/s -> 312px midpoint) -->
   <g transform="translate(0, 152)">
-    <text class="lbl" x="24" y="13">Encrypted linear ceiling (2 GPUs)</text>
-    <text class="lbl-sub" x="24" y="29">Each GPU runs 1 share · 70–80% native</text>
+    <text class="lbl" x="24" y="13">Linear-only projection (2 GPUs)</text>
+    <text class="lbl-sub" x="24" y="29">70–80% native · excl. nonlinear traffic</text>
     <rect x="280" y="3" width="312" height="24" rx="5" fill="#A1BC98" fill-opacity="0.35" stroke="#4F6B4A" stroke-width="1.5" stroke-dasharray="5 3"/>
     <text class="val-g" x="602" y="20">~106–121 tok/s</text>
   </g>
