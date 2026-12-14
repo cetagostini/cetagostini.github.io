@@ -5,7 +5,7 @@ date: "2025-08-20"
 description: "Bayesian models and risk optimization for marketing budgets, presented at PyData Berlin 2025."
 categories: [MMM, python, optimization, media mix modeling, bayesian, pymc, pydata, germany, berlin]
 image: "/images/bayesian_models_and_risk_optimization.jpg"
-image-alt: "Pencil sketch of a boy with an apple on his head; a fan of possible arrow paths from a drawn bow arcs toward it, the lowest reaching his forehead"
+image-alt: "Pencil sketch: a sheaf of curved lines arcs from a small ring toward a brown dot with a stem; three dashed lines drop below a faint dashed line"
 jupyter: bayesian_models_and_risk_optimization
 format:
   html:

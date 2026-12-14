@@ -2,7 +2,7 @@ schema_version: 4
 language: es
 source: articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd
 source_sha256: 8bf72149c14ae80f3a187e9f6dc94f5e6417165c4409617e68d6b6a1c86eeae9
-qmd_sha256: a3314d36fae7b2c2dbb0b7da2881e744f94fefd1ac15ecbef32d3f1485507cf4
+qmd_sha256: 6d05aa39011e4edaa6a746b372d103387d6fd2fdabcc3ac66560bcfb4c32b4c0
 quarto_version: 1.7.31
 meta:
   title:
@@ -19,8 +19,9 @@ meta:
       estimaciones causales cuasi-experimentales son confiables.
   image-alt:
     en: Diagram showing a Bayesian placebo test framework for auditing quasi-experimental causal estimates
-    es: 'Boceto de un matraz agrietado con suero verde sobre una serie temporal: tras la grieta el líquido
-      sube más; una línea punteada mantiene el nivel anterior'
+    es: Boceto de muchas líneas de lápiz tenues que se abren a lo largo de una banda marrón pálida; una
+      línea firme sube muy por encima hasta un punto beige y una línea tenue se escapa hacia un círculo
+      punteado
   categories:
     en:
     - python

@@ -2,7 +2,7 @@ schema_version: 4
 language: pt
 source: articles/from_experiments_to_priors/from_experiments_to_priors.qmd
 source_sha256: 90f6d96dbe2214b3b537be14c66c0d353dfebe2549e02ca4ad2c81c374999251
-qmd_sha256: 55bed4851145a583864378861c61abb09450cd4cc4d42d3497d03e242763484e
+qmd_sha256: 510afc2f763dd374c33f777804e3baef3f527ea7ec3cc4a1146048daaa55b34f
 quarto_version: 1.7.31
 meta:
   title:
@@ -19,9 +19,8 @@ meta:
   image-alt:
     en: Flow diagram showing how quasi-experimental results are translated into Bayesian priors for marketing
       mix models
-    es: Esboço a lápis de dois caminhantes junto a uma placa de cume em branco no topo de uma montanha
-      em forma de sino, com um sino largo tracejado atrás e um trilho de pontos a subir a partir de um
-      pequeno nó
+    es: Esboço a lápis de um sino largo tracejado que avança para a direita através de sinos mais estreitos
+      e altos até um pico contínuo coroado por um ponto castanho, com alguns pontos a cair sobre ele
   categories:
     en:
     - MMM

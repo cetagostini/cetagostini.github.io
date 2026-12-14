@@ -5,7 +5,7 @@ date: "2026-02-08"
 description: "How to translate quasi-experimental results into informative Bayesian priors for your MMM using CausalPy and PyMC-Marketing."
 categories: [MMM, python, prior elicitation, experimentation, media mix modeling, bayesian, pymc, causalpy, synthetic control]
 image: "/images/from_experiments_to_priors.jpg"
-image-alt: "Pencil sketch of two hikers at a blank summit sign atop a bell-curve mountain, a wide dashed bell behind it, a dotted trail climbing from a small node"
+image-alt: "Pencil sketch of a wide dashed bell curve sweeping right through narrower, taller bells into one solid peak topped by a brown dot, a few dots falling onto it"
 jupyter: from_experiments_to_priors
 format:
   html:
