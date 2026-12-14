@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 518" role="img" aria-labelledby="title desc">
   <title id="title">Intelligence vs. price: hosted APIs and best-case 3PC encrypted MoE floors</title>
-  <desc id="desc">Artificial Analysis Intelligence Index bars paired with published hosted API prices and best-case saturated 3PC multi-cloud gate-only floors in bold red: GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/1M 3PC 100G floor), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/1M 3PC 100G floor), and Qwen4-35B-A3B 25 ($0.06/$0.36, ~$51-$57/1M 3PC 10G-100G floor, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).</desc>
+  <desc id="desc">Artificial Analysis Intelligence Index bars paired with published hosted API prices and best-case saturated 3PC multi-cloud gate-only floors in bold red (input / output USD per million tokens): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/~$1,466 3PC 100G floor), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/~$247 3PC 100G floor), and Qwen4-35B-A3B 25 ($0.06/$0.36, ~$51/~$51 3PC 100G floor, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).</desc>
   <defs>
     <style>
       .bg      { fill: #FDF6ED; }
@@ -30,13 +30,13 @@
   <!-- Header -->
   <text class="eyebrow" x="24" y="30">The intelligence &amp; encryption trade-off · Artificial Analysis (Dec 2026)</text>
   <text class="head" x="24" y="54">Privacy and uncensored access still carry a gap in intelligence</text>
-  <text class="sub" x="24" y="76">Published hosted API prices (in / out) vs. best-case saturated 3PC MoE encryption floors (USD / 1M tokens).</text>
+  <text class="sub" x="24" y="76">Both price columns show Input / Output in USD per 1M tokens (hosted API vs. best-case saturated 3PC floor).</text>
 
   <!-- Column headers -->
   <text class="col-h" x="24" y="106">Model</text>
   <text class="col-h" x="220" y="106">Intelligence Index</text>
-  <text class="col-h" x="674" y="106" text-anchor="end">Hosted API</text>
-  <text class="col-hr" x="856" y="106" text-anchor="end">Best-Case 3PC*</text>
+  <text class="col-h" x="674" y="106" text-anchor="end">Hosted API (In / Out)</text>
+  <text class="col-hr" x="856" y="106" text-anchor="end">Best-Case 3PC* (In / Out)</text>
   <line x1="24" y1="114" x2="856" y2="114" stroke="#DCCFC0" stroke-width="1.2"/>
 
   <!-- Vertical gridlines for index bar (x=220 is 0, scale = 4.2 px/point -> 70 = 294px -> x=514) -->
@@ -77,7 +77,7 @@
     <text class="score" x="442" y="21">~51</text>
     <text class="price" x="674" y="15">$2.00 / $10.00</text>
     <text class="price-s" x="674" y="29">Hosted API (std)</text>
-    <text class="price-r" x="856" y="15">~$1,466 / 1M</text>
+    <text class="price-r" x="856" y="15">~$1,466 / ~$1,466</text>
     <text class="price-s" x="856" y="29">3PC 100G saturated</text>
   </g>
 
@@ -89,7 +89,7 @@
     <text class="score" x="354" y="21">30</text>
     <text class="price" x="674" y="15">$0.44 / $0.87</text>
     <text class="price-s" x="674" y="29">Hosted API</text>
-    <text class="price-r" x="856" y="15">~$247 / 1M</text>
+    <text class="price-r" x="856" y="15">~$247 / ~$247</text>
     <text class="price-s" x="856" y="29">3PC 100G saturated</text>
   </g>
 
@@ -102,8 +102,8 @@
     <text class="score-g" x="333" y="21">25</text>
     <text class="price-g" x="674" y="15">$0.06 / $0.36</text>
     <text class="price-s" x="674" y="29">Public API</text>
-    <text class="price-r" x="856" y="15">~$51–$57 / 1M</text>
-    <text class="price-s" x="856" y="29">3PC 10G–100G sat.</text>
+    <text class="price-r" x="856" y="15">~$51 / ~$51</text>
+    <text class="price-s" x="856" y="29">3PC 100G sat. (~$57 on 10G)</text>
   </g>
 
   <!-- Scale labels -->
