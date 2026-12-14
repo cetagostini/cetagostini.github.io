@@ -77,7 +77,9 @@ talks.qmd              # Talks (single-card infinite video carousel + lightbox)
 cv/carlos-trujillo.typ # CV source (Typst) → files/cv_carlos.pdf, linked from About
 diary.qmd              # Diary listing (contents: diary)
 diary/<YYYY-MM-DD>.qmd # diary entries (auto-listed, newest first)
+diary/<YYYY-MM-DD>/portrait/  # vector cover source (same files as an article portrait; no .qmd inside)
 diary/_metadata.yml    # defaults for diary entries
+filters/source-meta.lua # restores current front matter into doc.meta on frozen pages (runs first)
 filters/translate.lua  # render-time translation (dump + translate modes)
 filters/llm-seo.lua    # JSON-LD structured-data filter (Article/Person/Video/...)
 js/                    # hero-dag.js, career-rail.js, articles-network.js,
@@ -157,7 +159,11 @@ Wiring an article into the Articles page:
 A vector cover keeps its source in `articles/<slug>/portrait/`: `shape_data.py` holds the
 geometry, and `draw.py` writes `portrait.svg` and exports the article's `image:` file at
 800 × 800. The original bitmap is not needed to redraw it. Quarto does not publish the
-`portrait/` folder. After rerunning `draw.py`, repeat step 2.
+`portrait/` folder. After rerunning `draw.py`, repeat step 2. Every article and diary cover
+is drawn this way: a diary entry keeps its source in `diary/<YYYY-MM-DD>/portrait/` (no
+`.qmd` in that folder) and `draw.py` exports the entry's `image:` file under `images/`.
+Run any of them with
+`conda run -n cross_city_media_spillovers python <folder>/portrait/draw.py`.
 
 ### Diary entry
 Create `diary/YYYY-MM-DD.qmd`:
@@ -391,6 +397,15 @@ rather than duplicating a rule.
   pymc-marketing builds past 0.17.x). A freeze-built article that renders fine can still
   fail `quarto render --execute` if the env drifted past its watermark. Re-pinning to the
   watermark and re-running is the fix, not editing the article.
+- **Frozen pages replay their old front matter.** With `freeze: true` Quarto feeds pandoc
+  the markdown in `_freeze/<page>/execute-results/html.json`, YAML header included, so
+  Lua filters would see the header from the page's last execution while Quarto's own
+  `og:`/`twitter:` tags read the current file. `filters/source-meta.lua` (first in
+  `_quarto.yml` → `filters`) restores `title`, `pagetitle`, `description`, `image`,
+  `image-alt`, `categories` and `schema-section` from the `.qmd`. A filter that reads
+  another front-matter key must add it to `KEYS` there. Keys Quarto normalizes itself
+  (`author`, `date`) are left alone; a key deleted from the source survives until the
+  page is re-executed.
 - **Verify an article truly runs** with `quarto render articles/<slug>/<slug>.qmd
   --execute` (forces re-execution past the `_freeze/` cache). A clean `quarto render` only
   proves the cache is intact, not that the env can reproduce the article.

@@ -7,7 +7,7 @@ author:
     - name: Anton Bugaev
 categories: [python, experimentation, quasi-experiments, bayesian, pymc]
 image: "/images/placebo_bayesian_quasi_experiments.jpg"
-image-alt: "Diagram showing a Bayesian placebo test framework for auditing quasi-experimental causal estimates"
+image-alt: "Sketch of many faint pencil lines fanning along a pale brown band; one firm line climbs far above it to a beige dot, one faint line slips out to a dashed circle"
 jupyter: placebo_bayesian_quasi_experiments
 format:
   html:
