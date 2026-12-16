@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: articles/from_experiments_to_priors/from_experiments_to_priors.qmd
-source_sha256: c4c00c0f95d995bb24246c702034540e84ef1dfc283615af0c91eab87a7d4f31
+source_sha256: dac32ca6cebeb4222a158f0cb32d90d31d2e41de0eed0a6be64910b39e6228aa
 qmd_sha256: 510afc2f763dd374c33f777804e3baef3f527ea7ec3cc4a1146048daaa55b34f
 quarto_version: 1.7.31
 meta:
@@ -1518,11 +1518,46 @@ blocks:
     context: body
     en: 'where:'
     es: 'donde:'
+  plain-3a423d99c9bf:
+    kind: plain
+    context: table
+    en: 95% HDI lower
+    es: Límite inferior del HDI del 95%
+  plain-a32c598d4db1:
+    kind: plain
+    context: table
+    en: 95% HDI upper
+    es: Límite superior del HDI del 95%
+  plain-a489674fdfe7:
+    kind: plain
+    context: table
+    en: Actual spend/week
+    es: Gasto real por semana
   plain-13f05d636c09:
     kind: plain
     context: body
     en: 'Assumption: stationary counterfactual spend'
     es: 'Supuesto: gasto contrafactual estacionario'
+  plain-332382c76c0f:
+    kind: plain
+    context: table
+    en: Beta alpha
+    es: Parámetro alpha de la Beta
+  plain-c1d8293807f1:
+    kind: plain
+    context: table
+    en: Beta beta
+    es: Parámetro beta de la Beta
+  plain-67155fe61c7b:
+    kind: plain
+    context: table
+    en: Counterfactual spend/week
+    es: Gasto contrafactual por semana
+  plain-bad8985fccc1:
+    kind: plain
+    context: table
+    en: Detected cumulative effect (mean)
+    es: Efecto acumulado detectado (media)
   plain-10a9a3c847d5:
     kind: plain
     context: body
@@ -1533,6 +1568,21 @@ blocks:
     context: body
     en: Key principle
     es: Principio clave
+  plain-30bddcd8ece8:
+    kind: plain
+    context: table
+    en: Mean
+    es: Media
+  plain-21bd2d76ebaa:
+    kind: plain
+    context: table
+    en: Parameter
+    es: Parámetro
+  plain-61e40fa6a0db:
+    kind: plain
+    context: table
+    en: Posterior mean
+    es: Media posterior
   plain-181e1cd5d9ca:
     kind: plain
     context: body
@@ -1558,6 +1608,136 @@ blocks:
     context: body
     en: 'Theoretical nuance: Secant vs Tangent'
     es: 'Nuanza teórica: Secante vs Tangente'
+  plain-0ff2a2754ac1:
+    kind: plain
+    context: table
+    en: Total spend reduction
+    es: Reducción total del gasto
+  plain-35ed721aba70:
+    kind: plain
+    context: table
+    en: Treatment weeks
+    es: Semanas de tratamiento
+  plain-31db9ff4db8a:
+    kind: plain
+    context: table
+    en: True value
+    es: Valor verdadero
+  plain-f10c81ee99ca:
+    kind: plain
+    context: table
+    en: alpha (meta)
+    es: alpha (meta)
+  plain-1ed1bf27c1b2:
+    kind: plain
+    context: table
+    en: alpha (scaled)
+    es: alpha (escalado)
+  plain-f50d8a123f27:
+    kind: plain
+    context: table
+    en: ess_bulk
+    es: ess_bulk
+  plain-adfcc9d99110:
+    kind: plain
+    context: table
+    en: ess_tail
+    es: ess_tail
+  plain-88584b5215dc:
+    kind: plain
+    context: table
+    en: f\'(x)
+    es: f\'(x)
+  plain-e9516b9b22b4:
+    kind: plain
+    context: table
+    en: hdi_3%
+    es: hdi_3%
+  plain-84e23e1016ed:
+    kind: plain
+    context: table
+    en: hdi_97%
+    es: hdi_97%
+  plain-51c14681cb68:
+    kind: plain
+    context: table
+    en: lambda (meta)
+    es: lambda (meta)
+  plain-31b5c9938e2d:
+    kind: plain
+    context: table
+    en: lambda (scaled)
+    es: lambda (escalado)
+  plain-5941e4f65bf8:
+    kind: plain
+    context: table
+    en: mcse_mean
+    es: mcse_mean
+  plain-52a00f81bed7:
+    kind: plain
+    context: table
+    en: mcse_sd
+    es: mcse_sd
+  plain-8368424c0447:
+    kind: plain
+    context: table
+    en: mean
+    es: mean
+  plain-89cc4ba6db3b:
+    kind: plain
+    context: table
+    en: n_observations
+    es: n_observations
+  plain-3e00384accfd:
+    kind: plain
+    context: table
+    en: r_hat
+    es: r_hat
+  plain-ad406c0cdefe:
+    kind: plain
+    context: table
+    en: saturation_alpha
+    es: saturation_alpha
+  plain-e57a0e32f7f1:
+    kind: plain
+    context: table
+    en: saturation_alpha\[google\]
+    es: saturation_alpha\[google\]
+  plain-d218e5659884:
+    kind: plain
+    context: table
+    en: saturation_alpha\[meta\]
+    es: saturation_alpha\[meta\]
+  plain-fec010e3b36d:
+    kind: plain
+    context: table
+    en: saturation_lam
+    es: saturation_lam
+  plain-37b7884f2f95:
+    kind: plain
+    context: table
+    en: saturation_lam\[google\]
+    es: saturation_lam\[google\]
+  plain-a63ca4d3866e:
+    kind: plain
+    context: table
+    en: saturation_lam\[meta\]
+    es: saturation_lam\[meta\]
+  plain-1fd7db12c1da:
+    kind: plain
+    context: table
+    en: sd
+    es: sd
+  plain-2f31c0999d5c:
+    kind: plain
+    context: table
+    en: seed
+    es: seed
+  plain-44e39d38453f:
+    kind: plain
+    context: table
+    en: x
+    es: x
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:

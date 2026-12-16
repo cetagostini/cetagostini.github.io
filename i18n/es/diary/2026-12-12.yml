@@ -1,0 +1,1459 @@
+schema_version: 4
+language: es
+source: diary/2026-12-12.qmd
+source_sha256: 44b59193c6f5e1eeec5394e27f02b45900552c09c7b13ee99e6fe953b665b067
+qmd_sha256: e0a01b42452293827fef966b2955a76b3fdb41197172b391f4ea946ffeeed9bd
+quarto_version: 1.7.31
+meta:
+  title:
+    en: Cheap encryption for LLM clusters
+    es: Cifrado de bajo costo para clústeres de LLM
+  pagetitle:
+    en: ''
+    es: ''
+  description:
+    en: Early prototype notes on balancing uncensored models, split-trust privacy, and interactive velocity
+      using additive secret sharing across local and cloud GPU clusters.
+    es: Primeras notas de un prototipo para conciliar el uso de modelos sin censura, la privacidad con
+      confianza repartida y la velocidad interactiva mediante el reparto aditivo de secretos entre clústeres
+      de GPU locales y en la nube.
+  image-alt:
+    en: A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle.
+    es: Un entramado de líneas a lápiz se divide en dos caminos que pasan por nodos distintos y vuelven
+      a unirse en un círculo de tono cálido.
+  categories:
+    en:
+    - llm
+    - privacy
+    - cryptography
+    - clusters
+    es:
+    - LLM
+    - privacidad
+    - criptografía
+    - clústeres
+blocks:
+  figure-caption-19a51961ac0d:
+    kind: figure-caption
+    context: figure
+    en: |-
+      Artificial Analysis Intelligence Index (Dec 2026), published API prices,
+      and optimistic best-case 3PC encrypted MoE floors (red bold) for GPT-6.3
+      Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro, and Qwen4-35B-A3B.
+    es: |-
+      Índice de inteligencia de Artificial Analysis (dic. de 2026),
+      precios publicados de las API y costos mínimos teóricos del MoE
+      cifrado con 3PC en el escenario más favorable (en rojo y negrita)
+      para GPT-6.3 Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro
+      y Qwen4-35B-A3B.
+  figure-caption-f67c7f7f3201:
+    kind: figure-caption
+    context: figure
+    en: |-
+      Breakdown of pure 2PC server-to-server traffic: linear layers use \~95%
+      of math for 0 bytes, while bitwise comparisons in SiLU and Softmax
+      consume \>94% of traffic. Replacing them cuts MLP traffic \~68× and
+      full-turn traffic 15--35×.
+    es: |-
+      Desglose del tráfico entre servidores en un diseño 2PC puro: las
+      capas lineales concentran \~95% del cómputo y generan 0 bytes de
+      tráfico, mientras que las comparaciones bit a bit en SiLU y Softmax
+      consumen \>94% del tráfico. Sustituirlas reduce el tráfico de la MLP
+      \~68× y el de un turno completo 15--35×.
+  figure-caption-5b83719ef65c:
+    kind: figure-caption
+    context: figure
+    en: |-
+      Dense models fit a 2-node cluster across two cloud providers, local
+      boxes, or a hybrid pair. Sparse MoEs fit a 3-node cluster that shuffles
+      expert slots so each node runs only active parameters.
+    es: |-
+      Los modelos densos encajan en clústeres de 2 nodos, ya sea con dos
+      proveedores de nube, dos equipos locales o uno de cada tipo. En los
+      MoE dispersos, un clúster de 3 nodos permuta las posiciones de los
+      expertos para que cada nodo solo evalúe los parámetros activos.
+  figure-caption-f04b2a37bcf5:
+    kind: figure-caption
+    context: figure
+    en: |-
+      In the first topology, the user device handles nonlinear layers over 113
+      round trips per token. In the second, the client sends one request per
+      turn and the workers handle the whole model together.
+    es: |-
+      En la primera topología, el dispositivo del usuario se encarga de
+      las capas no lineales con 113 intercambios de ida y vuelta por token.
+      En la segunda, el cliente envía una solicitud por turno y los nodos
+      ejecutan juntos todo el modelo.
+  figure-caption-73e6dda8e8d1:
+    kind: figure-caption
+    context: figure
+    en: |-
+      Inter-worker traffic grows sharply with context length while client
+      replies stay under 300 bytes.
+    es: |-
+      El tráfico entre nodos crece con rapidez a medida que se alarga el
+      contexto, mientras que las respuestas al cliente siguen por debajo de
+      los 300 bytes.
+  figure-caption-b337b35c2ea2:
+    kind: figure-caption
+    context: figure
+    en: |-
+      Measured Qwen3-0.6B throughput on one GPU (152 tok/s plaintext and
+      53--61 tok/s encrypted linear layers), alongside a linear-only 2-GPU
+      projection (\~106--121 tok/s, 70--80% of native, excluding nonlinear
+      network traffic).
+    es: |-
+      Rendimiento medido de Qwen3-0.6B en una GPU (152 tok/s en claro y
+      53--61 tok/s para las capas lineales cifradas), junto con una
+      proyección para las capas lineales en 2 GPU (\~106--121 tok/s,
+      70--80% del rendimiento nativo, sin contar el tráfico de las capas no
+      lineales).
+  header-27bee075f45d:
+    kind: header
+    context: body
+    en: How to shrink the communication wall
+    es: Cómo aliviar el cuello de botella de la comunicación
+  header-8c5b6f4badaf:
+    kind: header
+    context: body
+    en: Putting a price tag on privacy (and intelligence)
+    es: Ponerle precio a la privacidad (y a la inteligencia)
+  header-4e930421c6ae:
+    kind: header
+    context: body
+    en: Splitting a secret instead of encrypting it heavily
+    es: Repartir el secreto en vez de usar un cifrado costoso
+  header-fa82f10e77e3:
+    kind: header
+    context: body
+    en: What already exists (and what I am trying to connect)
+    es: Qué existe ya (y qué intento conectar)
+  header-2bcd37983ea9:
+    kind: header
+    context: body
+    en: What happened when I wired it into a coding agent
+    es: Qué pasó cuando lo conecté a un agente de programación
+  header-57aca1664c48:
+    kind: header
+    context: body
+    en: Where I want to take this next
+    es: Por dónde quiero seguir
+  header-b7fa5fc9b88c:
+    kind: header
+    context: body
+    en: Where the interactive cost comes from
+    es: De dónde viene el costo de la interacción
+  image-alt-aa474e7f7cfc:
+    kind: image-alt
+    context: figure
+    en: 2-node cluster across cloud or local machines for dense models versus 3-node cluster with a 3-hop
+      oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per
+      token.
+    es: Clúster de 2 nodos en la nube o en equipos locales para modelos densos, frente a un clúster de
+      3 nodos para MoE dispersos con una permutación privada de expertos en 3 saltos. El cómputo del clúster
+      baja de 70 mil millones a 11.4 mil millones de operaciones por token.
+  image-alt-bee518ebf02a:
+    kind: image-alt
+    context: figure
+    en: Client-assisted design with 113 rounds per token versus pure cluster design with one client request
+      per turn and direct peer communication between workers A and B.
+    es: Diseño asistido por el cliente con 113 rondas por token, frente a un diseño íntegramente en el
+      clúster con una solicitud del cliente por turno y comunicación directa entre los nodos A y B.
+  image-alt-dec21293be51:
+    kind: image-alt
+    context: figure
+    en: 'Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and
+      red bold optimistic best-case 3PC multi-cloud saturated gate-only floors (USD per million tokens):
+      GPT-6.3 Astra 64 (\$8/\$40, closed), Claude Opus 5.5 59.1 (\$4/\$20, closed), Kimi K3.1 Pro \~51
+      (\$2/\$10, \~\$1,466/1M 3PC 100G), MiMo-V2.6-Pro 30 (\$0.44/\$0.87, \~\$247/1M 3PC 100G), and Qwen4-35B-A3B
+      25 (\$0.06/\$0.36 public API, \~\$51-\$57/1M best-case 3PC 10G-100G, or \~\$0.5-\$0.6 on 3 local
+      Thunderbolt boxes).'
+    es: 'Comparación de las puntuaciones del índice de inteligencia de Artificial Analysis, los precios
+      publicados de las API alojadas y los costos mínimos optimistas con 3PC en varias nubes, con el enlace
+      saturado y contando solo las compuertas (en rojo y negrita, en USD por millón de tokens): GPT-6.3
+      Astra 64 (\$8/\$40, cerrado), Claude Opus 5.5 59.1 (\$4/\$20, cerrado), Kimi K3.1 Pro \~51 (\$2/\$10,
+      \~\$1,466/1M con 3PC en 100G), MiMo-V2.6-Pro 30 (\$0.44/\$0.87, \~\$247/1M con 3PC en 100G) y Qwen4-35B-A3B
+      25 (\$0.06/\$0.36 en la API pública, \~\$51-\$57/1M en el mejor caso con 3PC en 10G-100G o \~\$0.5-\$0.6
+      con 3 equipos locales unidos por Thunderbolt).'
+  image-alt-4df78fa3ed51:
+    kind: image-alt
+    context: figure
+    en: 'Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s measured plaintext native, \~106-121
+      tok/s linear-only 2-GPU projection excluding nonlinear network traffic (70-80% native), and 53-61
+      tok/s measured encrypted linear layers on 1 GPU.'
+    es: 'Gráfico de barras horizontales del rendimiento de Qwen3-0.6B: 152.0 tok/s medidos en claro, \~106-121
+      tok/s proyectados para las capas lineales en 2 GPU sin contar el tráfico de las capas no lineales
+      (70-80% del rendimiento nativo) y 53-61 tok/s medidos para las capas lineales cifradas en 1 GPU.'
+  image-alt-6d7486fb243b:
+    kind: image-alt
+    context: figure
+    en: 'Simulated peer traffic: 31.24 GiB greeting, 178.41 GiB file request, 308.90 GiB final answer.
+      Client receives 160, 272, and 184 bytes per worker.'
+    es: 'Tráfico simulado entre nodos: 31.24 GiB para el saludo, 178.41 GiB para la solicitud del archivo
+      y 308.90 GiB para la respuesta final. El cliente recibe 160, 272 y 184 bytes por nodo, respectivamente.'
+  image-alt-7e6defcbb194:
+    kind: image-alt
+    context: figure
+    en: Stacked breakdown showing linear projections cost 0 GB while SiLU (\~52%) and Softmax (\~42%)
+      consume over 94% of server-to-server traffic, followed by before-and-after bars showing QuadGLU
+      cutting MLP traffic from 9.98 MB to 0.15 MB per token per layer (68x) and full-turn traffic dropping
+      from 31-309 GiB to \~1-10.5 GiB (15-35x).
+    es: 'Desglose en barras apiladas: las proyecciones lineales generan 0 GB de tráfico, mientras que
+      SiLU (\~52%) y Softmax (\~42%) consumen en conjunto más del 94% del tráfico entre servidores. Luego,
+      las barras del antes y el después muestran que QuadGLU reduce el tráfico de la MLP de 9.98 MB a
+      0.15 MB por token y por capa (68 veces), y el de un turno completo baja de 31-309 GiB a \~1-10.5
+      GiB (15-35 veces).'
+  list-item-8a1d210ad9f1:
+    kind: list-item
+    context: list
+    en: |-
+      **Hybrid linear attention:** I tested packed 4-bit and 8-bit ring
+      projections on a 9B hybrid model (`MiMo-V2.6-Distill-Qwen-9B`, with 24
+      `Gated DeltaNet` linear-attention layers and only 8 full-attention
+      layers). Measured on a single GPU, both shares fit in \~8.1 GiB of
+      active RAM with zero weight decompression, ran at \~6.4 tok/s (against
+      40.3 tok/s plaintext), and handled multi-turn code inspection
+      accurately. Dropping `Softmax` out of 75% of layers removes most
+      context-scaling comparison trees right away.
+    es: |-
+      **Atención lineal híbrida:** Probé proyecciones en el anillo con
+      datos empaquetados a 4 y 8 bits en un modelo híbrido de 9 mil millones
+      de parámetros (`MiMo-V2.6-Distill-Qwen-9B`, con 24 capas de atención
+      lineal `Gated DeltaNet` y solo 8 de atención completa). En una sola
+      GPU, las dos partes cupieron en \~8.1 GiB de RAM activa sin
+      descomprimir los pesos. La prueba alcanzó \~6.4 tok/s (frente a
+      40.3 tok/s en claro) y el modelo inspeccionó código correctamente en
+      varios turnos. Quitar `Softmax` del 75% de las capas elimina de
+      entrada la mayor parte de los árboles de comparación cuyo tamaño
+      crece con el contexto.
+  list-item-bb3bb32b20b7:
+    kind: list-item
+    context: list
+    en: |-
+      **MPC-friendly distillation and caching:**
+      [MPCFormer](https://arxiv.org/abs/2211.01452) showed early on that
+      replacing heavy Transformer nonlinearities with polynomial
+      approximations plus knowledge distillation dramatically speeds up
+      private inference, and [MPCache](https://arxiv.org/abs/2501.06807)
+      tackles private KV-cache communication during autoregressive decoding.
+    es: |-
+      **Destilación y caché compatibles con MPC:**
+      [MPCFormer](https://arxiv.org/abs/2211.01452) mostró desde temprano
+      que reemplazar las costosas no linealidades del Transformer por
+      aproximaciones polinómicas y aplicar destilación de conocimiento
+      acelera mucho la inferencia privada.
+      [MPCache](https://arxiv.org/abs/2501.06807) aborda la comunicación
+      privada de la caché KV durante la decodificación autorregresiva.
+  list-item-5c8577f50bb0:
+    kind: list-item
+    context: list
+    en: |-
+      **Multi-token prediction (MTP):** Over sub-millisecond Thunderbolt or
+      datacenter fiber, latency is gated by sequential round count. Drafting
+      and verifying several tokens together spreads those rounds across 2--3×
+      more output tokens.
+    es: |-
+      **Predicción de varios tokens (MTP):** En enlaces Thunderbolt o de
+      fibra de centros de datos con latencias inferiores a un milisegundo,
+      el tiempo de respuesta depende del número de rondas secuenciales.
+      Proponer y verificar varios tokens a la vez reparte esas rondas entre
+      2--3× más tokens de salida.
+  list-item-5e033551246d:
+    kind: list-item
+    context: list
+    en: |-
+      **Outsourcing open-weight LLMs to non-colluding servers:** [Private and
+      Verifiable Outsourcing of Open-Weight LLM
+      Inference](https://eprint.iacr.org/2026/1849) (Gupta, Katz, and Miers,
+      2026) already investigates running large open-weight models across two
+      non-colluding servers---and adds cryptographic verifiability so a server
+      cannot silently swap in a weaker model behind your back (which ties
+      straight back to the silent-downgrading frustration I opened with).
+    es: |-
+      **Delegar la inferencia de LLM con pesos abiertos a servidores que no
+      coluden:** [Private and Verifiable Outsourcing of Open-Weight LLM
+      Inference](https://eprint.iacr.org/2026/1849) (Gupta, Katz y Miers,
+      2026) ya investiga cómo ejecutar modelos grandes con pesos abiertos
+      en dos servidores que no coluden. También añade verificabilidad
+      criptográfica para que un servidor no pueda cambiar el modelo por otro
+      más débil a tus espaldas, justo el cambio silencioso que me frustraba
+      al principio.
+  list-item-2f7051387686:
+    kind: list-item
+    context: list
+    en: |-
+      **Private MoE routing and cluster economics:**
+      [SecMoE](https://arxiv.org/abs/2601.06790) studies private expert
+      selection without running every expert, and comparative reports like
+      [RBlock's 2026 TEE / MPC / FHE
+      analysis](https://rblocklabs.com/reports/rblock-tee-mpc-fhe-2026.pdf)
+      already flag inter-server communication as a major economic constraint
+      for MPC deployments.
+    es: |-
+      **Enrutamiento privado en MoE y costos de los clústeres:**
+      [SecMoE](https://arxiv.org/abs/2601.06790) estudia cómo seleccionar
+      expertos de forma privada sin ejecutarlos todos. En comparativas como
+      [el análisis de TEE, MPC y FHE publicado por RBlock en
+      2026](https://rblocklabs.com/reports/rblock-tee-mpc-fhe-2026.pdf) ya
+      se señala que la comunicación entre servidores es una de las grandes
+      restricciones económicas al desplegar MPC.
+  list-item-28ab81d90f8a:
+    kind: list-item
+    context: list
+    en: |-
+      **Quadratic activations via distillation:** Replacing `SiLU` with
+      degree-2 gated MLPs (`QuadGLU`) turns multi-round carry trees into a
+      single Beaver multiply, cutting MLP peer traffic by roughly 68× (from
+      \~10 MB down to \~0.15 MB per token per layer). Combined with linear
+      attention and standard 2PC workarounds for norms and offline triple
+      expansion (like 2PC Newton-Raphson reciprocals and PRG/Silent-OT seeds),
+      inter-worker traffic drops by an order of magnitude or more.
+    es: |-
+      **Activaciones cuadráticas mediante destilación:** Reemplazar `SiLU`
+      por MLP con compuertas de grado 2 (`QuadGLU`) convierte árboles de
+      acarreo que requieren varias rondas en una sola multiplicación de
+      Beaver. Así, el tráfico de la MLP entre nodos se reduce unas 68 veces
+      (de \~10 MB a \~0.15 MB por token y por capa). Al combinarlo con
+      atención lineal y técnicas habituales de 2PC para tratar las normas y
+      expandir ternas fuera de línea (como calcular recíprocos por
+      Newton-Raphson en 2PC y usar semillas PRG/Silent-OT), el tráfico entre
+      nodos baja un orden de magnitud o más.
+  para-1bc95e587769:
+    kind: para
+    context: body
+    en: |-
+      "Call the `read` tool on `environment.yml` and tell me the conda
+      environment name and python version."
+    es: |-
+      «Usa la herramienta `read` para leer `environment.yml` y dime el
+      nombre del entorno de conda y la versión de Python».
+  para-3ffc66ab1d2d:
+    kind: para
+    context: body
+    en: |-
+      *(For reference: single-server FHE at `Bel-0` scale on 8× B200 GPUs
+      works out to roughly `$18,570 / 1M` output tokens. In the best-case 3PC
+      cloud scenario, renting 3× L40S + 1G links for a 40-hour private week is
+      roughly `~$625`. On three local Thunderbolt boxes you already own---40
+      Gbit/s, sub-0.1 ms RTT, no cloud link fee---that same best-case 3PC
+      ceiling drops to roughly `~$0.50–$0.63 / 1M` tokens amortized over three
+      years, or `~$0.06` in electricity alone.)*
+    es: |-
+      *(Como referencia: el FHE en un único servidor a la escala de `Bel-0`,
+      con 8 GPU B200, sale por unos `$18,570 / 1M` de tokens de salida.
+      En el mejor escenario de 3PC en la nube, alquilar 3 L40S y enlaces de
+      1G para una semana de trabajo privado de 40 horas cuesta alrededor
+      de `~$625`. Con tres equipos locales que ya tienes, unidos por
+      Thunderbolt (40 Gbit/s, RTT inferior a 0.1 ms y sin pagar por un
+      enlace de nube), el costo de ese 3PC en condiciones ideales baja a
+      `~$0.50–$0.63 / 1M` de tokens amortizando los equipos a tres años, o
+      `~$0.06` solo en electricidad).*
+  para-c29c7a032e90:
+    kind: para
+    context: body
+    en: |-
+      **Dense models belong on 2-node clusters (`2PC`).** Every weight fires
+      on every token, so the execution pattern leaks nothing about the prompt.
+      Once `Softmax` and `SiLU` are simplified, two separate machines (AWS
+      plus Google Cloud, a local machine plus a cloud server, or two boxes on
+      your desk) can run at 2× total cluster compute without leaking
+      activations to either side.
+    es: |-
+      **Los modelos densos encajan en clústeres de 2 nodos (`2PC`).**
+      Todos los pesos intervienen en cada token, así que el patrón de
+      ejecución no revela nada sobre el prompt. Una vez simplificados
+      `Softmax` y `SiLU`, dos máquinas independientes (AWS y Google Cloud,
+      un equipo local y un servidor en la nube o dos equipos en tu
+      escritorio) pueden ejecutar el modelo con el doble de cómputo total
+      en el clúster, sin revelar las activaciones a ninguna de las dos.
+  para-e1911c262f4a:
+    kind: para
+    context: body
+    en: |-
+      **Measured vs. modeled:** Everything above for `Qwen3-0.6B` and
+      `MiMo-V2.6-Distill-Qwen-9B` was measured on a single GPU. The table and
+      chart below are **theoretical cost estimates from public cloud
+      pricing**, not billed invoices, and the multi-cloud MPC rows are
+      **gate-only communication floors** (omitting attention, norms, and
+      truncation overhead, so full end-to-end bills will sit higher).
+    es: |-
+      **Mediciones frente a estimaciones:** Todo lo anterior sobre
+      `Qwen3-0.6B` y `MiMo-V2.6-Distill-Qwen-9B` se midió en una sola GPU.
+      La tabla y el gráfico de abajo son **estimaciones teóricas de costos
+      a partir de tarifas públicas de nube**, no facturas. Las filas de
+      MPC en varias nubes muestran **costos mínimos de comunicación si
+      solo se cuentan las compuertas** (no incluyen la atención, las normas
+      ni el costo de truncar, así que la factura de punta a punta será
+      mayor).
+  para-f74381099a24:
+    kind: para
+    context: body
+    en: |-
+      **Sparse MoEs are harder on 2 nodes and naturally invite 3-node clusters
+      (`3PC`) or specialized selection protocols.** On two naive nodes,
+      revealing which experts fired leaks domain and token fingerprints;
+      hiding it forces both nodes to run all 256 experts
+      ($2 \times 35\text{B} = 70\text{B}$ weight-ops per token), wiping out
+      the MoE advantage. Recent 2PC work like
+      [SecMoE](https://arxiv.org/abs/2601.06790) attacks this with oblivious
+      select-then-compute protocols; another path is splitting the setup
+      across three nodes (whether that is three separate cloud providers like
+      AWS, Google Cloud, and a third host, a local-plus-cloud mix, or three
+      home servers in a local lab) so those three machines can run a **3-hop
+      oblivious expert shuffle** where no single provider or box knows which
+      real expert sits in which slot. Each node only evaluates active weights
+      ($3 \times 3.8\text{B} = 11.4\text{B}$ ops per token, roughly 6× cheaper
+      than naive 2PC), and 3-party replicated secret sharing cuts
+      multiplication traffic sharply without a separate triple dealer. (N-gram
+      lookup tables like `Engram` raise the same access-pattern question,
+      pointing toward private lookups like Function Secret Sharing.)
+    es: |-
+      **Los MoE dispersos son más difíciles de ejecutar en 2 nodos y se
+      prestan a clústeres de 3 nodos (`3PC`) o a protocolos de selección
+      especializados.** En una configuración básica de dos nodos, revelar
+      qué expertos se activaron deja pistas sobre el dominio y los tokens.
+      Ocultarlo obliga a los dos nodos a ejecutar los 256 expertos
+      ($2 \times 35\text{B} = 70\text{B}$ operaciones con pesos por token),
+      lo que borra la ventaja del MoE. Trabajos recientes en 2PC como
+      [SecMoE](https://arxiv.org/abs/2601.06790) abordan esto con protocolos
+      privados de selección y cómputo, en ese orden. Otra opción es
+      repartir el trabajo en tres nodos (tres proveedores distintos como
+      AWS, Google Cloud y un tercero, una combinación de equipos locales y
+      nube, o tres servidores en un laboratorio casero). Las tres máquinas
+      pueden hacer una **permutación privada de expertos en 3 saltos** sin
+      que ningún proveedor ni equipo sepa qué experto ocupa cada posición.
+      Cada nodo solo evalúa los pesos activos
+      ($3 \times 3.8\text{B} = 11.4\text{B}$ operaciones por token, unas 6
+      veces menos que en un 2PC básico). El reparto replicado de secretos
+      entre tres partes reduce mucho el tráfico de las multiplicaciones sin
+      recurrir a un distribuidor de ternas aparte. (Las tablas de
+      búsqueda de n-gramas, como `Engram`, plantean la misma pregunta
+      sobre el patrón de acceso y apuntan a métodos de búsqueda privada
+      como Function Secret Sharing.)
+  para-788bd853f55a:
+    kind: para
+    context: body
+    en: |-
+      *These are early prototype notes from my own exploration, not a
+      production blueprint. If you are working on MPC, linear-attention
+      distillation, or private inference clusters, I would love to compare
+      notes and hear what I am missing---feel free to [grab 30 minutes on my
+      calendar](https://calendar.app.google/z5LrWvnDCZermoQa9).*
+    es: |-
+      *Estas son las primeras notas de un prototipo que estoy explorando,
+      no un plan para llevarlo a producción. Si trabajas con MPC,
+      destilación de atención lineal o clústeres de inferencia privada,
+      me encantaría comparar notas y saber qué se me está escapando.
+      Puedes [reservar 30 minutos en mi
+      calendario](https://calendar.app.google/z5LrWvnDCZermoQa9).*
+  para-b76afe70e8cc:
+    kind: para
+    context: body
+    en: 'After the file read:'
+    es: 'Después de leer el archivo:'
+  para-42bf03bb1258:
+    kind: para
+    context: body
+    en: |-
+      Almost none of that 309 GiB final answer (or the 487 GiB total) came
+      from matrix multiplication. Nearly all of it came from pushing stock
+      `Softmax` (context-length max trees and exponentials) and `SiLU`
+      (multi-threshold piecewise splines across every hidden coordinate)
+      through bitwise comparison circuits. Contrast that slow end-to-end run
+      with how fast the encrypted linear layers themselves run underneath:
+    es: |-
+      Casi nada de esos 309 GiB de la respuesta final (ni de los 487 GiB
+      en total) vino de multiplicar matrices. Casi todo el tráfico se
+      generó al pasar por circuitos de comparación bit a bit el `Softmax`
+      de serie (árboles de máximos del tamaño del contexto y
+      exponenciales) y `SiLU` (splines por tramos con varios umbrales en
+      cada coordenada oculta). Comparemos esa ejecución lenta de punta a
+      punta con la velocidad de las propias capas lineales cifradas:
+  para-629cf9c28809:
+    kind: para
+    context: body
+    en: |-
+      And once you extrapolate to frontier Mixture-of-Experts models (like
+      `Qwen4-35B-A3B`, which activates roughly 3.8B of 35B parameters per
+      token across 256 experts), an interesting split appears between two
+      cluster shapes:
+    es: |-
+      Y al extrapolar a modelos de frontera con mezcla de expertos (como
+      `Qwen4-35B-A3B`, que activa en cada token unos 3.8 mil millones de
+      sus 35 mil millones de parámetros, repartidos entre 256 expertos),
+      aparece una diferencia interesante entre dos configuraciones de
+      clúster:
+  para-87afba4e921a:
+    kind: para
+    context: body
+    en: And that is when I hit the second wall.
+    es: Y ahí me topé con el segundo muro.
+  para-3bcba2ab9834:
+    kind: para
+    context: body
+    en: |-
+      At an Intelligence Index of **25**, `Qwen4-35B-A3B` trails
+      **MiMo-V2.6-Pro (30)** and sits a long way behind **Kimi K3.1 Pro
+      (\~51)**, **Claude Opus 5.5 (59.1)**, and **GPT-6.3 Astra (64)**. When
+      you move to a private, uncensored 35B setup, you are paying for privacy
+      and freedom from censorship, and part of that payment is a real **cost
+      in intelligence** (plus higher per-token cost than a cheap shared API).
+      Whether that trade is worth making depends completely on the problem in
+      front of you.
+    es: |-
+      Con **25** puntos en el índice de inteligencia, `Qwen4-35B-A3B`
+      queda por debajo de **MiMo-V2.6-Pro (30)** y muy lejos de
+      **Kimi K3.1 Pro (\~51)**, **Claude Opus 5.5 (59.1)** y
+      **GPT-6.3 Astra (64)**. Si pasas a un modelo privado y sin censura
+      de 35 mil millones de parámetros, pagas por privacidad y libertad
+      frente a la censura. Parte de ese precio es un **costo en
+      inteligencia** (además de un costo por token mayor que el de una API
+      compartida y barata). Que valga la pena o no depende por completo
+      del problema que tengas entre manos.
+  para-928464be4640:
+    kind: para
+    context: body
+    en: |-
+      At every generated token, each worker outputs a share of the model's
+      vocabulary score vector (logits). Below is what you get if a worker
+      naively decodes the highest-scoring token from its own share alone, next
+      to what the local client reconstructs after summing both raw score
+      vectors first and only then picking the winning token.
+    es: |-
+      Por cada token generado, cada nodo produce una parte del vector de
+      puntuaciones del vocabulario del modelo (logits). Abajo se ve qué
+      pasa si cada nodo intenta sacar el token con mayor puntuación usando
+      solo su parte, junto con lo que reconstruye el cliente local cuando
+      primero suma ambos vectores de puntuaciones sin procesar y solo
+      después elige el token ganador.
+  para-f1cd17a05762:
+    kind: para
+    context: body
+    en: |-
+      At first, I kept nonlinearities on the client side. Over local processes
+      that still ran around 10--12 tok/s, which looked great until I counted
+      the network hops. A 28-layer model hits four nonlinear boundaries per
+      block plus the final head: $28 \times 4 + 1 = 113$ round trips per
+      generated token. On a normal 20 ms internet connection, that is 2.26
+      seconds per token in pure latency before any GPU does work. Dead on
+      arrival over WAN.
+    es: |-
+      Al principio dejé las operaciones no lineales del lado del cliente.
+      Entre procesos locales todavía obtenía unos 10--12 tok/s. Pintaba
+      bien hasta que conté los saltos de red. Un modelo de 28 capas pasa
+      por cuatro operaciones no lineales en cada bloque y por la capa de
+      salida: $28 \times 4 + 1 = 113$ idas y vueltas por token generado.
+      Con una conexión a internet normal de 20 ms, son 2.26 segundos de
+      pura latencia por token antes de que trabaje una sola GPU.
+      Inviable en una WAN.
+  para-9a37bd164d7d:
+    kind: para
+    context: body
+    en: |-
+      Because each share $a = r$ is drawn uniformly at random from the ring,
+      one share alone carries zero mutual information about your prompt
+      ($I(X; A) = 0$), just like a One-Time Pad. Every possible hidden vector
+      has an equally valid counterpart sitting on the other server. That means
+      neither classical brute force nor a quantum computer helps against a
+      single share: Shor's algorithm has no algebraic structure to factor, and
+      Grover's search has no oracle to confirm a guess. The real threat shifts
+      from breaking the math to operational collusion (compromising or
+      coordinating across every participating server at once). Just as
+      important, single-share secrecy is a property of uniform random shares,
+      not a blanket security guarantee for the whole prototype: turning an
+      exploration like this into hardened crypto still means running shares on
+      genuinely isolated machines and replacing prototype shortcuts (such as
+      heuristic scalar blinding and inline triple setup) with standard,
+      provably secure MPC primitives.
+    es: |-
+      Como la parte $a = r$ se extrae de manera uniforme del anillo, ver
+      una sola parte no aporta información mutua sobre tu prompt
+      ($I(X; A) = 0$), igual que con una libreta de un solo uso. Para
+      cada vector oculto posible hay una contraparte igual de válida en
+      el otro servidor. Ni la fuerza bruta clásica ni una computadora
+      cuántica sirven contra una sola parte: el algoritmo de Shor no
+      tiene ninguna estructura algebraica que factorizar y la búsqueda
+      de Grover no tiene un oráculo con el que confirmar una conjetura.
+      El verdadero riesgo pasa de romper las matemáticas a comprometer
+      a todos los servidores participantes o conseguir que todos coludan
+      para reconstruir el secreto. Igual de
+      importante: el secreto de cada parte por separado es una propiedad
+      de las partes aleatorias uniformes, no una garantía de seguridad
+      para todo el prototipo. Para convertir una exploración así en un
+      sistema criptográfico robusto aún hace falta procesar cada parte en
+      máquinas de verdad aisladas y sustituir los atajos del prototipo
+      (como el enmascaramiento escalar heurístico y la generación de
+      ternas durante la ejecución) por primitivas de MPC estándar con
+      seguridad demostrable.
+  para-1350f3a89dbf:
+    kind: para
+    context: body
+    en: |-
+      Click **New mask** and both shares scramble completely while their sum
+      restores the padlock. Either board alone is pure static. Even an
+      attacker with infinite compute learns nothing from seeing one share.
+    es: |-
+      Haz clic en **Nueva máscara** y las dos partes cambian por completo,
+      pero su suma recupera el candado. Cada tablero por separado parece
+      puro ruido. Ni un atacante con capacidad de cómputo infinita aprende
+      nada al ver una sola parte.
+  para-ba309e21d081:
+    kind: para
+    context: body
+    en: |-
+      Everything I have been exploring since then rotates around three
+      cornerstones: **uncensored access** (running open, uncensored models
+      that do not refuse or quietly downgrade serious technical questions),
+      **security** (mathematical privacy so no single host can read, log, or
+      flag what you send), and **velocity** (interactive speed for real work,
+      without paying a 600× compute penalty). These are early prototype notes
+      from my own exploration, not a hardened system or a finish line.
+    es: |-
+      Todo lo que he explorado desde entonces gira alrededor de tres
+      pilares: **acceso sin censura** (ejecutar modelos abiertos y sin
+      censura que no se nieguen a responder preguntas técnicas serias ni
+      las deriven a un modelo inferior sin avisar), **seguridad**
+      (privacidad matemática para que ningún servidor por sí solo pueda
+      leer, registrar ni marcar lo que envías) y **velocidad** (una
+      respuesta lo bastante rápida para trabajar de forma interactiva,
+      sin pagar 600 veces el costo de cómputo). Son las primeras notas de
+      mi exploración con un prototipo, no un sistema listo para
+      producción ni un punto de llegada.
+  para-5c87ce131014:
+    kind: para
+    context: body
+    en: |-
+      Here is the property from secure multi-party computation (MPC) that
+      makes this cheap: matrix multiplication is linear. Because the model
+      weights $W$ are public, each worker can multiply its random share by $W$
+      completely locally, with zero coordination:
+    es: |-
+      Lo que abarata todo esto es una propiedad en la que se apoya el
+      cómputo multipartito seguro (MPC): la multiplicación de matrices es
+      lineal. Como los pesos $W$ del modelo son públicos, cada nodo puede
+      multiplicar su parte aleatoria por $W$ de forma local, sin coordinarse
+      con el otro:
+  para-a84bd39e4117:
+    kind: para
+    context: body
+    en: |-
+      I want to be completely transparent here: I did not invent inexpensive
+      secret sharing, and I am nowhere near the first person to notice the
+      inter-server communication wall. Every individual building block in this
+      note sits on active, serious research:
+    es: |-
+      Quiero ser del todo transparente: no inventé el reparto de secretos
+      de bajo costo, ni de lejos fui el primero en notar el cuello de
+      botella de la comunicación entre servidores. Cada pieza de esta
+      nota se apoya en una línea de investigación seria y activa:
+  para-b19cb7effb7a:
+    kind: para
+    context: body
+    en: |-
+      If FHE is too heavy, people usually jump to shortcuts like scrambling
+      the vocabulary or multiplying embeddings by a secret rotation matrix.
+      Against open-weight models, those fall apart fast. Token permutations
+      preserve word frequencies and repetition; fixed rotations preserve inner
+      products between tokens, leaking structure right back against public
+      embedding tables. Real privacy means every tensor a server sees has to
+      look like fresh uniform noise.
+    es: |-
+      Cuando el FHE resulta demasiado pesado, es fácil recurrir a atajos
+      como barajar el vocabulario o multiplicar los embeddings por una
+      matriz de rotación secreta. Con modelos de pesos abiertos, esos
+      atajos se vienen abajo enseguida. Las permutaciones de tokens
+      conservan las frecuencias y las repeticiones de las palabras; las
+      rotaciones fijas conservan los productos internos entre tokens. Las
+      tablas públicas de embeddings permiten aprovechar esa estructura.
+      Para que haya privacidad de verdad, cada tensor que vea un
+      servidor tiene que parecer ruido uniforme recién generado.
+  para-2f34067f4545:
+    kind: para
+    context: body
+    en: |-
+      It is not only cybersecurity, either. As a scientist, I am an explorer
+      at heart. I love digging into chemistry, physics, deep learning math,
+      and statistics, yet some of those topics get silently censored or
+      quietly routed to a weaker model the moment you ask about them on a
+      hosted API. Open-source, **uncensored** models feel more necessary than
+      ever.
+    es: |-
+      Y no es solo cuestión de ciberseguridad. Soy científico y explorador
+      de corazón. Me encanta meterme de lleno en la química, la física,
+      las matemáticas del aprendizaje profundo y la estadística. Pero en
+      cuanto preguntas por ciertos temas a una API alojada, te los censura
+      sin avisar o le pasa tu consulta a un modelo menos capaz sin que lo
+      sepas. Los modelos de código abierto y **sin censura** me parecen
+      más necesarios que nunca.
+  para-ea2880758910:
+    kind: para
+    context: body
+    en: |-
+      Most people assume the only cryptographic way to get **security** is
+      single-server Fully Homomorphic Encryption (FHE), which completely
+      destroys **velocity**. [Belfort's
+      Bel-0](https://bel.belfortlabs.com/about/appendix) proved FHE can run
+      Llama 3.1 8B end to end, which is genuinely impressive, but it took
+      eight NVIDIA B200 GPUs to hit roughly 1.7 tokens per second, needed
+      about [45 GB of evaluation keys per
+      user](https://bel.belfortlabs.com/about/limitations), and cost around
+      600× plaintext compute. Looking at those numbers, private AI feels a
+      decade away.
+    es: |-
+      Mucha gente da por hecho que la única forma criptográfica de
+      conseguir **seguridad** es usar cifrado totalmente homomórfico
+      (FHE) en un solo servidor, a costa de perder toda la **velocidad**.
+      [Bel-0 de Belfort](https://bel.belfortlabs.com/about/appendix)
+      demostró que el FHE permite ejecutar Llama 3.1 8B de principio a
+      fin. Es impresionante, pero hicieron falta ocho GPU NVIDIA B200
+      para llegar a unos 1.7 tokens por segundo, alrededor de [45 GB de
+      claves de evaluación por usuario](https://bel.belfortlabs.com/about/limitations)
+      y unas 600 veces el cómputo que se necesita en claro. Con esos
+      números, parece que todavía falta una década para la IA privada.
+  para-ce77fa77e844:
+    kind: para
+    context: body
+    en: |-
+      Moving nonlinear work off the client killed the 113 round trips per
+      token, yet exposed a much bigger wall on the wire. Counting the bytes in
+      our local simulation (excluding framing and offline triple setup), that
+      two-call file task generated **487 GiB** of worker-to-worker chatter on
+      a stock 0.6B Transformer: **178 GiB** on the file request and **309
+      GiB** on the final answer alone, dragging end-to-end throughput down to
+      roughly 0.8--1.0 tok/s.
+    es: |-
+      Sacar las operaciones no lineales del cliente eliminó las 113 idas
+      y vueltas por token, pero dejó a la vista un problema mucho mayor
+      en el enlace. Al contar los bytes de nuestra simulación local (sin
+      la sobrecarga de las tramas ni la preparación de ternas fuera de
+      línea), la tarea de leer el archivo en dos llamadas generó **487 GiB** de
+      tráfico entre nodos en un Transformer de 600 millones de parámetros
+      sin modificar: **178 GiB** en la solicitud del archivo y **309 GiB**
+      solo en la respuesta final. El rendimiento de punta a punta cayó a
+      unos 0.8--1.0 tok/s.
+  para-2ea689861beb:
+    kind: para
+    context: body
+    en: |-
+      Multi-cloud secret sharing offers a middle ground: spin up inexpensive
+      GPU instances across **separate cloud providers** (say, AWS, Google
+      Cloud, and a third host) for a single week and shut them down when you
+      finish, or pair a local workstation on your desk with one or two rented
+      cloud GPUs. As long as the providers do not collude, none of them sees
+      more than uniform noise. And if you already run local LLMs across two or
+      three boxes on Thunderbolt or a fast home LAN, you skip cloud link fees
+      completely while keeping every share on hardware you control, whether
+      you are figuring out how to distill an LLM or diving deep into human
+      biology without anyone watching or shutting you down.
+    es: |-
+      Repartir el secreto entre varias nubes ofrece un punto intermedio:
+      puedes levantar instancias económicas con GPU en **proveedores de
+      nube distintos** (por ejemplo, AWS, Google Cloud y un tercero)
+      durante una semana y apagarlas al terminar. También puedes combinar
+      una estación de trabajo en tu escritorio con una o dos GPU
+      alquiladas en la nube. Mientras los proveedores no coludan, ninguno
+      ve más que ruido uniforme. Si ya ejecutas LLM en dos o tres equipos
+      conectados por Thunderbolt o una LAN doméstica rápida, no pagas por
+      enlaces de nube y mantienes todas las partes en hardware que tú
+      controlas, tanto si estás averiguando cómo destilar un LLM como si
+      te metes de lleno en la biología humana sin que nadie te vigile ni
+      te corte el acceso.
+  para-e29d95b92b32:
+    kind: para
+    context: body
+    en: |-
+      Now swap mod 2 for a standard unsigned integer ring, like $Q = 2^{24}$
+      or $2^{64}$. Quantize an activation vector into integers $x_q$, draw
+      fresh uniform randomness $r$, and split it between two independent
+      workers:
+    es: |-
+      Ahora, en vez de trabajar módulo 2, usa un anillo de enteros sin
+      signo, por ejemplo $Q = 2^{24}$ o $2^{64}$. Cuantiza un vector de
+      activaciones a enteros $x_q$, toma un nuevo valor $r$ de una
+      distribución uniforme y reparte el vector entre dos nodos
+      independientes:
+  para-8e8f8c0c2aa5:
+    kind: para
+    context: body
+    en: |-
+      Once the nonlinear traffic wall is cut down to size, the deployment
+      trade-off changes too. Today, a lot of people buy expensive local
+      hardware because owning the machine feels like the only way to get
+      private, uncensored inference. You *can* cram up to 2 TB of RAM into a
+      mini home server to host giant open models, yet that easily runs
+      **\$15,000** or more. Almost nobody is going to spend \$15,000 up front
+      just because they need one private week researching a sensitive topic
+      freely with an uncensored model that hosted providers will not let them
+      explore.
+    es: |-
+      Cuando el tráfico de las operaciones no lineales deja de ser
+      descomunal, cambia el equilibrio entre las opciones de despliegue.
+      Hoy mucha gente compra hardware local caro porque tener la máquina
+      parece la única forma de conseguir inferencia privada y sin
+      censura. *Sí* puedes meter hasta 2 TB de RAM en un servidor casero
+      pequeño para alojar modelos abiertos gigantes, pero eso cuesta
+      fácilmente **\$15,000** o más. Casi nadie va a desembolsar \$15,000
+      solo para investigar en privado y con libertad, durante una semana
+      y con un modelo sin censura, un tema delicado que los proveedores de
+      servicios alojados no le dejan explorar.
+  para-2817026ae19c:
+    kind: para
+    context: body
+    en: |-
+      Open uncensored weights solve the first piece, yet frontier checkpoints
+      rarely fit on a regular laptop. The second you send a private repository
+      or research question to a hosted GPU, TLS stops at the gateway. Even
+      with a zero-data-retention policy, your prompt, local files, and replies
+      still sit in plaintext inside someone else's GPU memory while the model
+      runs, exposed to logging, automated flagging, or sudden lockouts.
+    es: |-
+      Los pesos abiertos de modelos sin censura resuelven lo primero,
+      pero los checkpoints de los modelos de frontera rara vez caben en
+      una laptop corriente. En cuanto envías un repositorio privado o una
+      pregunta de investigación a una GPU alojada, la protección de TLS
+      termina en la puerta de enlace. Incluso con una política de
+      retención cero, tu prompt, tus archivos locales y las respuestas
+      siguen en claro en la memoria de una GPU ajena mientras se ejecuta
+      el modelo. Quedan expuestos a registros, alertas automáticas o
+      bloqueos repentinos.
+  para-81d7423bdf78:
+    kind: para
+    context: body
+    en: |-
+      Put those two encrypted workers on **two dedicated GPUs** (for example,
+      two Mac Studios linked over Thunderbolt or two boxes on a fast LAN) so
+      each GPU runs only its own share in parallel, and the linear-only
+      projection on `Qwen3-0.6B` doubles from the measured 53--61 tok/s on one
+      GPU to **\~106--121 tok/s** (70--80% of native; on the 9B packed-4-bit
+      hybrid, two dedicated machines start closer to \~30% of native before
+      kernel tuning). Once the nonlinear workarounds above are in place,
+      closing the gap toward that linear ceiling reduces to systems
+      engineering: tighter packed-integer GPU kernels, overlapping network
+      exchanges with compute, and shaving down round-trip latency across the
+      link.
+    es: |-
+      Pon esos dos nodos cifrados en **dos GPU dedicadas** (por ejemplo,
+      dos Mac Studio unidos por Thunderbolt o dos equipos en una LAN
+      rápida) para que cada GPU procese en paralelo solo su propia parte.
+      La proyección para las capas lineales de `Qwen3-0.6B` duplica los
+      53--61 tok/s medidos en una GPU y llega a **\~106--121 tok/s**
+      (70--80% del rendimiento nativo; con el modelo híbrido de 9 mil
+      millones de parámetros empaquetado a 4 bits, dos máquinas
+      dedicadas arrancan más cerca del \~30% del rendimiento nativo
+      antes de optimizar los kernels). Una vez aplicadas las soluciones
+      para las operaciones no lineales, acercarse a ese techo lineal
+      pasa a ser cuestión de ingeniería de sistemas: optimizar los
+      kernels de GPU para enteros empaquetados, solapar los intercambios
+      de red con el cómputo y recortar la latencia de ida y vuelta del
+      enlace.
+  para-d2487395f452:
+    kind: para
+    context: body
+    en: |-
+      Roughly 95% of an LLM's raw *arithmetic* (FLOPs) is linear matrix
+      multiplication like this. Under secret sharing, the matrix multiply
+      itself runs as ordinary integer math on regular GPUs, with zero
+      evaluation keys and zero inter-server messages. (In 64-bit fixed-point
+      arithmetic, rescaling the product back down after a multiply still
+      requires a lightweight truncation step, so the zero-message property
+      belongs specifically to the matrix multiplication itself rather than the
+      whole layer stack.)
+    es: |-
+      Alrededor del 95% de la *aritmética* de un LLM (FLOPs)
+      corresponde a multiplicaciones lineales de matrices como esta.
+      Con el reparto de secretos, la multiplicación en sí se hace con
+      aritmética entera normal en GPU corrientes, sin claves de
+      evaluación ni mensajes entre servidores. (En aritmética de punto
+      fijo de 64 bits, devolver el producto a su escala original después
+      de multiplicar todavía exige un paso de truncamiento ligero. La
+      ausencia de mensajes es una propiedad de la multiplicación en sí,
+      no de toda la secuencia de capas).
+  para-e79e9007724b:
+    kind: para
+    context: body
+    en: |-
+      So I flipped the topology and moved 100% of the model onto the two
+      workers using 64-bit fixed-point shares, Beaver triples, piecewise
+      `SiLU` splines, and comparison trees for `Softmax` and `Argmax`.
+      Suddenly the user's device did almost nothing: **0 MB of model weights,
+      zero neural math, 1 request per turn, and 8 bytes downloaded per token
+      per worker** (160--272 bytes for an entire reply). Wi-Fi ping stopped
+      mattering completely.
+    es: |-
+      Cambié la topología y trasladé el 100% del modelo a los dos nodos:
+      usé partes en punto fijo de 64 bits, ternas de Beaver, splines por
+      tramos para `SiLU` y árboles de comparación para `Softmax` y
+      `Argmax`. De golpe, el dispositivo del usuario casi no hacía nada:
+      **0 MB de pesos del modelo, cero cómputo neuronal, 1 solicitud por
+      turno y 8 bytes de descarga por token y por nodo** (160--272 bytes
+      por una respuesta completa). La latencia del Wi-Fi dejó de
+      importar por completo.
+  para-9446d83c7016:
+    kind: para
+    context: body
+    en: |-
+      So on paper, one share leaks nothing, roughly 95% of the model's
+      *arithmetic* is cheap linear projection, and only the remaining \~5% of
+      arithmetic is interactive. The catch is that share of arithmetic and
+      share of communication are two completely different things. I wanted to
+      see what that actually felt like on a real task.
+    es: |-
+      Sobre el papel, una parte no revela nada, cerca del 95% de la
+      *aritmética* del modelo son proyecciones lineales baratas y solo
+      el \~5% restante requiere interacción. La trampa es que el
+      porcentaje de operaciones y el porcentaje de comunicación son dos
+      cosas muy distintas. Quería ver cómo se notaba esa diferencia en
+      una tarea real.
+  para-06febf8091bb:
+    kind: para
+    context: body
+    en: |-
+      So what actually feels interesting---and potentially novel---in what I
+      am exploring is **collecting these pieces together into one practical
+      end-to-end combination**: testing how recent hybrid open-weight
+      architectures (`Gated DeltaNet` linear attention, quadratic gates,
+      multi-token prediction, and sparse MoEs) behave under 2PC/3PC when wired
+      into a real local coding agent (`pi`) across everyday multi-cloud or
+      home setups. This is still an early, exploratory draft direction, not a
+      claim that it beats existing protocols. I just want to see how far this
+      specific combination can go in practice.
+    es: |-
+      Lo que de verdad me interesa —y que podría ser novedoso— es **juntar
+      estas piezas en un sistema práctico de punta a punta**: probar
+      cómo se comportan arquitecturas híbridas recientes con pesos
+      abiertos (atención lineal `Gated DeltaNet`, compuertas cuadráticas,
+      predicción de varios tokens y MoE dispersos) con 2PC o 3PC al
+      conectarlas a un agente de programación local de verdad (`pi`), en
+      configuraciones habituales con varias nubes o con equipos en casa.
+      Sigue siendo una idea en plena exploración, no una afirmación de que
+      supere a los protocolos existentes. Solo quiero ver hasta dónde
+      llega esta combinación en la práctica.
+  para-8afe16d0926f:
+    kind: para
+    context: body
+    en: |-
+      So, I started asking a different question: **What if the mistake is
+      trying to do it on *one* server?**
+    es: |-
+      Así que empecé a hacerme otra pregunta: **¿Y si el error está en
+      intentar hacerlo en *un solo* servidor?**
+  para-5ac4ab10d56c:
+    kind: para
+    context: body
+    en: |-
+      Stepping back from those two walls is where this stops feeling like a
+      custom-FHE-hardware problem and turns into a **model and cluster
+      design** problem.
+    es: |-
+      Si doy un paso atrás y miro esos dos obstáculos, esto deja de
+      parecerme un problema de hardware a medida para FHE y pasa a ser
+      un problema de **diseño del modelo y del clúster**.
+  para-1433066421bf:
+    kind: para
+    context: body
+    en: |-
+      Stock Transformers were designed in 2017 for `fp16` GPUs, not modular
+      integer rings. Under secret sharing, linear projections cost zero
+      communication for the multiply itself, degree-2 polynomial gates ($x^2$
+      or $u \odot v$) cost one Beaver round, and bitwise comparisons are
+      orders of magnitude heavier.
+    es: |-
+      Los Transformers estándar se diseñaron en 2017 para GPU con `fp16`,
+      no para anillos de enteros modulares. Con el reparto de secretos,
+      las proyecciones lineales no requieren comunicación para la
+      multiplicación en sí, las compuertas polinómicas de grado 2 ($x^2$
+      o $u \odot v$) cuestan una ronda de Beaver y las comparaciones bit
+      a bit son varios órdenes de magnitud más costosas.
+  para-1827b20934c7:
+    kind: para
+    context: body
+    en: |-
+      That brings up the most important caveat of all: **models like
+      `Qwen4-35B-A3B` are mid-level, far from the frontier.** Even if you
+      bring the hosting bill down to something reasonable, you are not getting
+      frontier reasoning for free. Comparing published API prices and
+      [Artificial Analysis](https://artificialanalysis.ai/) Intelligence Index
+      scores makes the trade-off impossible to miss:
+    es: |-
+      Aquí está la salvedad más importante: **modelos como
+      `Qwen4-35B-A3B` son de gama media y están lejos de la frontera.**
+      Aunque logres bajar la factura de alojamiento a un nivel razonable,
+      eso no te da gratis la capacidad de razonamiento de los modelos de
+      frontera. Basta comparar los precios publicados de las API y las
+      puntuaciones del índice de inteligencia de
+      [Artificial Analysis](https://artificialanalysis.ai/) para ver el
+      costo de esa decisión:
+  para-57459c9a3d7c:
+    kind: para
+    context: body
+    en: |-
+      That is where additive secret sharing comes in. Start with a binary
+      image instead of a prompt. Each tile holds one bit (raised for 1, flat
+      for 0). For every tile, you pick a random bit for Share A and set Share
+      B so the two bits add up to the original image modulo 2.
+    es: |-
+      Ahí entra el reparto aditivo de secretos. Empecemos con una imagen
+      binaria en vez de un prompt. Cada casilla guarda un bit: en relieve
+      para 1, plana para 0. Para cada casilla eliges un bit al azar para
+      la parte A y fijas el de la parte B de modo que, al sumarlos
+      módulo 2, recuperes la imagen original.
+  para-405b41218bb0:
+    kind: para
+    context: body
+    en: |-
+      That takes two model calls: emitting a valid `<tool_call>` JSON request,
+      reading the file locally on my machine, secret-sharing its contents into
+      fresh random masks, and decoding the final answer.
+    es: |-
+      Hacen falta dos llamadas al modelo. La primera emite una solicitud
+      JSON válida de tipo `<tool_call>`. Leo el archivo en mi máquina,
+      reparto su contenido en partes con máscaras aleatorias nuevas y,
+      tras la segunda llamada, decodifico la respuesta final.
+  para-b5301994c071:
+    kind: para
+    context: body
+    en: |-
+      The bottleneck showed up the moment I looked at where those remaining 5%
+      nonlinear layers (`RMSNorm`, `Softmax`, `SiLU`, `Argmax`) live.
+    es: |-
+      El cuello de botella apareció en cuanto miré dónde se ejecutaba
+      ese 5% restante de capas no lineales (`RMSNorm`, `Softmax`, `SiLU`,
+      `Argmax`).
+  para-f714f4c60c16:
+    kind: para
+    context: body
+    en: |-
+      The catch in the math shows up whenever a layer multiplies two *secret*
+      values together, like attention scores or gated activations. Multiplying
+      shares locally misses the cross terms
+      ($a_1 a_2 + b_1 b_2 \neq (a_1 + b_1)(a_2 + b_2)$). To handle a private
+      product $xy$, the workers consume a pre-shared random **Beaver triple**
+      $(u, v, uv)$, exchange only the masked offsets $d = x - u$ and
+      $e = y - v$ in one round, and form shares of $xy = uv + dv + eu + de$.
+      Comparisons and exponentials (`Softmax`, `SiLU`, `Argmax`) take even
+      more rounds.
+    es: |-
+      La complicación matemática aparece cada vez que una capa multiplica
+      dos valores *secretos*, como las puntuaciones de atención o las
+      activaciones con compuertas. Multiplicar las partes localmente
+      deja fuera los términos cruzados
+      ($a_1 a_2 + b_1 b_2 \neq (a_1 + b_1)(a_2 + b_2)$). Para calcular
+      un producto privado $xy$, los nodos consumen una **terna de Beaver**
+      aleatoria $(u, v, uv)$ que ya se repartió, intercambian solo las
+      diferencias enmascaradas $d = x - u$ y $e = y - v$ en una ronda y
+      forman partes de $xy = uv + dv + eu + de$. Las comparaciones y las
+      exponenciales (`Softmax`, `SiLU`, `Argmax`) requieren aún más rondas.
+  para-c3fa47d0a553:
+    kind: para
+    context: body
+    en: |-
+      The conda environment name is **eu-project**, and the Python version is
+      **3.11**.
+    es: |-
+      El entorno de conda se llama **eu-project** y la versión de Python
+      es **3.11**.
+  para-ad572318639e:
+    kind: para
+    context: body
+    en: 'The math side already has clear workarounds for that nonlinear wall:'
+    es: 'Las matemáticas ya ofrecen formas claras de sortear ese obstáculo de las operaciones no lineales:'
+  para-d02afe597ff1:
+    kind: para
+    context: body
+    en: |-
+      This feels like one of those rare moments where cryptography,
+      distributed systems, and new model architectures are all pulling in the
+      same direction, and you should not have to pick between uncensored
+      models, security, and velocity. Going forward, instead of only trying to
+      patch massive off-the-shelf models after the fact, I want to research
+      how far we can push architectural modifications (rethinking attention,
+      caching, and gating blocks for the arithmetic) paired with creative
+      training objectives. The goal is to see whether we can train a compact,
+      practical mid-sized model that stays genuinely capable for real agentic
+      workflows, like handling long contexts and reliable tool calls, while
+      being orders of magnitude cheaper to encrypt under this kind of
+      secret-sharing setup.
+    es: |-
+      Siento que es uno de esos momentos poco comunes en los que la
+      criptografía, los sistemas distribuidos y las nuevas arquitecturas
+      de modelos empujan en la misma dirección. No debería hacer falta
+      elegir entre modelos sin censura, seguridad y velocidad. En vez de
+      limitarme a adaptar a posteriori modelos enormes que ya existen,
+      quiero investigar hasta dónde podemos llegar si repensamos la
+      atención, la caché y los bloques de compuertas para adecuarlos a
+      esta aritmética, y los combinamos con objetivos de entrenamiento
+      creativos. Quiero ver si podemos entrenar un modelo compacto y
+      práctico, de tamaño medio, que funcione de verdad en flujos de
+      trabajo con agentes (que maneje contextos largos y haga llamadas
+      fiables a herramientas, por ejemplo) y que sea varios órdenes de
+      magnitud más barato de cifrar con este reparto de secretos.
+  para-1a0904f14fda:
+    kind: para
+    context: body
+    en: |-
+      This whole exploration started after I heard about a friend's company
+      getting hacked. While their cybersecurity team was trying to defend
+      themselves, their AI provider banned them. That stuck with me. The
+      internet is becoming a more dangerous place, and realizing you can lose
+      access to a capable model right when you need to protect yourself feels
+      genuinely scary, especially when the reason comes down to someone else's
+      policies or interests.
+    es: |-
+      Todo esto empezó cuando me enteré de que habían hackeado la
+      empresa de un amigo. Mientras su equipo de ciberseguridad
+      intentaba defenderse, el proveedor de IA les bloqueó el acceso.
+      Eso se me quedó grabado. Internet se está volviendo un lugar más
+      peligroso, y da miedo saber que puedes perder el acceso a un
+      modelo capaz justo cuando necesitas protegerte, sobre todo cuando
+      todo depende de las políticas o los intereses de alguien más.
+  para-1c2c7feab38d:
+    kind: para
+    context: body
+    en: |-
+      To put concrete numbers on that trade-off, I estimated self-hosting an
+      uncensored `Qwen4-35B-A3B` (4-bit, \~30 GB) across four setups using
+      published Northern Virginia cloud GPU and managed cross-cloud link rates
+      (Dec 2026) on a 4,096-input / 512-output request:
+    es: |-
+      Para ponerle números concretos a esa decisión, estimé cuánto
+      costaría alojar por mi cuenta `Qwen4-35B-A3B` sin censura (4 bits,
+      \~30 GB) en cuatro configuraciones. Usé las tarifas publicadas
+      para GPU de nube y enlaces gestionados entre nubes en el norte de
+      Virginia (dic. de 2026), con una solicitud de 4,096 tokens de
+      entrada y 512 de salida:
+  para-b987c4e405d8:
+    kind: para
+    context: body
+    en: 'Tool request, first characters:'
+    es: 'Llamada a la herramienta, primeros caracteres:'
+  para-55c792b79f37:
+    kind: para
+    context: body
+    en: 'Tool request:'
+    es: 'Llamada a la herramienta:'
+  para-f91b75d36dd2:
+    kind: para
+    context: body
+    en: |-
+      Toy prompts hide almost everything that breaks in practice, so I hooked
+      this prototype into a local coding agent (`pi`) backed by `Qwen3-0.6B`
+      and gave it a real job:
+    es: |-
+      Los prompts de juguete ocultan casi todo lo que falla en la
+      práctica. Así que conecté el prototipo a un agente de programación
+      local (`pi`) con `Qwen3-0.6B` como modelo y le di una tarea real:
+  para-62259e820226:
+    kind: para
+    context: body
+    en: |-
+      Watching a coding agent inspect a local file and answer cleanly while
+      both servers see pure gibberish is wild. On the **velocity** side, the
+      raw compute numbers were encouraging: the encrypted linear layers ran at
+      **53--61 tokens per second** on a single GPU (about a third of plaintext
+      speed), using roughly 570 MB of RAM per worker in 8-bit weights.
+      Encryption math itself was nowhere near the bottleneck.
+    es: |-
+      Es una locura ver a un agente de programación revisar un archivo
+      local y responder con claridad mientras los dos servidores solo
+      ven un galimatías. En cuanto a la **velocidad**, las cifras de
+      cómputo eran alentadoras: las capas lineales cifradas alcanzaron
+      **53--61 tokens por segundo** en una sola GPU (cerca de un tercio
+      de la velocidad en claro), con unos 570 MB de RAM por nodo usando
+      pesos de 8 bits. La aritmética del cifrado no era ni de lejos el
+      cuello de botella.
+  plain-5337758b1aed:
+    kind: plain
+    context: table
+    en: '**1. Regular single cloud GPU** (1× L40S, plaintext)'
+    es: '**1. Una sola GPU convencional en la nube** (1× L40S, en claro)'
+  plain-be38c5e0ba6a:
+    kind: plain
+    context: table
+    en: '**2. Provider confidential GPU VM** (1× H100 TEE)'
+    es: '**2. VM con GPU confidencial del proveedor** (1× H100 TEE)'
+  plain-ae3f0819e407:
+    kind: plain
+    context: table
+    en: |-
+      **3. Multi-cloud secret sharing *as-is*** (naive 2PC, 256 experts, 10G
+      link)
+    es: '**3. Reparto de secretos entre nubes *tal cual*** (2PC básico, 256 expertos, enlace de 10G)'
+  plain-89751eefb30b:
+    kind: plain
+    context: table
+    en: |-
+      **4. Hypothetical best-case 3PC *with all workarounds*** (3× L40S,
+      oblivious MoE + MTP, max speed)
+    es: '**4. Mejor escenario hipotético de 3PC *con todas las mejoras*** (3× L40S, MoE con permutación
+      privada + MTP, velocidad máxima)'
+  plain-845412babb67:
+    kind: plain
+    context: table
+    en: '**\~\$0.21 / \~\$7.40** *(\~\$0.74 out batched)*'
+    es: '**\~\$0.21 / \~\$7.40** *(\~\$0.74 de salida por lotes)*'
+  plain-f4716e09cd5b:
+    kind: plain
+    context: table
+    en: '**\~\$0.48 / \~\$18.50** *(\~\$1.85 out batched)*'
+    es: '**\~\$0.48 / \~\$18.50** *(\~\$1.85 de salida por lotes)*'
+  plain-0d3dd7153f6f:
+    kind: plain
+    context: table
+    en: '**\~\$1,970 / \~\$3,020** *(floor)*'
+    es: '**\~\$1,970 / \~\$3,020** *(mínimo teórico)*'
+  plain-fa0bfb45b661:
+    kind: plain
+    context: table
+    en: |-
+      **\~\$102 / \~\$117** *(1G)* · **\~\$57 / \~\$57** *(10G sat.; \~\$51 on
+      100G)*
+    es: '**\~\$102 / \~\$117** *(1G)* · **\~\$57 / \~\$57** *(10G saturado; \~\$51 en 100G)*'
+  plain-386e473976c2:
+    kind: plain
+    context: body
+    en: |-
+      Artificial Analysis Intelligence Index (Dec 2026), published API prices,
+      and optimistic best-case 3PC encrypted MoE floors (red bold) for GPT-6.3
+      Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro, and Qwen4-35B-A3B.
+    es: |-
+      Índice de inteligencia de Artificial Analysis (dic. de 2026),
+      precios publicados de las API y costos mínimos teóricos del MoE
+      cifrado con 3PC en el escenario más favorable (en rojo y negrita)
+      para GPT-6.3 Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro
+      y Qwen4-35B-A3B.
+  plain-62a5ce259494:
+    kind: plain
+    context: body
+    en: |-
+      Breakdown of pure 2PC server-to-server traffic: linear layers use \~95%
+      of math for 0 bytes, while bitwise comparisons in SiLU and Softmax
+      consume \>94% of traffic. Replacing them cuts MLP traffic \~68× and
+      full-turn traffic 15--35×.
+    es: |-
+      Desglose del tráfico entre servidores en un diseño 2PC puro: las
+      capas lineales concentran \~95% del cómputo y generan 0 bytes de
+      tráfico, mientras que las comparaciones bit a bit en SiLU y Softmax
+      consumen \>94% del tráfico. Sustituirlas reduce el tráfico de la MLP
+      \~68× y el de un turno completo 15--35×.
+  plain-5c7e117682ec:
+    kind: plain
+    context: body
+    en: |-
+      Dense models fit a 2-node cluster across two cloud providers, local
+      boxes, or a hybrid pair. Sparse MoEs fit a 3-node cluster that shuffles
+      expert slots so each node runs only active parameters.
+    es: |-
+      Los modelos densos encajan en clústeres de 2 nodos, ya sea con dos
+      proveedores de nube, dos equipos locales o uno de cada tipo. En los
+      MoE dispersos, un clúster de 3 nodos permuta las posiciones de los
+      expertos para que cada nodo solo evalúe los parámetros activos.
+  plain-04b8665b17ef:
+    kind: plain
+    context: table
+    en: Est. Input / Output (\$/1M)
+    es: Costo estimado de entrada / salida (\$/1M)
+  plain-af218c1fc2a0:
+    kind: plain
+    context: table
+    en: Hardware-encrypted RAM; trusts vendor silicon
+    es: RAM cifrada por hardware; hay que confiar en el chip del proveedor
+  plain-32862204a898:
+    kind: plain
+    context: table
+    en: Hourly rate
+    es: Tarifa por hora
+  plain-d90430fa3397:
+    kind: plain
+    context: body
+    en: |-
+      In the first topology, the user device handles nonlinear layers over 113
+      round trips per token. In the second, the client sends one request per
+      turn and the workers handle the whole model together.
+    es: |-
+      En la primera topología, el dispositivo del usuario se encarga de
+      las capas no lineales con 113 intercambios de ida y vuelta por token.
+      En la segunda, el cliente envía una solicitud por turno y los nodos
+      ejecutan juntos todo el modelo.
+  plain-47a24e4fca0d:
+    kind: plain
+    context: body
+    en: |-
+      Inter-worker traffic grows sharply with context length while client
+      replies stay under 300 bytes.
+    es: |-
+      El tráfico entre nodos crece con rapidez a medida que se alarga el
+      contexto, mientras que las respuestas al cliente siguen por debajo de
+      los 300 bytes.
+  plain-dcc7f22ce6af:
+    kind: plain
+    context: body
+    en: Local agent
+    es: Agente local
+  plain-d39bd896fa58:
+    kind: plain
+    context: body
+    en: |-
+      Measured Qwen3-0.6B throughput on one GPU (152 tok/s plaintext and
+      53--61 tok/s encrypted linear layers), alongside a linear-only 2-GPU
+      projection (\~106--121 tok/s, 70--80% of native, excluding nonlinear
+      network traffic).
+    es: |-
+      Rendimiento medido de Qwen3-0.6B en una GPU (152 tok/s en claro y
+      53--61 tok/s para las capas lineales cifradas), junto con una
+      proyección para las capas lineales en 2 GPU (\~106--121 tok/s,
+      70--80% del rendimiento nativo, sin contar el tráfico de las capas no
+      lineales).
+  plain-663e83ad64a8:
+    kind: plain
+    context: table
+    en: No single host sees text, yet completely unviable
+    es: Ningún servidor ve el texto, pero es del todo inviable
+  plain-ceafc6d32f70:
+    kind: plain
+    context: table
+    en: Privacy trade-off
+    es: Balance de privacidad
+  plain-cf5cbe3103c4:
+    kind: plain
+    context: table
+    en: Split across 3 clouds; wire-limited floor (`~$3.65` GPU-only)
+    es: Reparto entre 3 nubes; mínimo limitado por el enlace (`~$3.65` contando solo las GPU)
+  plain-ee090101e2ab:
+    kind: plain
+    context: table
+    en: Uncensored weights; provider sees plaintext
+    es: Pesos sin censura; el proveedor ve los datos en claro
+  plain-c91e0812e343:
+    kind: plain
+    context: body
+    en: Worker A
+    es: Nodo A
+  plain-bb7f5675a101:
+    kind: plain
+    context: body
+    en: Worker B
+    es: Nodo B
+  plain-2d9911a1d06c:
+    kind: plain
+    context: table
+    en: \~\$1.86/h
+    es: \~\$1.86/h
+  plain-de0a73809783:
+    kind: plain
+    context: table
+    en: \~\$15.60/h *(1G)* · \~\$87.60/h *(10G)*
+    es: \~\$15.60/h *(1G)* · \~\$87.60/h *(10G)*
+  plain-b99f7cf91c8d:
+    kind: plain
+    context: table
+    en: \~\$35.05/h
+    es: \~\$35.05/h
+  plain-7ae8e1fb662b:
+    kind: plain
+    context: table
+    en: \~\$6.98/h
+    es: \~\$6.98/h
+  plain-4285ffffadae:
+    kind: plain
+    context: table
+    en: '`Qwen4-35B-A3B` hosting setup'
+    es: Configuración para alojar `Qwen4-35B-A3B`
+raw_blocks:
+  raw-2726fc04cd72:
+    en: |-
+      <div class="share-lab">
+        <img src="assets/encrypted-inference/shares.png" width="1800" height="608" alt="Two random tile patterns sum modulo two to reveal a padlock.">
+        <div class="share-live" hidden>
+          <div class="share-boards">
+            <div><canvas width="600" height="600" tabindex="0" aria-label="Share A" aria-describedby="share-help"></canvas>Share A</div>
+            <div><canvas width="600" height="600" tabindex="0" aria-label="Share B" aria-describedby="share-help"></canvas>Share B</div>
+            <div><canvas width="600" height="600" tabindex="0" aria-label="Reconstructed padlock" aria-describedby="share-help"></canvas>Client sum</div>
+          </div>
+          <div class="share-controls">
+            <button type="button">New mask</button>
+            <label>View angle <input type="range" min="38" max="90" value="60" aria-label="View angle in degrees"></label>
+            <output aria-live="polite"></output>
+          </div>
+          <p id="share-help">Select a tile or use the arrow keys to inspect the same position on all three boards. Change the mask to split the image again.</p>
+        </div>
+      </div>
+      <script src="assets/encrypted-inference/shares.js"></script>
+    es: |-
+      <div class="share-lab">
+        <img src="assets/encrypted-inference/shares.png" width="1800" height="608" alt="Dos patrones aleatorios de casillas revelan un candado al sumarse módulo dos.">
+        <div class="share-live" hidden>
+          <div class="share-boards">
+            <div><canvas width="600" height="600" tabindex="0" aria-label="Parte A" aria-describedby="share-help"></canvas>Parte A</div>
+            <div><canvas width="600" height="600" tabindex="0" aria-label="Parte B" aria-describedby="share-help"></canvas>Parte B</div>
+            <div><canvas width="600" height="600" tabindex="0" aria-label="Candado reconstruido" aria-describedby="share-help"></canvas>Suma en el cliente</div>
+          </div>
+          <div class="share-controls">
+            <button type="button">Nueva máscara</button>
+            <label>Ángulo de visión <input type="range" min="38" max="90" value="60" aria-label="Ángulo de visión en grados"></label>
+            <output aria-live="polite"></output>
+          </div>
+          <p id="share-help">Selecciona una casilla o usa las teclas de flecha para examinar la misma posición en los tres tableros. Cambia la máscara para volver a dividir la imagen.</p>
+        </div>
+      </div>
+      <script src="assets/encrypted-inference/shares.js"></script>
+    structure_sha256: aecb4eb15406ad5addc09b59ce78d6079234d0b5d8632d72052419eb8727761b
+envelope:
+  cXVhcnRvLW1ldGF0aXRsZQ==:
+    en: Cheap encryption for LLM clusters – Marketing Science Blog
+    es: Cifrado de bajo costo para clústeres de LLM – Blog de ciencia del marketing
+  cXVhcnRvLW1ldGFzaXRlbmFtZQ==:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLW9nY2FyZGRkZXNj:
+    en: Early prototype notes on balancing uncensored models, split-trust privacy, and interactive velocity
+      using additive secret sharing across local and cloud GPU clusters.
+    es: Primeras notas de un prototipo para conciliar el uso de modelos sin censura, la privacidad con
+      confianza repartida y la velocidad interactiva mediante el reparto aditivo de secretos entre clústeres
+      de GPU locales y en la nube.
+  cXVhcnRvLW9nY2FyZHRpdGxl:
+    en: Cheap encryption for LLM clusters – Marketing Science Blog
+    es: Cifrado de bajo costo para clústeres de LLM – Blog de ciencia del marketing
+  cXVhcnRvLWludC1uYXZiYXI6QWJvdXQ=:
+    en: About
+    es: Acerca de
+  cXVhcnRvLWludC1uYXZiYXI6QXJ0aWNsZXM=:
+    en: Articles
+    es: Artículos
+  cXVhcnRvLWludC1uYXZiYXI6RGlhcnk=:
+    en: Diary
+    es: Diario
+  cXVhcnRvLWludC1uYXZiYXI6RW5nbGlzaA==:
+    en: English
+    es: English
+  cXVhcnRvLWludC1uYXZiYXI6RXNwYcOxb2w=:
+    en: Español
+    es: Español
+  cXVhcnRvLWludC1uYXZiYXI6SG9tZQ==:
+    en: Home
+    es: Inicio
+  cXVhcnRvLWludC1uYXZiYXI6TGFuZ3VhZ2U=:
+    en: Language
+    es: Idioma
+  cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
+    en: Português
+    es: Português
+  cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
+    en: Talks
+    es: Charlas
+  cXVhcnRvLWludC1uYXZiYXItdGl0bGU=:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLXR3aXR0ZXJjYXJkZGVzYw==:
+    en: Early prototype notes on balancing uncensored models, split-trust privacy, and interactive velocity
+      using additive secret sharing across local and cloud GPU clusters.
+    es: Primeras notas de un prototipo para conciliar el uso de modelos sin censura, la privacidad con
+      confianza repartida y la velocidad interactiva mediante el reparto aditivo de secretos entre clústeres
+      de GPU locales y en la nube.
+  cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU=:
+    en: Cheap encryption for LLM clusters – Marketing Science Blog
+    es: Cifrado de bajo costo para clústeres de LLM – Blog de ciencia del marketing
+overrides: []
+obsolete: {}

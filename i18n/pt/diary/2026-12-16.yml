@@ -1,0 +1,1313 @@
+schema_version: 4
+language: pt
+source: diary/2026-12-16.qmd
+source_sha256: 58ed2246dbcd43e9e4d352f0f256a4caf06cd4e7e64291deb1f33635afb4f9ef
+qmd_sha256: ef68613ad84282086232da52394675a7acc928bdfacf7884358f908f3f81e75b
+quarto_version: 1.7.31
+meta:
+  title:
+    en: 'Learning what drove sales: From PFNs to River'
+    es: 'Perceber o que impulsionou as vendas: das PFNs ao River'
+  pagetitle:
+    en: ''
+    es: ''
+  description:
+    en: A research diary on prior-data fitted networks, the Bayesian generator behind them, the experiments
+      that broke along the way, and the graph-conditioned architecture of River.
+    es: Um diário de investigação sobre as redes PFN, o gerador bayesiano que as alimenta, as experiências
+      que falharam pelo caminho e a arquitetura do River condicionada por grafos.
+  image-alt:
+    en: Sage pencil strands feed into two crossed layers of nodes and meet at a warm circle.
+    es: Traços de lápis em verde-sálvia atravessam duas camadas cruzadas de nós e convergem num círculo
+      de tom quente.
+  categories:
+    en:
+    - bayesian
+    - causal
+    - marketing
+    - machine learning
+    es:
+    - bayesiano
+    - causal
+    - marketing
+    - aprendizagem automática
+blocks:
+  figure-caption-b31d19f18772:
+    kind: figure-caption
+    context: figure
+    en: |-
+      A missing driver does not disappear from the sales. Its effect moves to
+      the visible input that runs in the same weeks.
+    es: |-
+      Um fator omitido continua a ter efeito nas vendas. O modelo passa a
+      atribuir esse efeito à variável visível que atua nas mesmas semanas.
+  figure-caption-cccedc645030:
+    kind: figure-caption
+    context: figure
+    en: |-
+      Both stories reach the same total and fit the same observed weeks. Only
+      the credit moves, and the credit is what the budget decision depends on.
+    es: |-
+      As duas histórias chegam ao mesmo total e ajustam-se às mesmas
+      semanas observadas. Só muda a quem se atribui o mérito pelas vendas,
+      e é disso que depende a decisão sobre o orçamento.
+  figure-caption-c8eafacf703f:
+    kind: figure-caption
+    context: figure
+    en: |-
+      River separates two questions: which graph of direct effects is
+      plausible, and what the contributions look like under that graph.
+    es: |-
+      O River separa duas perguntas: que grafo de efeitos diretos é
+      plausível? Quais são as contribuições, dado esse grafo?
+  figure-caption-05a4c3e8ead2:
+    kind: figure-caption
+    context: figure
+    en: |-
+      The research moved forward by breaking things. Each broken step changed
+      what the next model had to do.
+    es: |-
+      A investigação avançou de falha em falha. Cada falha mudou o que o
+      modelo seguinte tinha de fazer.
+  figure-caption-840737ec2c77:
+    kind: figure-caption
+    context: figure
+    en: |-
+      Training happens once, on simulated worlds with known truth. At
+      inference, a new dataset goes in as context and the weights stay fixed.
+    es: |-
+      O treino acontece uma única vez, em mundos simulados cujos valores
+      verdadeiros são conhecidos. Na inferência, um novo conjunto de dados
+      serve de contexto e os pesos mantêm-se fixos.
+  header-d3146a6b7422:
+    kind: header
+    context: body
+    en: A data generating process was already my native language
+    es: O processo gerador de dados já era a minha língua materna
+  header-32e2d55754d7:
+    kind: header
+    context: body
+    en: A hidden driver keeps the forecast and steals the credit
+    es: Um fator oculto não estraga a previsão, mas rouba o crédito
+  header-a3b5004ab507:
+    kind: header
+    context: body
+    en: Every experiment becomes an evaluation
+    es: Cada experiência passa a ser uma avaliação
+  header-d4985cdc9f2a:
+    kind: header
+    context: body
+    en: Forecasting sales was the easy part
+    es: Prever as vendas foi a parte fácil
+  header-159051818794:
+    kind: header
+    context: body
+    en: River is early. The idea is not.
+    es: O River está no início. A ideia, não.
+  header-855860e0d7f9:
+    kind: header
+    context: body
+    en: River samples a graph, then the contributions
+    es: O River amostra um grafo e, depois, as contribuições
+  header-cf469a52cc10:
+    kind: header
+    context: body
+    en: Test, break, repeat
+    es: Testar, falhar, repetir
+  header-412681622089:
+    kind: header
+    context: body
+    en: Transformers do more than predict the next word
+    es: Os transformers fazem mais do que prever a palavra seguinte
+  image-alt-f3d783a00e97:
+    kind: image-alt
+    context: figure
+    en: 'Architecture diagram. A grid of weekly inputs, with sales observed for some weeks and dashed
+      for the weeks to estimate, enters a transformer encoder with 4 blocks and 8 heads that attends across
+      weeks and across inputs. A router samples graphs of direct effects, shown as three small graphs
+      G1, G2 and G3 with different edges. A flow decoder conditioned on the graph turns noise into contribution
+      draws, shown as a stacked bar of baseline, media and controls. A dashed path shows that a user can
+      supply a graph and skip the router. Footer: trained once on 196,000 simulated worlds from 50 prior
+      combinations, 2.4M parameters, 12 hours on one H100.'
+    es: 'Diagrama da arquitetura. Uma grelha de variáveis semanais, com as vendas observadas em algumas
+      semanas e a tracejado nas semanas a estimar, entra num codificador transformer com 4 blocos e 8
+      cabeças de atenção. O codificador aplica a atenção entre semanas e entre variáveis. Um encaminhador
+      amostra grafos de efeitos diretos, representados por três pequenos grafos, G1, G2 e G3, com arestas
+      diferentes. Um descodificador de fluxo condicionado pelo grafo transforma ruído em amostras das
+      contribuições, representadas numa barra empilhada com a linha de base, os media e os controlos.
+      Um trajeto a tracejado mostra que é possível fornecer um grafo e dispensar o encaminhador. Rodapé:
+      um único treino em 196 000 mundos simulados a partir de 50 combinações da prior, 2,4 milhões de
+      parâmetros, 12 horas numa H100.'
+  image-alt-4d77d9fb82c2:
+    kind: image-alt
+    context: figure
+    en: 'Diagram in two rows. Training, once: a prior over which inputs matter, carryover, saturation,
+      trends and noise feeds a simulator that draws one world and keeps its truth; a network reads the
+      observed part and predicts the hidden part; a loss scores it against the known truth and loops back
+      to update the weights. Inference, every new dataset: your weekly sales, media and controls go into
+      the same network with frozen weights, which returns approximate posterior draws.'
+    es: 'Diagrama em duas linhas. Treino, uma única vez: uma prior sobre as variáveis relevantes, a persistência
+      dos efeitos, a saturação, as tendências e o ruído alimenta um simulador que gera um mundo e guarda
+      os seus valores verdadeiros. A rede lê a parte observada e prevê a parte oculta. Uma função de perda
+      compara a previsão com os valores verdadeiros e o ciclo volta atrás para atualizar os pesos. Inferência,
+      para cada novo conjunto de dados: as vendas semanais, os media e os controlos entram na mesma rede,
+      com os pesos fixos, e a rede devolve amostras aproximadas da distribuição a posteriori.'
+  image-alt-fae89914c641:
+    kind: image-alt
+    context: figure
+    en: 'Two causal diagrams. Left, what the simulator did: promotion and search run in the same weeks,
+      and both have arrows into sales. Right, what the model sees: the promotion is a dashed, missing
+      node, and a thick brown arrow from search to sales takes the promotion\''s credit.'
+    es: 'Dois diagramas causais. À esquerda, o que o simulador fez: a promoção e a pesquisa paga coincidem
+      nas mesmas semanas e as duas têm setas a apontar para as vendas. À direita, o que o modelo vê: a
+      promoção é um nó ausente, desenhado a tracejado, e uma seta castanha grossa, da pesquisa paga para
+      as vendas, fica com o crédito da promoção.'
+  image-alt-957a2858e12d:
+    kind: image-alt
+    context: figure
+    en: Two stacked area charts of the same 52 weeks of sales over a beige baseline. In story A, paid
+      search fills most of the four sales peaks and gets 83% of the marketing credit. In story B, the
+      promotion fills the peaks and paid search gets 28%. The observed weekly sales points sit on top
+      of both stacks.
+    es: Dois gráficos de áreas empilhadas mostram as mesmas 52 semanas de vendas sobre uma linha de base
+      bege. Na história A, a pesquisa paga preenche a maior parte dos quatro picos de vendas e fica com
+      83% da contribuição do marketing. Na história B, a promoção preenche os picos e a pesquisa paga
+      fica com 28%. Os pontos das vendas semanais observadas aparecem por cima das áreas nos dois gráficos.
+  image-alt-9066c354fb00:
+    kind: image-alt
+    context: figure
+    en: 'Vertical timeline from July to November 2026. July: a public sketch; a prototype that forecast
+      well but split credit poorly, marked as broken; saved simulated worlds, marked as kept. August:
+      a detour through Bayesian graphs, marked as tried and turned back. September: one network per kind
+      of world, turned back; a graph-conditioned decoder that first lost to the joint one, marked as broken.
+      October: a units fix that broke calibration, broken; four separate scorecards, kept. November: the
+      River 1.0 research preview.'
+    es: 'Cronologia vertical de julho a novembro de 2026. Julho: um esboço publicado; um protótipo que
+      previa bem mas atribuía mal as contribuições, assinalado como falhado; o registo dos mundos simulados,
+      assinalado como mantido. Agosto: uma incursão pelos grafos bayesianos, experimentada e abandonada.
+      Setembro: uma rede por tipo de mundo, abandonada; um descodificador condicionado pelo grafo que
+      começou por ficar aquém da versão conjunta, assinalado como falhado. Outubro: uma correção das unidades
+      que comprometeu a calibração, falhada; quatro avaliações separadas, mantidas. Novembro: a versão
+      preliminar do River 1.0 para investigação.'
+  list-item-b3a4d8e43fd2:
+    kind: list-item
+    context: list
+    en: |-
+      A **graph conditioner** adapts the representation to that graph. A
+      **flow decoder** then turns noise into one draw of baseline, media, and
+      control contributions.
+    es: |-
+      Um **módulo de condicionamento pelo grafo** adapta a representação
+      a esse grafo. Um **descodificador de fluxo** transforma depois ruído
+      numa amostra das contribuições da linha de base, dos media e dos controlos.
+  list-item-e5d20a2960b7:
+    kind: list-item
+    context: list
+    en: |-
+      A **router** samples a graph of direct effects on sales from that
+      representation.
+    es: |-
+      Um **encaminhador** usa essa representação para amostrar um grafo
+      dos efeitos diretos sobre as vendas.
+  list-item-7039bc4507a9:
+    kind: list-item
+    context: list
+    en: |-
+      A **transformer encoder** reads weekly media and controls, plus sales
+      for the weeks you observed. Attention runs in two directions: across
+      weeks for each input, and across inputs within each week.
+    es: |-
+      Um **codificador transformer** lê os dados semanais de media e das
+      variáveis de controlo, bem como as vendas das semanas observadas.
+      A atenção opera em duas direções: entre semanas para cada variável
+      e entre variáveis dentro de cada semana.
+  para-7f1f12bb3422:
+    kind: para
+    context: body
+    en: |-
+      *River 1.0 is a research preview. These are notes from the road, not a
+      finish line. If you work on amortized inference, simulation-based
+      calibration, or causal structure in marketing data, I would love to
+      compare notes. Feel free to [grab 30 minutes on my
+      calendar](https://calendar.app.google/z5LrWvnDCZermoQa9).*
+    es: |-
+      *O River 1.0 é uma versão preliminar para investigação. São notas
+      de percurso, não um ponto de chegada. Se trabalha em inferência
+      amortizada, calibração por simulação ou estrutura causal em dados
+      de marketing, gostava muito de trocar ideias. Esteja à vontade para
+      [marcar 30 minutos na minha agenda](https://calendar.app.google/z5LrWvnDCZermoQa9).*
+  para-5c9c03e9b985:
+    kind: para
+    context: body
+    en: |-
+      A model that learns causal structure makes exactly this kind of claim,
+      and that is its strength. Give River the spend plan for a test, and it
+      predicts the outcome under the graphs it believes. Run the test as an
+      A/B test or a geo lift test, or as a quasi-experiment such as a planned
+      pause when you cannot randomize. The result tells you how close the
+      model got. I wrote before about [auditing
+      quasi-experiments](../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd)
+      and [turning their results into
+      priors](../articles/from_experiments_to_priors/from_experiments_to_priors.qmd),
+      and both fit naturally into this loop.
+    es: |-
+      A força de um modelo que aprende a estrutura causal está precisamente
+      em fazer afirmações deste tipo. Dê ao River o plano de investimento de
+      um teste e ele prevê o resultado com base nos grafos que considera
+      plausíveis. Faça um teste A/B, ou um teste geográfico de incrementalidade.
+      Se não puder aleatorizar, recorra a uma quase-experiência, como uma
+      pausa planeada. O resultado mostra até que ponto o modelo acertou.
+      Já escrevi sobre como [auditar quase-experiências](../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd)
+      e [transformar os seus resultados em priors](../articles/from_experiments_to_priors/from_experiments_to_priors.qmd).
+      Ambas as abordagens encaixam naturalmente neste ciclo.
+  para-b7cdb5a52103:
+    kind: para
+    context: body
+    en: |-
+      A prior-data fitted network, or PFN, points that engine at Bayesian
+      inference. In the [original paper](https://arxiv.org/abs/2112.10510), a
+      simulator draws a dataset from a prior. The network sees part of it and
+      learns to predict the rest. After many simulated datasets, its
+      predictions approximate the posterior predictive distribution under that
+      prior.
+    es: |-
+      Uma rede ajustada a dados gerados a partir de uma prior, ou PFN, põe
+      esse mecanismo ao serviço da inferência bayesiana. No [artigo
+      original](https://arxiv.org/abs/2112.10510), um simulador gera um
+      conjunto de dados a partir de uma prior. A rede vê uma parte dele
+      e aprende a prever o resto. Depois de ver muitos conjuntos de dados
+      simulados, as suas previsões aproximam-se da distribuição preditiva
+      a posteriori dada essa prior.
+  para-37c6845f6028:
+    kind: para
+    context: body
+    en: |-
+      A supplied graph works as a hypothesis: it shows what River estimates if
+      that structure is true. Averaging over sampled graphs carries the
+      structural uncertainty into every estimate, the same way a Bayesian
+      posterior would.
+    es: |-
+      Um grafo fornecido funciona como hipótese: mostra o que o River estima
+      se essa estrutura for a verdadeira. Fazer a média entre os grafos
+      amostrados propaga a incerteza estrutural para todas as estimativas,
+      tal como acontece numa distribuição bayesiana a posteriori.
+  para-d8249d74f5a4:
+    kind: para
+    context: body
+    en: |-
+      Across the [six synthetic
+      tests](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#what),
+      graph-averaged River had lower median absolute relative error on holdout
+      media and control totals than a constant-intercept Bayesian MMM. Its
+      mean absolute sales forecast error was higher. That trade is this whole
+      diary in one line: River was trained to explain sales, not to win at
+      forecasting them.
+    es: |-
+      Nos [seis testes sintéticos](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#what),
+      depois de fazer a média entre grafos, o River teve um erro relativo
+      absoluto mediano menor do que o de um MMM bayesiano com interceto
+      constante nos totais das contribuições de media e de controlo
+      calculados nos dados reservados para teste. Na previsão de vendas,
+      o seu erro absoluto médio foi maior. Esse contraste resume este
+      diário numa linha: o River foi treinado para explicar as vendas,
+      não para ser o melhor a prevê-las.
+  para-be4c55741647:
+    kind: para
+    context: body
+    en: |-
+      Each fit is a careful Bayesian answer to a question I picked by hand.
+      The picking itself is never sampled. In practice, **I am the discrete
+      sampler over model specifications**: slow, expensive, and full of
+      opinions.
+    es: |-
+      Cada ajuste é uma resposta bayesiana cuidadosa a uma pergunta que
+      escolhi à mão. Mas a própria escolha nunca entra na amostragem.
+      Na prática, **sou eu o amostrador discreto no espaço das especificações
+      do modelo**: lento, caro e cheio de opiniões.
+  para-b7a485d72e65:
+    kind: para
+    context: body
+    en: |-
+      Each of those experiments is a real-world answer key for decomposition,
+      the scoreboard the field is still missing. Collect enough of them, and
+      they show where the generator needs richer worlds. **The model learns
+      from simulated interventions. Real interventions tell it how close it
+      got, and that loop is how decomposition earns its scoreboard.**
+    es: |-
+      Cada uma destas experiências dá-nos, no mundo real, uma resposta com
+      que avaliar a decomposição. É a referência que ainda falta à área.
+      Com experiências suficientes, percebe-se onde o gerador precisa de
+      mundos mais ricos. **O modelo aprende com intervenções simuladas.
+      As intervenções reais mostram-lhe até que ponto acertou, e é este
+      ciclo que permite medir o desempenho da decomposição.**
+  para-abe5ef8b5a6b:
+    kind: para
+    context: body
+    en: |-
+      For a Bayesian, this part felt like home. Every PyMC model I write
+      starts as a story about how the data came to be: priors, mechanisms, and
+      noise. Before fitting anything, I run a prior predictive check and look
+      at the fake datasets that story produces. A PFN asks for exactly that,
+      at scale. **Its training set is a prior predictive sample.**
+    es: |-
+      Como bayesiano, senti-me em casa nesta parte. Cada modelo PyMC que
+      escrevo começa com uma história sobre a origem dos dados: priors,
+      mecanismos e ruído. Antes de ajustar seja o que for, faço uma
+      verificação preditiva a priori e olho para os dados simulados que
+      essa história produz. Uma PFN pede precisamente isso, em grande
+      escala. **O seu conjunto de treino é uma amostra da distribuição
+      preditiva a priori.**
+  para-397c4c5c1e85:
+    kind: para
+    context: body
+    en: |-
+      For years, my modeling work ran on the same loop. Pick a carryover
+      function, a saturation curve, and a set of controls. Fit the model,
+      check the diagnostics, and argue about the result. Then change one
+      assumption and start again.
+    es: |-
+      Durante anos, o meu trabalho de modelação seguiu sempre o mesmo
+      ciclo. Escolher uma função para a persistência dos efeitos, uma
+      curva de saturação e um conjunto de variáveis de controlo. Ajustar
+      o modelo, verificar os diagnósticos e discutir o resultado. Depois,
+      mudar um pressuposto e voltar ao início.
+  para-42785e24db68:
+    kind: para
+    context: body
+    en: |-
+      Go back to the two stories in @fig-stories. They agree on every week of
+      history, but they disagree about what happens if you act. If paid search
+      drove the peaks, pausing search during the next promotion should cut
+      sales sharply. If the promotion drove them, sales should barely move.
+    es: |-
+      Voltemos às duas histórias da @fig-stories. Coincidem em todas as
+      semanas do histórico, mas divergem sobre o que aconteceria se
+      intervíssemos. Se foi a pesquisa paga que gerou os picos, suspendê-la
+      durante a próxima promoção deverá reduzir bastante as vendas. Se foi
+      a promoção, as vendas mal deverão mexer.
+  para-36688876dbbd:
+    kind: para
+    context: body
+    en: |-
+      If you want to go deeper, the PyMC Labs [white paper
+      page](https://www.pymc-labs.com/white-papers/marketing-foundational-models)
+      walks through the method and its limits. The [model
+      card](https://mktfm.pymc-labs.com/docs/models/river-1/index.html) has
+      every benchmark, and the
+      [documentation](https://mktfm.pymc-labs.com/docs/guide/concepts.html)
+      explains the encoder, router, and decoder in detail. The
+      [library](https://github.com/pymc-labs/pymc-mfm) and the
+      [generator](https://github.com/pymc-labs/pymc-generator) are open
+      source.
+    es: |-
+      Para ir mais longe, a [página do relatório técnico](https://www.pymc-labs.com/white-papers/marketing-foundational-models)
+      da PyMC Labs apresenta o método e os seus limites. A [ficha do
+      modelo](https://mktfm.pymc-labs.com/docs/models/river-1/index.html) reúne
+      todos os testes de referência, e a [documentação](https://mktfm.pymc-labs.com/docs/guide/concepts.html)
+      explica em pormenor o codificador, o encaminhador e o descodificador.
+      A [biblioteca](https://github.com/pymc-labs/pymc-mfm) e o
+      [gerador](https://github.com/pymc-labs/pymc-generator) são de código aberto.
+  para-8bbc3773a1a8:
+    kind: para
+    context: body
+    en: |-
+      Industry moves in the same direction, though not always with PFNs.
+      Revolut trained [PRAGMA](https://arxiv.org/abs/2604.08649), a family of
+      transformers pre-trained on billions of banking events. According to
+      [NVIDIA's case
+      study](https://www.nvidia.com/en-us/case-studies/revolut/), Revolut set
+      out to replace separate systems for fraud, credit, engagement, and
+      recommendations with that one shared model. PRAGMA learns from real
+      event streams, while a PFN learns from simulations. The bet is the same:
+      train one model once, and stop rebuilding a bespoke pipeline for every
+      new question.
+    es: |-
+      A indústria segue na mesma direção, embora nem sempre com PFNs. A
+      Revolut treinou [PRAGMA](https://arxiv.org/abs/2604.08649), uma família
+      de transformers pré-treinados com milhares de milhões de eventos
+      bancários. Segundo o [estudo de caso da NVIDIA](https://www.nvidia.com/en-us/case-studies/revolut/),
+      a Revolut quis substituir sistemas separados para fraude, crédito,
+      envolvimento dos clientes e recomendações por um só modelo comum.
+      PRAGMA aprende com fluxos de eventos reais; uma PFN aprende com
+      simulações. A aposta é a mesma: treinar um único modelo uma só vez e
+      deixar de construir um pipeline à medida para cada nova pergunta.
+  para-6cb7407bcbb5:
+    kind: para
+    context: body
+    en: |-
+      Knowing the true answer in a simulated world does not guarantee that the
+      data reveal it, and the generator's documentation says so plainly. But
+      that known answer is what teaches the network where the data carry the
+      effect. It also teaches it how uncertain to be where they do not.
+    es: |-
+      Conhecer a resposta verdadeira num mundo simulado não garante que os
+      dados a revelem, como a documentação do gerador deixa claro. Mas é
+      essa resposta conhecida que ensina a rede a reconhecer quando os
+      dados contêm informação sobre o efeito. É também assim que a rede
+      aprende quanta incerteza deve admitir quando essa informação falta.
+  para-ffa7bcfb52c0:
+    kind: para
+    context: body
+    en: |-
+      Learning from simulation already works for forecasting, tabular
+      prediction, and Bayesian optimization. Decomposition is harder, because
+      real data reveal its answer only in some cases, such as experiments,
+      while a simulated world always knows it. If the generator covers the
+      structures real businesses have, the network can learn the signals that
+      separate a real effect from noise. Timing, carryover, the shape of
+      saturation, and how inputs move against each other all carry that
+      signal. A careful analyst reads those same signals one model at a time,
+      while a PFN learns them across hundreds of thousands of worlds.
+    es: |-
+      A aprendizagem por simulação já resulta na previsão de séries temporais, na previsão com dados tabulares e na otimização bayesiana. A decomposição é mais difícil, porque os dados reais só revelam a resposta em alguns casos, como as experiências, enquanto um mundo simulado a conhece sempre. Se o gerador abranger as estruturas causais dos negócios reais, a rede pode aprender a reconhecer os sinais que distinguem um efeito real do ruído. Os padrões temporais, a persistência dos efeitos, a forma da curva de saturação e a evolução de cada variável em relação às outras contêm esses sinais. Um analista atento interpreta-os um modelo de cada vez; uma PFN aprende a reconhecê-los em centenas de milhares de mundos.
+  para-656dfc17de40:
+    kind: para
+    context: body
+    en: |-
+      Most people meet transformers through chatbots, so it is easy to think
+      their job is to guess the next word. The architecture is more general
+      than that. Attention lets a network read a whole set of examples and
+      condition on all of them at once. Show it a dataset, and it can infer
+      something about that dataset without updating a single weight.
+    es: |-
+      A maioria das pessoas conhece os transformers através dos chatbots,
+      por isso é fácil pensar que só servem para adivinhar a palavra
+      seguinte. Mas a arquitetura é mais geral. A atenção permite à rede ler
+      um conjunto inteiro de exemplos e condicionar as suas previsões a
+      todos eles de uma só vez. Basta mostrar-lhe um conjunto de dados para
+      que consiga inferir algo sobre esses dados sem atualizar um único peso.
+  para-adbcb80942d6:
+    kind: para
+    context: body
+    en: |-
+      My first prototypes were good at the wrong thing. They predicted
+      held-out sales well and split those sales across channels poorly. In
+      hindsight, that makes sense. A forecast has an answer you can check:
+      wait for next week. A contribution does not, because no sales report
+      tells you how much came from paid search.
+    es: |-
+      Os meus primeiros protótipos eram bons na coisa errada. Previam bem
+      as vendas reservadas para teste, mas repartiam-nas mal pelos canais.
+      Em retrospetiva, faz sentido. Uma previsão tem uma resposta que se
+      pode verificar: basta esperar pela próxima semana. Já uma contribuição
+      não se pode verificar assim, porque nenhum relatório de vendas diz
+      quanto veio da pesquisa paga.
+  para-c876ca4c3df5:
+    kind: para
+    context: body
+    en: |-
+      Once you see the trick, you find it everywhere. The same transformer,
+      trained on a different family of simulated worlds, learns a different
+      kind of inference:
+    es: |-
+      Depois de perceber o truque, comecei a vê-lo por todo o lado. O mesmo
+      transformer, treinado com outra família de mundos simulados, aprende
+      a fazer outro tipo de inferência:
+  para-20747b22d388:
+    kind: para
+    context: body
+    en: |-
+      One caveat matters for fairness. Many of the Bayesian comparison fits
+      failed their sampling checks: only 19 of 75 passed in the all-inputs
+      test. Filtering those fits out can leave different cases for each
+      method.
+    es: |-
+      Há uma ressalva importante para que a comparação seja justa. Muitos
+      dos ajustes bayesianos usados na comparação falharam nos diagnósticos
+      de amostragem: no teste com todas as variáveis de entrada, só 19 em
+      75 passaram. Ao excluir os ajustes que falharam, podemos acabar por
+      avaliar os métodos em casos diferentes.
+  para-9b8ee132effe:
+    kind: para
+    context: body
+    en: |-
+      River 1.0 is a first step, and its benchmarks say so. It was validated
+      on simulated data only. Its structure scores cover direct links from
+      visible inputs to sales, not a whole business graph. The release also
+      reports weaker structure recovery for some relationships outside the
+      training family.
+    es: |-
+      O River 1.0 é um primeiro passo, e os resultados dos testes deixam
+      isso claro. Foi validado apenas com dados simulados. A avaliação da
+      estrutura cobre as ligações diretas das variáveis visíveis às vendas,
+      não o grafo completo de um negócio. Os resultados publicados também
+      mostram que a recuperação da estrutura é pior nalgumas relações de
+      tipos que não estavam representados no treino.
+  para-492d3414447e:
+    kind: para
+    context: body
+    en: |-
+      Sampling many graphs carries structural uncertainty into the
+      contributions. You can also supply your own graph and see what River
+      estimates under that assumption. Neither route refits anything. The
+      [timing
+      benchmark](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#speed)
+      reports the two routes apart: a supplied graph skips discovery, but
+      River still estimates the contributions.
+    es: |-
+      Amostrar vários grafos propaga a incerteza estrutural para as
+      contribuições. Também é possível fornecer um grafo e ver o que o
+      River estima sob esse pressuposto. Nenhuma das opções exige um novo
+      ajuste. O [teste de tempos de execução](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#speed)
+      apresenta os resultados em separado: fornecer um grafo dispensa a
+      descoberta, mas o River continua a estimar as contribuições.
+  para-732ca64b7093:
+    kind: para
+    context: body
+    en: |-
+      So in July, I [shared a
+      sketch](https://www.linkedin.com/feed/update/urn:li:activity:7480199026391351296/)
+      of a different idea. **What if a network learned the model-building loop
+      once, and we reused it everywhere?**
+    es: |-
+      Foi por isso que, em julho, [partilhei um esboço](https://www.linkedin.com/feed/update/urn:li:activity:7480199026391351296/)
+      de uma ideia diferente. **E se uma rede aprendesse, de uma vez só, o
+      ciclo de construção de modelos e a reutilizássemos em todos os casos?**
+  para-e205e331cd56:
+    kind: para
+    context: body
+    en: |-
+      Still, I see no reason to think decomposition is out of reach for this
+      approach. Large language models already learn a lot from data nobody
+      collected in the wild. Think of synthetic text, self-play, and
+      reinforcement learning on tasks with checkable answers. The current talk
+      of recursive self-improvement pushes this further: models try ideas,
+      test them, and learn from what survives. In essence, that loop runs
+      inside a simulation, and a PFN runs the same loop on a smaller scale.
+    es: |-
+      Ainda assim, não vejo razão para achar que a decomposição está fora
+      do alcance desta abordagem. Os grandes modelos de linguagem já
+      aprendem muito com dados que ninguém recolheu no mundo real. Basta
+      pensar no texto sintético, no treino em que os modelos jogam contra
+      si próprios e na aprendizagem por reforço em tarefas com respostas
+      verificáveis. A discussão atual sobre o autoaperfeiçoamento recursivo
+      leva a ideia mais longe: os modelos propõem ideias, põem-nas à prova
+      e aprendem com as que resistem. No fundo, esse ciclo decorre dentro
+      de uma simulação, e uma PFN percorre o mesmo ciclo em menor escala.
+  para-45634e78803c:
+    kind: para
+    context: body
+    en: |-
+      That detour shaped the next decision. One tempting design used a
+      separate specialist network for each kind of world. But the number of
+      channels does not tell you the causal structure, so one shared encoder
+      stayed.
+    es: |-
+      Esse desvio orientou a decisão seguinte. Uma opção tentadora era ter
+      uma rede especializada para cada tipo de mundo. Mas o número de
+      canais não revela a estrutura causal, por isso mantive um único
+      codificador partilhado.
+  para-d6eff9803899:
+    kind: para
+    context: body
+    en: |-
+      That loop hurts most when the data cannot choose between explanations.
+      Two marketing mix models can predict the same weekly sales and still
+      disagree about what drove them. One gives the credit to paid search. The
+      other gives it to a promotion that ran in the same weeks. Both fit the
+      history, and they recommend opposite budgets.
+    es: |-
+      Este ciclo torna-se mais ingrato quando os dados não permitem
+      distinguir entre explicações. Dois modelos de marketing mix podem
+      prever as mesmas vendas semanais e ainda assim discordar sobre o
+      que as impulsionou. Um dá o crédito à pesquisa paga. O outro,
+      a uma promoção que decorreu nas mesmas semanas. Ambos se ajustam
+      ao histórico, mas recomendam orçamentos opostos.
+  para-9c2431bfa504:
+    kind: para
+    context: body
+    en: |-
+      That made the generator the most Bayesian piece of this research, and
+      PyMC Labs [open-sourced
+      it](https://github.com/pymc-labs/pymc-generator). The generator draws a
+      random causal graph first. Then it builds that world as a PyMC model,
+      with carryover and saturation from
+      [PyMC-Marketing](https://www.pymc-marketing.io), and samples it. Each
+      world comes with its sales and the exact split of those sales into
+      baseline, channels, controls, and hidden demand. The [River
+      library](https://github.com/pymc-labs/pymc-mfm) builds its training
+      corpora with it.
+    es: |-
+      Foi assim que o gerador se tornou a peça mais bayesiana desta
+      investigação. A PyMC Labs [publicou o seu código](https://github.com/pymc-labs/pymc-generator).
+      O gerador começa por amostrar um grafo causal ao acaso. Depois
+      constrói esse mundo como um modelo PyMC, com persistência dos efeitos
+      e saturação do [PyMC-Marketing](https://www.pymc-marketing.io), e
+      gera uma amostra a partir do modelo. Cada mundo vem com as suas
+      vendas e a decomposição exata dessas vendas em linha de base,
+      canais, controlos e procura oculta. A [biblioteca do River](https://github.com/pymc-labs/pymc-mfm)
+      usa o gerador para construir os seus conjuntos de treino.
+  para-8ba4d05d0bb3:
+    kind: para
+    context: body
+    en: |-
+      That question took me through prior-data fitted networks, a detour
+      through Bayesian graph discovery, several broken models, and finally
+      River. River is the research preview we released at PyMC Labs in
+      November. This diary is how we got there.
+    es: |-
+      Essa pergunta levou-me às redes ajustadas a dados gerados a partir
+      de uma prior, a um desvio pela descoberta bayesiana de grafos, a
+      vários modelos que falharam e, por fim, ao River. O River é a
+      versão preliminar para investigação que lançámos na PyMC Labs em
+      novembro. Este diário conta como lá chegámos.
+  para-770a314b2016:
+    kind: para
+    context: body
+    en: |-
+      The [hidden-channel
+      test](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel)
+      in the River release scores exactly this case, using only the inputs
+      that stay visible. Even after averaging over graphs, River overestimated
+      the visible media total on average. Giving it the simulator's graph for
+      the visible inputs did not remove the bias. A missing variable is the
+      hardest case for any MMM, Bayesian or neural, and River 1.0 does not
+      solve it yet. It is also the kind of world a generator can produce on
+      purpose, as often as a network needs to learn from it.
+    es: |-
+      O [teste do canal oculto](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel)
+      da versão publicada do River avalia precisamente este caso, usando
+      apenas as variáveis que continuam visíveis. Mesmo depois de fazer a
+      média entre grafos, o River sobrestimou, em média, a contribuição
+      total dos media visíveis. Dar-lhe o grafo do simulador para as
+      variáveis visíveis não eliminou o enviesamento. A falta de uma
+      variável é o caso mais difícil para qualquer MMM, bayesiano ou
+      neuronal, e o River 1.0 ainda não o resolve. Mas é também o tipo de
+      mundo que um gerador pode criar de propósito, tantas vezes quantas
+      forem necessárias para a rede aprender com ele.
+  para-88b5cffa7d71:
+    kind: para
+    context: body
+    en: |-
+      The first lesson sounds boring, but it mattered most. At first, I
+      simulated data on the fly. When a prediction looked wrong, I could not
+      tell if the data, a filter, or the model was at fault. Saving every
+      world with its known truth made each failure traceable.
+    es: |-
+      A primeira lição parece banal, mas foi a mais importante. Ao início,
+      simulava dados à medida que precisava deles. Quando uma previsão
+      parecia errada, não conseguia perceber se a culpa era dos dados,
+      de um filtro ou do modelo. Guardar cada mundo com os seus valores
+      verdadeiros permitiu-me seguir o rasto de cada falha.
+  para-1840ece63fb9:
+    kind: para
+    context: body
+    en: The flow networks learn through conditional flow matching.
+    es: As redes de fluxo aprendem por correspondência condicional de fluxos (conditional flow matching).
+  para-e39829cec0e0:
+    kind: para
+    context: body
+    en: |-
+      The generator also lets me plant the classic traps on purpose. Hidden
+      demand can drive both spend and sales. A promotion can trigger more
+      spend. A channel can sit in the data with no effect at all.
+    es: |-
+      O gerador também me deixa montar de propósito as armadilhas
+      clássicas. A procura oculta pode impulsionar tanto o investimento
+      como as vendas. Uma promoção pode levar a investir mais. Um canal
+      pode aparecer nos dados sem ter efeito nenhum.
+  para-46d916218959:
+    kind: para
+    context: body
+    en: |-
+      The last lesson came from a fix that broke something else. I made the
+      model invariant to the units of its inputs, and that part worked. But a
+      control with a high, flat level now looked constant. Its effect slid
+      into the baseline, and its intervals stopped covering the truth. Since
+      then, I score four things apart: the forecast, the decomposition,
+      interval calibration, and graph recovery.
+    es: |-
+      A última lição veio de uma correção que estragou outra coisa. Tornei
+      o modelo invariante às unidades das variáveis de entrada, e essa
+      parte funcionou. Mas uma variável de controlo com um nível alto e
+      estável passou a parecer constante. O seu efeito diluiu-se na linha
+      de base e os seus intervalos deixaram de abranger o valor verdadeiro.
+      Desde então, avalio quatro coisas separadamente: a previsão, a
+      decomposição, a calibração dos intervalos e a recuperação do grafo.
+  para-d84c31140eeb:
+    kind: para
+    context: body
+    en: |-
+      The magic happens at inference time. A new dataset goes in as context,
+      and nothing refits. There is no sampler to tune and no chain to wait
+      for. The price is paid up front, in the simulator.
+    es: |-
+      A magia acontece na inferência. Um novo conjunto de dados entra
+      como contexto, sem que seja preciso voltar a ajustar o modelo.
+      Não há amostrador para afinar, nem é preciso esperar por uma
+      cadeia de amostragem. O preço paga-se à partida, no simulador.
+  para-5c54b965fb5c:
+    kind: para
+    context: body
+    en: |-
+      The most useful test was also the simplest. Remove a driver from the
+      model's inputs, but keep its effect in the simulated sales. The model
+      can still forecast well. It gives the missing signal to a visible input
+      that moves with it.
+    es: |-
+      O teste mais útil também foi o mais simples. Retire-se um fator das
+      variáveis de entrada do modelo, mas mantenha-se o seu efeito nas
+      vendas simuladas. O modelo ainda consegue prever bem. Atribui o sinal
+      em falta a uma variável visível que varia em conjunto com a omitida.
+  para-8f3043179b2c:
+    kind: para
+    context: body
+    en: |-
+      The road from that idea to River was not straight. @fig-timeline keeps
+      the turns that taught me the most.
+    es: |-
+      O caminho dessa ideia até ao River não foi em linha reta.
+      A @fig-timeline guarda as voltas que mais me ensinaram.
+  para-dc4a77c78159:
+    kind: para
+    context: body
+    en: |-
+      The second lesson came from a detour with no neural network at all. I
+      ran exact Bayesian inference over small causal graphs to see what the
+      data alone could say. The answer humbled me. Observational data often
+      points to a class of graphs, not one graph. A different prior over
+      graphs moved the answer, and a hard cap on parents could remove the true
+      graph before inference even started.
+    es: |-
+      A segunda lição veio de um desvio em que nem sequer usei redes
+      neuronais. Fiz inferência bayesiana exata sobre grafos causais
+      pequenos para ver o que os dados, por si sós, podiam dizer. A resposta
+      pôs-me no meu lugar. Os dados observacionais apontam muitas vezes
+      para uma classe de grafos, não para um único grafo. Mudar a prior
+      sobre os grafos alterava a resposta, e um limite rígido para o número
+      de nós pais podia excluir o grafo verdadeiro antes mesmo de começar
+      a inferência.
+  para-dcb7d31d0cd8:
+    kind: para
+    context: body
+    en: |-
+      The simulator can supply that answer, because it generated both the
+      sales and the parts behind them. That changed what I trained for. A
+      model can get the total right and still give credit to a channel with no
+      direct effect. So the network had to learn two kinds of uncertainty:
+      which inputs matter at all, and how much each one contributes under a
+      given structure.
+    es: |-
+      O simulador pode dar essa resposta, porque gerou tanto as vendas como
+      as parcelas que as compõem. Isso mudou o objetivo do treino. Um modelo
+      pode acertar no total e ainda assim dar crédito a um canal sem efeito
+      direto. A rede teve, por isso, de aprender a lidar com dois tipos de
+      incerteza: que variáveis têm algum efeito e quanto contribui cada uma
+      para as vendas, dada uma estrutura.
+  para-a29e545b08fd:
+    kind: para
+    context: body
+    en: |-
+      The simulator decides which worlds the network has reason to expect. It
+      sets which inputs matter, how long effects carry over, and where returns
+      start to fall. More simulations give more examples of those assumptions.
+      They never add a mechanism that the simulator does not allow.
+    es: |-
+      O simulador define que mundos a rede pode esperar encontrar. Decide
+      que variáveis contam, quanto tempo duram os seus efeitos e a partir
+      de onde os retornos começam a diminuir. Mais simulações dão mais
+      exemplos desses pressupostos. Nunca introduzem um mecanismo que o
+      simulador não permita.
+  para-cd9c7d471369:
+    kind: para
+    context: body
+    en: |-
+      The step from one model to a generator felt natural to me. In a normal
+      MMM, the prior covers parameters inside one structure that I chose.
+      Here, the prior also covers the structure. It decides which arrows
+      exist, which carryover and saturation shapes apply, and how the inputs
+      move over time.
+    es: |-
+      Para mim, foi natural passar de um modelo para um gerador. Num MMM
+      habitual, a prior incide sobre os parâmetros de uma estrutura que
+      escolhi. Aqui, a prior também abrange a própria estrutura. Determina
+      que setas existem, que funções descrevem a persistência e a saturação
+      e como as variáveis de entrada evoluem ao longo do tempo.
+  para-3d5c87b2066b:
+    kind: para
+    context: body
+    en: |-
+      The whole model has 2.4 million parameters. It trained once, for 12
+      hours on one H100, on 196,000 simulated worlds. Those worlds come from
+      50 combinations of saturation form, carryover, and input pattern.
+    es: |-
+      O modelo inteiro tem 2,4 milhões de parâmetros. Foi treinado uma
+      única vez, durante 12 horas numa H100, com 196 000 mundos simulados.
+      Esses mundos resultam de 50 combinações de curvas de saturação,
+      funções de persistência dos efeitos e padrões das variáveis de entrada.
+  para-2edff751589c:
+    kind: para
+    context: body
+    en: |-
+      Then I split the problem in two: first decide which graph, then estimate
+      the contributions under it. My first graph-conditioned decoder lost to
+      the simpler joint version, even when I gave it the true graph. I kept
+      the idea anyway. The decoder needed more work, but the question was
+      right.
+    es: |-
+      Depois, dividi o problema em dois: primeiro decidir qual é o grafo,
+      depois estimar as contribuições dado esse grafo. O meu primeiro
+      descodificador condicionado pelo grafo ficou aquém da versão conjunta,
+      mais simples, mesmo quando lhe dei o grafo verdadeiro. Mantive a
+      ideia. O descodificador precisava de mais trabalho, mas a pergunta
+      era a certa.
+  para-3292802c1a10:
+    kind: para
+    context: body
+    en: |-
+      What the field lacks today is less the method than the evaluations.
+      Forecasting has a scoreboard, because next week's sales always arrive.
+      Decomposition does not have one yet: there is no shared benchmark of
+      real businesses with known contributions. Those evaluations will come as
+      the field matures, and I think they will come from two places: richer
+      generators and real experiments.
+    es: |-
+      Hoje, fazem mais falta à área as formas de avaliar a decomposição do
+      que o método em si. Na previsão há como medir o desempenho, porque
+      as vendas da semana seguinte acabam sempre por chegar. Para a
+      decomposição, essa referência ainda não existe: não há um teste
+      de referência comum com casos de negócios reais cujas contribuições
+      sejam conhecidas. À medida que a área amadurecer, essas avaliações
+      hão de surgir. Penso que virão de duas fontes: geradores mais ricos
+      e experiências no mundo real.
+  para-0d8b8e5769cf:
+    kind: para
+    context: body
+    en: |-
+      [River 1.0](https://mktfm.pymc-labs.com/docs/models/river-1/index.html)
+      is PyMC Labs' first [Marketing Foundational
+      Model](https://www.pymc-labs.com/white-papers/marketing-foundational-models).
+      It keeps the PFN idea and splits the posterior into two steps.
+    es: |-
+      O [River 1.0](https://mktfm.pymc-labs.com/docs/models/river-1/index.html)
+      é o primeiro [Marketing Foundational Model](https://www.pymc-labs.com/white-papers/marketing-foundational-models)
+      da PyMC Labs. Mantém a ideia das PFNs e divide a inferência a
+      posteriori em duas etapas.
+  plain-c4fcaaea84aa:
+    kind: plain
+    context: table
+    en: A Bayesian MMM
+    es: Um MMM bayesiano
+  plain-63dc547a8a87:
+    kind: plain
+    context: table
+    en: A check that simulated sales look plausible
+    es: Verificar se as vendas simuladas são plausíveis
+  plain-559da71f2c40:
+    kind: plain
+    context: table
+    en: A generator that draws a new graph and new mechanisms for each world
+    es: Um gerador que amostra um novo grafo e novos mecanismos para cada mundo
+  plain-179be31b7fb3:
+    kind: plain
+    context: body
+    en: |-
+      A missing driver does not disappear from the sales. Its effect moves to
+      the visible input that runs in the same weeks.
+    es: |-
+      Um fator omitido continua a ter efeito nas vendas. O modelo passa a
+      atribuir esse efeito à variável visível que atua nas mesmas semanas.
+  plain-c1464c6a069d:
+    kind: plain
+    context: table
+    en: Bayesian extrapolation of learning curves
+    es: Extrapolação bayesiana de curvas de aprendizagem
+  plain-1cb650f483cc:
+    kind: plain
+    context: body
+    en: |-
+      Both stories reach the same total and fit the same observed weeks. Only
+      the credit moves, and the credit is what the budget decision depends on.
+    es: |-
+      As duas histórias chegam ao mesmo total e ajustam-se às mesmas
+      semanas observadas. Só muda a quem se atribui o mérito pelas vendas,
+      e é disso que depende a decisão sobre o orçamento.
+  plain-c6d31074ff2b:
+    kind: plain
+    context: table
+    en: Causal effects from observational data, without a known causal graph
+    es: Efeitos causais a partir de dados observacionais, sem um grafo causal conhecido
+  plain-c124116e11f0:
+    kind: plain
+    context: table
+    en: Draws from a trained network, with no refitting
+    es: Amostras de uma rede treinada, sem novo ajuste
+  plain-899d1a11f868:
+    kind: plain
+    context: table
+    en: MCMC on each new dataset
+    es: MCMC para cada novo conjunto de dados
+  plain-61bcf21a2105:
+    kind: plain
+    context: table
+    en: Model choice
+    es: Escolha do modelo
+  plain-77d1574db6ac:
+    kind: plain
+    context: table
+    en: One PyMC model, chosen by the analyst
+    es: Um modelo PyMC escolhido pelo analista
+  plain-430a10d13948:
+    kind: plain
+    context: table
+    en: Paper
+    es: Artigo
+  plain-09d9452177ab:
+    kind: plain
+    context: table
+    en: Posterior
+    es: Distribuição a posteriori
+  plain-940d85b8f2c6:
+    kind: plain
+    context: table
+    en: |-
+      Predictions on small tables, after training on millions of synthetic
+      datasets
+    es: Previsões em tabelas pequenas, após treino com milhões de conjuntos de dados sintéticos
+  plain-aab0e8920563:
+    kind: plain
+    context: table
+    en: Prior predictive
+    es: Distribuição preditiva a priori
+  plain-8a72d8454348:
+    kind: plain
+    context: table
+    en: River
+    es: River
+  plain-daaea2a84d7a:
+    kind: plain
+    context: body
+    en: |-
+      River separates two questions: which graph of direct effects is
+      plausible, and what the contributions look like under that graph.
+    es: |-
+      O River separa duas perguntas: que grafo de efeitos diretos é
+      plausível? Quais são as contribuições, dado esse grafo?
+  plain-3a9fa5ac07ec:
+    kind: plain
+    context: table
+    en: Step
+    es: Etapa
+  plain-c35fefb5b5c7:
+    kind: plain
+    context: table
+    en: Surrogate models for Bayesian optimization
+    es: Modelos substitutos para otimização bayesiana
+  plain-002091b1cfaf:
+    kind: plain
+    context: table
+    en: The analyst fits another specification
+    es: O analista ajusta outra especificação
+  plain-c1a97bd9603e:
+    kind: plain
+    context: body
+    en: |-
+      The research moved forward by breaking things. Each broken step changed
+      what the next model had to do.
+    es: |-
+      A investigação avançou de falha em falha. Cada falha mudou o que o
+      modelo seguinte tinha de fazer.
+  plain-541b9f7bd389:
+    kind: plain
+    context: table
+    en: The router samples graphs
+    es: O encaminhador amostra grafos
+  plain-8c159ca05789:
+    kind: plain
+    context: table
+    en: 'The training set: 196,000 simulated worlds'
+    es: 'O conjunto de treino: 196 000 mundos simulados'
+  plain-472c362a42b3:
+    kind: plain
+    context: body
+    en: |-
+      Training happens once, on simulated worlds with known truth. At
+      inference, a new dataset goes in as context and the weights stay fixed.
+    es: |-
+      O treino acontece uma única vez, em mundos simulados cujos valores
+      verdadeiros são conhecidos. Na inferência, um novo conjunto de dados
+      serve de contexto e os pesos mantêm-se fixos.
+  plain-39f8687332d5:
+    kind: plain
+    context: table
+    en: What the network learns to infer
+    es: O que a rede aprende a inferir
+  plain-fdcbdd21013e:
+    kind: plain
+    context: table
+    en: Write the story
+    es: Escrever a história
+  plain-6cc48fd9ebbd:
+    kind: plain
+    context: table
+    en: Zero-shot forecasts, trained only on synthetic time series
+    es: Previsões zero-shot, após treino apenas com séries temporais sintéticas
+  plain-e800a70ad36e:
+    kind: plain
+    context: table
+    en: '[Do-PFN](https://arxiv.org/abs/2506.06039)'
+    es: '[Do-PFN](https://arxiv.org/abs/2506.06039)'
+  plain-9c36ae781049:
+    kind: plain
+    context: table
+    en: '[ForecastPFN](https://proceedings.neurips.cc/paper_files/paper/2023/file/0731f0e65559059eb9cd9d6f44ce2dd8-Paper-Conference.pdf)'
+    es: '[ForecastPFN](https://proceedings.neurips.cc/paper_files/paper/2023/file/0731f0e65559059eb9cd9d6f44ce2dd8-Paper-Conference.pdf)'
+  plain-b877a38ac49c:
+    kind: plain
+    context: table
+    en: '[LC-PFN](https://proceedings.neurips.cc/paper_files/paper/2023/hash/3f1a5e8bfcc3005724d246abe454c1e5-Abstract.html)'
+    es: '[LC-PFN](https://proceedings.neurips.cc/paper_files/paper/2023/hash/3f1a5e8bfcc3005724d246abe454c1e5-Abstract.html)'
+  plain-9568d5685dac:
+    kind: plain
+    context: table
+    en: '[PFNs4BO](https://proceedings.mlr.press/v202/muller23a.html)'
+    es: '[PFNs4BO](https://proceedings.mlr.press/v202/muller23a.html)'
+  plain-4f4181e94521:
+    kind: plain
+    context: table
+    en: '[TabPFN](https://www.nature.com/articles/s41586-024-08328-6)'
+    es: '[TabPFN](https://www.nature.com/articles/s41586-024-08328-6)'
+raw_blocks: {}
+envelope:
+  cXVhcnRvLW1ldGF0aXRsZQ==:
+    en: 'Learning what drove sales: From PFNs to River – Marketing Science Blog'
+    es: 'Perceber o que impulsionou as vendas: das PFNs ao River – Blog de ciência do marketing'
+  cXVhcnRvLW1ldGFzaXRlbmFtZQ==:
+    en: Marketing Science Blog
+    es: Blog de ciência do marketing
+  cXVhcnRvLW9nY2FyZGRkZXNj:
+    en: A research diary on prior-data fitted networks, the Bayesian generator behind them, the experiments
+      that broke along the way, and the graph-conditioned architecture of River.
+    es: Um diário de investigação sobre as redes PFN, o gerador bayesiano que as alimenta, as experiências
+      que falharam pelo caminho e a arquitetura do River condicionada por grafos.
+  cXVhcnRvLW9nY2FyZHRpdGxl:
+    en: 'Learning what drove sales: From PFNs to River – Marketing Science Blog'
+    es: 'Perceber o que impulsionou as vendas: das PFNs ao River – Blog de ciência do marketing'
+  cXVhcnRvLWludC1uYXZiYXI6QWJvdXQ=:
+    en: About
+    es: Sobre
+  cXVhcnRvLWludC1uYXZiYXI6QXJ0aWNsZXM=:
+    en: Articles
+    es: Artigos
+  cXVhcnRvLWludC1uYXZiYXI6RGlhcnk=:
+    en: Diary
+    es: Diário
+  cXVhcnRvLWludC1uYXZiYXI6RW5nbGlzaA==:
+    en: English
+    es: English
+  cXVhcnRvLWludC1uYXZiYXI6RXNwYcOxb2w=:
+    en: Español
+    es: Español
+  cXVhcnRvLWludC1uYXZiYXI6SG9tZQ==:
+    en: Home
+    es: Início
+  cXVhcnRvLWludC1uYXZiYXI6TGFuZ3VhZ2U=:
+    en: Language
+    es: Idioma
+  cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
+    en: Português
+    es: Português
+  cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
+    en: Talks
+    es: Palestras
+  cXVhcnRvLWludC1uYXZiYXItdGl0bGU=:
+    en: Marketing Science Blog
+    es: Blog de ciência do marketing
+  cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl:
+    en: Marketing Science Blog
+    es: Blog de ciência do marketing
+  cXVhcnRvLXR3aXR0ZXJjYXJkZGVzYw==:
+    en: A research diary on prior-data fitted networks, the Bayesian generator behind them, the experiments
+      that broke along the way, and the graph-conditioned architecture of River.
+    es: Um diário de investigação sobre as redes PFN, o gerador bayesiano que as alimenta, as experiências
+      que falharam pelo caminho e a arquitetura do River condicionada por grafos.
+  cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU=:
+    en: 'Learning what drove sales: From PFNs to River – Marketing Science Blog'
+    es: 'Perceber o que impulsionou as vendas: das PFNs ao River – Blog de ciência do marketing'
+overrides: []
+obsolete:
+  para-3a01d6fa2202:
+    kind: para
+    context: body
+    en: |-
+      Learning from simulation already works for forecasting, tabular
+      prediction, and Bayesian optimization. Decomposition is harder, because
+      its answer is never observed in real data, but in a simulated world it
+      is always known. If the generator covers the structures real businesses
+      have, the network can learn the signals that separate a real effect from
+      noise. Timing, carryover, the shape of saturation, and how inputs move
+      against each other all carry that signal. A careful analyst reads those
+      same signals one model at a time, while a PFN learns them across
+      hundreds of thousands of worlds.
+    es: |-
+      A aprendizagem por simulação já resulta na previsão de séries
+      temporais, na previsão com dados tabulares e na otimização bayesiana.
+      A decomposição é mais difícil: a resposta nunca se observa nos dados
+      reais, mas é sempre conhecida num mundo simulado. Se o gerador
+      abranger as estruturas causais dos negócios reais, a rede pode
+      aprender a reconhecer os sinais que distinguem um efeito real do
+      ruído. Os padrões temporais, a persistência dos efeitos, a forma da
+      curva de saturação e a evolução de cada variável em relação às outras
+      contêm esses sinais. Um analista atento interpreta-os um modelo de
+      cada vez; uma PFN aprende a reconhecê-los em centenas de milhares de mundos.
+  header-a54ce0d28661:
+    kind: header
+    context: body
+    en: Two stories that share a past do not share a future
+    es: Duas histórias com o mesmo passado têm futuros diferentes
+  header-2e38468b39cf:
+    kind: header
+    context: body
+    en: What the generator still has to get right
+    es: O que o gerador ainda tem de fazer bem
+  para-ff56f9ce85cb:
+    kind: para
+    context: body
+    en: |-
+      A supplied graph is a hypothesis, not an intervention. Averaging over
+      graphs expresses uncertainty about an effect. It does not create
+      evidence that separates explanations the data cannot tell apart.
+    es: |-
+      Fornecer um grafo é propor uma hipótese, não fazer uma intervenção.
+      Fazer a média entre grafos é uma forma de exprimir incerteza sobre um
+      efeito. Não cria evidência que permita distinguir explicações que os
+      dados não conseguem separar.
+  para-7452472cef9d:
+    kind: para
+    context: body
+    en: |-
+      Every promise in this diary lives inside the generator. The structure
+      benchmarks score direct links from visible inputs to sales, not a whole
+      business graph. One test used twelve channels after training with at
+      most ten, which tests scale. New kinds of relationships are a different
+      test, and the release reports weaker structure recovery for some of
+      them.
+    es: |-
+      Tudo o que este diário promete depende do gerador. Os testes de
+      estrutura avaliam as ligações diretas das variáveis visíveis às
+      vendas, não o grafo completo de um negócio. Um dos testes usou doze
+      canais, depois de um treino com dez, no máximo. Isso testa a capacidade
+      de lidar com mais canais. Lidar com novos tipos de relações é outro
+      teste, e os resultados publicados mostram que a recuperação da
+      estrutura é pior nalguns desses casos.
+  para-092730c53e71:
+    kind: para
+    context: body
+    en: |-
+      Go back to the two stories in @fig-stories. They agree on every week of
+      history, so the history cannot separate them. They do disagree about
+      what happens if you act. If paid search drove the peaks, pausing search
+      during the next promotion should cut sales sharply. If the promotion
+      drove them, sales should barely move.
+    es: |-
+      Voltemos às duas histórias da @fig-stories. Coincidem em todas as
+      semanas do histórico, por isso o histórico não permite distingui-las.
+      Mas divergem no que esperam de uma intervenção. Se foi a pesquisa
+      paga que gerou os picos, suspendê-la durante a próxima promoção
+      deverá reduzir muito as vendas. Se foi a promoção, as vendas mal
+      deverão mexer.
+  para-2c05083a4a6d:
+    kind: para
+    context: body
+    en: |-
+      One benchmark shaped the simulated inputs with real spend patterns. That
+      makes the inputs familiar, but the contributions are still the ones the
+      generator assigned. Historical sales alone cannot verify that split for
+      a real business. An intervention can.
+    es: |-
+      Num dos testes, as variáveis simuladas seguiram padrões reais de
+      investimento. Isso dá-lhes um aspeto familiar, mas as contribuições
+      continuam a ser as que o gerador atribuiu. Num negócio real, o histórico
+      de vendas por si só não permite verificar essa repartição. Uma
+      intervenção permite.
+  para-32028e816324:
+    kind: para
+    context: body
+    en: |-
+      One honest caveat travels with this framing, and the generator's own
+      documentation states it. Knowing the true answer in a simulated world
+      does not make that answer identifiable from the data the world produces.
+    es: |-
+      Esta forma de ver o problema tem uma ressalva, que a própria
+      documentação do gerador explicita. Conhecer a resposta verdadeira
+      num mundo simulado não significa que ela seja identificável a
+      partir dos dados que esse mundo produz.
+  para-85fe77b8fb78:
+    kind: para
+    context: body
+    en: |-
+      That is the payoff of learning causal structure instead of only a
+      forecast. A causal graph makes claims about interventions, and you can
+      run an intervention. Give River the spend plan for a test, under the
+      graphs it samples or under a graph you supply. Where the predictions
+      split, the test is informative. Then change spend on purpose and see
+      which prediction the data follow.
+    es: |-
+      É essa a vantagem de aprender a estrutura causal em vez de só
+      prever. Um grafo causal diz o que se espera de uma intervenção,
+      e essa intervenção pode fazer-se. Dê ao River o plano de investimento
+      para um teste, seja com os grafos que ele amostra, seja com um grafo
+      que lhe forneça. O teste é informativo onde as previsões divergem.
+      Depois, altere deliberadamente o investimento e veja qual das
+      previsões os dados seguem.
+  para-cccbecea6a05:
+    kind: para
+    context: body
+    en: |-
+      The [hidden-channel
+      test](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel)
+      in the River release scores exactly this case, using only the inputs
+      that stay visible. Even after averaging over graphs, River overestimated
+      the visible media total on average. Giving it the simulator's graph for
+      the visible inputs did not remove the bias. No amount of structure fixes
+      a variable that is not in the data.
+    es: |-
+      O [teste do canal oculto](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel)
+      da versão publicada do River avalia precisamente este caso, usando
+      apenas as variáveis que continuam visíveis. Mesmo depois de fazer a
+      média entre grafos, o River sobrestimou, em média, a contribuição
+      total dos media visíveis. Dar-lhe o grafo do simulador para as
+      variáveis visíveis não eliminou o enviesamento. Nenhuma estrutura
+      compensa a ausência de uma variável nos dados.
+  para-510b9bcb4e13:
+    kind: para
+    context: body
+    en: |-
+      What I keep from this research is a shift in where the analyst spends
+      time. Fitting gets cheap, so asking "what would a different model say?"
+      gets cheap too. That frees time for the work data alone cannot do:
+      choosing the worlds to train on, and designing the test where plausible
+      worlds disagree. **Observational data can leave several stories
+      standing. An intervention is how you find out which one holds.**
+    es: |-
+      O que levo desta investigação é uma mudança na forma como o
+      analista ocupa o tempo. Ajustar um modelo fica barato, por isso
+      também fica barato perguntar «o que diria um modelo diferente?».
+      Sobra tempo para o trabalho que os dados não fazem sozinhos:
+      escolher os mundos para o treino e desenhar um teste em que mundos
+      plausíveis dão respostas diferentes. **Os dados observacionais
+      podem deixar várias histórias de pé. É com uma intervenção que
+      se descobre qual se sustenta.**
+  para-2bd04b603b95:
+    kind: para
+    context: body
+    en: |-
+      When you can randomize, an A/B test or a geo lift test gives the
+      cleanest answer. When you cannot, a quasi-experiment such as a planned
+      pause or a staggered launch still puts the stories against each other. I
+      wrote before about [auditing
+      quasi-experiments](../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd)
+      and [turning their results into
+      priors](../articles/from_experiments_to_priors/from_experiments_to_priors.qmd).
+      Those tools are the natural partner for a model like River. River is
+      still a research preview, and it should not drive a budget on its own.
+    es: |-
+      Quando se pode aleatorizar, um teste A/B ou um teste geográfico de
+      incrementalidade dá a resposta mais clara. Quando não é possível,
+      uma quase-experiência, como uma pausa planeada ou um lançamento
+      faseado, ainda permite pôr as duas histórias à prova. Já escrevi
+      sobre como [auditar quase-experiências](../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd)
+      e [transformar os seus resultados em priors](../articles/from_experiments_to_priors/from_experiments_to_priors.qmd).
+      Essas ferramentas são um complemento natural para um modelo como
+      o River. O River é ainda uma versão preliminar para investigação e
+      não deve, por si só, orientar um orçamento.

@@ -391,7 +391,7 @@ O que é o Alchemize?
 <h1>O que o Alchemize revela!</h1>
 <p>Com o destino visível, podemos retroceder e seguir o caminho que o produziu — começando pelo que falta.</p>
 <p>Começamos com <code>SmolLM2-135M-Instruct-Q4_K_M.gguf</code>, um ficheiro GGUF de aproximadamente 105 MB. A nossa primeira tentativa é pedir <a href="https://github.com/pymc-labs/alchemize">Alchemize</a> uma implementação PyTensor:</p>
-<div id="591b9b9b" class="cell" data-execution_count="1">
+<div id="4274f50c" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show Alchemize call</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> alchemize <span class="im">import</span> compile_model</span>
@@ -404,7 +404,7 @@ O que é o Alchemize?
 </div>
 <p>Alchemize lê os metadados GGUF e gera um módulo com o esqueleto de arquitetura correto. Isso é valioso: fornece-nos o mapa de nomes de tensores, o inventário de blocos e a estrutura de camadas sem escrever nada disso manualmente.</p>
 <p>Mas a implementação gerada não consegue executar. A sua suposição central de carregamento está errada:</p>
-<div id="4df2716e" class="cell" data-execution_count="2">
+<div id="bee2d3ec" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show generated materialize_tensor</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> materialize_tensor(tensor):</span>
@@ -427,36 +427,36 @@ O que é o Alchemize?
 </colgroup>
 <thead>
 <tr class="header">
-<th>Check</th>
-<th>Result</th>
-<th>Why</th>
+<th>Verificação</th>
+<th>Resultado</th>
+<th>Porquê</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Provenance and syntax</td>
-<td>pass</td>
-<td>the artifact is pinned and valid Python</td>
+<td>Proveniência e sintaxe</td>
+<td>aprovado</td>
+<td>o artefacto tem uma versão fixada e é código Python válido</td>
 </tr>
 <tr class="even">
-<td>GGUF dequantization</td>
+<td>Desquantização de GGUF</td>
 <td><code>STATIC_FAIL</code></td>
-<td>packed weights are never dequantized</td>
+<td>os pesos empacotados nunca são desquantizados</td>
 </tr>
 <tr class="odd">
-<td>Attention head reshape</td>
-<td><code>STATIC_FAIL</code> audit flag</td>
-<td>symbolic reshapes do not preserve the repaired runtime’s static contracts</td>
+<td>Alteração da forma das cabeças de atenção</td>
+<td>Indicador de auditoria <code>STATIC_FAIL</code></td>
+<td>as alterações simbólicas de forma não preservam os contratos estáticos do ambiente de execução corrigido</td>
 </tr>
 <tr class="even">
-<td>Runtime</td>
+<td>Execução</td>
 <td><code>BLOCKED</code></td>
-<td>generated code is never executed</td>
+<td>o código gerado nunca é executado</td>
 </tr>
 <tr class="odd">
-<td>Semantics</td>
+<td>Semântica</td>
 <td><code>UNVERIFIED</code></td>
-<td>valid syntax does not establish correct logits</td>
+<td>uma sintaxe válida não garante que os logits estejam corretos</td>
 </tr>
 </tbody>
 </table>
@@ -470,49 +470,49 @@ O que é o Alchemize?
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Component</th>
-<th style="text-align: right;">E4B configuration</th>
+<th>Componente</th>
+<th style="text-align: right;">Configuração E4B</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Decoder layers</td>
+<td>Camadas do descodificador</td>
 <td style="text-align: right;">35</td>
 </tr>
 <tr class="even">
-<td>Hidden size</td>
+<td>Dimensão do estado oculto</td>
 <td style="text-align: right;">2,048</td>
 </tr>
 <tr class="odd">
-<td>Query / KV heads</td>
+<td>Cabeças de consulta / KV</td>
 <td style="text-align: right;">8 / 2</td>
 </tr>
 <tr class="even">
-<td>Head dimension</td>
+<td>Dimensão de cada cabeça</td>
 <td style="text-align: right;">256</td>
 </tr>
 <tr class="odd">
-<td>MLP width</td>
+<td>Largura do MLP</td>
 <td style="text-align: right;">16,384</td>
 </tr>
 <tr class="even">
-<td>Vocabulary</td>
+<td>Vocabulário</td>
 <td style="text-align: right;">262,400</td>
 </tr>
 <tr class="odd">
-<td>AltUp streams</td>
+<td>Fluxos AltUp</td>
 <td style="text-align: right;">4</td>
 </tr>
 <tr class="even">
-<td>LAuReL rank</td>
+<td>Posto de LAuReL</td>
 <td style="text-align: right;">64</td>
 </tr>
 <tr class="odd">
-<td>Sliding window</td>
+<td>Janela deslizante</td>
 <td style="text-align: right;">512</td>
 </tr>
 <tr class="even">
-<td>Final logit softcap</td>
+<td>Limitação suave dos logits finais</td>
 <td style="text-align: right;">30</td>
 </tr>
 </tbody>
@@ -532,7 +532,7 @@ W_{r,c} = q_{r,c}s_{r,g(c)} + b_{r,g(c)}.
 <li>libertá-la antes de carregar a próxima camada, e</li>
 <li>projetar logits de vocabulário em blocos de 4.096 linhas.</li>
 </ul>
-<div id="a6db221e" class="cell" data-execution_count="3">
+<div id="1fc6953a" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show weight streaming</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cetagostini.utils.pytensor.weights <span class="im">import</span> Gemma3nWeightLoader</span>
@@ -547,7 +547,7 @@ W_{r,c} = q_{r,c}s_{r,g(c)} + b_{r,g(c)}.
 <section id="write-the-equations-once" class="level2">
 <h2 class="anchored" data-anchor-id="write-the-equations-once">Escrever as equações uma única vez</h2>
 <p>A normalização partilhada é PyTensor normal:</p>
-<div id="31dd71f3" class="cell" data-execution_count="4">
+<div id="04de0b8e" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show rmsnorm_symbolic</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cetagostini.utils.pytensor.ops <span class="im">import</span> rmsnorm_symbolic</span>
@@ -561,7 +561,7 @@ W_{r,c} = q_{r,c}s_{r,g(c)} + b_{r,g(c)}.
 <section id="choose-the-backend-at-compilation" class="level2">
 <h2 class="anchored" data-anchor-id="choose-the-backend-at-compilation">Escolher o backend na compilação</h2>
 <p>A seleção de backend é agora um pequeno utilitário reutilizável:</p>
-<div id="8800f121" class="cell" data-execution_count="5">
+<div id="0904eb46" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show backend selection</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cetagostini.utils.pytensor.backends <span class="im">import</span> get_mode</span>
@@ -593,7 +593,7 @@ Um modelo, múltiplas experiências com compiladores
 <section id="run-gemma-inference-from-python" class="level2">
 <h2 class="anchored" data-anchor-id="run-gemma-inference-from-python">Executar inferência do Gemma a partir de Python</h2>
 <p>O mesmo ponto de entrada público agora aponta para um artefacto e backend diferentes:</p>
-<div id="8f4aa11e" class="cell" data-execution_count="6">
+<div id="d164e2c2" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cetagostini.utils.pytensor <span class="im">import</span> Gemma3n, inference</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -618,7 +618,7 @@ Um modelo, múltiplas experiências com compiladores
   563, 496, 9911, 529, 14906, 532, 14906, 563, 496, 2135,
   529, 14906, 600, 17269))</code></pre>
 <p>Isso é uma continuação real, não uma previsão de um único próximo token. Também não é polida: a descodificação gananciosa atinge o limite de 32 tokens a meio da frase e torna-se repetitiva depois do caminho diferencial se separar. O objetivo tornar a geração inspecionável, não apresentar um benchmark de qualidade linguística.</p>
-<div id="4449a02d" class="cell" data-execution_count="7">
+<div id="615cc9a3" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show validation report</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>result.report.validation</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -638,37 +638,37 @@ Um modelo, múltiplas experiências com compiladores
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Multi-token result</th>
-<th style="text-align: right;">Value</th>
+<th>Resultado com vários tokens</th>
+<th style="text-align: right;">Valor</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Visible tokens</td>
+<td>Tokens visíveis</td>
 <td style="text-align: right;">32</td>
 </tr>
 <tr class="even">
-<td>Matching fresh-prefix decisions</td>
+<td>Decisões que coincidem com a reavaliação do prefixo de raiz</td>
 <td style="text-align: right;">31 / 32</td>
 </tr>
 <tr class="odd">
-<td>First divergence</td>
+<td>Primeira divergência</td>
 <td style="text-align: right;">token 21</td>
 </tr>
 <tr class="even">
-<td>Prefix graph compilations</td>
+<td>Compilações do grafo para prefixos</td>
 <td style="text-align: right;">32</td>
 </tr>
 <tr class="odd">
-<td>Additional generation wall time</td>
+<td>Tempo real adicional de geração</td>
 <td style="text-align: right;">1,612.038 s</td>
 </tr>
 <tr class="even">
-<td>Peak process RSS</td>
+<td>Pico de RSS do processo</td>
 <td style="text-align: right;">9,668.61 MiB</td>
 </tr>
 <tr class="odd">
-<td>Stop reason</td>
+<td>Motivo da paragem</td>
 <td style="text-align: right;"><code>max_tokens</code></td>
 </tr>
 </tbody>
@@ -680,7 +680,7 @@ Um modelo, múltiplas experiências com compiladores
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Metric</th>
+<th>Métrica</th>
 <th style="text-align: right;">C/CVM</th>
 <th style="text-align: right;">Numba</th>
 <th style="text-align: right;">MLX</th>
@@ -688,31 +688,31 @@ Um modelo, múltiplas experiências com compiladores
 </thead>
 <tbody>
 <tr class="odd">
-<td>Graph compilation</td>
+<td>Compilação do grafo</td>
 <td style="text-align: right;">7.738 s</td>
 <td style="text-align: right;">0.775 s</td>
 <td style="text-align: right;"><strong>0.755 s</strong></td>
 </tr>
 <tr class="even">
-<td>One full forward (20 positions)</td>
+<td>Uma passagem direta completa (20 posições)</td>
 <td style="text-align: right;">51.441 s</td>
 <td style="text-align: right;">53.800 s</td>
 <td style="text-align: right;"><strong>50.211 s</strong></td>
 </tr>
 <tr class="odd">
-<td>Mean per-layer time</td>
+<td>Tempo médio por camada</td>
 <td style="text-align: right;">1.272 s</td>
 <td style="text-align: right;">1.266 s</td>
 <td style="text-align: right;"><strong>1.246 s</strong></td>
 </tr>
 <tr class="even">
-<td>Logit projection</td>
+<td>Projeção dos logits</td>
 <td style="text-align: right;"><strong>3.024 s</strong></td>
 <td style="text-align: right;">4.700 s</td>
 <td style="text-align: right;">3.086 s</td>
 </tr>
 <tr class="odd">
-<td>Whole-process peak RSS</td>
+<td>Pico de RSS de todo o processo</td>
 <td style="text-align: right;"><strong>4,523 MiB</strong></td>
 <td style="text-align: right;">4,663 MiB</td>
 <td style="text-align: right;">5,111 MiB</td>
@@ -754,31 +754,31 @@ Como a sonda MLX que falhou se tornou um backend funcional
 </colgroup>
 <thead>
 <tr class="header">
-<th>Bottleneck</th>
-<th>Current state</th>
-<th>What unlocks it</th>
+<th>Estrangulamento</th>
+<th>Estado atual</th>
+<th>O que permite ultrapassá-lo</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>KV cache</td>
-<td>fixed-capacity, O(C) write per layer</td>
-<td>paged or ring-buffer cache, continuous batching</td>
+<td>Cache KV</td>
+<td>capacidade fixa, escrita O(C) por camada</td>
+<td>cache paginada ou em buffer circular, processamento contínuo em lotes</td>
 </tr>
 <tr class="even">
-<td>Weight loading</td>
-<td>per-layer streaming (dequantize on demand)</td>
-<td>mmap zero-copy, quantized kernels</td>
+<td>Carregamento dos pesos</td>
+<td>leitura em fluxo por camada (desquantização a pedido)</td>
+<td>mmap sem cópia, kernels quantizados</td>
 </tr>
 <tr class="odd">
-<td>Backend execution</td>
-<td>C/CVM, Numba, and MLX on Apple Silicon</td>
-<td>backend-native quantized kernels and less host-device movement</td>
+<td>Execução no backend</td>
+<td>C/CVM, Numba e MLX em Apple Silicon</td>
+<td>kernels quantizados nativos do backend e menos transferências entre o anfitrião e o dispositivo</td>
 </tr>
 <tr class="even">
-<td>Graph compilation</td>
-<td>recompilation per prefix length</td>
-<td>cached compiled functions per shape, or JIT</td>
+<td>Compilação do grafo</td>
+<td>recompilação para cada comprimento do prefixo</td>
+<td>funções compiladas em cache para cada forma, ou JIT</td>
 </tr>
 </tbody>
 </table>
@@ -808,61 +808,61 @@ A vantagem da composabilidade
 </colgroup>
 <thead>
 <tr class="header">
-<th>Capability</th>
-<th>This PyTensor stack</th>
+<th>Funcionalidade</th>
+<th>Esta stack PyTensor</th>
 <th><code>llama.cpp</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Inspectable symbolic graph</td>
-<td>yes</td>
-<td>not its primary user abstraction</td>
+<td>Grafo simbólico inspecionável</td>
+<td>sim</td>
+<td>não é a principal abstração que oferece ao utilizador</td>
 </tr>
 <tr class="even">
-<td>User-defined graph rewrites</td>
-<td>yes</td>
-<td>no equivalent Python rewrite database</td>
+<td>Reescritas de grafos definidas pelo utilizador</td>
+<td>sim</td>
+<td>não tem uma base de dados equivalente de reescritas em Python</td>
 </tr>
 <tr class="odd">
-<td>C, Numba, and MLX experiments</td>
-<td>demonstrated on Gemma 3n E4B</td>
-<td>purpose-built CPU, Metal, CUDA, and other backends</td>
+<td>Experiências com C, Numba e MLX</td>
+<td>demonstrado com o Gemma 3n E4B</td>
+<td>backends dedicados para CPU, Metal, CUDA, entre outros</td>
 </tr>
 <tr class="even">
-<td>GGUF parsing</td>
-<td>supplied by <code>gguf-py</code> adapter</td>
-<td>built in</td>
+<td>Leitura de GGUF</td>
+<td>fornecida pelo adaptador <code>gguf-py</code></td>
+<td>integrado</td>
 </tr>
 <tr class="odd">
-<td>Native quantized matmul</td>
-<td>not implemented here</td>
-<td>built in</td>
+<td>Multiplicação nativa de matrizes quantizadas</td>
+<td>não implementado aqui</td>
+<td>integrado</td>
 </tr>
 <tr class="even">
-<td>Tokenization and chat templates</td>
-<td>Python adapters</td>
-<td>built in</td>
+<td>Tokenização e modelos de conversa</td>
+<td>Adaptadores em Python</td>
+<td>integrado</td>
 </tr>
 <tr class="odd">
-<td>Autoregressive loop</td>
-<td>Python, model-specific</td>
-<td>built in</td>
+<td>Ciclo autorregressivo</td>
+<td>Python, específico de cada modelo</td>
+<td>integrado</td>
 </tr>
 <tr class="even">
-<td>Production KV cache and batching</td>
-<td>no</td>
-<td>built in</td>
+<td>Cache KV e processamento em lotes para produção</td>
+<td>não</td>
+<td>integrado</td>
 </tr>
 <tr class="odd">
-<td>Broad architecture support</td>
-<td>one validated fixture (Gemma 3n)</td>
-<td>broad, maintained model coverage</td>
+<td>Suporte alargado de arquiteturas</td>
+<td>um caso de teste validado (Gemma 3n)</td>
+<td>suporte alargado de modelos, com manutenção ativa</td>
 </tr>
 <tr class="even">
-<td>Composability with scientific Python</td>
-<td>native</td>
-<td>not designed for it</td>
+<td>Composição com o ecossistema científico do Python</td>
+<td>nativo</td>
+<td>não foi concebido para isso</td>
 </tr>
 </tbody>
 </table>
@@ -902,8 +902,8 @@ A vantagem da composabilidade
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Component</th>
-<th>Version or pin</th>
+<th>Componente</th>
+<th>Versão ou revisão fixada</th>
 </tr>
 </thead>
 <tbody>
@@ -932,8 +932,8 @@ A vantagem da composabilidade
 <td><code>0.31.3</code></td>
 </tr>
 <tr class="odd">
-<td>Machine</td>
-<td>Apple M3 Max, 128 GB unified memory</td>
+<td>Máquina</td>
+<td>Apple M3 Max, 128 GB de memória unificada</td>
 </tr>
 </tbody>
 </table>

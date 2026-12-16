@@ -968,12 +968,12 @@ plt.show()
 <p><img src="placebo_bayesian_quasi_experiments_files/figure-html/cell-17-output-1.png" class="figure-img" width="1339" height="662" /></p>
 </figure>
 
-| Metric | Value | Interpretation |
+| Métrica | Valor | Interpretación |
 |----|---:|----|
-| **False Positive Rate** | 40.8% | Under the status quo, the design erroneously declares an Actionable effect ~41% of the time |
-| **Bayesian Assurance** | 90.1% | If the campaign produces a lift in the expected \[5, 25\] range, the design detects it with high probability |
-| **Null Indeterminacy** | 53.9% | When there is no effect, 54% of the time the data is simply inconclusive |
-| **Alt Indeterminacy** | 9.3% | When the campaign works, approximately 9% of simulations produce indeterminate results |
+| **Tasa de falsos positivos** | 40.8% | Bajo el statu quo, el diseño declara por error un efecto accionable ~41% de las veces |
+| **Assurance bayesiana** | 90.1% | Si la campaña produce un lift en el intervalo esperado \[5, 25\], el diseño lo detecta con alta probabilidad |
+| **Indeterminación bajo la hipótesis nula** | 53.9% | Cuando no hay efecto, en el 54% de los casos los datos no permiten sacar una conclusión |
+| **Indeterminación bajo la alternativa** | 9.3% | Cuando la campaña funciona, alrededor del 9% de las simulaciones da un resultado indeterminado |
 
 **¿Qué le dice esto al equipo de Wendy’s?** El diseño tiene un fuerte poder de detección (90.1% de assurance) pero una tasa de falsos positivos estructurales no trivial (40.8%). Esto es sustancialmente más alto que el umbral convencional del 5% usado en pruebas A/B, y refleja una propiedad genuina de los datos: los índices de Google Trends para cadenas de comida rápida son ruidosos y débilmente correlacionados, haciendo el contrafactual de Control Sintético impreciso.
 

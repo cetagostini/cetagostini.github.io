@@ -1,0 +1,17 @@
+<div class="share-lab">
+  <img src="assets/encrypted-inference/shares.png" width="1800" height="608" alt="Ao somar dois padrões aleatórios de quadrados módulo dois, revela-se um cadeado.">
+  <div class="share-live" hidden>
+    <div class="share-boards">
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Parte A" aria-describedby="share-help"></canvas>Parte A</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Parte B" aria-describedby="share-help"></canvas>Parte B</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Cadeado reconstruído" aria-describedby="share-help"></canvas>Soma no cliente</div>
+    </div>
+    <div class="share-controls">
+      <button type="button">Nova máscara</button>
+      <label>Ângulo de visão <input type="range" min="38" max="90" value="60" aria-label="Ângulo de visão em graus"></label>
+      <output aria-live="polite"></output>
+    </div>
+    <p id="share-help">Selecione um quadrado ou use as teclas de seta para inspecionar a mesma posição nas três grelhas. Mude a máscara para voltar a dividir a imagem.</p>
+  </div>
+</div>
+<script src="assets/encrypted-inference/shares.js"></script>

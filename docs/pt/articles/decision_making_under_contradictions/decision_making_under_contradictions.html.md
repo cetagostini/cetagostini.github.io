@@ -35,11 +35,11 @@ Este artigo condu-lo por:
 
 Antes de escrever uma única linha de código, vamos compreender *porquê* estes números discordam. Cada sistema de medição responde a uma questão ligeiramente diferente:
 
-| System | What it measures | Units (conceptual) | Typical uncertainty |
+| Sistema | O que mede | Unidades (conceptuais) | Incerteza típica |
 |----|----|----|----|
-| **Regression (MMM)** | Average incremental contribution of marketing across time | Incremental sales per unit spend, averaged over the observation window | Moderate — many data points, but confounders and model misspecification add noise |
-| **Experiment** | Incremental lift during a specific controlled period, not necessarily representative of average across larger periods | Incremental conversions per unit spend, holding everything else fixed | Moderate — randomisation or quasi-experimental design controls for confounders but validity depends on the assumptions being met |
-| **Attribution** | Contacts or conversions attributed to marketing by the platform | Attributed contacts per unit spend — *not necessarily incremental* | Variable — high precision for what it measures, but what it measures may not be causal |
+| **Regressão (MMM)** | Contribuição incremental média do marketing ao longo do tempo | Vendas incrementais por unidade de gasto, em média na janela de observação | Moderada — há muitos dados, mas os fatores de confusão e a má especificação do modelo introduzem ruído |
+| **Experiência** | Aumento incremental durante um período controlado, que pode não representar a média de períodos mais longos | Conversões incrementais por unidade de gasto, mantendo tudo o resto constante | Moderada — a aleatorização ou o desenho quase-experimental controla os fatores de confusão, mas a validade depende de se cumprirem os pressupostos |
+| **Atribuição** | Contactos ou conversões que a plataforma atribui ao marketing | Contactos atribuídos por unidade de gasto — *não necessariamente incrementais* | Variável — mede com precisão, mas o que mede pode não ser causal |
 
 Estes três números não partilham as mesmas dimensões. O modelo regressão dá-lhe um efeito marginal médio ao longo do tempo. O experimento dá-lhe um efeito causal pontual em condições específicas. O modelo de atribuição dá-lhe uma associação não-causal porque **as mudanças de intenção não podem ser rastreadas por identificadores a nível de utilizador**.
 
@@ -1172,12 +1172,12 @@ Esta é a variante **maximin** (maximizar o valor esperado mínimo). A nossa for
 
 Se trabalha em finanças, o paralelo com a **teoria de portfólios** é exato:
 
-| Marketing | Finance |
+| Marketing | Finanças |
 |----|----|
-| Budget allocation across channels | Portfolio allocation across assets |
-| Each model’s belief about channel returns | Each analyst’s belief about asset returns |
-| Minimax regret allocation | Robust portfolio that hedges model risk |
-| Model uncertainty | Parameter uncertainty / estimation risk |
+| Alocação do orçamento entre canais | Alocação da carteira entre ativos |
+| O que cada modelo pressupõe sobre os retornos dos canais | O que cada analista espera dos retornos dos ativos |
+| Alocação por arrependimento minimax | Carteira robusta que protege contra o risco de modelo |
+| Incerteza do modelo | Incerteza dos parâmetros / risco de estimação |
 
 No modelo [Black-Litterman](https://en.wikipedia.org/wiki/Black%E2%80%93Litterman_model), múltiplas “visões” sobre retornos de ativos são combinadas com o equilíbrio de mercado. A nossa abordagem é semelhante em espírito, mas não requer atribuir pesos de confiança a cada visão — o critério minimax regret trata da combinação implicitamente.
 

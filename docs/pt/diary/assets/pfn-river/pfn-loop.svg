@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 440" role="img" aria-labelledby="title desc">
+  <title id="title">How a prior-data fitted network works</title>
+  <desc id="desc">Training happens once: a prior defines possible worlds, a simulator draws one world with known truth, the network predicts the hidden part, and the loss updates the weights before a new world is drawn. At inference the same network reads a new dataset with frozen weights and returns approximate posterior draws.</desc>
+  <style>
+    text{font:15px Inter,Helvetica,Arial,sans-serif;fill:#2B2A26}
+    .h{font:600 17px Manrope,Inter,Helvetica,Arial,sans-serif;fill:#6B5A48}
+    .t{font:600 15px Manrope,Inter,Helvetica,Arial,sans-serif;fill:#2B2A26}
+    .k{font:600 12px Manrope,Inter,Helvetica,Arial,sans-serif;fill:#4F6B4A;letter-spacing:.08em}
+    .sub{font-size:13px;fill:#6B665C}
+    .s{font-size:13px}
+    .c{text-anchor:middle}
+    .e{text-anchor:end}
+  </style>
+  <defs>
+    <marker id="a" orient="auto-start-reverse" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse">
+      <path d="M1.5 1.5 7.5 5 1.5 8.5" fill="none" stroke="#778873" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="aw" orient="auto-start-reverse" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse">
+      <path d="M1.5 1.5 7.5 5 1.5 8.5" fill="none" stroke="#6B5A48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <path fill="#FDF6ED" d="M0 0H850V440H0Z"/>
+  <text class="k" x="30" y="40">TRAINING · ONCE</text>
+  <rect x="30" y="58" width="180" height="112" rx="10" fill="#FFFFFF" stroke="#E6DFD2" stroke-width="1.4"/>
+  <text class="t" x="48" y="90">Prior</text>
+  <text class="sub" x="48" y="114">which inputs matter</text>
+  <text class="sub" x="48" y="133">carryover, saturation</text>
+  <text class="sub" x="48" y="152">trends, noise</text>
+  <rect x="262" y="70" width="180" height="112" rx="10" fill="#FDF6ED" stroke="#E6DFD2" stroke-width="1.4"/>
+  <rect x="256" y="64" width="180" height="112" rx="10" fill="#FDF6ED" stroke="#E6DFD2" stroke-width="1.4"/>
+  <rect x="250" y="58" width="180" height="112" rx="10" fill="#FFFFFF" stroke="#E6DFD2" stroke-width="1.4"/>
+  <text class="t" x="268" y="90">Simulator</text>
+  <text class="sub" x="268" y="114">draws one world</text>
+  <text class="sub" x="268" y="133">and keeps its truth:</text>
+  <text class="sub" x="268" y="152">graph, contributions</text>
+  <rect x="486" y="58" width="160" height="112" rx="10" fill="#FFFFFF" stroke="#778873" stroke-width="1.4"/>
+  <text class="t" x="504" y="90">Network</text>
+  <text class="sub" x="504" y="114">reads the observed</text>
+  <text class="sub" x="504" y="133">part, predicts the</text>
+  <text class="sub" x="504" y="152">hidden part</text>
+  <rect x="690" y="58" width="130" height="112" rx="10" fill="#FFFFFF" stroke="#E6DFD2" stroke-width="1.4"/>
+  <text class="t" x="708" y="90">Loss</text>
+  <text class="sub" x="708" y="114">score against</text>
+  <text class="sub" x="708" y="133">the known truth</text>
+  <path d="M214 114H244" fill="none" stroke="#778873" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a)"/>
+  <path d="M450 114H480" fill="none" stroke="#778873" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a)"/>
+  <path d="M650 114H684" fill="none" stroke="#778873" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a)"/>
+  <path d="M755 174C755 222 600 222 572 176" fill="none" stroke="#778873" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a)"/>
+  <text class="sub c" x="664" y="232">update weights, draw a new world, repeat</text>
+  <path d="M30 262H820" stroke="#E6DFD2" stroke-width="1.2"/>
+  <text class="k" x="30" y="300">INFERENCE · EVERY NEW DATASET</text>
+  <rect x="250" y="318" width="180" height="96" rx="10" fill="#FFFFFF" stroke="#E6DFD2" stroke-width="1.4"/>
+  <text class="t" x="268" y="350">Your data</text>
+  <text class="sub" x="268" y="374">weekly sales, media</text>
+  <text class="sub" x="268" y="393">and controls</text>
+  <rect x="486" y="318" width="160" height="96" rx="10" fill="#FFFFFF" stroke="#778873" stroke-width="1.4"/>
+  <text class="t" x="504" y="350">Same network</text>
+  <text class="sub" x="504" y="374">weights frozen,</text>
+  <text class="sub" x="504" y="393">nothing refits</text>
+  <rect x="690" y="318" width="130" height="96" rx="10" fill="#DCCFC0" stroke="#DCCFC0" stroke-width="1.4"/>
+  <text class="t" x="708" y="350">Draws</text>
+  <text class="sub" x="708" y="374" style="fill:#2B2A26">approximate</text>
+  <text class="sub" x="708" y="393" style="fill:#2B2A26">posterior</text>
+  <path d="M434 366H480" fill="none" stroke="#778873" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a)"/>
+  <path d="M650 366H684" fill="none" stroke="#778873" stroke-width="1.8" stroke-linecap="round" marker-end="url(#a)"/>
+  <path d="M500 176V312" fill="none" stroke="#6B665C" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#a)"/>
+  <text class="sub" x="512" y="286">same weights</text>
+</svg>

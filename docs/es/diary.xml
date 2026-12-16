@@ -15,7 +15,531 @@
 <link>https://cetagostini.github.io/es/diary.html</link>
 </image>
 <generator>quarto-1.7.31</generator>
-<lastBuildDate>Sat, 08 Aug 2026 21:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 22:00:00 GMT</lastBuildDate>
+<item>
+  <title>Entender qué impulsó las ventas: de las PFN a River</title>
+  <dc:creator>Carlos Trujillo</dc:creator>
+  <link>https://cetagostini.github.io/es/diary/2026-12-16.html</link>
+  <description><![CDATA[ 
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+Skip to content
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+
+
+
+<link rel="canonical" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<p>Durante años, seguí el mismo ciclo al construir modelos. Elegir una función de arrastre, una curva de saturación y un conjunto de variables de control. Ajustar el modelo, revisar los diagnósticos y discutir el resultado. Luego, cambiar un supuesto y volver a empezar.</p>
+<p>Cada ajuste es una respuesta bayesiana cuidadosa a una pregunta que elegí a mano. Esa elección queda fuera del muestreo. En la práctica, <strong>yo soy el muestreador discreto de las especificaciones del modelo</strong>: lento, caro y lleno de opiniones.</p>
+<p>Ese ciclo se vuelve más frustrante cuando los datos no permiten elegir entre explicaciones. Dos modelos de marketing mix pueden predecir las mismas ventas semanales y discrepar sobre qué las impulsó. Uno se las atribuye a la publicidad en buscadores. El otro, a una promoción que coincidió en las mismas semanas. Los dos se ajustan al historial y recomiendan presupuestos opuestos.</p>
+<div id="fig-stories" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two stacked area charts of the same 52 weeks of sales over a beige baseline. In story A, paid search fills most of the four sales peaks and gets 83% of the marketing credit. In story B, the promotion fills the peaks and paid search gets 28%. The observed weekly sales points sit on top of both stacks.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/pfn-river/two-stories.svg" class="img-fluid figure-img" style="width:100.0%" alt="Dos gráficos de áreas apiladas con las mismas 52 semanas de ventas y una línea base beige. En la historia A, la publicidad en buscadores explica la mayor parte de los cuatro picos de ventas y recibe el 83 % de la contribución atribuida al marketing. En la historia B, la promoción explica los picos y la publicidad en buscadores recibe el 28 %. Los puntos de ventas semanales observadas se superponen a los dos gráficos.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Las dos historias llegan al mismo total y se ajustan a las mismas semanas observadas. Lo único que cambia es a quién se le atribuyen las ventas, y de eso depende la decisión sobre el presupuesto.
+</figcaption>
+</figure>
+</div>
+<p>Así que en julio <a href="https://www.linkedin.com/feed/update/urn:li:activity:7480199026391351296/">compartí un boceto</a> de otra idea. <strong>¿Y si una red aprendiera una sola vez el ciclo de construcción de modelos y después pudiéramos reutilizarla en todos los casos?</strong></p>
+<p>Esa pregunta me llevó a las redes ajustadas con datos simulados a partir de un prior, a un desvío por el descubrimiento bayesiano de grafos, a varios modelos que no funcionaron y, por fin, a River. River es la versión preliminar de investigación que publicamos en PyMC Labs en noviembre. Este diario cuenta cómo llegamos hasta ahí.</p>
+<section id="transformers-do-more-than-predict-the-next-word" class="level2">
+<h2 class="anchored" data-anchor-id="transformers-do-more-than-predict-the-next-word">Los transformers hacen más que predecir la siguiente palabra</h2>
+<p>La mayoría conoce los transformers por los chatbots, así que es fácil pensar que su trabajo consiste en adivinar la siguiente palabra. La arquitectura es más general. La atención permite que una red lea un conjunto entero de ejemplos y condicione sus predicciones a todos ellos a la vez. Dale un conjunto de datos y podrá inferir algo sobre él sin actualizar ni un solo peso.</p>
+<p>Una red ajustada con datos simulados a partir de un prior, o PFN, pone ese mecanismo al servicio de la inferencia bayesiana. En el <a href="https://arxiv.org/abs/2112.10510">artículo original</a>, un simulador genera un conjunto de datos a partir de un prior. La red ve una parte y aprende a predecir el resto. Después de ver muchos conjuntos simulados, sus predicciones se acercan a la distribución predictiva posterior bajo ese prior.</p>
+<div id="fig-pfn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram in two rows. Training, once: a prior over which inputs matter, carryover, saturation, trends and noise feeds a simulator that draws one world and keeps its truth; a network reads the observed part and predicts the hidden part; a loss scores it against the known truth and loops back to update the weights. Inference, every new dataset: your weekly sales, media and controls go into the same network with frozen weights, which returns approximate posterior draws.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pfn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/pfn-river/pfn-loop.svg" class="img-fluid figure-img" style="width:100.0%" alt="Diagrama en dos filas. Entrenamiento, una sola vez: un prior sobre las variables que influyen, el arrastre, la saturación, las tendencias y el ruido alimenta un simulador que genera un mundo y guarda sus valores verdaderos. Una red lee la parte observada y predice la parte oculta. Una función de pérdida compara la predicción con los valores verdaderos y el ciclo vuelve al principio para actualizar los pesos. Inferencia, con cada conjunto de datos nuevo: tus ventas semanales, medios y variables de control entran en la misma red, con los pesos congelados, y la red devuelve muestras aproximadas del posterior.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pfn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: La red se entrena una sola vez, con mundos simulados en los que sabemos cuál es la respuesta correcta. En la inferencia, un conjunto de datos nuevo entra como contexto y los pesos no cambian.
+</figcaption>
+</figure>
+</div>
+<p>La magia ocurre en la inferencia. Un conjunto de datos nuevo entra como contexto, y nada se vuelve a ajustar. No tienes que afinar un muestreador ni esperar a que termine una cadena. El precio se paga por adelantado, en el simulador.</p>
+<p>El simulador decide qué mundos puede esperar la red. Determina qué variables influyen, cuánto duran sus efectos y en qué punto empiezan los rendimientos decrecientes. Más simulaciones dan más ejemplos de esos supuestos. No añaden ningún mecanismo que el simulador no permita.</p>
+<p>Una vez que ves el truco, empiezas a encontrarlo por todas partes. El mismo transformer, entrenado con otra familia de mundos simulados, aprende a hacer otro tipo de inferencia:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Artículo</th>
+<th style="text-align: left;">Lo que la red aprende a inferir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://www.nature.com/articles/s41586-024-08328-6">TabPFN</a></td>
+<td style="text-align: left;">Predicciones en tablas pequeñas tras entrenar con millones de conjuntos de datos sintéticos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/0731f0e65559059eb9cd9d6f44ce2dd8-Paper-Conference.pdf">ForecastPFN</a></td>
+<td style="text-align: left;">Pronósticos zero-shot de un modelo entrenado solo con series temporales sintéticas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/3f1a5e8bfcc3005724d246abe454c1e5-Abstract.html">LC-PFN</a></td>
+<td style="text-align: left;">Extrapolación bayesiana de curvas de aprendizaje</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://proceedings.mlr.press/v202/muller23a.html">PFNs4BO</a></td>
+<td style="text-align: left;">Modelos sustitutos para la optimización bayesiana</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://arxiv.org/abs/2506.06039">Do-PFN</a></td>
+<td style="text-align: left;">Efectos causales a partir de datos observacionales, sin conocer el grafo causal</td>
+</tr>
+</tbody>
+</table>
+<p>La industria va en la misma dirección, aunque no siempre con PFN. Revolut entrenó <a href="https://arxiv.org/abs/2604.08649">PRAGMA</a>, una familia de transformers preentrenados con miles de millones de eventos bancarios. Según el <a href="https://www.nvidia.com/en-us/case-studies/revolut/">estudio de caso de NVIDIA</a>, Revolut se propuso sustituir sus sistemas separados de fraude, crédito, interacción con los usuarios y recomendaciones por un único modelo compartido. PRAGMA aprende de flujos de eventos reales; una PFN, de simulaciones. La apuesta es la misma: entrenar un solo modelo una vez y dejar de crear un flujo de trabajo a medida para cada pregunta nueva.</p>
+</section>
+<section id="a-data-generating-process-was-already-my-native-language" class="level2">
+<h2 class="anchored" data-anchor-id="a-data-generating-process-was-already-my-native-language">El proceso generador de datos ya era mi lengua materna</h2>
+<p>Como bayesiano, aquí me sentí en casa. Cada modelo que escribo en PyMC empieza con una historia sobre cómo se generaron los datos: priors, mecanismos y ruido. Antes de ajustar nada, hago una comprobación predictiva a priori y miro los conjuntos de datos ficticios que produce esa historia. Una PFN pide justo eso, a gran escala. <strong>Su conjunto de entrenamiento es una muestra de la distribución predictiva a priori.</strong></p>
+<p>Eso hizo del generador la parte más bayesiana de esta investigación. PyMC Labs <a href="https://github.com/pymc-labs/pymc-generator">publicó su código</a>. El generador primero muestrea un grafo causal al azar. Luego construye ese mundo como un modelo de PyMC, con el arrastre y la saturación de <a href="https://www.pymc-marketing.io">PyMC-Marketing</a>, y toma muestras del modelo. Cada mundo trae sus ventas y el reparto exacto de esas ventas entre la línea base, los canales, las variables de control y la demanda oculta. La <a href="https://github.com/pymc-labs/pymc-mfm">biblioteca de River</a> usa el generador para crear sus conjuntos de entrenamiento.</p>
+<p>Pasar de un modelo a un generador me pareció natural. En un MMM típico, el prior abarca los parámetros dentro de una estructura que elegí. Aquí, el prior abarca también la estructura. Determina qué flechas existen, qué formas toman el arrastre y la saturación y cómo cambian las variables de entrada con el tiempo.</p>
+<p>El generador también me permite introducir a propósito las trampas de siempre. Una demanda oculta puede impulsar tanto el gasto como las ventas. Una promoción puede disparar el gasto. Un canal puede aparecer en los datos sin tener efecto alguno.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Paso</th>
+<th style="text-align: left;">Un MMM bayesiano</th>
+<th style="text-align: left;">River</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Escribir la historia</td>
+<td style="text-align: left;">Un modelo de PyMC elegido por el analista</td>
+<td style="text-align: left;">Un generador que muestrea un grafo y mecanismos nuevos para cada mundo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Predictiva a priori</td>
+<td style="text-align: left;">Comprobar que las ventas simuladas sean plausibles</td>
+<td style="text-align: left;">El conjunto de entrenamiento: 196 000 mundos simulados</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Posterior</td>
+<td style="text-align: left;">Muestreo MCMC en cada conjunto de datos nuevo</td>
+<td style="text-align: left;">Muestras de una red entrenada, sin volver a ajustar el modelo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Elección del modelo</td>
+<td style="text-align: left;">El analista ajusta otra especificación</td>
+<td style="text-align: left;">El enrutador muestrea grafos</td>
+</tr>
+</tbody>
+</table>
+<p>Saber cuál es la respuesta verdadera en un mundo simulado no garantiza que los datos permitan identificarla, y la documentación del generador lo dice sin rodeos. Pero esa respuesta le enseña a la red a reconocer cuándo los datos contienen una señal del efecto. También le enseña cuánta incertidumbre expresar cuando esa señal falta.</p>
+</section>
+<section id="forecasting-sales-was-the-easy-part" class="level2">
+<h2 class="anchored" data-anchor-id="forecasting-sales-was-the-easy-part">Pronosticar las ventas era la parte fácil</h2>
+<p>Mis primeros prototipos eran buenos en lo que no tocaba. Predecían bien las ventas que había reservado para evaluación, pero las repartían mal entre los canales. En retrospectiva, tiene sentido. Un pronóstico tiene una respuesta que puedes comprobar: basta con esperar a la semana que viene. Una contribución no, porque ningún informe de ventas te dice cuánto provino de la publicidad en buscadores.</p>
+<p>El simulador sí puede dar esa respuesta, porque generó tanto las ventas como sus componentes. Eso cambió el objetivo del entrenamiento. Un modelo puede acertar el total y aun así atribuirle ventas a un canal sin efecto directo. La red tenía que aprender entonces dos tipos de incertidumbre: qué variables influyen y cuánto aporta cada una bajo una estructura determinada.</p>
+</section>
+<section id="test-break-repeat" class="level2">
+<h2 class="anchored" data-anchor-id="test-break-repeat">Probar, romper, repetir</h2>
+<p>El camino de aquella idea a River no fue recto. Figura&nbsp;3 recoge los giros que más me enseñaron.</p>
+<div id="fig-timeline" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Vertical timeline from July to November 2026. July: a public sketch; a prototype that forecast well but split credit poorly, marked as broken; saved simulated worlds, marked as kept. August: a detour through Bayesian graphs, marked as tried and turned back. September: one network per kind of world, turned back; a graph-conditioned decoder that first lost to the joint one, marked as broken. October: a units fix that broke calibration, broken; four separate scorecards, kept. November: the River 1.0 research preview.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-timeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/pfn-river/timeline.svg" class="img-fluid figure-img" style="width:100.0%" alt="Cronología vertical de julio a noviembre de 2026. Julio: un boceto público; un prototipo que pronosticaba bien pero repartía mal el crédito, marcado como fallido; y el registro de los mundos simulados, marcado como una práctica que se mantuvo. Agosto: un desvío por los grafos bayesianos, que se probó y se dejó de lado. Septiembre: se descartó usar una red por tipo de mundo, y se marcó como fallido un decodificador condicionado al grafo que al principio rendía peor que la versión conjunta. Octubre: una corrección para que el modelo no dependiera de las unidades estropeó la calibración y se marcó como fallida; se mantuvieron cuatro evaluaciones por separado. Noviembre: la versión preliminar de investigación de River 1.0.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: La investigación avanzó a fuerza de romper cosas. Cada tropiezo cambió lo que tenía que hacer el siguiente modelo.
+</figcaption>
+</figure>
+</div>
+<p>La primera lección suena aburrida, pero fue la más importante. Al principio simulaba los datos sobre la marcha. Cuando una predicción se veía mal, no sabía si el problema estaba en los datos, en un filtro o en el modelo. Guardar cada mundo con sus valores verdaderos me permitió rastrear el origen de cada fallo.</p>
+<p>La segunda lección vino de un desvío en el que no usé ninguna red neuronal. Hice inferencia bayesiana exacta sobre grafos causales pequeños para ver qué podían decir los datos por sí solos. La respuesta me bajó los humos. Los datos observacionales suelen apuntar a una clase de grafos, no a uno solo. Cambiar el prior sobre los grafos cambiaba la respuesta, y un límite estricto al número de nodos padres podía descartar el grafo verdadero antes de empezar la inferencia.</p>
+<p>Ese desvío marcó la siguiente decisión. Una opción tentadora era usar una red especializada para cada tipo de mundo. Pero el número de canales no revela la estructura causal, así que me quedé con un solo codificador compartido.</p>
+<p>Luego dividí el problema en dos: primero elegir el grafo y luego estimar las contribuciones bajo ese grafo. Mi primer decodificador condicionado al grafo rindió peor que la versión conjunta, más sencilla, incluso cuando le di el grafo verdadero. Aun así me quedé con la idea. Al decodificador le faltaba trabajo, pero la pregunta era la correcta.</p>
+<p>La última lección vino de un arreglo que rompió otra cosa. Hice que el modelo fuera invariante a las unidades de sus entradas, y esa parte funcionó. Pero ahora una variable de control de nivel alto y casi plano parecía constante. Su efecto se confundió con la línea base y sus intervalos dejaron de cubrir el valor verdadero. Desde entonces evalúo cuatro cosas por separado: el pronóstico, la descomposición, la calibración de los intervalos y la recuperación del grafo.</p>
+</section>
+<section id="a-hidden-driver-keeps-the-forecast-and-steals-the-credit" class="level2">
+<h2 class="anchored" data-anchor-id="a-hidden-driver-keeps-the-forecast-and-steals-the-credit">Un factor oculto deja intacto el pronóstico, pero el crédito cambia de manos</h2>
+<p>La prueba más útil también fue la más sencilla. Quita un factor de las entradas del modelo, pero conserva su efecto en las ventas simuladas. El modelo aún puede pronosticar bien. Le atribuye la señal que falta a una variable visible que varía a la par del factor oculto.</p>
+<div id="fig-hidden" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two causal diagrams. Left, what the simulator did: promotion and search run in the same weeks, and both have arrows into sales. Right, what the model sees: the promotion is a dashed, missing node, and a thick brown arrow from search to sales takes the promotion's credit.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hidden-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/pfn-river/hidden-driver.svg" class="img-fluid figure-img" style="width:100.0%" alt="Dos diagramas causales. A la izquierda, lo que hizo el simulador: la promoción y la publicidad en buscadores coinciden en las mismas semanas, y de ambas salen flechas hacia las ventas. A la derecha, lo que ve el modelo: la promoción aparece como un nodo ausente de contorno discontinuo, y una flecha gruesa de color marrón desde la publicidad en buscadores hacia las ventas absorbe la contribución de la promoción.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hidden-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Aunque falte un factor en los datos, su efecto sigue presente en las ventas. El modelo se lo atribuye a la variable visible que está activa esas mismas semanas.
+</figcaption>
+</figure>
+</div>
+<p>La <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel">prueba del canal oculto</a> de River evalúa justo este caso: solo usa las variables de entrada que siguen visibles. Incluso tras promediar sobre los grafos, River sobreestimó, en promedio, la contribución total de los medios visibles. Darle el grafo del simulador para las variables visibles no eliminó el sesgo. La ausencia de una variable es el caso más difícil para cualquier MMM, bayesiano o neuronal, y River 1.0 aún no lo resuelve. También es el tipo de mundo que un generador puede producir a propósito, tantas veces como la red necesite para aprender de él.</p>
+<p>En las <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#what">seis pruebas sintéticas</a>, River, al promediar sobre los grafos, obtuvo una mediana del error relativo absoluto menor que la de un MMM bayesiano con intercepto constante al estimar los totales de medios y controles en los datos reservados para evaluación. Su error absoluto medio al pronosticar las ventas fue mayor. Ese contraste resume todo el diario en una frase: River se entrenó para explicar las ventas, no para ganar pronosticándolas.</p>
+<p>Para que la comparación sea justa, hay un detalle que importa. Muchos ajustes del modelo bayesiano de referencia no pasaron los diagnósticos de muestreo: solo 19 de 75 los superaron en la prueba con todas las variables de entrada. Al descartar esos ajustes, puede que cada método termine evaluado en casos distintos.</p>
+</section>
+<section id="river-samples-a-graph-then-the-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="river-samples-a-graph-then-the-contributions">River muestrea un grafo y, después, las contribuciones</h2>
+<p><a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html">River 1.0</a> es el primer <a href="https://www.pymc-labs.com/white-papers/marketing-foundational-models">Marketing Foundational Model</a> de PyMC Labs. Conserva la idea de las PFN y divide el muestreo del posterior en dos pasos.</p>
+<div id="fig-river" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Architecture diagram. A grid of weekly inputs, with sales observed for some weeks and dashed for the weeks to estimate, enters a transformer encoder with 4 blocks and 8 heads that attends across weeks and across inputs. A router samples graphs of direct effects, shown as three small graphs G1, G2 and G3 with different edges. A flow decoder conditioned on the graph turns noise into contribution draws, shown as a stacked bar of baseline, media and controls. A dashed path shows that a user can supply a graph and skip the router. Footer: trained once on 196,000 simulated worlds from 50 prior combinations, 2.4M parameters, 12 hours on one H100.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-river-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/pfn-river/river-architecture.svg" class="img-fluid figure-img" style="width:100.0%" alt="Diagrama de la arquitectura. Una cuadrícula de entradas semanales muestra las ventas observadas en algunas semanas y representa con trazos discontinuos las ventas por estimar. La cuadrícula pasa a un codificador transformer de 4 bloques y 8 cabezas, con atención entre semanas y entre variables de entrada. Un enrutador muestrea grafos de efectos directos, representados por tres grafos pequeños, G1, G2 y G3, con aristas distintas. Un decodificador de flujo condicionado al grafo convierte ruido en muestras de contribuciones, representadas como una barra apilada con la línea base, los medios y las variables de control. Una ruta discontinua indica que el usuario puede aportar un grafo y saltarse el enrutador. Al pie: un solo entrenamiento con 196 000 mundos simulados a partir de 50 combinaciones de priors, 2,4 millones de parámetros y 12 horas en una H100.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-river-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: River separa dos preguntas: qué grafo de efectos directos es plausible y cuáles serían las contribuciones bajo ese grafo.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li>Un <strong>codificador transformer</strong> lee los datos semanales de medios y las variables de control, además de las ventas de las semanas que observaste. La atención opera en dos direcciones: entre semanas para cada variable de entrada y entre variables dentro de cada semana.</li>
+<li>Un <strong>enrutador</strong> muestrea un grafo de efectos directos sobre las ventas a partir de esa representación.</li>
+<li>Un <strong>módulo de condicionamiento al grafo</strong> adapta la representación al grafo. Luego, un <strong>decodificador de flujo</strong> transforma ruido en una muestra de las contribuciones de la línea base, los medios y las variables de control.</li>
+</ol>
+<p>Las redes de flujo aprenden mediante el emparejamiento condicional de flujos (conditional flow matching).</p>
+<p>El modelo completo tiene 2,4 millones de parámetros. Se entrenó una sola vez, durante 12 horas en una H100, con 196 000 mundos simulados. Esos mundos proceden de 50 combinaciones de formas de saturación, arrastre y patrones de las variables de entrada.</p>
+<p>Muestrear muchos grafos propaga la incertidumbre estructural a las contribuciones. También puedes aportar tu propio grafo y ver qué estima River bajo ese supuesto. Ninguna de las dos vías vuelve a ajustar el modelo. La <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#speed">comparación de tiempos</a> distingue las dos vías: si aportas un grafo, River se salta el descubrimiento del grafo, pero igual estima las contribuciones.</p>
+<p>El grafo que le das a River funciona como una hipótesis: te permite ver qué estima el modelo si esa estructura es la correcta. Promediar sobre los grafos muestreados propaga la incertidumbre estructural a cada estimación, como haría un posterior bayesiano.</p>
+<p>Si quieres profundizar, la <a href="https://www.pymc-labs.com/white-papers/marketing-foundational-models">página del informe técnico</a> de PyMC Labs explica el método y sus límites. La <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html">ficha del modelo</a> reúne todas las pruebas comparativas, y la <a href="https://mktfm.pymc-labs.com/docs/guide/concepts.html">documentación</a> explica en detalle el codificador, el enrutador y el decodificador. La <a href="https://github.com/pymc-labs/pymc-mfm">biblioteca</a> y el <a href="https://github.com/pymc-labs/pymc-generator">generador</a> son de código abierto.</p>
+</section>
+<section id="river-is-early.-the-idea-is-not." class="level2">
+<h2 class="anchored" data-anchor-id="river-is-early.-the-idea-is-not.">River está en sus inicios. La idea, no.</h2>
+<p>River 1.0 es un primer paso, y las pruebas publicadas lo dejan claro. Solo se validó con datos simulados. Las métricas de estructura abarcan los vínculos directos entre las variables visibles y las ventas, no el grafo completo de un negocio. Los resultados publicados también muestran que recupera peor la estructura para algunos tipos de relaciones que no estaban representados en el entrenamiento.</p>
+<p>Aun así, no veo por qué este enfoque no podría aprender a descomponer las ventas. Los grandes modelos de lenguaje ya aprenden mucho de datos que nadie recogió en el mundo real. Piensa en el texto sintético, el juego contra sí mismos y el aprendizaje por refuerzo en tareas con respuestas que se pueden verificar. El debate actual sobre la automejora recursiva lleva la idea más lejos: los modelos proponen ideas, las ponen a prueba y aprenden de las que funcionan. En el fondo, ese ciclo transcurre dentro de una simulación, y una PFN recorre el mismo ciclo a menor escala.</p>
+<p>Aprender de simulaciones ya funciona para el pronóstico, la predicción con datos tabulares y la optimización bayesiana. Descomponer las ventas es más difícil, porque los datos reales revelan su respuesta solo en algunos casos, como los experimentos, mientras que un mundo simulado siempre la conoce. Si el generador representa las estructuras causales de los negocios reales, la red puede aprender a reconocer las señales que distinguen un efecto real del ruido. El momento en que ocurren las cosas, el arrastre, la forma de la saturación y cómo se mueven las variables unas con respecto a otras aportan pistas. Un analista cuidadoso busca esas mismas señales modelo por modelo, mientras que una PFN las aprende en cientos de miles de mundos.</p>
+<p>Lo que hoy nos falta no es tanto el método como la forma de evaluar los resultados. El pronóstico tiene marcador: las ventas de la semana siguiente siempre llegan. La descomposición aún no lo tiene: no hay un banco de pruebas común con negocios reales cuyas contribuciones se conozcan. Esas evaluaciones llegarán a medida que madure el campo, y creo que vendrán de dos sitios: generadores más ricos y experimentos reales.</p>
+</section>
+<section id="every-experiment-becomes-an-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="every-experiment-becomes-an-evaluation">Cada experimento sirve para evaluar el modelo</h2>
+<p>Volvamos a las dos historias de Figura&nbsp;1. Coinciden en todas las semanas del historial, pero discrepan sobre lo que pasaría si intervienes. Si la publicidad en buscadores provocó los picos, pausarla durante la próxima promoción debería reducir mucho las ventas. Si los picos se debieron a la promoción, las ventas apenas deberían cambiar.</p>
+<p>Un modelo que aprende la estructura causal hace justo ese tipo de afirmación, y ahí está su fuerza. Dale a River el plan de gasto de una prueba y predecirá el resultado bajo los grafos que considera plausibles. Haz una prueba A/B o una prueba geográfica de incrementalidad; si no puedes asignar el tratamiento al azar, haz un cuasiexperimento, como una pausa planificada. El resultado te dice cuánto se acercó el modelo. Ya escribí sobre cómo <a href="../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html">auditar cuasiexperimentos</a> y <a href="../articles/from_experiments_to_priors/from_experiments_to_priors.html">convertir sus resultados en priors</a>, y las dos cosas encajan en este ciclo.</p>
+<p>Cada uno de esos experimentos aporta una respuesta del mundo real con la que comprobar la descomposición. De ahí sale el marcador que todavía nos falta. Si reúnes suficientes experimentos, verás dónde el generador necesita mundos más ricos. <strong>El modelo aprende de intervenciones simuladas. Las intervenciones reales muestran cuánto se acercó, y ese ciclo le da a la descomposición su propio marcador.</strong></p>
+<hr>
+<p><em>River 1.0 es una versión preliminar de investigación. Estas son notas del camino, no de la meta. Si trabajas en inferencia amortizada, calibración basada en simulaciones o estructura causal en datos de marketing, me encantaría intercambiar ideas. Puedes <a href="https://calendar.app.google/z5LrWvnDCZermoQa9">reservar 30 minutos en mi calendario</a>.</em></p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"bayesiano","author":[{"name":"Carlos Trujillo"}],"datePublished":"16 de diciembre de 2026","description":"Un diario de investigación sobre las redes PFN, el generador bayesiano que las alimenta, los experimentos que fallaron por el camino y la arquitectura de River, diseñada para estimar contribuciones bajo un grafo causal.","headline":"Entender qué impulsó las ventas: de las PFN a River","inLanguage":"es","keywords":["bayesiano","causal","marketing","aprendizaje automático"],"mainEntityOfPage":"https://cetagostini.github.io/es/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/es/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Inicio","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary.html","name":"Diario","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary/2026-12-16.html","name":"Entender qué impulsó las ventas: de las PFN a River","position":3}]}]}
+</script>
+</section>
+
+ ]]></description>
+  <category>bayesian</category>
+  <category>causal</category>
+  <category>marketing</category>
+  <category>machine learning</category>
+  <guid>https://cetagostini.github.io/es/diary/2026-12-16.html</guid>
+  <pubDate>Tue, 15 Dec 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://cetagostini.github.io/es/images/pfn-structure.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Cifrado de bajo costo para clústeres de LLM</title>
+  <dc:creator>Carlos Trujillo</dc:creator>
+  <link>https://cetagostini.github.io/es/diary/2026-12-12.html</link>
+  <description><![CDATA[ 
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+Skip to content
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+
+
+
+<link rel="canonical" href="https://cetagostini.github.io/es/diary/2026-12-12.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-12.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-12.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-12.html">
+<p>Todo esto empezó cuando me enteré de que habían hackeado la empresa de un amigo. Mientras su equipo de ciberseguridad intentaba defenderse, el proveedor de IA les bloqueó el acceso. Eso se me quedó grabado. Internet se está volviendo un lugar más peligroso, y da miedo saber que puedes perder el acceso a un modelo capaz justo cuando necesitas protegerte, sobre todo cuando todo depende de las políticas o los intereses de alguien más.</p>
+<p>Y no es solo cuestión de ciberseguridad. Soy científico y explorador de corazón. Me encanta meterme de lleno en la química, la física, las matemáticas del aprendizaje profundo y la estadística. Pero en cuanto preguntas por ciertos temas a una API alojada, te los censura sin avisar o le pasa tu consulta a un modelo menos capaz sin que lo sepas. Los modelos de código abierto y <strong>sin censura</strong> me parecen más necesarios que nunca.</p>
+<p>Todo lo que he explorado desde entonces gira alrededor de tres pilares: <strong>acceso sin censura</strong> (ejecutar modelos abiertos y sin censura que no se nieguen a responder preguntas técnicas serias ni las deriven a un modelo inferior sin avisar), <strong>seguridad</strong> (privacidad matemática para que ningún servidor por sí solo pueda leer, registrar ni marcar lo que envías) y <strong>velocidad</strong> (una respuesta lo bastante rápida para trabajar de forma interactiva, sin pagar 600 veces el costo de cómputo). Son las primeras notas de mi exploración con un prototipo, no un sistema listo para producción ni un punto de llegada.</p>
+<p>Los pesos abiertos de modelos sin censura resuelven lo primero, pero los checkpoints de los modelos de frontera rara vez caben en una laptop corriente. En cuanto envías un repositorio privado o una pregunta de investigación a una GPU alojada, la protección de TLS termina en la puerta de enlace. Incluso con una política de retención cero, tu prompt, tus archivos locales y las respuestas siguen en claro en la memoria de una GPU ajena mientras se ejecuta el modelo. Quedan expuestos a registros, alertas automáticas o bloqueos repentinos.</p>
+<p>Mucha gente da por hecho que la única forma criptográfica de conseguir <strong>seguridad</strong> es usar cifrado totalmente homomórfico (FHE) en un solo servidor, a costa de perder toda la <strong>velocidad</strong>. <a href="https://bel.belfortlabs.com/about/appendix">Bel-0 de Belfort</a> demostró que el FHE permite ejecutar Llama 3.1 8B de principio a fin. Es impresionante, pero hicieron falta ocho GPU NVIDIA B200 para llegar a unos 1.7 tokens por segundo, alrededor de <a href="https://bel.belfortlabs.com/about/limitations">45 GB de claves de evaluación por usuario</a> y unas 600 veces el cómputo que se necesita en claro. Con esos números, parece que todavía falta una década para la IA privada.</p>
+<p>Así que empecé a hacerme otra pregunta: <strong>¿Y si el error está en intentar hacerlo en <em>un solo</em> servidor?</strong></p>
+<section id="splitting-a-secret-instead-of-encrypting-it-heavily" class="level2">
+<h2 class="anchored" data-anchor-id="splitting-a-secret-instead-of-encrypting-it-heavily">Repartir el secreto en vez de usar un cifrado costoso</h2>
+<p>Cuando el FHE resulta demasiado pesado, es fácil recurrir a atajos como barajar el vocabulario o multiplicar los embeddings por una matriz de rotación secreta. Con modelos de pesos abiertos, esos atajos se vienen abajo enseguida. Las permutaciones de tokens conservan las frecuencias y las repeticiones de las palabras; las rotaciones fijas conservan los productos internos entre tokens. Las tablas públicas de embeddings permiten aprovechar esa estructura. Para que haya privacidad de verdad, cada tensor que vea un servidor tiene que parecer ruido uniforme recién generado.</p>
+<p>Ahí entra el reparto aditivo de secretos. Empecemos con una imagen binaria en vez de un prompt. Cada casilla guarda un bit: en relieve para 1, plana para 0. Para cada casilla eliges un bit al azar para la parte A y fijas el de la parte B de modo que, al sumarlos módulo 2, recuperes la imagen original.</p>
+<div class="share-lab">
+  <img src="https://cetagostini.github.io/es/diary/assets/encrypted-inference/shares.png" width="1800" height="608" alt="Dos patrones aleatorios de casillas revelan un candado al sumarse módulo dos.">
+  <div class="share-live" hidden="">
+    <div class="share-boards">
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Parte A" aria-describedby="share-help"></canvas>Parte A</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Parte B" aria-describedby="share-help"></canvas>Parte B</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Candado reconstruido" aria-describedby="share-help"></canvas>Suma en el cliente</div>
+    </div>
+    <div class="share-controls">
+      <button type="button">Nueva máscara</button>
+      <label>Ángulo de visión <input type="range" min="38" max="90" value="60" aria-label="Ángulo de visión en grados"></label>
+      <output aria-live="polite"></output>
+    </div>
+    <p id="share-help">Selecciona una casilla o usa las teclas de flecha para examinar la misma posición en los tres tableros. Cambia la máscara para volver a dividir la imagen.</p>
+  </div>
+</div>
+<script src="assets/encrypted-inference/shares.js"></script>
+<p>Haz clic en <strong>Nueva máscara</strong> y las dos partes cambian por completo, pero su suma recupera el candado. Cada tablero por separado parece puro ruido. Ni un atacante con capacidad de cómputo infinita aprende nada al ver una sola parte.</p>
+<p>Ahora, en vez de trabajar módulo 2, usa un anillo de enteros sin signo, por ejemplo <img src="https://latex.codecogs.com/png.latex?Q%20=%202%5E%7B24%7D"> o <img src="https://latex.codecogs.com/png.latex?2%5E%7B64%7D">. Cuantiza un vector de activaciones a enteros <img src="https://latex.codecogs.com/png.latex?x_q">, toma un nuevo valor <img src="https://latex.codecogs.com/png.latex?r"> de una distribución uniforme y reparte el vector entre dos nodos independientes:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aa%20=%20r,%20%5Cqquad%20b%20=%20(x_q%20-%20r)%20%5Cbmod%20Q.%0A"></p>
+<p>Lo que abarata todo esto es una propiedad en la que se apoya el cómputo multipartito seguro (MPC): la multiplicación de matrices es lineal. Como los pesos <img src="https://latex.codecogs.com/png.latex?W"> del modelo son públicos, cada nodo puede multiplicar su parte aleatoria por <img src="https://latex.codecogs.com/png.latex?W"> de forma local, sin coordinarse con el otro:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A(aW%5E%5Ctop%20+%20bW%5E%5Ctop)%20%5Cbmod%20Q%20=%20(x_q%20W%5E%5Ctop)%20%5Cbmod%20Q.%0A"></p>
+<p>Alrededor del 95% de la <em>aritmética</em> de un LLM (FLOPs) corresponde a multiplicaciones lineales de matrices como esta. Con el reparto de secretos, la multiplicación en sí se hace con aritmética entera normal en GPU corrientes, sin claves de evaluación ni mensajes entre servidores. (En aritmética de punto fijo de 64 bits, devolver el producto a su escala original después de multiplicar todavía exige un paso de truncamiento ligero. La ausencia de mensajes es una propiedad de la multiplicación en sí, no de toda la secuencia de capas).</p>
+<p>Como la parte <img src="https://latex.codecogs.com/png.latex?a%20=%20r"> se extrae de manera uniforme del anillo, ver una sola parte no aporta información mutua sobre tu prompt (<img src="https://latex.codecogs.com/png.latex?I(X;%20A)%20=%200">), igual que con una libreta de un solo uso. Para cada vector oculto posible hay una contraparte igual de válida en el otro servidor. Ni la fuerza bruta clásica ni una computadora cuántica sirven contra una sola parte: el algoritmo de Shor no tiene ninguna estructura algebraica que factorizar y la búsqueda de Grover no tiene un oráculo con el que confirmar una conjetura. El verdadero riesgo pasa de romper las matemáticas a comprometer a todos los servidores participantes o conseguir que todos coludan para reconstruir el secreto. Igual de importante: el secreto de cada parte por separado es una propiedad de las partes aleatorias uniformes, no una garantía de seguridad para todo el prototipo. Para convertir una exploración así en un sistema criptográfico robusto aún hace falta procesar cada parte en máquinas de verdad aisladas y sustituir los atajos del prototipo (como el enmascaramiento escalar heurístico y la generación de ternas durante la ejecución) por primitivas de MPC estándar con seguridad demostrable.</p>
+</section>
+<section id="where-the-interactive-cost-comes-from" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-interactive-cost-comes-from">De dónde viene el costo de la interacción</h2>
+<p>La complicación matemática aparece cada vez que una capa multiplica dos valores <em>secretos</em>, como las puntuaciones de atención o las activaciones con compuertas. Multiplicar las partes localmente deja fuera los términos cruzados (<img src="https://latex.codecogs.com/png.latex?a_1%20a_2%20+%20b_1%20b_2%20%5Cneq%20(a_1%20+%20b_1)(a_2%20+%20b_2)">). Para calcular un producto privado <img src="https://latex.codecogs.com/png.latex?xy">, los nodos consumen una <strong>terna de Beaver</strong> aleatoria <img src="https://latex.codecogs.com/png.latex?(u,%20v,%20uv)"> que ya se repartió, intercambian solo las diferencias enmascaradas <img src="https://latex.codecogs.com/png.latex?d%20=%20x%20-%20u"> y <img src="https://latex.codecogs.com/png.latex?e%20=%20y%20-%20v"> en una ronda y forman partes de <img src="https://latex.codecogs.com/png.latex?xy%20=%20uv%20+%20dv%20+%20eu%20+%20de">. Las comparaciones y las exponenciales (<code>Softmax</code>, <code>SiLU</code>, <code>Argmax</code>) requieren aún más rondas.</p>
+<p>Sobre el papel, una parte no revela nada, cerca del 95% de la <em>aritmética</em> del modelo son proyecciones lineales baratas y solo el ~5% restante requiere interacción. La trampa es que el porcentaje de operaciones y el porcentaje de comunicación son dos cosas muy distintas. Quería ver cómo se notaba esa diferencia en una tarea real.</p>
+</section>
+<section id="what-happened-when-i-wired-it-into-a-coding-agent" class="level2">
+<h2 class="anchored" data-anchor-id="what-happened-when-i-wired-it-into-a-coding-agent">Qué pasó cuando lo conecté a un agente de programación</h2>
+<p>Los prompts de juguete ocultan casi todo lo que falla en la práctica. Así que conecté el prototipo a un agente de programación local (<code>pi</code>) con <code>Qwen3-0.6B</code> como modelo y le di una tarea real:</p>
+<blockquote class="blockquote">
+<p>«Usa la herramienta <code>read</code> para leer <code>environment.yml</code> y dime el nombre del entorno de conda y la versión de Python».</p>
+</blockquote>
+<p>Hacen falta dos llamadas al modelo. La primera emite una solicitud JSON válida de tipo <code>&lt;tool_call&gt;</code>. Leo el archivo en mi máquina, reparto su contenido en partes con máscaras aleatorias nuevas y, tras la segunda llamada, decodifico la respuesta final.</p>
+<p>Por cada token generado, cada nodo produce una parte del vector de puntuaciones del vocabulario del modelo (logits). Abajo se ve qué pasa si cada nodo intenta sacar el token con mayor puntuación usando solo su parte, junto con lo que reconstruye el cliente local cuando primero suma ambos vectores de puntuaciones sin procesar y solo después elige el token ganador.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true">Nodo A</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false">Nodo B</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" aria-controls="tabset-1-3" aria-selected="false">Agente local</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<p>Llamada a la herramienta, primeros caracteres:</p>
+<pre class="text"><code>市场 aşkGRAYqualified癃_cmprades:a十三条t</code></pre>
+<p>Después de leer el archivo:</p>
+<pre class="text"><code>_bug铷就被 nonselerurat indu－ Socialis</code></pre>
+</div>
+<div id="tabset-1-2" class="tab-pane" aria-labelledby="tabset-1-2-tab">
+<p>Llamada a la herramienta, primeros caracteres:</p>
+<pre class="text"><code>ﻡ firma☪plus speedPoorTEMPLATE핸_APP</code></pre>
+<p>Después de leer el archivo:</p>
+<pre class="text"><code>alienльн Буд想去pet outras Length副教</code></pre>
+</div>
+<div id="tabset-1-3" class="tab-pane" aria-labelledby="tabset-1-3-tab">
+<p>Llamada a la herramienta:</p>
+<div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">{</span><span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">"name"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"read"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">"arguments"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">:</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">{</span><span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">"path"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"environment.yml"</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">}}</span></span></code></pre></div>
+<p>Después de leer el archivo:</p>
+<blockquote class="blockquote">
+<p>El entorno de conda se llama <strong>eu-project</strong> y la versión de Python es <strong>3.11</strong>.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<p>Es una locura ver a un agente de programación revisar un archivo local y responder con claridad mientras los dos servidores solo ven un galimatías. En cuanto a la <strong>velocidad</strong>, las cifras de cómputo eran alentadoras: las capas lineales cifradas alcanzaron <strong>53–61 tokens por segundo</strong> en una sola GPU (cerca de un tercio de la velocidad en claro), con unos 570 MB de RAM por nodo usando pesos de 8 bits. La aritmética del cifrado no era ni de lejos el cuello de botella.</p>
+<p>El cuello de botella apareció en cuanto miré dónde se ejecutaba ese 5% restante de capas no lineales (<code>RMSNorm</code>, <code>Softmax</code>, <code>SiLU</code>, <code>Argmax</code>).</p>
+<div id="fig-routes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Client-assisted design with 113 rounds per token versus pure cluster design with one client request per turn and direct peer communication between workers A and B.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/encrypted-inference/routes.svg" class="img-fluid figure-img" style="width:100.0%" alt="Diseño asistido por el cliente con 113 rondas por token, frente a un diseño íntegramente en el clúster con una solicitud del cliente por turno y comunicación directa entre los nodos A y B.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: En la primera topología, el dispositivo del usuario se encarga de las capas no lineales con 113 intercambios de ida y vuelta por token. En la segunda, el cliente envía una solicitud por turno y los nodos ejecutan juntos todo el modelo.
+</figcaption>
+</figure>
+</div>
+<p>Al principio dejé las operaciones no lineales del lado del cliente. Entre procesos locales todavía obtenía unos 10–12 tok/s. Pintaba bien hasta que conté los saltos de red. Un modelo de 28 capas pasa por cuatro operaciones no lineales en cada bloque y por la capa de salida: <img src="https://latex.codecogs.com/png.latex?28%20%5Ctimes%204%20+%201%20=%20113"> idas y vueltas por token generado. Con una conexión a internet normal de 20 ms, son 2.26 segundos de pura latencia por token antes de que trabaje una sola GPU. Inviable en una WAN.</p>
+<p>Cambié la topología y trasladé el 100% del modelo a los dos nodos: usé partes en punto fijo de 64 bits, ternas de Beaver, splines por tramos para <code>SiLU</code> y árboles de comparación para <code>Softmax</code> y <code>Argmax</code>. De golpe, el dispositivo del usuario casi no hacía nada: <strong>0 MB de pesos del modelo, cero cómputo neuronal, 1 solicitud por turno y 8 bytes de descarga por token y por nodo</strong> (160–272 bytes por una respuesta completa). La latencia del Wi-Fi dejó de importar por completo.</p>
+<p>Y ahí me topé con el segundo muro.</p>
+<div id="fig-traffic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Simulated peer traffic: 31.24 GiB greeting, 178.41 GiB file request, 308.90 GiB final answer. Client receives 160, 272, and 184 bytes per worker.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-traffic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/encrypted-inference/traffic.svg" class="img-fluid figure-img" style="width:100.0%" alt="Tráfico simulado entre nodos: 31.24 GiB para el saludo, 178.41 GiB para la solicitud del archivo y 308.90 GiB para la respuesta final. El cliente recibe 160, 272 y 184 bytes por nodo, respectivamente.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-traffic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: El tráfico entre nodos crece con rapidez a medida que se alarga el contexto, mientras que las respuestas al cliente siguen por debajo de los 300 bytes.
+</figcaption>
+</figure>
+</div>
+<p>Sacar las operaciones no lineales del cliente eliminó las 113 idas y vueltas por token, pero dejó a la vista un problema mucho mayor en el enlace. Al contar los bytes de nuestra simulación local (sin la sobrecarga de las tramas ni la preparación de ternas fuera de línea), la tarea de leer el archivo en dos llamadas generó <strong>487 GiB</strong> de tráfico entre nodos en un Transformer de 600 millones de parámetros sin modificar: <strong>178 GiB</strong> en la solicitud del archivo y <strong>309 GiB</strong> solo en la respuesta final. El rendimiento de punta a punta cayó a unos 0.8–1.0 tok/s.</p>
+<p>Casi nada de esos 309 GiB de la respuesta final (ni de los 487 GiB en total) vino de multiplicar matrices. Casi todo el tráfico se generó al pasar por circuitos de comparación bit a bit el <code>Softmax</code> de serie (árboles de máximos del tamaño del contexto y exponenciales) y <code>SiLU</code> (splines por tramos con varios umbrales en cada coordenada oculta). Comparemos esa ejecución lenta de punta a punta con la velocidad de las propias capas lineales cifradas:</p>
+<div id="fig-speed" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of Qwen3-0.6B throughput: 152.0 tok/s measured plaintext native, ~106-121 tok/s linear-only 2-GPU projection excluding nonlinear network traffic (70-80% native), and 53-61 tok/s measured encrypted linear layers on 1 GPU.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/encrypted-inference/speed-ladder.svg" class="img-fluid figure-img" style="width:100.0%" alt="Gráfico de barras horizontales del rendimiento de Qwen3-0.6B: 152.0 tok/s medidos en claro, \~106-121 tok/s proyectados para las capas lineales en 2 GPU sin contar el tráfico de las capas no lineales (70-80% del rendimiento nativo) y 53-61 tok/s medidos para las capas lineales cifradas en 1 GPU.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Rendimiento medido de Qwen3-0.6B en una GPU (152 tok/s en claro y 53–61 tok/s para las capas lineales cifradas), junto con una proyección para las capas lineales en 2 GPU (~106–121 tok/s, 70–80% del rendimiento nativo, sin contar el tráfico de las capas no lineales).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="how-to-shrink-the-communication-wall" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-shrink-the-communication-wall">Cómo aliviar el cuello de botella de la comunicación</h2>
+<p>Si doy un paso atrás y miro esos dos obstáculos, esto deja de parecerme un problema de hardware a medida para FHE y pasa a ser un problema de <strong>diseño del modelo y del clúster</strong>.</p>
+<p>Los Transformers estándar se diseñaron en 2017 para GPU con <code>fp16</code>, no para anillos de enteros modulares. Con el reparto de secretos, las proyecciones lineales no requieren comunicación para la multiplicación en sí, las compuertas polinómicas de grado 2 (<img src="https://latex.codecogs.com/png.latex?x%5E2"> o <img src="https://latex.codecogs.com/png.latex?u%20%5Codot%20v">) cuestan una ronda de Beaver y las comparaciones bit a bit son varios órdenes de magnitud más costosas.</p>
+<div id="fig-bottleneck" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Stacked breakdown showing linear projections cost 0 GB while SiLU (~52%) and Softmax (~42%) consume over 94% of server-to-server traffic, followed by before-and-after bars showing QuadGLU cutting MLP traffic from 9.98 MB to 0.15 MB per token per layer (68x) and full-turn traffic dropping from 31-309 GiB to ~1-10.5 GiB (15-35x).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bottleneck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/encrypted-inference/bottleneck-breakdown.svg" class="img-fluid figure-img" style="width:100.0%" alt="Desglose en barras apiladas: las proyecciones lineales generan 0 GB de tráfico, mientras que SiLU (\~52%) y Softmax (\~42%) consumen en conjunto más del 94% del tráfico entre servidores. Luego, las barras del antes y el después muestran que QuadGLU reduce el tráfico de la MLP de 9.98 MB a 0.15 MB por token y por capa (68 veces), y el de un turno completo baja de 31-309 GiB a \~1-10.5 GiB (15-35 veces).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bottleneck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Desglose del tráfico entre servidores en un diseño 2PC puro: las capas lineales concentran ~95% del cómputo y generan 0 bytes de tráfico, mientras que las comparaciones bit a bit en SiLU y Softmax consumen &gt;94% del tráfico. Sustituirlas reduce el tráfico de la MLP ~68× y el de un turno completo 15–35×.
+</figcaption>
+</figure>
+</div>
+<p>Las matemáticas ya ofrecen formas claras de sortear ese obstáculo de las operaciones no lineales:</p>
+<ul>
+<li><strong>Atención lineal híbrida:</strong> Probé proyecciones en el anillo con datos empaquetados a 4 y 8 bits en un modelo híbrido de 9 mil millones de parámetros (<code>MiMo-V2.6-Distill-Qwen-9B</code>, con 24 capas de atención lineal <code>Gated DeltaNet</code> y solo 8 de atención completa). En una sola GPU, las dos partes cupieron en ~8.1 GiB de RAM activa sin descomprimir los pesos. La prueba alcanzó ~6.4 tok/s (frente a 40.3 tok/s en claro) y el modelo inspeccionó código correctamente en varios turnos. Quitar <code>Softmax</code> del 75% de las capas elimina de entrada la mayor parte de los árboles de comparación cuyo tamaño crece con el contexto.</li>
+<li><strong>Activaciones cuadráticas mediante destilación:</strong> Reemplazar <code>SiLU</code> por MLP con compuertas de grado 2 (<code>QuadGLU</code>) convierte árboles de acarreo que requieren varias rondas en una sola multiplicación de Beaver. Así, el tráfico de la MLP entre nodos se reduce unas 68 veces (de ~10 MB a ~0.15 MB por token y por capa). Al combinarlo con atención lineal y técnicas habituales de 2PC para tratar las normas y expandir ternas fuera de línea (como calcular recíprocos por Newton-Raphson en 2PC y usar semillas PRG/Silent-OT), el tráfico entre nodos baja un orden de magnitud o más.</li>
+<li><strong>Predicción de varios tokens (MTP):</strong> En enlaces Thunderbolt o de fibra de centros de datos con latencias inferiores a un milisegundo, el tiempo de respuesta depende del número de rondas secuenciales. Proponer y verificar varios tokens a la vez reparte esas rondas entre 2–3× más tokens de salida.</li>
+</ul>
+<p>Pon esos dos nodos cifrados en <strong>dos GPU dedicadas</strong> (por ejemplo, dos Mac Studio unidos por Thunderbolt o dos equipos en una LAN rápida) para que cada GPU procese en paralelo solo su propia parte. La proyección para las capas lineales de <code>Qwen3-0.6B</code> duplica los 53–61 tok/s medidos en una GPU y llega a <strong>~106–121 tok/s</strong> (70–80% del rendimiento nativo; con el modelo híbrido de 9 mil millones de parámetros empaquetado a 4 bits, dos máquinas dedicadas arrancan más cerca del ~30% del rendimiento nativo antes de optimizar los kernels). Una vez aplicadas las soluciones para las operaciones no lineales, acercarse a ese techo lineal pasa a ser cuestión de ingeniería de sistemas: optimizar los kernels de GPU para enteros empaquetados, solapar los intercambios de red con el cómputo y recortar la latencia de ida y vuelta del enlace.</p>
+<p>Y al extrapolar a modelos de frontera con mezcla de expertos (como <code>Qwen4-35B-A3B</code>, que activa en cada token unos 3.8 mil millones de sus 35 mil millones de parámetros, repartidos entre 256 expertos), aparece una diferencia interesante entre dos configuraciones de clúster:</p>
+<div id="fig-clusters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="2-node cluster across cloud or local machines for dense models versus 3-node cluster with a 3-hop oblivious expert shuffle for sparse MoE models, reducing cluster compute from 70B to 11.4B ops per token.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/encrypted-inference/clusters.svg" class="img-fluid figure-img" style="width:100.0%" alt="Clúster de 2 nodos en la nube o en equipos locales para modelos densos, frente a un clúster de 3 nodos para MoE dispersos con una permutación privada de expertos en 3 saltos. El cómputo del clúster baja de 70 mil millones a 11.4 mil millones de operaciones por token.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Los modelos densos encajan en clústeres de 2 nodos, ya sea con dos proveedores de nube, dos equipos locales o uno de cada tipo. En los MoE dispersos, un clúster de 3 nodos permuta las posiciones de los expertos para que cada nodo solo evalúe los parámetros activos.
+</figcaption>
+</figure>
+</div>
+<p><strong>Los modelos densos encajan en clústeres de 2 nodos (<code>2PC</code>).</strong> Todos los pesos intervienen en cada token, así que el patrón de ejecución no revela nada sobre el prompt. Una vez simplificados <code>Softmax</code> y <code>SiLU</code>, dos máquinas independientes (AWS y Google Cloud, un equipo local y un servidor en la nube o dos equipos en tu escritorio) pueden ejecutar el modelo con el doble de cómputo total en el clúster, sin revelar las activaciones a ninguna de las dos.</p>
+<p><strong>Los MoE dispersos son más difíciles de ejecutar en 2 nodos y se prestan a clústeres de 3 nodos (<code>3PC</code>) o a protocolos de selección especializados.</strong> En una configuración básica de dos nodos, revelar qué expertos se activaron deja pistas sobre el dominio y los tokens. Ocultarlo obliga a los dos nodos a ejecutar los 256 expertos (<img src="https://latex.codecogs.com/png.latex?2%20%5Ctimes%2035%5Ctext%7BB%7D%20=%2070%5Ctext%7BB%7D"> operaciones con pesos por token), lo que borra la ventaja del MoE. Trabajos recientes en 2PC como <a href="https://arxiv.org/abs/2601.06790">SecMoE</a> abordan esto con protocolos privados de selección y cómputo, en ese orden. Otra opción es repartir el trabajo en tres nodos (tres proveedores distintos como AWS, Google Cloud y un tercero, una combinación de equipos locales y nube, o tres servidores en un laboratorio casero). Las tres máquinas pueden hacer una <strong>permutación privada de expertos en 3 saltos</strong> sin que ningún proveedor ni equipo sepa qué experto ocupa cada posición. Cada nodo solo evalúa los pesos activos (<img src="https://latex.codecogs.com/png.latex?3%20%5Ctimes%203.8%5Ctext%7BB%7D%20=%2011.4%5Ctext%7BB%7D"> operaciones por token, unas 6 veces menos que en un 2PC básico). El reparto replicado de secretos entre tres partes reduce mucho el tráfico de las multiplicaciones sin recurrir a un distribuidor de ternas aparte. (Las tablas de búsqueda de n-gramas, como <code>Engram</code>, plantean la misma pregunta sobre el patrón de acceso y apuntan a métodos de búsqueda privada como Function Secret Sharing.)</p>
+</section>
+<section id="putting-a-price-tag-on-privacy-and-intelligence" class="level2">
+<h2 class="anchored" data-anchor-id="putting-a-price-tag-on-privacy-and-intelligence">Ponerle precio a la privacidad (y a la inteligencia)</h2>
+<p>Cuando el tráfico de las operaciones no lineales deja de ser descomunal, cambia el equilibrio entre las opciones de despliegue. Hoy mucha gente compra hardware local caro porque tener la máquina parece la única forma de conseguir inferencia privada y sin censura. <em>Sí</em> puedes meter hasta 2 TB de RAM en un servidor casero pequeño para alojar modelos abiertos gigantes, pero eso cuesta fácilmente <strong>$15,000</strong> o más. Casi nadie va a desembolsar $15,000 solo para investigar en privado y con libertad, durante una semana y con un modelo sin censura, un tema delicado que los proveedores de servicios alojados no le dejan explorar.</p>
+<p>Repartir el secreto entre varias nubes ofrece un punto intermedio: puedes levantar instancias económicas con GPU en <strong>proveedores de nube distintos</strong> (por ejemplo, AWS, Google Cloud y un tercero) durante una semana y apagarlas al terminar. También puedes combinar una estación de trabajo en tu escritorio con una o dos GPU alquiladas en la nube. Mientras los proveedores no coludan, ninguno ve más que ruido uniforme. Si ya ejecutas LLM en dos o tres equipos conectados por Thunderbolt o una LAN doméstica rápida, no pagas por enlaces de nube y mantienes todas las partes en hardware que tú controlas, tanto si estás averiguando cómo destilar un LLM como si te metes de lleno en la biología humana sin que nadie te vigile ni te corte el acceso.</p>
+<blockquote class="blockquote">
+<p><strong>Mediciones frente a estimaciones:</strong> Todo lo anterior sobre <code>Qwen3-0.6B</code> y <code>MiMo-V2.6-Distill-Qwen-9B</code> se midió en una sola GPU. La tabla y el gráfico de abajo son <strong>estimaciones teóricas de costos a partir de tarifas públicas de nube</strong>, no facturas. Las filas de MPC en varias nubes muestran <strong>costos mínimos de comunicación si solo se cuentan las compuertas</strong> (no incluyen la atención, las normas ni el costo de truncar, así que la factura de punta a punta será mayor).</p>
+</blockquote>
+<p>Para ponerle números concretos a esa decisión, estimé cuánto costaría alojar por mi cuenta <code>Qwen4-35B-A3B</code> sin censura (4 bits, ~30 GB) en cuatro configuraciones. Usé las tarifas publicadas para GPU de nube y enlaces gestionados entre nubes en el norte de Virginia (dic. de 2026), con una solicitud de 4,096 tokens de entrada y 512 de salida:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Configuración para alojar <code>Qwen4-35B-A3B</code></th>
+<th style="text-align: center;">Tarifa por hora</th>
+<th style="text-align: center;">Costo estimado de entrada / salida ($/1M)</th>
+<th style="text-align: left;">Balance de privacidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Una sola GPU convencional en la nube</strong> (1× L40S, en claro)</td>
+<td style="text-align: center;">~$1.86/h</td>
+<td style="text-align: center;"><strong>~$0.21 / ~$7.40</strong> <em>(~$0.74 de salida por lotes)</em></td>
+<td style="text-align: left;">Pesos sin censura; el proveedor ve los datos en claro</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. VM con GPU confidencial del proveedor</strong> (1× H100 TEE)</td>
+<td style="text-align: center;">~$6.98/h</td>
+<td style="text-align: center;"><strong>~$0.48 / ~$18.50</strong> <em>(~$1.85 de salida por lotes)</em></td>
+<td style="text-align: left;">RAM cifrada por hardware; hay que confiar en el chip del proveedor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Reparto de secretos entre nubes <em>tal cual</em></strong> (2PC básico, 256 expertos, enlace de 10G)</td>
+<td style="text-align: center;">~$35.05/h</td>
+<td style="text-align: center;"><strong>~$1,970 / ~$3,020</strong> <em>(mínimo teórico)</em></td>
+<td style="text-align: left;">Ningún servidor ve el texto, pero es del todo inviable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Mejor escenario hipotético de 3PC <em>con todas las mejoras</em></strong> (3× L40S, MoE con permutación privada + MTP, velocidad máxima)</td>
+<td style="text-align: center;">~$15.60/h <em>(1G)</em> · ~$87.60/h <em>(10G)</em></td>
+<td style="text-align: center;"><strong>~$102 / ~$117</strong> <em>(1G)</em> · <strong>~$57 / ~$57</strong> <em>(10G saturado; ~$51 en 100G)</em></td>
+<td style="text-align: left;">Reparto entre 3 nubes; mínimo limitado por el enlace (<code>~$3.65</code> contando solo las GPU)</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Como referencia: el FHE en un único servidor a la escala de <code>Bel-0</code>, con 8 GPU B200, sale por unos <code>$18,570 / 1M</code> de tokens de salida. En el mejor escenario de 3PC en la nube, alquilar 3 L40S y enlaces de 1G para una semana de trabajo privado de 40 horas cuesta alrededor de <code>~$625</code>. Con tres equipos locales que ya tienes, unidos por Thunderbolt (40 Gbit/s, RTT inferior a 0.1 ms y sin pagar por un enlace de nube), el costo de ese 3PC en condiciones ideales baja a <code>~$0.50–$0.63 / 1M</code> de tokens amortizando los equipos a tres años, o <code>~$0.06</code> solo en electricidad).</em></p>
+<p>Aquí está la salvedad más importante: <strong>modelos como <code>Qwen4-35B-A3B</code> son de gama media y están lejos de la frontera.</strong> Aunque logres bajar la factura de alojamiento a un nivel razonable, eso no te da gratis la capacidad de razonamiento de los modelos de frontera. Basta comparar los precios publicados de las API y las puntuaciones del índice de inteligencia de <a href="https://artificialanalysis.ai/">Artificial Analysis</a> para ver el costo de esa decisión:</p>
+<div id="fig-price" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of Artificial Analysis Intelligence Index scores, published hosted API prices, and red bold optimistic best-case 3PC multi-cloud saturated gate-only floors (USD per million tokens): GPT-6.3 Astra 64 ($8/$40, closed), Claude Opus 5.5 59.1 ($4/$20, closed), Kimi K3.1 Pro ~51 ($2/$10, ~$1,466/1M 3PC 100G), MiMo-V2.6-Pro 30 ($0.44/$0.87, ~$247/1M 3PC 100G), and Qwen4-35B-A3B 25 ($0.06/$0.36 public API, ~$51-$57/1M best-case 3PC 10G-100G, or ~$0.5-$0.6 on 3 local Thunderbolt boxes).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://cetagostini.github.io/es/diary/assets/encrypted-inference/price-of-privacy.svg" class="img-fluid figure-img" style="width:100.0%" alt="Comparación de las puntuaciones del índice de inteligencia de Artificial Analysis, los precios publicados de las API alojadas y los costos mínimos optimistas con 3PC en varias nubes, con el enlace saturado y contando solo las compuertas (en rojo y negrita, en USD por millón de tokens): GPT-6.3 Astra 64 (\$8/\$40, cerrado), Claude Opus 5.5 59.1 (\$4/\$20, cerrado), Kimi K3.1 Pro \~51 (\$2/\$10, \~\$1,466/1M con 3PC en 100G), MiMo-V2.6-Pro 30 (\$0.44/\$0.87, \~\$247/1M con 3PC en 100G) y Qwen4-35B-A3B 25 (\$0.06/\$0.36 en la API pública, \~\$51-\$57/1M en el mejor caso con 3PC en 10G-100G o \~\$0.5-\$0.6 con 3 equipos locales unidos por Thunderbolt).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Índice de inteligencia de Artificial Analysis (dic. de 2026), precios publicados de las API y costos mínimos teóricos del MoE cifrado con 3PC en el escenario más favorable (en rojo y negrita) para GPT-6.3 Astra, Claude Opus 5.5, Kimi K3.1 Pro, MiMo-V2.6-Pro y Qwen4-35B-A3B.
+</figcaption>
+</figure>
+</div>
+<p>Con <strong>25</strong> puntos en el índice de inteligencia, <code>Qwen4-35B-A3B</code> queda por debajo de <strong>MiMo-V2.6-Pro (30)</strong> y muy lejos de <strong>Kimi K3.1 Pro (~51)</strong>, <strong>Claude Opus 5.5 (59.1)</strong> y <strong>GPT-6.3 Astra (64)</strong>. Si pasas a un modelo privado y sin censura de 35 mil millones de parámetros, pagas por privacidad y libertad frente a la censura. Parte de ese precio es un <strong>costo en inteligencia</strong> (además de un costo por token mayor que el de una API compartida y barata). Que valga la pena o no depende por completo del problema que tengas entre manos.</p>
+</section>
+<section id="what-already-exists-and-what-i-am-trying-to-connect" class="level2">
+<h2 class="anchored" data-anchor-id="what-already-exists-and-what-i-am-trying-to-connect">Qué existe ya (y qué intento conectar)</h2>
+<p>Quiero ser del todo transparente: no inventé el reparto de secretos de bajo costo, ni de lejos fui el primero en notar el cuello de botella de la comunicación entre servidores. Cada pieza de esta nota se apoya en una línea de investigación seria y activa:</p>
+<ul>
+<li><strong>Delegar la inferencia de LLM con pesos abiertos a servidores que no coluden:</strong> <a href="https://eprint.iacr.org/2026/1849">Private and Verifiable Outsourcing of Open-Weight LLM Inference</a> (Gupta, Katz y Miers, 2026) ya investiga cómo ejecutar modelos grandes con pesos abiertos en dos servidores que no coluden. También añade verificabilidad criptográfica para que un servidor no pueda cambiar el modelo por otro más débil a tus espaldas, justo el cambio silencioso que me frustraba al principio.</li>
+<li><strong>Destilación y caché compatibles con MPC:</strong> <a href="https://arxiv.org/abs/2211.01452">MPCFormer</a> mostró desde temprano que reemplazar las costosas no linealidades del Transformer por aproximaciones polinómicas y aplicar destilación de conocimiento acelera mucho la inferencia privada. <a href="https://arxiv.org/abs/2501.06807">MPCache</a> aborda la comunicación privada de la caché KV durante la decodificación autorregresiva.</li>
+<li><strong>Enrutamiento privado en MoE y costos de los clústeres:</strong> <a href="https://arxiv.org/abs/2601.06790">SecMoE</a> estudia cómo seleccionar expertos de forma privada sin ejecutarlos todos. En comparativas como <a href="https://rblocklabs.com/reports/rblock-tee-mpc-fhe-2026.pdf">el análisis de TEE, MPC y FHE publicado por RBlock en 2026</a> ya se señala que la comunicación entre servidores es una de las grandes restricciones económicas al desplegar MPC.</li>
+</ul>
+<p>Lo que de verdad me interesa —y que podría ser novedoso— es <strong>juntar estas piezas en un sistema práctico de punta a punta</strong>: probar cómo se comportan arquitecturas híbridas recientes con pesos abiertos (atención lineal <code>Gated DeltaNet</code>, compuertas cuadráticas, predicción de varios tokens y MoE dispersos) con 2PC o 3PC al conectarlas a un agente de programación local de verdad (<code>pi</code>), en configuraciones habituales con varias nubes o con equipos en casa. Sigue siendo una idea en plena exploración, no una afirmación de que supere a los protocolos existentes. Solo quiero ver hasta dónde llega esta combinación en la práctica.</p>
+</section>
+<section id="where-i-want-to-take-this-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-i-want-to-take-this-next">Por dónde quiero seguir</h2>
+<p>Siento que es uno de esos momentos poco comunes en los que la criptografía, los sistemas distribuidos y las nuevas arquitecturas de modelos empujan en la misma dirección. No debería hacer falta elegir entre modelos sin censura, seguridad y velocidad. En vez de limitarme a adaptar a posteriori modelos enormes que ya existen, quiero investigar hasta dónde podemos llegar si repensamos la atención, la caché y los bloques de compuertas para adecuarlos a esta aritmética, y los combinamos con objetivos de entrenamiento creativos. Quiero ver si podemos entrenar un modelo compacto y práctico, de tamaño medio, que funcione de verdad en flujos de trabajo con agentes (que maneje contextos largos y haga llamadas fiables a herramientas, por ejemplo) y que sea varios órdenes de magnitud más barato de cifrar con este reparto de secretos.</p>
+<hr>
+<p><em>Estas son las primeras notas de un prototipo que estoy explorando, no un plan para llevarlo a producción. Si trabajas con MPC, destilación de atención lineal o clústeres de inferencia privada, me encantaría comparar notas y saber qué se me está escapando. Puedes <a href="https://calendar.app.google/z5LrWvnDCZermoQa9">reservar 30 minutos en mi calendario</a>.</em></p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"LLM","author":[{"name":"Carlos Trujillo"}],"datePublished":"12 de diciembre de 2026","description":"Primeras notas de un prototipo para conciliar el uso de modelos sin censura, la privacidad con confianza repartida y la velocidad interactiva mediante el reparto aditivo de secretos entre clústeres de GPU locales y en la nube.","headline":"Cifrado de bajo costo para clústeres de LLM","inLanguage":"es","keywords":["LLM","privacidad","criptografía","clústeres"],"mainEntityOfPage":"https://cetagostini.github.io/es/diary/2026-12-12.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/es/diary/2026-12-12.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Inicio","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary.html","name":"Diario","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary/2026-12-12.html","name":"Cifrado de bajo costo para clústeres de LLM","position":3}]}]}
+</script>
+</section>
+
+ ]]></description>
+  <category>llm</category>
+  <category>privacy</category>
+  <category>cryptography</category>
+  <category>clusters</category>
+  <guid>https://cetagostini.github.io/es/diary/2026-12-12.html</guid>
+  <pubDate>Fri, 11 Dec 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://cetagostini.github.io/es/images/encrypted_inference.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>la facturación por hora murió, larga vida al modelo híbrido</title>
   <dc:creator>Carlos Trujillo</dc:creator>

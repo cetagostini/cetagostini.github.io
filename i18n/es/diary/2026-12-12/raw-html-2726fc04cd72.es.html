@@ -1,0 +1,17 @@
+<div class="share-lab">
+  <img src="assets/encrypted-inference/shares.png" width="1800" height="608" alt="Dos patrones aleatorios de casillas revelan un candado al sumarse módulo dos.">
+  <div class="share-live" hidden>
+    <div class="share-boards">
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Parte A" aria-describedby="share-help"></canvas>Parte A</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Parte B" aria-describedby="share-help"></canvas>Parte B</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Candado reconstruido" aria-describedby="share-help"></canvas>Suma en el cliente</div>
+    </div>
+    <div class="share-controls">
+      <button type="button">Nueva máscara</button>
+      <label>Ángulo de visión <input type="range" min="38" max="90" value="60" aria-label="Ángulo de visión en grados"></label>
+      <output aria-live="polite"></output>
+    </div>
+    <p id="share-help">Selecciona una casilla o usa las teclas de flecha para examinar la misma posición en los tres tableros. Cambia la máscara para volver a dividir la imagen.</p>
+  </div>
+</div>
+<script src="assets/encrypted-inference/shares.js"></script>

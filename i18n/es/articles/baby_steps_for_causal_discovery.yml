@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.qmd
-source_sha256: cd48fd43b2e2032b20ed70211b5600d42ba6994bfeee8dc1ab11fbea1dcba6d6
+source_sha256: d36752a0ab6f286d9ee5c7fb08a1dd95e4af5962a5011a8c01a3746ec190caca
 qmd_sha256: 320012d2d01fc907f8da96ad37b98799ef3b14314c24a983eb88339282ea873e
 quarto_version: 1.7.31
 meta:
@@ -1473,6 +1473,106 @@ blocks:
     context: body
     en: Causal Sufficiency Assumption
     es: Suposición de Suficiencia Causal
+  plain-5cfdc39508b6:
+    kind: plain
+    context: table
+    en: adstock_alpha\[x1\]
+    es: adstock_alpha\[x1\]
+  plain-84bf2304a745:
+    kind: plain
+    context: table
+    en: adstock_alpha\[x2\]
+    es: adstock_alpha\[x2\]
+  plain-4c5bcdfdd5b6:
+    kind: plain
+    context: table
+    en: date
+    es: date
+  plain-f50d8a123f27:
+    kind: plain
+    context: table
+    en: ess_bulk
+    es: ess_bulk
+  plain-adfcc9d99110:
+    kind: plain
+    context: table
+    en: ess_tail
+    es: ess_tail
+  plain-e9516b9b22b4:
+    kind: plain
+    context: table
+    en: hdi_3%
+    es: hdi_3%
+  plain-84e23e1016ed:
+    kind: plain
+    context: table
+    en: hdi_97%
+    es: hdi_97%
+  plain-5941e4f65bf8:
+    kind: plain
+    context: table
+    en: mcse_mean
+    es: mcse_mean
+  plain-52a00f81bed7:
+    kind: plain
+    context: table
+    en: mcse_sd
+    es: mcse_sd
+  plain-8368424c0447:
+    kind: plain
+    context: table
+    en: mean
+    es: mean
+  plain-3e00384accfd:
+    kind: plain
+    context: table
+    en: r_hat
+    es: r_hat
+  plain-8dafb6773bc2:
+    kind: plain
+    context: table
+    en: saturation_alpha\[x1\]
+    es: saturation_alpha\[x1\]
+  plain-f749d808c6a7:
+    kind: plain
+    context: table
+    en: saturation_alpha\[x2\]
+    es: saturation_alpha\[x2\]
+  plain-e21c9da243d5:
+    kind: plain
+    context: table
+    en: saturation_lam\[x1\]
+    es: saturation_lam\[x1\]
+  plain-9ccc7839ce26:
+    kind: plain
+    context: table
+    en: saturation_lam\[x2\]
+    es: saturation_lam\[x2\]
+  plain-1fd7db12c1da:
+    kind: plain
+    context: table
+    en: sd
+    es: sd
+  plain-4f4000f23125:
+    kind: plain
+    context: table
+    en: x1
+    es: x1
+  plain-b35c92902e00:
+    kind: plain
+    context: table
+    en: x2
+    es: x2
+  plain-da4e70bb9aa2:
+    kind: plain
+    context: table
+    en: x3
+    es: x3
+  plain-b66ea96a113b:
+    kind: plain
+    context: table
+    en: y
+    es: y
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:

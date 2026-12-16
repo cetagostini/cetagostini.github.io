@@ -6,7 +6,23 @@ Source: https://cetagostini.github.io/pt/diary.html
 
 apenas pensamentos aleatórios, coisas em que estou a trabalhar, coisas que acho interessante. sem estrutura, sem plano. por vezes sobre bayesiano, por vezes sobre o site, por vezes sobre o que calhar.
 
-<a href="./diary/2026-08-09.html" class="no-external"><img src="./images/hours_for_article_image.jpg" class="thumbnail-image" /></a>
+<a href="./diary/2026-12-16.html" class="no-external"><img src="./images/pfn-structure.jpg" class="thumbnail-image" alt="Sage pencil strands feed into two crossed layers of nodes and meet at a warm circle." /></a>
+
+### <a href="./diary/2026-12-16.html" class="no-external">Perceber o que impulsionou as vendas: das PFNs ao River</a>
+
+bayesian causal marketing machine learning <a href="./diary/2026-12-16.html" class="no-external"></a>
+
+Um diário de investigação sobre as redes PFN, o gerador bayesiano que as alimenta, as experiências que falharam pelo caminho e a arquitetura do River condicionada por grafos.
+
+<a href="./diary/2026-12-16.html" class="no-external">16 de dez. de 2026 Carlos Trujillo</a> <a href="./diary/2026-12-12.html" class="no-external"><img src="./images/encrypted_inference.jpg" class="thumbnail-image" alt="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle." /></a>
+
+### <a href="./diary/2026-12-12.html" class="no-external">Cifragem de baixo custo para clusters de LLM</a>
+
+llm privacy cryptography clusters <a href="./diary/2026-12-12.html" class="no-external"></a>
+
+Notas de um protótipo inicial sobre como conciliar modelos sem censura, privacidade com confiança repartida e rapidez de resposta, recorrendo à partilha aditiva de segredos em clusters de GPUs locais e na nuvem.
+
+<a href="./diary/2026-12-12.html" class="no-external">12 de dez. de 2026 Carlos Trujillo</a> <a href="./diary/2026-08-09.html" class="no-external"><img src="./images/hours_for_article_image.jpg" class="thumbnail-image" /></a>
 
 ### <a href="./diary/2026-08-09.html" class="no-external">a faturação por hora morreu, viva o modelo híbrido</a>
 

@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd
-source_sha256: 262facf281e0814cdb5d94b77a317c356a14b2c260ca58300065d099348007dd
+source_sha256: af8661e890e1fd4be70cfa1ad366c401957a23bbd9c281b97cba3a6373763d3f
 qmd_sha256: 6d05aa39011e4edaa6a746b372d103387d6fd2fdabcc3ac66560bcfb4c32b4c0
 quarto_version: 1.7.31
 meta:
@@ -1419,11 +1419,74 @@ blocks:
     es: |-
       [Leia o artigo completo
       aqui](https://github.com/cetagostini/placebo-in-time-quasi-experiment/blob/main/pdf/paper.pdf)!
+  plain-bd960de70fd5:
+    kind: plain
+    context: table
+    en: '**Alt Indeterminacy**'
+    es: '**Indeterminação sob a hipótese alternativa**'
+  plain-30edf09dd7dd:
+    kind: plain
+    context: table
+    en: '**Bayesian Assurance**'
+    es: '**Assurance Bayesiana**'
+  plain-bfc4ff3af308:
+    kind: plain
+    context: table
+    en: '**False Positive Rate**'
+    es: '**Taxa de Falsos Positivos**'
+  plain-ea56290a6fbc:
+    kind: plain
+    context: table
+    en: '**Null Indeterminacy**'
+    es: '**Indeterminação sob a hipótese nula**'
+  plain-2b5cd86a09ea:
+    kind: plain
+    context: table
+    en: |-
+      If the campaign produces a lift in the expected \[5, 25\] range, the
+      design detects it with high probability
+    es: Se a campanha produzir um aumento no intervalo esperado \[5, 25\], o desenho deteta-o com elevada
+      probabilidade
+  plain-c2070313604e:
+    kind: plain
+    context: table
+    en: Interpretation
+    es: Interpretação
+  plain-9850ebb4c797:
+    kind: plain
+    context: table
+    en: Metric
+    es: Métrica
   plain-72e0329d7d69:
     kind: plain
     context: body
     en: The Five-Step Recipe
     es: A Receita em Cinco Passos
+  plain-2fc71a5b0fa0:
+    kind: plain
+    context: table
+    en: |-
+      Under the status quo, the design erroneously declares an Actionable
+      effect \~41% of the time
+    es: Mantendo-se a situação de partida, o desenho classifica erradamente um efeito como «Açãoável»
+      em \~41% dos casos
+  plain-52c7634bd3bf:
+    kind: plain
+    context: table
+    en: Value
+    es: Valor
+  plain-eb8ae967df2b:
+    kind: plain
+    context: table
+    en: |-
+      When the campaign works, approximately 9% of simulations produce
+      indeterminate results
+    es: Quando a campanha resulta, cerca de 9% das simulações produzem resultados indeterminados
+  plain-1c5e6ea0691d:
+    kind: plain
+    context: table
+    en: When there is no effect, 54% of the time the data is simply inconclusive
+    es: Quando não há efeito, os dados são simplesmente inconclusivos em 54% dos casos
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:

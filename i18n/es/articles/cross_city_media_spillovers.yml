@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: articles/cross_city_media_spillovers/cross_city_media_spillovers.qmd
-source_sha256: 3f6a8b5c27ab15f136dd44948ab1a2f4f7d3340cd87a355c67f778a82a4916da
+source_sha256: 0594842b4dd7b199471128524090ef151e06437884b369fc1f6a8b0d5e293b2b
 qmd_sha256: 5b3445eb8a18c13effcbe2655e57d5ec6328133037a91133c4a5ef206e2adc53
 quarto_version: 1.7.31
 meta:
@@ -1419,6 +1419,31 @@ blocks:
       --- not on the boundary of --- the model's plausible interval.
     es: con $\rho_{\max}=0.20$. La verdad sintética es 0.10, así que se encuentra dentro ---no en el límite
       del--- intervalo plausible del modelo.
+  plain-3fbe6f03de51:
+    kind: plain
+    context: table
+    en: 2 city intercepts + 4 control coefficients
+    es: 2 interceptos de ciudad + 4 coeficientes de control
+  plain-ea70f750623d:
+    kind: plain
+    context: table
+    en: 2 city-specific residual scales
+    es: 2 escalas residuales, una por ciudad
+  plain-e430da34873b:
+    kind: plain
+    context: table
+    en: 3 bounded shares from 20 candidates
+    es: 3 proporciones acotadas de entre 20 candidatas
+  plain-241545a27c64:
+    kind: plain
+    context: table
+    en: 6 active city-channel response curves
+    es: 6 curvas de respuesta para pares ciudad-canal activos
+  plain-2bd026ae7c4c:
+    kind: plain
+    context: table
+    en: All shares are bounded between 0% and 20%
+    es: Todas las proporciones están acotadas entre 0% y 20%
   plain-e84a1ce8b74b:
     kind: plain
     context: body
@@ -1429,11 +1454,46 @@ blocks:
     es: Los tres intervalos del 94% contienen la proporción conocida del 10%, pero los posteriores a nivel
       de ruta permanecen amplios. El grafo puede representar el mecanismo sin pretender que cada ruta
       está nítidamente identificada.
+  plain-1dac841e5c00:
+    kind: plain
+    context: table
+    en: Caracas
+    es: Caracas
+  plain-50dcf68a5198:
+    kind: plain
+    context: table
+    en: Caracas Facebook to Valencia
+    es: Facebook en Caracas hacia Valencia
+  plain-9dabdfd81c4b:
+    kind: plain
+    context: table
+    en: Caracas Google Search to Valencia
+    es: Google Search en Caracas hacia Valencia
+  plain-6fbeb619f6b5:
+    kind: plain
+    context: table
+    en: Channel
+    es: Canal
   plain-da326eb74daa:
     kind: plain
     context: body
     en: Check identifiability before interpreting spill
     es: Verificar la identificabilidad antes de interpretar el derrame
+  plain-fb7a0f5653c4:
+    kind: plain
+    context: table
+    en: City
+    es: Ciudad
+  plain-44f3c71efd1d:
+    kind: plain
+    context: table
+    en: Column
+    es: Columna
+  plain-4e51f97ec68f:
+    kind: plain
+    context: table
+    en: Cross-city spill
+    es: Derrame entre ciudades
   plain-91407175542a:
     kind: plain
     context: body
@@ -1444,6 +1504,11 @@ blocks:
     context: body
     en: Cumulative direct-contribution recovery
     es: Recuperación acumulada de la contribución directa
+  plain-d58a921f86f2:
+    kind: plain
+    context: table
+    en: Direct media
+    es: Medios directos
   plain-1342b1799067:
     kind: plain
     context: body
@@ -1455,6 +1520,31 @@ blocks:
     es: La recuperación de la contribución directa es buena para algunos canales y significativamente
       baja para Facebook, Programmatic Display y Email. Como el derrame reutiliza estas rutas, la incertidumbre
       de la atribución directa se propaga a la atribución del derrame.
+  plain-bbbc1cad3220:
+    kind: plain
+    context: table
+    en: Divergences
+    es: Divergencias
+  plain-340f223bd55f:
+    kind: plain
+    context: table
+    en: Email
+    es: Email
+  plain-440caeebdf51:
+    kind: plain
+    context: table
+    en: Estimated structure
+    es: Estructura estimada
+  plain-46e4ec847659:
+    kind: plain
+    context: table
+    en: Every same-city spill path is exactly zero
+    es: Todas las rutas de derrame dentro de una misma ciudad valen exactamente cero
+  plain-1eb3d048dea0:
+    kind: plain
+    context: table
+    en: Facebook
+    es: Facebook
   plain-4c14731cf832:
     kind: plain
     context: body
@@ -1465,11 +1555,46 @@ blocks:
     es: Grafo de dependencia de PyMC enfocado en la rama personalizada de derrame. Se genera a partir
       del modelo construido, pero es un grafo computacional ---no un DAG causal ni evidencia de identificación
       causal.
+  plain-7068fa36e03b:
+    kind: plain
+    context: table
+    en: Gate
+    es: Umbral
+  plain-3084e64f063d:
+    kind: plain
+    context: table
+    en: Google Search
+    es: Google Search
+  plain-09234d6a7461:
+    kind: plain
+    context: table
+    en: Inactive source-receiver-channel paths are exactly zero
+    es: Las rutas inactivas de origen, destino y canal valen exactamente cero
   plain-88165873a0cc:
     kind: plain
     context: body
     en: Input panel schema
     es: Esquema del panel de entrada
+  plain-2e9d0ecea1fe:
+    kind: plain
+    context: table
+    en: Invariant
+    es: Invariante
+  plain-438d5b7ae47f:
+    kind: plain
+    context: table
+    en: Layer
+    es: Capa
+  plain-f72cd8bbc6e8:
+    kind: plain
+    context: table
+    en: Likelihood
+    es: Verosimilitud
+  plain-8923cfdd066d:
+    kind: plain
+    context: table
+    en: Linear TV
+    es: Linear TV
   plain-70f5b0c108fa:
     kind: plain
     context: body
@@ -1480,6 +1605,31 @@ blocks:
     es: MaskedPrior convierte veinte posibles coeficientes de ciudad origen por canal en tres parámetros
       muestreados. Los diecisiete restantes son ceros estructurales, no estimaciones inciertas cercanas
       a cero.
+  plain-50fe1e33593e:
+    kind: plain
+    context: table
+    en: Maximum r-hat
+    es: r-hat máximo
+  plain-9850ebb4c797:
+    kind: plain
+    context: table
+    en: Metric
+    es: Métrica
+  plain-840f4e8a1b43:
+    kind: plain
+    context: table
+    en: Minimum bulk ESS
+    es: ESS de masa mínimo
+  plain-8db46612de6c:
+    kind: plain
+    context: table
+    en: Minimum tail ESS
+    es: ESS de cola mínimo
+  plain-211ce821dcd5:
+    kind: plain
+    context: table
+    en: Observed
+    es: Valor observado
   plain-5b4f1fa4ebb0:
     kind: plain
     context: body
@@ -1491,16 +1641,61 @@ blocks:
     es: 'El gasto observado fluye al óvalo de respuesta no observado de cada ciudad. Tres aristas verdes
       cruzan la frontera: Facebook y Google Search de Caracas contribuyen 10% cada uno a la respuesta
       de Valencia; Linear TV de Valencia contribuye 10% a la respuesta de Caracas.'
+  plain-1be34b5fa510:
+    kind: plain
+    context: table
+    en: Panel
+    es: Panel
+  plain-05b19dce7cf9:
+    kind: plain
+    context: table
+    en: Pass
+    es: Cumple
+  plain-61e40fa6a0db:
+    kind: plain
+    context: table
+    en: Posterior mean
+    es: Media posterior
+  plain-b2ce1f87c517:
+    kind: plain
+    context: table
+    en: Posterior median
+    es: Mediana posterior
   plain-f9aeedba18c3:
     kind: plain
     context: body
     en: Posterior spill shares by allowed route
     es: Proporciones de derrame posteriores por ruta permitida
+  plain-1390db54e885:
+    kind: plain
+    context: table
+    en: Programmatic Display
+    es: Programmatic Display
+  plain-ce6256f52e53:
+    kind: plain
+    context: table
+    en: Radio
+    es: Radio
+  plain-37de81c897a9:
+    kind: plain
+    context: table
+    en: Relative error
+    es: Error relativo
   plain-e679c14ca60e:
     kind: plain
     context: body
     en: Representative MMM input rows (two per city; three channels shown)
     es: Filas representativas de entrada al MMM (dos por ciudad; tres canales mostrados)
+  plain-ccbe0fd3db07:
+    kind: plain
+    context: table
+    en: Role
+    es: Rol
+  plain-ab5644bd6dc4:
+    kind: plain
+    context: table
+    en: Route
+    es: Ruta
   plain-3ead5b987c77:
     kind: plain
     context: body
@@ -1511,6 +1706,11 @@ blocks:
     context: body
     en: Spill-graph structural invariants (by construction)
     es: Invariancias estructurales del grafo de derrame (por construcción)
+  plain-3d1d00730467:
+    kind: plain
+    context: table
+    en: Status
+    es: Estado
   plain-48bf46c57b7a:
     kind: plain
     context: body
@@ -1535,6 +1735,26 @@ blocks:
     context: body
     en: The whole API idea
     es: La idea completa de la API
+  plain-622626345ee4:
+    kind: plain
+    context: table
+    en: Truth
+    es: Valor verdadero
+  plain-44abb134555f:
+    kind: plain
+    context: table
+    en: Type
+    es: Tipo
+  plain-6ca32287881d:
+    kind: plain
+    context: table
+    en: Valencia
+    es: Valencia
+  plain-d5d7668322e8:
+    kind: plain
+    context: table
+    en: Valencia Linear TV to Caracas
+    es: Linear TV en Valencia hacia Caracas
   plain-3395a1409bf7:
     kind: plain
     context: body
@@ -1550,11 +1770,131 @@ blocks:
     context: body
     en: What the model samples
     es: Lo que el modelo muestrea
+  plain-01a9fa057e90:
+    kind: plain
+    context: table
+    en: Y
+    es: Y
+  plain-6ee04d9983e3:
+    kind: plain
+    context: table
+    en: Z1
+    es: Z1
+  plain-f41a83d4855e:
+    kind: plain
+    context: table
+    en: Z2
+    es: Z2
+  plain-98e6333da050:
+    kind: plain
+    context: table
+    en: \> 400 (4 chains)
+    es: \> 400 (4 cadenas)
   plain-a1dd90bef9cf:
     kind: plain
     context: body
     en: '`MaskedPrior` is a gate, not a shrinkage prior'
     es: '`MaskedPrior` es una compuerta, no un prior de contracción'
+  plain-8156699e9c68:
+    kind: plain
+    context: table
+    en: city
+    es: city
+  plain-969921a469bd:
+    kind: plain
+    context: table
+    en: control
+    es: control
+  plain-4c5bcdfdd5b6:
+    kind: plain
+    context: table
+    en: date
+    es: date
+  plain-e11468d4489c:
+    kind: plain
+    context: table
+    en: datetime
+    es: datetime
+  plain-2c4faa5bfbe2:
+    kind: plain
+    context: table
+    en: email
+    es: email
+  plain-8a3a6f876cb8:
+    kind: plain
+    context: table
+    en: facebook
+    es: facebook
+  plain-ecb51088063e:
+    kind: plain
+    context: table
+    en: float
+    es: float
+  plain-7f0d90bf6da8:
+    kind: plain
+    context: table
+    en: google_search
+    es: google_search
+  plain-965b4df9039d:
+    kind: plain
+    context: table
+    en: instagram
+    es: instagram
+  plain-d417ce5a0df1:
+    kind: plain
+    context: table
+    en: linear_tv
+    es: linear_tv
+  plain-4cb55981a061:
+    kind: plain
+    context: table
+    en: media channel
+    es: canal de medios
+  plain-68ef95892852:
+    kind: plain
+    context: table
+    en: out_of_home
+    es: out_of_home
+  plain-b771851ec88b:
+    kind: plain
+    context: table
+    en: panel dimension
+    es: dimensión del panel
+  plain-3ac862f38cc8:
+    kind: plain
+    context: table
+    en: podcast
+    es: podcast
+  plain-a93623bcac2d:
+    kind: plain
+    context: table
+    en: programmatic_display
+    es: programmatic_display
+  plain-fbbf8f8cfba0:
+    kind: plain
+    context: table
+    en: radio
+    es: radio
+  plain-ff3c70136278:
+    kind: plain
+    context: table
+    en: str
+    es: str
+  plain-0d52bea39d7c:
+    kind: plain
+    context: table
+    en: target
+    es: variable objetivo
+  plain-031a4a5e416a:
+    kind: plain
+    context: table
+    en: time index
+    es: índice temporal
+  plain-d90de2ebe5a6:
+    kind: plain
+    context: table
+    en: youtube
+    es: youtube
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:

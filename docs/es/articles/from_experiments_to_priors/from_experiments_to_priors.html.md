@@ -372,9 +372,9 @@ pd.DataFrame({
 }).head()
 ```
 
-|     | Detected cumulative effect (mean) | 95% HDI lower | 95% HDI upper |
-|-----|-----------------------------------|---------------|---------------|
-| 0   | -8.65                             | -8.65         | -8.65         |
+|  | Efecto acumulado detectado (media) | Límite inferior del HDI del 95% | Límite superior del HDI del 95% |
+|----|----|----|----|
+| 0 | -8.65 | -8.65 | -8.65 |
 
 Hemos observado una disminución en las ventas de Venezuela después de reducir el gasto en meta. Esta disminución representa el *delta de contribución perdido* de nuestras actividades de marketing. Crucialmente, el HDI del 95% captura la incertidumbre en esa estimación — y llevaremos esta incertidumbre a lo largo de todo el camino hasta nuestras distribuciones prior.
 
@@ -404,7 +404,7 @@ pd.DataFrame({
 }).head()
 ```
 
-|  | Counterfactual spend/week | Actual spend/week | Treatment weeks | Total spend reduction |
+|  | Gasto contrafactual por semana | Gasto real por semana | Semanas de tratamiento | Reducción total del gasto |
 |----|----|----|----|----|
 | 0 | 3.1395 | 0.3319 | 10 | 28.076 |
 
@@ -810,10 +810,10 @@ pd.DataFrame({
 }).head()
 ```
 
-|     | Parameter       | Mean   | 95% HDI lower | 95% HDI upper |
-|-----|-----------------|--------|---------------|---------------|
-| 0   | alpha (scaled)  | 0.3779 | 0.3409        | 0.4409        |
-| 1   | lambda (scaled) | 0.7252 | 0.3269        | 1.2171        |
+|  | Parámetro | Media | Límite inferior del HDI del 95% | Límite superior del HDI del 95% |
+|----|----|----|----|----|
+| 0 | alpha (escalado) | 0.3779 | 0.3409 | 0.4409 |
+| 1 | lambda (escalado) | 0.7252 | 0.3269 | 1.2171 |
 
 Los valores posteriores escalados caen dentro de \[0, 1\], haciendo de la distribución Beta una elección natural. Usamos `find_constrained_prior` de PyMC para identificar parámetros Beta que concentren el 95% de su masa dentro del HDI del posterior de elicitation.
 
@@ -847,10 +847,10 @@ pd.DataFrame({
 }).head()
 ```
 
-|     | Parameter        | Beta alpha | Beta beta |
-|-----|------------------|------------|-----------|
-| 0   | saturation_alpha | 144.7220   | 223.4610  |
-| 1   | saturation_lam   | 4.0365     | 2.2068    |
+|     | Parámetro        | Parámetro alpha de la Beta | Parámetro beta de la Beta |
+|-----|------------------|----------------------------|---------------------------|
+| 0   | saturation_alpha | 144.7220                   | 223.4610                  |
+| 1   | saturation_lam   | 4.0365                     | 2.2068                    |
 
 Verifiquemos que las distribuciones Beta ajustadas reproduzcan fielmente el posterior de elicitation. Superponemos la PDF Beta sobre un histograma de las muestras posteriores escaladas — si ambas coinciden, podemos confiar en que la transferencia de información del experimento al prior del MMM es fiel.
 
@@ -1073,10 +1073,10 @@ pd.DataFrame({
 }).head()
 ```
 
-|     | Parameter     | Posterior mean | True value |
-|-----|---------------|----------------|------------|
-| 0   | alpha (meta)  | 2.85           | 2.75       |
-| 1   | lambda (meta) | 2.73           | 2.50       |
+|     | Parámetro     | Media posterior | Valor verdadero |
+|-----|---------------|-----------------|-----------------|
+| 0   | alpha (meta)  | 2.85            | 2.75            |
+| 1   | lambda (meta) | 2.73            | 2.50            |
 
 El modelo informado por experimentos recupera valores de parámetros mucho más cercanos a la verdad de referencia para meta — el canal en el que realizamos el experimento. Para google, el prior más amplio significa que el modelo depende más de los datos para aprender los parámetros, lo cual es exactamente el comportamiento esperado.
 
