@@ -15,7 +15,85 @@
 <link>https://cetagostini.github.io/diary.html</link>
 </image>
 <generator>quarto-1.7.31</generator>
-<lastBuildDate>Fri, 11 Dec 2026 22:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 22:00:00 GMT</lastBuildDate>
+<item>
+  <title>Came for the math, stayed for the people</title>
+  <dc:creator>Carlos Trujillo</dc:creator>
+  <link>https://cetagostini.github.io/diary/2026-12-16.html</link>
+  <description><![CDATA[ 
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+Skip to content
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+
+
+
+<link rel="canonical" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<p>Ok, so today I went back through my whole history with <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. Three years of GitHub. Issues, PRs, review comments, all of it. Honestly? Way more emotional than I expected for something that’s mostly diffs and CI logs.</p>
+<p>Short version: I tried it once for fun and it turned into a hobby. A very normal, very healthy hobby:</p>
+<p><a href="assets/pymc-marketing-story/pull-requests.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/pull-requests.svg" class="img-fluid" alt="Running total of pull requests opened from May 2023 to December 2026: 10 by the end of 2023, 29 by the end of 2024, 99 by the end of 2025 and 157 by December 2026, with monthly bars peaking at 33 in July 2026."></a></p>
+<p>Prepare for the long version…</p>
+<p>It all started with <strong>one question</strong> at Bolt. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That’s it. That was my whole idea. So on May 18, 2023 I opened <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first PR</a>. It had a function called <code>budget_allocator</code>, a plot where I wrote <em>plato</em> instead of <em>plateau</em> (Spanish and English fight for space in my head, sorry), and a lot of confidence.</p>
+<p>It never merged lol.</p>
+<p>But Juan Orduz replied like two hours later. He liked the idea, asked for tests, and pointed out something I had completely missed: carryover. If you see an ad on Friday and buy on Monday, and my curves only count Friday, I’m undervaluing that channel. Then my optimizer happily moves money away from it. Oops. (Side note: I also sent him screenshots to prove <code>pre-commit</code> was working on my machine. CI did not agree. Classic.)</p>
+<p>Second try was <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">#329</a>. While it was still open, I did <a href="https://www.youtube.com/watch?v=djXoPq60bRM">a webinar with Thomas Wiecki about Bolt’s road to MMM with PyMC</a>. A good chunk of it is me walking through diminishing-returns curves and how we fed them into SciPy’s <code>minimize</code> with budget constraints to get an allocation. And somewhere in there I basically pitch the PR: we already solved this for ourselves, so why not make it easier for everyone else?</p>
+<p>It merged in October. The tutorial went in on a Friday, and by Saturday <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">another PR</a> had landed because the notebook wasn’t showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.</p>
+<p>Then I got greedy. Say you sell in Venezuela, Colombia, Chile and Argentina. The obvious move is to fit the same MMM four times, one per country. Same equation, copy-pasted four times, four separate fits. But here’s the thing: the equation was fine. The problem was that it only knew about two indexes, time <img src="https://latex.codecogs.com/png.latex?t"> and channel <img src="https://latex.codecogs.com/png.latex?c">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ay_t%20=%20%5Calpha%20+%20%5Csum_c%20%5Cbeta_c%20%5C,%20f(x_%7B%5Cle%20t,c%7D)%20+%20%5Cvarepsilon_t%0A"></p>
+<p>where <img src="https://latex.codecogs.com/png.latex?f"> is adstock (which looks back at past spend, hence the <img src="https://latex.codecogs.com/png.latex?%5Cle%20t">) followed by saturation. So what if, instead of looping over countries <em>outside</em> the model, you just… add the index <em>inside</em> the equation?</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ay_%7Bt,g%7D%20=%20%5Calpha_g%20+%20%5Csum_c%20%5Cbeta_%7Bg,c%7D%20%5C,%20f(x_%7B%5Cle%20t,g,c%7D)%20+%20%5Cvarepsilon_%7Bt,g%7D%0A"></p>
+<p>That’s basically what I did. Same equation, one more letter. And once <img src="https://latex.codecogs.com/png.latex?g"> is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. You choose, parameter by parameter, what varies over what. Each country can have its own intercept while sharing the adstock decay. You can go hierarchical and let the countries with little data borrow from the others. And <img src="https://latex.codecogs.com/png.latex?g"> doesn’t even have to be a country. It can be a product, a retailer, or geo × product. Today that’s literally <code>dims=("geo",)</code> when you build the model.</p>
+<p><a href="assets/pymc-marketing-story/dimensions.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/dimensions.svg" class="img-fluid" alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C), next to three ways to index the same model: by geo, by product, or by geo and product together. Same equation, only the index changes."></a></p>
+<p>That took me four tries. The one that finally landed was <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">#1036</a>. And my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. He tried it on his own regions, it blew up with a beautiful <code>Cannot drop a non-broadcastable dimension</code> error, and he just… found the line and posted the fix. The irony? I had told adstock and saturation to only expect the <code>channel</code> dimension. I forgot my own new index lol. Someone debugging my half-finished code before I’d even finished it. I love open source.</p>
+<p>And then the part I’m most proud of, and honestly had the least to do with. Ricardo moved the model to <code>pymc.dims</code>, Juan moved it into <code>mmm.py</code>, Will led the 1.0 branch merge. And on August 7 that multidimensional MMM became <strong>the default</strong> in <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">PyMC-Marketing 1.0</a>. That’s insane to me. Still.</p>
+<p><a href="assets/pymc-marketing-story/commits.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/commits.svg" class="img-fluid" alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine, October 2023 to November 2026. Multidimensional MMM: 22 of 154 commits are mine, February 2025 to December 2026. Tall dark marks are my commits; short light marks are everyone else's."></a></p>
+<p>Some numbers, because I can’t help myself:</p>
+<ul>
+<li>When I joined, the latest version was 0.1.1. Now it’s 1.5.0, 43 releases later.</li>
+<li>157 PRs opened, 132 merged. 33 of them in July 2026 alone. Yeah, I know.</li>
+<li>Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.</li>
+<li>And at some point it flipped. In the last two years I reviewed 105 PRs from other people.</li>
+</ul>
+<p>That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking “can you look at my thing?” and started being the one looking. No idea when it happened. It’s not like you get a badge.</p>
+<p>And then there’s the part that still blows my mind. PyMC-Marketing has been <a href="https://pepy.tech/projects/pymc-marketing">downloaded around 2.5 million times</a> (that counts CI too, so grain of salt) and forked 465 times on GitHub. People I’ve never met start threads on GitHub because they’re trying to split budget <a href="https://github.com/pymc-labs/pymc-marketing/discussions/1659">across eight channels</a>, <a href="https://github.com/pymc-labs/pymc-marketing/issues/1940">across geographies</a>, or <a href="https://github.com/pymc-labs/pymc-marketing/discussions/2019">across the stages of a funnel</a>. Same question I had at Bolt, just bigger.</p>
+<p>And it’s not only tech companies. <a href="https://www.pymc-labs.com/case-studies/nurnberger">Nürnberger</a>, a German insurer, got a funnel-aware MMM built on top of it with PyMC Labs. PyMC Labs’ <a href="https://www.pymc-labs.com/case-studies/hellofresh">HelloFresh case study</a>, about which channels actually bring in new customers, lists it among its tools. And <a href="https://www.pymc-labs.com/case-studies/colgate-palmolive">Colgate-Palmolive</a>, after checking whether new products steal sales from their own catalog, cleared that work to go back into the library’s <code>customer_choice</code> module. Ride-hailing, meal kits, insurance, toothpaste. That’s a wild list.</p>
+<p>And PyMC-Marketing turned out to be just the front door. Once you’re in, you notice the house is huge, and that the same people are working in every room. So little by little I started wandering into the rooms I like the most.</p>
+<p><strong>Causal inference</strong>, first. Marketing is only one place where you need to know what actually caused something. Did the new policy reduce waiting times? Did the price change move demand? A lot of the time you can’t run an experiment, and that’s exactly what <a href="https://github.com/pymc-labs/CausalPy">CausalPy</a> is for. I’ve been contributing there since late 2023: Bayesian structural time series, and this year a big chunk of the PyMC 6 migration that ended up in its 1.0 release candidate. Then <a href="https://github.com/pymc-labs/pathmc">pathmc</a>, where you write down your causal assumptions and then <em>test</em> them against the data (DAG falsification, placebo refuters, causal discovery). And <a href="https://github.com/pymc-labs/pymc-generator">pymc-generator</a>, which draws random causal worlds with a known truth, using PyMC-Marketing’s own carryover and saturation pieces. Full circle.</p>
+<p><strong>Foundation models</strong>, second. What if, instead of fitting a new model for every dataset, a network learned inference once from lots of simulated marketing worlds whose causal graphs are known? That’s <a href="https://github.com/pymc-labs/pymc-mfm">River</a>, the first marketing foundation model we trained at PyMC Labs. The library is open and <a href="https://pypi.org/project/pymc-mfm/">on PyPI</a>, and in November Teemu and I presented its causal capabilities at the <a href="https://github.com/pymc-labs/CausalDataScienceMeeting2026">Causal Data Science Meeting</a>, slides in the open.</p>
+<p><strong>The math engine</strong>, third. PyMC-Marketing, CausalPy and the simulated worlds River learns from all run on <a href="https://github.com/pymc-devs/pytensor">PyTensor</a>. I’ve been helping with its MLX backend, so those models can run on the Apple silicon in the MacBook you already have on your desk. Along the way I also filed <a href="https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini">a few bug reports</a> for MLX itself, and opened <a href="https://github.com/pymc-devs/nutpie/pull/254">a PR to bring MLX to nutpie</a>, the sampler (still open, fingers crossed). And just for fun, a <a href="https://github.com/pymc-devs/pytensor/pull/2163">tiny transformer LLM example written in PyTensor</a>. Because why not.</p>
+<p><a href="assets/pymc-marketing-story/spread.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/spread.svg" class="img-fluid" alt="A graph starting at PyMC-Marketing in 2023 (157 PRs) and branching into causal inference (CausalPy, pathmc, pymc-generator), foundation models (pymc-mfm and River, the Causal Data Science Meeting 2026 talk) and the math engine (PyTensor, pytensor-ml, MLX, nutpie)."></a></p>
+<p>For me that’s always been the whole point of open source: put good science in the hands of as many people as possible. Not long ago, a proper Bayesian MMM was something only teams with a big budget could build. Now it’s <code>pip install pymc-marketing</code> and a notebook. The same goes for causal inference, for foundation models, for fast math on a normal laptop. Those are the areas I like the most, and where I think I can do the most good, for marketing and way beyond it. Seeing the work spread to so many places, and coming back better, is honestly the best part of all this. I’m really proud to be a small piece of it. And really grateful that the PyMC folks let me in. Back in 2023 I was just a guy with an optimizer and a typo.</p>
+<p>Anyway. If you’ve been lurking on a repo thinking you don’t know enough to contribute, you probably know enough to open an issue. Run a notebook, see where it breaks, <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">tell us</a>. Got a half-baked idea? Open the PR anyway. Worst case it doesn’t merge and someone explains carryover to you. That’s literally how I got here.</p>
+<p>Came for the math. Stayed for the people.</p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"pymc","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.","headline":"Came for the math, stayed for the people","inLanguage":"en","keywords":["pymc","mmm","open-source"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"Came for the math, stayed for the people","position":3}]}]}
+</script>
+
+ ]]></description>
+  <category>pymc</category>
+  <category>mmm</category>
+  <category>open-source</category>
+  <guid>https://cetagostini.github.io/diary/2026-12-16.html</guid>
+  <pubDate>Tue, 15 Dec 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://cetagostini.github.io/images/pymc_marketing_story.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Cheap encryption for LLM clusters</title>
   <dc:creator>Carlos Trujillo</dc:creator>
