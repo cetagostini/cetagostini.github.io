@@ -1,0 +1,16 @@
+filters/translate.lua
+  h_d36ca8649a0e95 571-601
+scripts/i18n_extract.py
+  h_d36ca8649a0e95 207-209,221-223,225
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "31297c9e9d536018b1b99408c223b02ee5c952d2",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
