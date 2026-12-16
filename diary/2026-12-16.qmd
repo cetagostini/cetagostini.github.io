@@ -2,6 +2,9 @@
 title: "Came for the math, stayed for the people"
 date: "2026-12-16"
 description: "Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected."
+image: "../images/pymc_marketing_story.jpg"
+image-alt: "A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward three open circles and one dashed circle."
+lightbox: true
 categories: [pymc, mmm, open-source]
 schema-section: diary
 ---
@@ -22,18 +25,18 @@ But Juan Orduz replied like two hours later. He liked the idea, asked for tests,
 
 Second try was [#329](https://github.com/pymc-labs/pymc-marketing/pull/329). While it was still open, I did [a webinar with Thomas Wiecki about Bolt's road to MMM with PyMC](https://www.youtube.com/watch?v=djXoPq60bRM). A good chunk of it is me walking through diminishing-returns curves and how we fed them into SciPy's `minimize` with budget constraints to get an allocation. And somewhere in there I basically pitch the PR: we already solved this for ourselves, so why not make it easier for everyone else?
 
-It merged in October. The tutorial went in on a Friday, and on Saturday I was opening [another PR](https://github.com/pymc-labs/pymc-marketing/pull/389) because the notebook wasn't showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.
+It merged in October. The tutorial went in on a Friday, and by Saturday [another PR](https://github.com/pymc-labs/pymc-marketing/pull/389) had landed because the notebook wasn't showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.
 
 Then I got greedy. Say you sell in Venezuela, Colombia, Chile and Argentina. The obvious move is to fit the same MMM four times, one per country. Same equation, copy-pasted four times, four separate fits. But here's the thing: the equation was fine. The problem was that it only knew about two indexes, time $t$ and channel $c$:
 
 $$
-y_t = \alpha + \sum_c \beta_c \, f(x_{t,c}) + \varepsilon_t
+y_t = \alpha + \sum_c \beta_c \, f(x_{\le t,c}) + \varepsilon_t
 $$
 
-where $f$ is adstock followed by saturation. So what if, instead of looping over countries *outside* the model, you just... add the index *inside* the equation?
+where $f$ is adstock (which looks back at past spend, hence the $\le t$) followed by saturation. So what if, instead of looping over countries *outside* the model, you just... add the index *inside* the equation?
 
 $$
-y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{t,g,c}) + \varepsilon_{t,g}
+y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{\le t,g,c}) + \varepsilon_{t,g}
 $$
 
 That's basically what I did. Same equation, one more letter. And once $g$ is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. You choose, parameter by parameter, what varies over what. Each country can have its own intercept while sharing the adstock decay. You can go hierarchical and let the countries with little data borrow from the others. And $g$ doesn't even have to be a country. It can be a product, a retailer, or geo × product. Today that's literally `dims=("geo",)` when you build the model.
@@ -48,24 +51,24 @@ And then the part I'm most proud of, and honestly had the least to do with. Rica
 
 Some numbers, because I can't help myself:
 
-- When I joined, the latest version was 0.1.1. Now it's 1.5.0. 43 releases in between.
+- When I joined, the latest version was 0.1.1. Now it's 1.5.0, 43 releases later.
 - 157 PRs opened, 132 merged. 33 of them in July 2026 alone. Yeah, I know.
 - Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.
 - And at some point it flipped. In the last two years I reviewed 105 PRs from other people.
 
 That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking "can you look at my thing?" and started being the one looking. No idea when it happened. It's not like you get a badge.
 
-And then there's the part that still blows my mind. PyMC-Marketing has been [downloaded around 2.5 million times](https://pepy.tech/projects/pymc-marketing) (that counts CI too, so grain of salt) and forked 465 times on GitHub. People I've never met open issues because they're trying to split budget [across eight channels](https://github.com/pymc-labs/pymc-marketing/issues/1659), [across geographies](https://github.com/pymc-labs/pymc-marketing/issues/1940), or [across the stages of a funnel](https://github.com/pymc-labs/pymc-marketing/issues/2019). Same question I had at Bolt, just bigger.
+And then there's the part that still blows my mind. PyMC-Marketing has been [downloaded around 2.5 million times](https://pepy.tech/projects/pymc-marketing) (that counts CI too, so grain of salt) and forked 465 times on GitHub. People I've never met start threads on GitHub because they're trying to split budget [across eight channels](https://github.com/pymc-labs/pymc-marketing/discussions/1659), [across geographies](https://github.com/pymc-labs/pymc-marketing/issues/1940), or [across the stages of a funnel](https://github.com/pymc-labs/pymc-marketing/discussions/2019). Same question I had at Bolt, just bigger.
 
-And it's not only tech companies. Working with PyMC Labs, [HelloFresh](https://www.pymc-labs.com/case-studies/hellofresh) used it to figure out which channels actually bring in new customers. [Nürnberger](https://www.pymc-labs.com/case-studies/nurnberger), a German insurer, got a funnel-aware MMM built on top of it. [Colgate-Palmolive](https://www.pymc-labs.com/case-studies/colgate-palmolive) used it to check whether new products steal sales from their own catalog, and then agreed to give that work back to the library as the `customer_choice` module. Ride-hailing, meal kits, insurance, toothpaste. That's a wild list.
+And it's not only tech companies. [Nürnberger](https://www.pymc-labs.com/case-studies/nurnberger), a German insurer, got a funnel-aware MMM built on top of it with PyMC Labs. PyMC Labs' [HelloFresh case study](https://www.pymc-labs.com/case-studies/hellofresh), about which channels actually bring in new customers, lists it among its tools. And [Colgate-Palmolive](https://www.pymc-labs.com/case-studies/colgate-palmolive), after checking whether new products steal sales from their own catalog, cleared that work to go back into the library's `customer_choice` module. Ride-hailing, meal kits, insurance, toothpaste. That's a wild list.
 
 And PyMC-Marketing turned out to be just the front door. Once you're in, you notice the house is huge, and that the same people are working in every room. So little by little I started wandering into the rooms I like the most.
 
-**Causal inference**, first. Marketing is only one place where you need to know what actually caused something. Did the new policy reduce waiting times? Did the price change move demand? A lot of the time you can't run an experiment, and that's exactly what [CausalPy](https://github.com/pymc-labs/CausalPy) is for. I've been contributing there since late 2023: Bayesian structural time series, and this year a big chunk of the PyMC 6 migration that ended up in its 1.0 release. Then [pathmc](https://github.com/pymc-labs/pathmc), where you write down your causal assumptions and then *test* them against the data (DAG falsification, placebo refuters, causal discovery). And [pymc-generator](https://github.com/pymc-labs/pymc-generator), which draws random causal worlds with a known truth, using PyMC-Marketing's own carryover and saturation pieces. Full circle.
+**Causal inference**, first. Marketing is only one place where you need to know what actually caused something. Did the new policy reduce waiting times? Did the price change move demand? A lot of the time you can't run an experiment, and that's exactly what [CausalPy](https://github.com/pymc-labs/CausalPy) is for. I've been contributing there since late 2023: Bayesian structural time series, and this year a big chunk of the PyMC 6 migration that ended up in its 1.0 release candidate. Then [pathmc](https://github.com/pymc-labs/pathmc), where you write down your causal assumptions and then *test* them against the data (DAG falsification, placebo refuters, causal discovery). And [pymc-generator](https://github.com/pymc-labs/pymc-generator), which draws random causal worlds with a known truth, using PyMC-Marketing's own carryover and saturation pieces. Full circle.
 
 **Foundation models**, second. What if, instead of fitting a new model for every dataset, a network learned inference once from lots of simulated marketing worlds whose causal graphs are known? That's [River](https://github.com/pymc-labs/pymc-mfm), the first marketing foundation model we trained at PyMC Labs. The library is open and [on PyPI](https://pypi.org/project/pymc-mfm/), and in November Teemu and I presented its causal capabilities at the [Causal Data Science Meeting](https://github.com/pymc-labs/CausalDataScienceMeeting2026), slides in the open.
 
-**The math engine**, third. Everything above runs on [PyTensor](https://github.com/pymc-devs/pytensor). I've been helping with its MLX backend, so these models can run fast on the MacBook you already have on your desk. Along the way I also filed [a few bug reports](https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini) for MLX itself, and opened [a PR to bring MLX to nutpie](https://github.com/pymc-devs/nutpie/pull/254), the sampler (still open, fingers crossed). And just for fun, a [tiny transformer LLM example written in PyTensor](https://github.com/pymc-devs/pytensor/pull/2163). Because why not.
+**The math engine**, third. PyMC-Marketing, CausalPy and the simulated worlds River learns from all run on [PyTensor](https://github.com/pymc-devs/pytensor). I've been helping with its MLX backend, so those models can run on the Apple silicon in the MacBook you already have on your desk. Along the way I also filed [a few bug reports](https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini) for MLX itself, and opened [a PR to bring MLX to nutpie](https://github.com/pymc-devs/nutpie/pull/254), the sampler (still open, fingers crossed). And just for fun, a [tiny transformer LLM example written in PyTensor](https://github.com/pymc-devs/pytensor/pull/2163). Because why not.
 
 ![](assets/pymc-marketing-story/spread.svg){fig-alt="A graph starting at PyMC-Marketing in 2023 (157 PRs) and branching into causal inference (CausalPy, pathmc, pymc-generator), foundation models (pymc-mfm and River, the Causal Data Science Meeting 2026 talk) and the math engine (PyTensor, pytensor-ml, MLX, nutpie)."}
 

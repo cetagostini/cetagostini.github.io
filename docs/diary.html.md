@@ -6,9 +6,7 @@ Source: https://cetagostini.github.io/diary.html
 
 just random thoughts, things I’m working on, stuff I find interesting. no structure, no plan. sometimes about Bayesian stuff, sometimes about the site, sometimes just whatever.
 
-<a href="./diary/2026-12-16.html" class="no-external"></a>
-
-<img src="diary/assets/pymc-marketing-story/pull-requests.svg" class="thumbnail-image card-img" alt="Running total of pull requests opened from May 2023 to December 2026: 10 by the end of 2023, 29 by the end of 2024, 99 by the end of 2025 and 157 by December 2026, with monthly bars peaking at 33 in July 2026." />
+<a href="./diary/2026-12-16.html" class="no-external"><img src="./images/pymc_marketing_story.jpg" class="thumbnail-image" alt="A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward three open circles and one dashed circle." /></a>
 
 ### <a href="./diary/2026-12-16.html" class="no-external">Came for the math, stayed for the people</a>
 

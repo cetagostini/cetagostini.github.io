@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc">
   <title id="title">From PyMC-Marketing to the rest of the open-source stack</title>
-  <desc id="desc">A graph that starts at PyMC-Marketing in 2023 with 157 pull requests and branches into three areas. Causal inference: CausalPy (since 2023, 57 PRs, BSTS, the PyMC 6 migration and the 1.0 release), pathmc (2026, DAG falsification and causal discovery) and pymc-generator (2026, random causal worlds built with PyMC-Marketing transforms). Foundation models: pymc-mfm and River (2026, 77 PRs, first PyPI release) and the Causal Data Science Meeting 2026 talk. The math engine: PyTensor (since 2025, MLX backend for Apple silicon), pytensor-ml (2026, transformers written in PyTensor), MLX (2025, bug reports) and nutpie (2025, open PR adding an MLX backend to the sampler).</desc>
+  <desc id="desc">A graph that starts at PyMC-Marketing in 2023 with 157 pull requests and branches into three areas. Causal inference: CausalPy (since 2023, 57 PRs, BSTS, the PyMC 6 migration and the 1.0 release candidate), pathmc (2026, DAG falsification and causal discovery) and pymc-generator (2026, random causal worlds built with PyMC-Marketing transforms). Foundation models: pymc-mfm, the library behind River (2026, 77 PRs, on PyPI) and the Causal Data Science Meeting 2026 talk. The math engine: PyTensor (since 2025, MLX backend for Apple silicon), pytensor-ml (2026, transformers written in PyTensor), MLX (2025, bug reports) and nutpie (2025, open PR adding an MLX backend to the sampler).</desc>
   <defs>
     <style>
       .bg    { fill: #FDF6ED; }
@@ -64,7 +64,7 @@
   <g>
     <circle cx="626" cy="152" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
     <text class="proj" x="644" y="150">CausalPy<tspan class="year" dx="8">2023</tspan></text>
-    <text class="meta" x="644" y="168">57 PRs · BSTS, the PyMC 6 migration, the 1.0 release</text>
+    <text class="meta" x="644" y="168">57 PRs · BSTS, the PyMC 6 migration, the 1.0 RC</text>
 
     <circle cx="626" cy="202" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
     <text class="proj" x="644" y="200">pathmc<tspan class="year" dx="8">2026</tspan></text>
@@ -79,7 +79,7 @@
   <g>
     <circle cx="626" cy="344" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
     <text class="proj" x="644" y="342">pymc-mfm · River<tspan class="year" dx="8">2026</tspan></text>
-    <text class="meta" x="644" y="360">77 PRs · the first marketing foundation model, on PyPI</text>
+    <text class="meta" x="644" y="360">77 PRs · the library behind River, on PyPI</text>
 
     <circle cx="626" cy="394" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
     <text class="proj" x="644" y="392">Causal Data Science Meeting<tspan class="year" dx="8">2026</tspan></text>
