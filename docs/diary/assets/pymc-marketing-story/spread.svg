@@ -13,7 +13,7 @@
       .meta  { font: 400 12.5px Inter, sans-serif; fill: #6B665C; }
       .year  { font: 600 11px Inter, sans-serif; fill: #4F6B4A; }
       .trunk { fill: none; stroke: #778873; stroke-width: 3; stroke-linecap: round; }
-      .twig  { fill: none; stroke: #A1BC98; stroke-width: 1.6; stroke-linecap: round; }
+      .twig  { fill: none; stroke: #778873; stroke-width: 1.6; stroke-linecap: round; }
       .rule  { stroke: #DCCFC0; stroke-width: 1; }
     </style>
   </defs>

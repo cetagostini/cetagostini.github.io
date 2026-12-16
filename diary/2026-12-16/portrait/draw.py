@@ -272,7 +272,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         png = Path(tmp) / "portrait.png"
         subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", str(png), str(SVG)], check=True)
-        Image.open(png).convert("RGB").save(IMAGE, quality=93, optimize=True, progressive=True)
+        Image.open(png).convert("RGB").save(IMAGE, quality=93, optimize=True, progressive=True, keep_rgb=True)
     print(SVG, f"{SVG.stat().st_size / 1024:.0f} KiB ->", IMAGE)
 
 
