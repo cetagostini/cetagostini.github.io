@@ -8,11 +8,11 @@ just random thoughts, things I’m working on, stuff I find interesting. no stru
 
 <a href="./diary/2026-12-16.html" class="no-external"> </a>
 
-### <a href="./diary/2026-12-16.html" class="no-external">just one more commit</a>
+### <a href="./diary/2026-12-16.html" class="no-external">when did I start saying “we”?</a>
 
 pymc mmm open-source <a href="./diary/2026-12-16.html" class="no-external"></a>
 
-My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.
+I went looking for my first PyMC-Marketing pull request and ended up reading a three-year-old conversation about where to spend the next dollar.
 
 <a href="./diary/2026-12-16.html" class="no-external">Dec 16, 2026 Carlos Trujillo</a> <a href="./diary/2026-12-12.html" class="no-external"><img src="./images/encrypted_inference.jpg" class="thumbnail-image" alt="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle." /></a>
 

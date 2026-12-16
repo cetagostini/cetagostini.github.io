@@ -8,9 +8,9 @@
 
 <meta name="author" content="Carlos Trujillo">
 <meta name="dcterms.date" content="2026-12-16">
-<meta name="description" content="My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.">
+<meta name="description" content="I went looking for my first PyMC-Marketing pull request and ended up reading a three-year-old conversation about where to spend the next dollar.">
 
-<title>just one more commit – Marketing Science Blog</title>
+<title>when did I start saying “we”? – Marketing Science Blog</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -115,11 +115,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="just one more commit – Marketing Science Blog">
-<meta property="og:description" content="My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.">
+<meta property="og:title" content="when did I start saying “we”? – Marketing Science Blog">
+<meta property="og:description" content="I went looking for my first PyMC-Marketing pull request and ended up reading a three-year-old conversation about where to spend the next dollar.">
 <meta property="og:site_name" content="Marketing Science Blog">
-<meta name="twitter:title" content="just one more commit – Marketing Science Blog">
-<meta name="twitter:description" content="My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.">
+<meta name="twitter:title" content="when did I start saying “we”? – Marketing Science Blog">
+<meta name="twitter:description" content="I went looking for my first PyMC-Marketing pull request and ended up reading a three-year-old conversation about where to spend the next dollar.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -210,7 +210,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">just one more commit</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">when did I start saying “we”?</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
   <div class="quarto-categories">
     <div class="quarto-category">pymc</div>
     <div class="quarto-category">mmm</div>
@@ -220,7 +220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.
+    I went looking for my first PyMC-Marketing pull request and ended up reading a three-year-old conversation about where to spend the next dollar.
   </div>
 </div>
 
@@ -254,16 +254,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
 <link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
 <link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
-<p>I went back and read <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first pull request</a> to <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. May 2023. I wanted to figure out how to split a fixed ad budget across channels, and I’d accidentally written <em>plato</em> instead of <em>plateau</em> on a plot. Juan Orduz had a better thing for me to worry about: my curves left out the sales an ad can generate <em>after</em> it runs. That PR never merged. Juan would go on to review 102 of mine. Thanks for sticking with me, Juan.</p>
-<p>The <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">optimizer</a> landed in October. The tutorial went in on a Friday, and on Saturday we <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">fixed the docs so people could actually find it</a>. So much for the weekend. That tutorial has since had 34 commits from 10 authors. I started it; a bunch of people made it worth keeping.</p>
-<p>A couple of years later, I got <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">one media mix model working across four countries</a>. Four tries, fittingly. The cool part was partial pooling: a country with less data could borrow information from the others without having to assume ads worked exactly the same everywhere. Ricardo, Juan, Will, and others took that work further, and the multidimensional model became the default in <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">1.0</a>. Now I’m back to tinkering with <a href="https://github.com/pymc-labs/pymc-marketing/blob/main/examples/multidimensional_multiplicative_terms.ipynb">a notebook</a> where search spend is measured by product type, but sales are measured by product and retailer. No need to pretend we know how that spend breaks down by retailer.</p>
-<p>The project went from 0.1.1 to 1.5.0 in the time it took me to open 157 PRs. And somehow the bit I keep coming back to is that first review. If you’ve been waiting until you know enough to contribute, pick a notebook and run it. If a step breaks or a sentence makes you read it three times, <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">tell us where you got stuck</a>. I’d be happy to see your first PR, <em>plato</em> and all.</p>
+<p>so I can tell you exactly when I opened <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first pull request</a> to <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. May 18, 2023. what I can’t tell you is when I started saying <em>we</em>.</p>
+<p>I was reading through it today and there’s this bit where I’m explaining what I wanted to do with the curves “generated by your model.” <em>your model</em>. it’s such a small thing, but it made me smile. back then I was a guy using a library, writing to the people who made it because I had an idea I thought they might like.</p>
+<p>the idea was pretty straightforward. say you’ve fitted a marketing mix model and you’re happy with how well it explains last year’s sales. lovely. now you have the exact same budget for next year and somebody asks you, “ok Carlos, so how much do I put into each channel?”</p>
+<p>that’s the part I wanted to build.</p>
+<p>a couple of hours later Juan Orduz replied. he liked the idea, asked me to add some tests and pointed out a problem with the curves I was using. imagine you see an ad on Friday and buy the product on Monday. if I only count what the ad did for sales on Friday, I’m going to undervalue that channel. now give my optimizer a choice between that channel and one where people buy immediately. see the problem?</p>
+<p>we went back and forth about how to account for that carryover. I sent him a Colab notebook. I also sent screenshots of <code>pre-commit</code> because apparently “it works on my machine” is a lot more convincing if you attach a picture lol.</p>
+<p>that pull request never merged.</p>
+<p>we finally <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">merged the budget optimizer</a> in October, on my second try. reading Juan’s first reply again, I think I know why I came back. he’d taken the time to read my half-finished code, think through a problem I cared about and ask me what <em>I</em> thought we should do about it.</p>
+<p>now take that same budget question and imagine you’re responsible for Venezuela, Colombia, Chile and Argentina. does a dollar spent on TV go as far in all four countries? probably not. but if you have very little data in one of them, it’d be nice to learn something from the other three. that’s what got me excited about <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">building a model that could handle all four together</a>.</p>
+<p>in October 2024, while I was still working on it, Tim McWilliams tried to do exactly that with his own regions. he got a rather spectacular Python error. I’d told part of the model to expect a channel dimension and forgotten to tell it there could be a region dimension too. Tim posted the error, pointed to the line and showed us the change that got his model running.</p>
+<p>I love that comment. I hadn’t even finished the thing and somebody was already helping me fix it.</p>
+<p>it took me four attempts to get that model into the library. Ricardo Vieira, Juan, Will Dean and a bunch of other people kept working on it, and this August it became <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">the default</a>. I’m ridiculously proud of that one.</p>
+<p>when I showed up, PyMC-Marketing was on version 0.1.1. we’re on 1.5.0 now. I counted 157 pull requests of mine, and Juan reviewed 102 of them. Juan, if you’re reading this, man, thank you.</p>
+<p>anyway, if you use something we’ve built and you get stuck, please <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">come tell us</a>. send the little example that broke. tell us what you expected it to do. and if you have an idea for how to fix it but you’re not quite sure it’ll work, I’d genuinely love to see it.</p>
+<p>that’s my favorite part of getting to say <em>we</em>. I get to be on the other end of that conversation now.</p>
 
 
 <!-- -->
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"pymc","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.","headline":"just one more commit","inLanguage":"en","keywords":["pymc","mmm","open-source"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"just one more commit","position":3}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"pymc","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"I went looking for my first PyMC-Marketing pull request and ended up reading a three-year-old conversation about where to spend the next dollar.","headline":"when did I start saying “we”?","inLanguage":"en","keywords":["pymc","mmm","open-source"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"when did I start saying “we”?","position":3}]}]}
 </script>
 
 </main> <!-- /main -->
@@ -718,20 +729,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "just one more commit"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "when did I start saying “we”?"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-16"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "My first PyMC-Marketing pull request never merged. Three years later, I'm still here, and I'd love for you to try contributing too."</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "I went looking for my first PyMC-Marketing pull request and ended up reading a three-year-old conversation about where to spend the next dollar."</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [pymc, mmm, open-source]</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">schema-section:</span><span class="co"> diary</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>I went back and read <span class="co">[</span><span class="ot">my first pull request</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/287)</span> to <span class="co">[</span><span class="ot">PyMC-Marketing</span><span class="co">](https://www.pymc-marketing.io/)</span>. May 2023. I wanted to figure out how to split a fixed ad budget across channels, and I'd accidentally written *plato* instead of *plateau* on a plot. Juan Orduz had a better thing for me to worry about: my curves left out the sales an ad can generate *after* it runs. That PR never merged. Juan would go on to review 102 of mine. Thanks for sticking with me, Juan.</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>so I can tell you exactly when I opened <span class="co">[</span><span class="ot">my first pull request</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/287)</span> to <span class="co">[</span><span class="ot">PyMC-Marketing</span><span class="co">](https://www.pymc-marketing.io/)</span>. May 18, 2023. what I can't tell you is when I started saying *we*.</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">optimizer</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/329)</span> landed in October. The tutorial went in on a Friday, and on Saturday we <span class="co">[</span><span class="ot">fixed the docs so people could actually find it</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/389)</span>. So much for the weekend. That tutorial has since had 34 commits from 10 authors. I started it; a bunch of people made it worth keeping.</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>I was reading through it today and there's this bit where I'm explaining what I wanted to do with the curves “generated by your model.” *your model*. it's such a small thing, but it made me smile. back then I was a guy using a library, writing to the people who made it because I had an idea I thought they might like.</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>A couple of years later, I got <span class="co">[</span><span class="ot">one media mix model working across four countries</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/1036)</span>. Four tries, fittingly. The cool part was partial pooling: a country with less data could borrow information from the others without having to assume ads worked exactly the same everywhere. Ricardo, Juan, Will, and others took that work further, and the multidimensional model became the default in <span class="co">[</span><span class="ot">1.0</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0)</span>. Now I'm back to tinkering with <span class="co">[</span><span class="ot">a notebook</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/blob/main/examples/multidimensional_multiplicative_terms.ipynb)</span> where search spend is measured by product type, but sales are measured by product and retailer. No need to pretend we know how that spend breaks down by retailer.</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>the idea was pretty straightforward. say you've fitted a marketing mix model and you're happy with how well it explains last year's sales. lovely. now you have the exact same budget for next year and somebody asks you, “ok Carlos, so how much do I put into each channel?”</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>The project went from 0.1.1 to 1.5.0 in the time it took me to open 157 PRs. And somehow the bit I keep coming back to is that first review. If you've been waiting until you know enough to contribute, pick a notebook and run it. If a step breaks or a sentence makes you read it three times, <span class="co">[</span><span class="ot">tell us where you got stuck</span><span class="co">](https://www.pymc-marketing.io/en/stable/contributing/index.html)</span>. I'd be happy to see your first PR, *plato* and all.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>that's the part I wanted to build.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>a couple of hours later Juan Orduz replied. he liked the idea, asked me to add some tests and pointed out a problem with the curves I was using. imagine you see an ad on Friday and buy the product on Monday. if I only count what the ad did for sales on Friday, I'm going to undervalue that channel. now give my optimizer a choice between that channel and one where people buy immediately. see the problem?</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>we went back and forth about how to account for that carryover. I sent him a Colab notebook. I also sent screenshots of <span class="in">`pre-commit`</span> because apparently “it works on my machine” is a lot more convincing if you attach a picture lol.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>that pull request never merged.</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>we finally <span class="co">[</span><span class="ot">merged the budget optimizer</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/329)</span> in October, on my second try. reading Juan's first reply again, I think I know why I came back. he'd taken the time to read my half-finished code, think through a problem I cared about and ask me what *I* thought we should do about it.</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>now take that same budget question and imagine you're responsible for Venezuela, Colombia, Chile and Argentina. does a dollar spent on TV go as far in all four countries? probably not. but if you have very little data in one of them, it'd be nice to learn something from the other three. that's what got me excited about <span class="co">[</span><span class="ot">building a model that could handle all four together</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/1036)</span>.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>in October 2024, while I was still working on it, Tim McWilliams tried to do exactly that with his own regions. he got a rather spectacular Python error. I'd told part of the model to expect a channel dimension and forgotten to tell it there could be a region dimension too. Tim posted the error, pointed to the line and showed us the change that got his model running.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>I love that comment. I hadn't even finished the thing and somebody was already helping me fix it.</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>it took me four attempts to get that model into the library. Ricardo Vieira, Juan, Will Dean and a bunch of other people kept working on it, and this August it became <span class="co">[</span><span class="ot">the default</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0)</span>. I'm ridiculously proud of that one.</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>when I showed up, PyMC-Marketing was on version 0.1.1. we're on 1.5.0 now. I counted 157 pull requests of mine, and Juan reviewed 102 of them. Juan, if you're reading this, man, thank you.</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>anyway, if you use something we've built and you get stuck, please <span class="co">[</span><span class="ot">come tell us</span><span class="co">](https://www.pymc-marketing.io/en/stable/contributing/index.html)</span>. send the little example that broke. tell us what you expected it to do. and if you have an idea for how to fix it but you're not quite sure it'll work, I'd genuinely love to see it.</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>that's my favorite part of getting to say *we*. I get to be on the other end of that conversation now.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
