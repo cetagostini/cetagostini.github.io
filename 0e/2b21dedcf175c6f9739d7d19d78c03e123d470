@@ -1,0 +1,26 @@
+diary/2026-12-16.qmd
+  h_d36ca8649a0e95 4,29,31-33,41-71,108,124-126,128,130
+docs/diary.html
+  h_d36ca8649a0e95 291,313
+docs/diary.html.md
+  h_d36ca8649a0e95 15
+docs/diary.xml
+  h_d36ca8649a0e95 60-63,76-151,196,216,218-221,231
+docs/diary/2026-12-16.html
+  h_d36ca8649a0e95 11,119,124,202-203,208,240,289-292,305-380,425,445,447-450,460,918,943,945,947,949,951,953,955,957-963,965,967,969,971,973,975,977-1052
+docs/diary/2026-12-16.html.md
+  h_d36ca8649a0e95 3,24,26-28,39-69,112,131-133,135,137
+docs/search.json
+  h_d36ca8649a0e95 31-32,34-42,70,73-74,76-77,595
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e2b21dedcf175c6f9739d7d19d78c03e123d470",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
