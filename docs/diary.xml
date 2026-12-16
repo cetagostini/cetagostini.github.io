@@ -15,7 +15,85 @@
 <link>https://cetagostini.github.io/diary.html</link>
 </image>
 <generator>quarto-1.7.31</generator>
-<lastBuildDate>Fri, 11 Dec 2026 22:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 22:00:00 GMT</lastBuildDate>
+<item>
+  <title>Learning what drove sales: From PFNs to River</title>
+  <dc:creator>Carlos Trujillo</dc:creator>
+  <link>https://cetagostini.github.io/diary/2026-12-16.html</link>
+  <description><![CDATA[ 
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+Skip to content
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+
+
+
+<link rel="canonical" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<p>Two marketing mix models can predict the same sales and disagree about whether paid search drove them. One gives search the credit. The other gives it to a promotion that ran at the same time. Both can fit the history. They can still recommend opposite budget decisions.</p>
+<p>The <a href="https://www.linkedin.com/feed/update/urn:li:activity:7480199026391351296/">public sketch in July</a> started with a familiar routine: choose a carryover function, a saturation curve, and a set of controls. Fit the model, then do it again when one assumption changes. A prior-data fitted network offered a way to reuse some of that work. The research question was whether it could estimate contributions without choosing a single graph up front.</p>
+<section id="a-pfn-moves-the-fitting-work-up-front" class="level2">
+<h2 class="anchored" data-anchor-id="a-pfn-moves-the-fitting-work-up-front">A PFN moves the fitting work up front</h2>
+<p>In the original <a href="https://arxiv.org/abs/2112.10510">prior-data fitted network (PFN) paper</a>, a simulator draws a prediction task from a prior. The network learns a distribution for a held-out label given the target inputs and the labeled examples. Training repeats across many such tasks. At inference, the network uses examples from a new dataset as context without changing its weights. Its predictions approximate the posterior predictive distribution under the training prior.</p>
+<p>That last part is the bargain. The simulator defines which worlds the network has reason to expect. It can vary which inputs affect sales, how long an effect lasts, and where returns diminish. More simulations make more examples of those assumptions. They do not add a mechanism that the simulator never allows.</p>
+</section>
+<section id="predicting-sales-was-the-easy-question-to-ask" class="level2">
+<h2 class="anchored" data-anchor-id="predicting-sales-was-the-easy-question-to-ask">Predicting sales was the easy question to ask</h2>
+<p>A forecast has an answer to check: wait for the next week of sales. A contribution does not. No line in next week’s sales report tells the analyst how much came from paid search. The simulator can supply that label because it generated both the observed sales and the parts that produced them.</p>
+<p>That distinction changed what counted as success. A model could get the total right and give credit to a channel that had no direct effect. The training task had to represent uncertainty about which inputs matter and how much they contribute under each structure.</p>
+</section>
+<section id="an-omitted-driver-made-the-difference-visible" class="level2">
+<h2 class="anchored" data-anchor-id="an-omitted-driver-made-the-difference-visible">An omitted driver made the difference visible</h2>
+<p>The useful test was to remove a driver from the model’s inputs <strong>without</strong> removing its effect from simulated sales. A model can still forecast well by giving the missing signal to a visible input that moves with it. The <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel">hidden-channel test</a> scored only the contributions of inputs that stayed visible. Even after averaging over graphs, River overestimated the visible media total on average in that test. Supplying the simulator’s graph for the visible inputs did not remove the bias.</p>
+<p>The <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#what">published benchmarks</a> compare paired fits across six synthetic tests. Graph-averaged River had lower median absolute relative error on holdout media and control totals than the constant-intercept Bayesian model. Its mean absolute sales forecast error, scaled by average observed sales, was higher. Both methods saw the same future media and control inputs, but not the held-out sales.</p>
+<p>The comparison includes fits that failed sampling checks. In the all-inputs test, only 19 of 75 constant-intercept fits passed. Filtering those fits out can leave different case sets for different methods.</p>
+</section>
+<section id="river-samples-a-structure-then-a-decomposition" class="level2">
+<h2 class="anchored" data-anchor-id="river-samples-a-structure-then-a-decomposition">River samples a structure, then a decomposition</h2>
+<p>The November <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#training">River 1.0 research preview</a> keeps the PFN idea of learning from simulated worlds. Which structures are plausible? What do the contributions look like under each one? The architecture gives each question its own step.</p>
+<ol type="1">
+<li>A <strong>transformer encoder</strong> reads weekly media and controls, plus sales for the observed weeks. Attention works along two axes: across weeks for each input and across inputs within a week.</li>
+<li>A <strong>graph router</strong> uses that representation to sample a graph from the model’s supported family.</li>
+<li>A <strong>graph-conditioned flow decoder</strong> takes the encoded data, the graph, and a draw of noise. It returns one draw of baseline, media, and control contributions. The decoder learns this mapping through conditional flow matching.</li>
+</ol>
+<p>Sampling different graphs carries structural uncertainty into the estimates. Supplying a graph instead shows what the model estimates under that assumption. Neither route refits the network on the new data. The <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#speed">timing benchmark</a> reports the routes separately: supplying a graph skips discovery, but River still has to estimate contributions.</p>
+<p>A supplied graph is a hypothesis, not an intervention. Averaging over graphs can express uncertainty about an effect, but it does not supply evidence that distinguishes observationally equivalent explanations.</p>
+</section>
+<section id="what-the-simulator-still-has-to-get-right" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-simulator-still-has-to-get-right">What the simulator still has to get right</h2>
+<p>The structure benchmarks score direct links from visible inputs to sales, not recovery of a business’s whole causal graph. One test used twelve media channels after training with at most ten. That is a different challenge from learning a new kind of relationship between spend and sales. The release reports weaker structure recovery for some relationships outside the training family.</p>
+<p>One benchmark used real spend patterns to shape the simulated inputs. That makes the inputs more familiar, but the contributions are still the ones the simulator assigned. Historical sales alone cannot verify that split for a real business.</p>
+<p>The part worth keeping from this research is the change in where the analyst spends time. A reusable inference procedure makes it cheaper to ask what a different model would say. It also makes the choice of worlds to train on more consequential. When two plausible structures agree on the sales forecast but recommend different budgets, what experiment would distinguish them?</p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"bayesian","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"A research diary on prior-data fitted networks, the difference between forecasting sales and explaining them, and the graph-conditioned architecture behind River.","headline":"Learning what drove sales: From PFNs to River","inLanguage":"en","keywords":["bayesian","causal","marketing","machine learning"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"Learning what drove sales: From PFNs to River","position":3}]}]}
+</script>
+</section>
+
+ ]]></description>
+  <category>bayesian</category>
+  <category>causal</category>
+  <category>marketing</category>
+  <category>machine learning</category>
+  <guid>https://cetagostini.github.io/diary/2026-12-16.html</guid>
+  <pubDate>Tue, 15 Dec 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://cetagostini.github.io/images/pfn-structure.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Cheap encryption for LLM clusters</title>
   <dc:creator>Carlos Trujillo</dc:creator>
