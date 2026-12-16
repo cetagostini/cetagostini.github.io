@@ -1,0 +1,14 @@
+diary/2026-12-16.qmd
+  h_d36ca8649a0e95 70,100,122,126,128,130,132,134,136,138,140-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f7f1c82e09b6f44130036c8367c00dfe68aceb1f",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
