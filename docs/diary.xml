@@ -43,7 +43,9 @@ Skip to content
 <link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
 <link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
 <p>Ok, so today I went back through my whole history with <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. Three years of GitHub. Issues, PRs, review comments, all of it. Honestly? Way more emotional than I expected for something that’s mostly diffs and CI logs.</p>
-<p>Short version: I tried it once for fun and it turned into a hobby. Long version below.</p>
+<p>Short version: I tried it once for fun and it turned into a hobby. A very normal, very healthy hobby:</p>
+<p><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/pull-requests.png" class="img-fluid" alt="Cumulative pull requests from May 2023 to December 2026: 10 by 2023, 29 by 2024, 99 by 2025 and 157 by 2026. Text reads: 33 in July 2026 alone. A perfectly normal hobby."></p>
+<p>Long version below.</p>
 <p>It all started with <strong>one question</strong> at Bolt. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That’s it. That was my whole idea. So on May 18, 2023 I opened <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first PR</a>. It had a function called <code>budget_allocator</code>, a plot where I wrote <em>plato</em> instead of <em>plateau</em> (Spanish and English fight for space in my head, sorry), and a lot of confidence.</p>
 <p>It never merged lol.</p>
 <p>But Juan Orduz replied like two hours later. He liked the idea, asked for tests, and pointed out something I had completely missed: carryover. If you see an ad on Friday and buy on Monday, and my curves only count Friday, I’m undervaluing that channel. Then my optimizer happily moves money away from it. Oops. (Side note: I also sent him screenshots to prove <code>pre-commit</code> was working on my machine. CI did not agree. Classic.)</p>
@@ -59,10 +61,9 @@ Skip to content
 <p>And then the part I’m most proud of, and honestly had the least to do with. Ricardo moved the model to <code>pymc.dims</code>, Juan moved it into <code>mmm.py</code>, Will led the 1.0 branch merge. And on August 7 that multidimensional MMM became <strong>the default</strong> in <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">PyMC-Marketing 1.0</a>. That’s insane to me. Still.</p>
 <p><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/commits.png" class="img-fluid" alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine. Multidimensional MMM: 22 of 154 commits are mine. Tall marks are my commits; short marks are everyone else's."></p>
 <p>Some numbers, because I can’t help myself:</p>
-<p><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/pull-requests.png" class="img-fluid" alt="Cumulative pull requests from May 2023 to December 2026: 10 by 2023, 29 by 2024, 99 by 2025 and 157 by 2026. Text reads: 33 in July 2026 alone. A perfectly normal hobby."></p>
 <ul>
 <li>When I joined, the latest version was 0.1.1. Now it’s 1.5.0. 43 releases in between.</li>
-<li>157 PRs opened, 132 merged. 33 of them in July 2026 alone. A perfectly normal hobby.</li>
+<li>157 PRs opened, 132 merged. 33 of them in July 2026 alone. Yeah, I know.</li>
 <li>Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.</li>
 <li>And at some point it flipped. In the last two years I reviewed 105 PRs from other people.</li>
 </ul>
