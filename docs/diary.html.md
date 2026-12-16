@@ -6,7 +6,9 @@ Source: https://cetagostini.github.io/diary.html
 
 just random thoughts, things I’m working on, stuff I find interesting. no structure, no plan. sometimes about Bayesian stuff, sometimes about the site, sometimes just whatever.
 
-<a href="./diary/2026-12-16.html" class="no-external"> </a>
+<a href="./diary/2026-12-16.html" class="no-external"></a>
+
+<img src="diary/assets/pymc-marketing-story/dimensions.png" class="thumbnail-image card-img" alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?" />
 
 ### <a href="./diary/2026-12-16.html" class="no-external">came for the math, stayed for the people</a>
 
