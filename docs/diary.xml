@@ -15,7 +15,52 @@
 <link>https://cetagostini.github.io/diary.html</link>
 </image>
 <generator>quarto-1.7.31</generator>
-<lastBuildDate>Fri, 11 Dec 2026 22:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 22:00:00 GMT</lastBuildDate>
+<item>
+  <title>just one more commit</title>
+  <dc:creator>Carlos Trujillo</dc:creator>
+  <link>https://cetagostini.github.io/diary/2026-12-16.html</link>
+  <description><![CDATA[ 
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+Skip to content
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+
+
+
+<link rel="canonical" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<p>I went back and read <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first pull request</a> to <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. May 2023. I wanted to figure out how to split a fixed ad budget across channels, and I’d accidentally written <em>plato</em> instead of <em>plateau</em> on a plot. Juan Orduz had a better thing for me to worry about: my curves left out the sales an ad can generate <em>after</em> it runs. That PR never merged. Juan would go on to review 102 of mine. Thanks for sticking with me, Juan.</p>
+<p>The <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">optimizer</a> landed in October. The tutorial went in on a Friday, and on Saturday we <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">fixed the docs so people could actually find it</a>. So much for the weekend. That tutorial has since had 34 commits from 10 authors. I started it; a bunch of people made it worth keeping.</p>
+<p>A couple of years later, I got <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">one media mix model working across four countries</a>. Four tries, fittingly. The cool part was partial pooling: a country with less data could borrow information from the others without having to assume ads worked exactly the same everywhere. Ricardo, Juan, Will, and others took that work further, and the multidimensional model became the default in <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">1.0</a>. Now I’m back to tinkering with <a href="https://github.com/pymc-labs/pymc-marketing/blob/main/examples/multidimensional_multiplicative_terms.ipynb">a notebook</a> where search spend is measured by product type, but sales are measured by product and retailer. No need to pretend we know how that spend breaks down by retailer.</p>
+<p>The project went from 0.1.1 to 1.5.0 in the time it took me to open 157 PRs. And somehow the bit I keep coming back to is that first review. If you’ve been waiting until you know enough to contribute, pick a notebook and run it. If a step breaks or a sentence makes you read it three times, <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">tell us where you got stuck</a>. I’d be happy to see your first PR, <em>plato</em> and all.</p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"pymc","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.","headline":"just one more commit","inLanguage":"en","keywords":["pymc","mmm","open-source"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"just one more commit","position":3}]}]}
+</script>
+
+ ]]></description>
+  <category>pymc</category>
+  <category>mmm</category>
+  <category>open-source</category>
+  <guid>https://cetagostini.github.io/diary/2026-12-16.html</guid>
+  <pubDate>Tue, 15 Dec 2026 22:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Cheap encryption for LLM clusters</title>
   <dc:creator>Carlos Trujillo</dc:creator>

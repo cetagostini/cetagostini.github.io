@@ -1,0 +1,15 @@
+---
+title: "just one more commit"
+date: "2026-12-16"
+description: "My first PyMC-Marketing pull request never merged. Three years later, I'm still here, and I'd love for you to try contributing too."
+categories: [pymc, mmm, open-source]
+schema-section: diary
+---
+
+I went back and read [my first pull request](https://github.com/pymc-labs/pymc-marketing/pull/287) to [PyMC-Marketing](https://www.pymc-marketing.io/). May 2023. I wanted to figure out how to split a fixed ad budget across channels, and I'd accidentally written *plato* instead of *plateau* on a plot. Juan Orduz had a better thing for me to worry about: my curves left out the sales an ad can generate *after* it runs. That PR never merged. Juan would go on to review 102 of mine. Thanks for sticking with me, Juan.
+
+The [optimizer](https://github.com/pymc-labs/pymc-marketing/pull/329) landed in October. The tutorial went in on a Friday, and on Saturday we [fixed the docs so people could actually find it](https://github.com/pymc-labs/pymc-marketing/pull/389). So much for the weekend. That tutorial has since had 34 commits from 10 authors. I started it; a bunch of people made it worth keeping.
+
+A couple of years later, I got [one media mix model working across four countries](https://github.com/pymc-labs/pymc-marketing/pull/1036). Four tries, fittingly. The cool part was partial pooling: a country with less data could borrow information from the others without having to assume ads worked exactly the same everywhere. Ricardo, Juan, Will, and others took that work further, and the multidimensional model became the default in [1.0](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0). Now I'm back to tinkering with [a notebook](https://github.com/pymc-labs/pymc-marketing/blob/main/examples/multidimensional_multiplicative_terms.ipynb) where search spend is measured by product type, but sales are measured by product and retailer. No need to pretend we know how that spend breaks down by retailer.
+
+The project went from 0.1.1 to 1.5.0 in the time it took me to open 157 PRs. And somehow the bit I keep coming back to is that first review. If you've been waiting until you know enough to contribute, pick a notebook and run it. If a step breaks or a sentence makes you read it three times, [tell us where you got stuck](https://www.pymc-marketing.io/en/stable/contributing/index.html). I'd be happy to see your first PR, *plato* and all.

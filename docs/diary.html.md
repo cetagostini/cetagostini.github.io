@@ -6,7 +6,15 @@ Source: https://cetagostini.github.io/diary.html
 
 just random thoughts, things I’m working on, stuff I find interesting. no structure, no plan. sometimes about Bayesian stuff, sometimes about the site, sometimes just whatever.
 
-<a href="./diary/2026-12-12.html" class="no-external"><img src="./images/encrypted_inference.jpg" class="thumbnail-image" alt="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle." /></a>
+<a href="./diary/2026-12-16.html" class="no-external"> </a>
+
+### <a href="./diary/2026-12-16.html" class="no-external">just one more commit</a>
+
+pymc mmm open-source <a href="./diary/2026-12-16.html" class="no-external"></a>
+
+My first PyMC-Marketing pull request never merged. Three years later, I’m still here, and I’d love for you to try contributing too.
+
+<a href="./diary/2026-12-16.html" class="no-external">Dec 16, 2026 Carlos Trujillo</a> <a href="./diary/2026-12-12.html" class="no-external"><img src="./images/encrypted_inference.jpg" class="thumbnail-image" alt="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle." /></a>
 
 ### <a href="./diary/2026-12-12.html" class="no-external">Cheap encryption for LLM clusters</a>
 
