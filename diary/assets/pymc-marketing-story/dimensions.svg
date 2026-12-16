@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+  <title id="title">Geo × product, or any mix</title>
+  <desc id="desc">A grid that crosses four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell holds a dot of a different size. Beside it, three ways to index the same model: dims=(&quot;geo&quot;,) for one set of curves per country, dims=(&quot;product&quot;,) for one per product, and dims=(&quot;geo&quot;, &quot;product&quot;) for both at once. Same equation, only the index changes.</desc>
+  <defs>
+    <style>
+      .bg    { fill: #FDF6ED; }
+      .eye   { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .08em; }
+      .head  { font: 600 26px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .lede  { font: 400 14px Inter, sans-serif; fill: #6B665C; }
+      .label { font: 600 15.5px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .area  { font: 600 17px Manrope, Inter, sans-serif; fill: #6B5A48; }
+      .big   { font: 600 44px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .num   { font: 600 16px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .meta  { font: 400 12.5px Inter, sans-serif; fill: #6B665C; }
+      .tick  { font: 500 12px Inter, sans-serif; fill: #6B665C; }
+      .mono  { font: 500 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; }
+      .rule  { stroke: #DCCFC0; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="480" rx="14"/>
+  <text class="eye" x="48" y="56">MULTIDIMENSIONAL MMM</text>
+  <text class="head" x="48" y="90">Geo × product. Or any mix.</text>
+  <line class="rule" x1="48" y1="112" x2="952" y2="112"/>
+  <text class="area" x="342" y="158" text-anchor="middle">Product</text>
+  <text class="tick" x="250" y="184" text-anchor="middle">A</text>
+  <text class="tick" x="342" y="184" text-anchor="middle">B</text>
+  <text class="tick" x="434" y="184" text-anchor="middle">C</text>
+  <line class="rule" x1="250" y1="210" x2="434" y2="210"/>
+  <line class="rule" x1="250" y1="274" x2="434" y2="274"/>
+  <line class="rule" x1="250" y1="338" x2="434" y2="338"/>
+  <line class="rule" x1="250" y1="402" x2="434" y2="402"/>
+  <line class="rule" x1="250" y1="210" x2="250" y2="402"/>
+  <line class="rule" x1="342" y1="210" x2="342" y2="402"/>
+  <line class="rule" x1="434" y1="210" x2="434" y2="402"/>
+  <text class="label" x="206" y="215" text-anchor="end">Venezuela</text>
+  <circle cx="250" cy="210" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="250" cy="210" r="6" fill="#4F6B4A"/>
+  <circle cx="342" cy="210" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="342" cy="210" r="12" fill="#778873"/>
+  <circle cx="434" cy="210" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="434" cy="210" r="17" fill="#A1BC98"/>
+  <text class="label" x="206" y="279" text-anchor="end">Colombia</text>
+  <circle cx="250" cy="274" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="250" cy="274" r="11" fill="#778873"/>
+  <circle cx="342" cy="274" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="342" cy="274" r="15" fill="#A1BC98"/>
+  <circle cx="434" cy="274" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="434" cy="274" r="7" fill="#4F6B4A"/>
+  <text class="label" x="206" y="343" text-anchor="end">Chile</text>
+  <circle cx="250" cy="338" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="250" cy="338" r="14" fill="#A1BC98"/>
+  <circle cx="342" cy="338" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="342" cy="338" r="6" fill="#4F6B4A"/>
+  <circle cx="434" cy="338" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="434" cy="338" r="10" fill="#778873"/>
+  <text class="label" x="206" y="407" text-anchor="end">Argentina</text>
+  <circle cx="250" cy="402" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="250" cy="402" r="17" fill="#4F6B4A"/>
+  <circle cx="342" cy="402" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="342" cy="402" r="9" fill="#778873"/>
+  <circle cx="434" cy="402" r="24" fill="#FFFFFF" stroke="#DCCFC0" stroke-width="1.5"/>
+  <circle cx="434" cy="402" r="13" fill="#A1BC98"/>
+  <text class="eye" x="530" y="166">ONE MODEL, ANY INDEX</text>
+  <rect x="530" y="190" width="232" height="36" rx="8" fill="#F2EDE3"/>
+  <text class="mono" x="544" y="213">dims=(&quot;geo&quot;,)</text>
+  <text class="meta" x="776" y="213">one set of curves per country</text>
+  <rect x="530" y="252" width="232" height="36" rx="8" fill="#F2EDE3"/>
+  <text class="mono" x="544" y="275">dims=(&quot;product&quot;,)</text>
+  <text class="meta" x="776" y="275">one per product</text>
+  <rect x="530" y="314" width="232" height="36" rx="8" fill="#F2EDE3"/>
+  <text class="mono" x="544" y="337">dims=(&quot;geo&quot;, &quot;product&quot;)</text>
+  <text class="meta" x="776" y="337">or both at once</text>
+  <text class="lede" x="530" y="394">Same equation. Only the index changes.</text>
+</svg>

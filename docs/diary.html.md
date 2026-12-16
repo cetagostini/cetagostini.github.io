@@ -8,7 +8,7 @@ just random thoughts, things I’m working on, stuff I find interesting. no stru
 
 <a href="./diary/2026-12-16.html" class="no-external"></a>
 
-<img src="diary/assets/pymc-marketing-story/pull-requests.png" class="thumbnail-image card-img" alt="Cumulative pull requests from May 2023 to December 2026: 10 by 2023, 29 by 2024, 99 by 2025 and 157 by 2026. Text reads: 33 in July 2026 alone. A perfectly normal hobby." />
+<img src="diary/assets/pymc-marketing-story/pull-requests.svg" class="thumbnail-image card-img" alt="Running total of pull requests opened from May 2023 to December 2026: 10 by the end of 2023, 29 by the end of 2024, 99 by the end of 2025 and 157 by December 2026, with monthly bars peaking at 33 in July 2026." />
 
 ### <a href="./diary/2026-12-16.html" class="no-external">Came for the math, stayed for the people</a>
 
