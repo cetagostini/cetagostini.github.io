@@ -8,9 +8,9 @@
 
 <meta name="author" content="Carlos Trujillo">
 <meta name="dcterms.date" content="2026-12-16">
-<meta name="description" content="Spent the day digging through three years of PyMC-Marketing history for a little slide deck. Got way more emotional than expected.">
+<meta name="description" content="Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.">
 
-<title>came for the math, stayed for the people – Marketing Science Blog</title>
+<title>Came for the math, stayed for the people – Marketing Science Blog</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -158,15 +158,15 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="came for the math, stayed for the people – Marketing Science Blog">
-<meta property="og:description" content="Spent the day digging through three years of PyMC-Marketing history for a little slide deck. Got way more emotional than expected.">
+<meta property="og:title" content="Came for the math, stayed for the people – Marketing Science Blog">
+<meta property="og:description" content="Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.">
 <meta property="og:image" content="https://cetagostini.github.io/diary/assets/pymc-marketing-story/dimensions.png">
 <meta property="og:site_name" content="Marketing Science Blog">
 <meta property="og:image:alt" content="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?">
 <meta property="og:image:height" content="1080">
 <meta property="og:image:width" content="1920">
-<meta name="twitter:title" content="came for the math, stayed for the people – Marketing Science Blog">
-<meta name="twitter:description" content="Spent the day digging through three years of PyMC-Marketing history for a little slide deck. Got way more emotional than expected.">
+<meta name="twitter:title" content="Came for the math, stayed for the people – Marketing Science Blog">
+<meta name="twitter:description" content="Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.">
 <meta name="twitter:image" content="https://cetagostini.github.io/diary/assets/pymc-marketing-story/dimensions.png">
 <meta name="twitter:image:alt" content="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?">
 <meta name="twitter:image-height" content="1080">
@@ -261,7 +261,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">came for the math, stayed for the people</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Came for the math, stayed for the people</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
   <div class="quarto-categories">
     <div class="quarto-category">pymc</div>
     <div class="quarto-category">mmm</div>
@@ -271,7 +271,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Spent the day digging through three years of PyMC-Marketing history for a little slide deck. Got way more emotional than expected.
+    Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.
   </div>
 </div>
 
@@ -305,51 +305,42 @@ window.Quarto = {
 <link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
 <link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
 <link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
-<p>ok so today I made a little slide deck about my story with <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. which meant going back through three years of github. issues, PRs, review comments, all of it. honestly? way more emotional than I expected for something that’s mostly diffs and CI logs.</p>
-<p>short version: I tried it once for fun and it turned into a hobby. long version below.</p>
-<p>it all started with <strong>one question</strong>. you have a marketing mix model, you have a fixed budget, how do you split it across channels? that’s it. that was my whole idea. so on may 18, 2023 I opened <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first PR</a>. it had a function called <code>budget_allocator</code>, a plot where I wrote <em>plato</em> instead of <em>plateau</em> (spanish and english fight for space in my head, sorry), and a lot of confidence.</p>
-<p>it never merged lol.</p>
-<p>but Juan Orduz replied like two hours later. he liked the idea, asked for tests, and pointed out something I had completely missed: carryover. if you see an ad on friday and buy on monday, and my curves only count friday, I’m undervaluing that channel. then my optimizer happily moves money away from it. oops. (side note: I also sent him screenshots to prove <code>pre-commit</code> was working on my machine. CI did not agree. classic.)</p>
-<p>second try was <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">#329</a>, merged in october. the tutorial went in on a friday, and on saturday I was opening <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">another PR</a> because the notebook wasn’t showing up in the docs. so much for the weekend. that tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.</p>
-<p>then I got greedy. say you sell in venezuela, colombia, chile and argentina. the obvious move is to fit the same MMM four times, one per country. same equation, copy-pasted four times, four separate fits. but the thing is, the equation was fine. the problem was that it only knew about two indexes, time <span class="math inline">t</span> and channel <span class="math inline">c</span>:</p>
+<p>Ok, so today I went back through my whole history with <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. Three years of GitHub. Issues, PRs, review comments, all of it. Honestly? Way more emotional than I expected for something that’s mostly diffs and CI logs.</p>
+<p>Short version: I tried it once for fun and it turned into a hobby. Long version below.</p>
+<p>It all started with <strong>one question</strong>. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That’s it. That was my whole idea. So on May 18, 2023 I opened <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first PR</a>. It had a function called <code>budget_allocator</code>, a plot where I wrote <em>plato</em> instead of <em>plateau</em> (Spanish and English fight for space in my head, sorry), and a lot of confidence.</p>
+<p>It never merged lol.</p>
+<p>But Juan Orduz replied like two hours later. He liked the idea, asked for tests, and pointed out something I had completely missed: carryover. If you see an ad on Friday and buy on Monday, and my curves only count Friday, I’m undervaluing that channel. Then my optimizer happily moves money away from it. Oops. (Side note: I also sent him screenshots to prove <code>pre-commit</code> was working on my machine. CI did not agree. Classic.)</p>
+<p>Second try was <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">#329</a>, merged in October. The tutorial went in on a Friday, and on Saturday I was opening <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">another PR</a> because the notebook wasn’t showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.</p>
+<p>Then I got greedy. Say you sell in Venezuela, Colombia, Chile and Argentina. The obvious move is to fit the same MMM four times, one per country. Same equation, copy-pasted four times, four separate fits. But here’s the thing: the equation was fine. The problem was that it only knew about two indexes, time <span class="math inline">t</span> and channel <span class="math inline">c</span>:</p>
 <p><span class="math display">
 y_t = \alpha + \sum_c \beta_c \, f(x_{t,c}) + \varepsilon_t
 </span></p>
-<p>where <span class="math inline">f</span> is adstock followed by saturation. so what if, instead of looping over countries <em>outside</em> the model, you just… add the index <em>inside</em> the equation?</p>
+<p>where <span class="math inline">f</span> is adstock followed by saturation. So what if, instead of looping over countries <em>outside</em> the model, you just… add the index <em>inside</em> the equation?</p>
 <p><span class="math display">
 y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{t,g,c}) + \varepsilon_{t,g}
 </span></p>
-<p>that’s basically what I did. same equation, one more letter. and once <span class="math inline">g</span> is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. you choose, parameter by parameter, what varies over what. each country can have its own intercept while sharing the adstock decay. you can go hierarchical and let the countries with little data borrow from the others. and <span class="math inline">g</span> doesn’t even have to be a country. it can be a product, a retailer, or geo × product. today that’s literally <code>dims=("geo",)</code> when you build the model.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="assets/pymc-marketing-story/dimensions.png" class="img-fluid figure-img" alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?"></p>
-<figcaption>from my slide deck. started with countries, then the dimensions became whatever you need.</figcaption>
-</figure>
-</div>
-<p>that took me four tries. the one that finally landed was <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">#1036</a>. and my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. he tried it on his own regions, it blew up with a beautiful <code>Cannot drop a non-broadcastable dimension</code> error, and he just… found the line and posted the fix. the irony? I had told adstock and saturation to only expect the <code>channel</code> dimension. I forgot my own new index lol. someone debugging my half-finished code before I’d even finished it. I love open source.</p>
-<p>and then the part I’m most proud of, and honestly had the least to do with. Ricardo moved the model to <code>pymc.dims</code>, Juan moved it into <code>mmm.py</code>, Will led the 1.0 branch merge. and on august 7 that multidimensional MMM became <strong>the default</strong> in <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">pymc-marketing 1.0</a>. that’s insane to me. still.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="assets/pymc-marketing-story/commits.png" class="img-fluid figure-img" alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine. Multidimensional MMM: 22 of 154 commits are mine. Tall marks are my commits; short marks are everyone else's."></p>
-<figcaption>every tall mark is one of my commits, every short one is somebody else’s. I started both files, the band made them.</figcaption>
-</figure>
-</div>
-<p>some numbers, because I can’t help myself:</p>
+<p>That’s basically what I did. Same equation, one more letter. And once <span class="math inline">g</span> is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. You choose, parameter by parameter, what varies over what. Each country can have its own intercept while sharing the adstock decay. You can go hierarchical and let the countries with little data borrow from the others. And <span class="math inline">g</span> doesn’t even have to be a country. It can be a product, a retailer, or geo × product. Today that’s literally <code>dims=("geo",)</code> when you build the model.</p>
+<p><img src="assets/pymc-marketing-story/dimensions.png" class="img-fluid" alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?"></p>
+<p>That took me four tries. The one that finally landed was <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">#1036</a>. And my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. He tried it on his own regions, it blew up with a beautiful <code>Cannot drop a non-broadcastable dimension</code> error, and he just… found the line and posted the fix. The irony? I had told adstock and saturation to only expect the <code>channel</code> dimension. I forgot my own new index lol. Someone debugging my half-finished code before I’d even finished it. I love open source.</p>
+<p>And then the part I’m most proud of, and honestly had the least to do with. Ricardo moved the model to <code>pymc.dims</code>, Juan moved it into <code>mmm.py</code>, Will led the 1.0 branch merge. And on August 7 that multidimensional MMM became <strong>the default</strong> in <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">PyMC-Marketing 1.0</a>. That’s insane to me. Still.</p>
+<p><img src="assets/pymc-marketing-story/commits.png" class="img-fluid" alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine. Multidimensional MMM: 22 of 154 commits are mine. Tall marks are my commits; short marks are everyone else's."></p>
+<p>Some numbers, because I can’t help myself:</p>
+<p><img src="assets/pymc-marketing-story/pull-requests.png" class="img-fluid" alt="Cumulative pull requests from May 2023 to December 2026: 10 by 2023, 29 by 2024, 99 by 2025 and 157 by 2026. Text reads: 33 in July 2026 alone. A perfectly normal hobby."></p>
 <ul>
-<li>when I joined, the latest version was 0.1.1. now it’s 1.5.0. 43 releases in between.</li>
-<li>157 PRs opened, 132 merged. 33 of them in july 2026 alone. a perfectly normal hobby.</li>
-<li>Juan reviewed 102 of them. the first one? changes requested. thanks for sticking with me man.</li>
-<li>and at some point it flipped. in the last two years I reviewed 105 PRs from other people.</li>
+<li>When I joined, the latest version was 0.1.1. Now it’s 1.5.0. 43 releases in between.</li>
+<li>157 PRs opened, 132 merged. 33 of them in July 2026 alone. A perfectly normal hobby.</li>
+<li>Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.</li>
+<li>And at some point it flipped. In the last two years I reviewed 105 PRs from other people.</li>
 </ul>
-<p>that last one is the one I keep thinking about. somewhere in there I stopped being the guy asking “can you look at my thing?” and started being the one looking. no idea when it happened. it’s not like you get a badge.</p>
-<p>anyway. if you’ve been lurking on a repo thinking you don’t know enough to contribute, you probably know enough to open an issue. run a notebook, see where it breaks, <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">tell us</a>. got a half-baked idea? open the PR anyway. worst case it doesn’t merge and someone explains carryover to you. that’s literally how I got here.</p>
-<p>came for the math. stayed for the people.</p>
+<p>That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking “can you look at my thing?” and started being the one looking. No idea when it happened. It’s not like you get a badge.</p>
+<p>Anyway. If you’ve been lurking on a repo thinking you don’t know enough to contribute, you probably know enough to open an issue. Run a notebook, see where it breaks, <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">tell us</a>. Got a half-baked idea? Open the PR anyway. Worst case it doesn’t merge and someone explains carryover to you. That’s literally how I got here.</p>
+<p>Came for the math. Stayed for the people.</p>
 
 
 <!-- -->
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"pymc","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"Spent the day digging through three years of PyMC-Marketing history for a little slide deck. Got way more emotional than expected.","headline":"came for the math, stayed for the people","inLanguage":"en","keywords":["pymc","mmm","open-source"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"came for the math, stayed for the people","position":3}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"pymc","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.","headline":"Came for the math, stayed for the people","inLanguage":"en","keywords":["pymc","mmm","open-source"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"Came for the math, stayed for the people","position":3}]}]}
 </script>
 
 </main> <!-- /main -->
@@ -804,59 +795,61 @@ y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{t,g,c}) + \varepsilon_{t,g}
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "came for the math, stayed for the people"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Came for the math, stayed for the people"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-16"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Spent the day digging through three years of PyMC-Marketing history for a little slide deck. Got way more emotional than expected."</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected."</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [pymc, mmm, open-source]</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">schema-section:</span><span class="co"> diary</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>ok so today I made a little slide deck about my story with <span class="co">[</span><span class="ot">PyMC-Marketing</span><span class="co">](https://www.pymc-marketing.io/)</span>. which meant going back through three years of github. issues, PRs, review comments, all of it. honestly? way more emotional than I expected for something that's mostly diffs and CI logs.</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Ok, so today I went back through my whole history with <span class="co">[</span><span class="ot">PyMC-Marketing</span><span class="co">](https://www.pymc-marketing.io/)</span>. Three years of GitHub. Issues, PRs, review comments, all of it. Honestly? Way more emotional than I expected for something that's mostly diffs and CI logs.</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>short version: I tried it once for fun and it turned into a hobby. long version below.</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Short version: I tried it once for fun and it turned into a hobby. Long version below.</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>it all started with **one question**. you have a marketing mix model, you have a fixed budget, how do you split it across channels? that's it. that was my whole idea. so on may 18, 2023 I opened <span class="co">[</span><span class="ot">my first PR</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/287)</span>. it had a function called <span class="in">`budget_allocator`</span>, a plot where I wrote *plato* instead of *plateau* (spanish and english fight for space in my head, sorry), and a lot of confidence.</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>It all started with **one question**. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That's it. That was my whole idea. So on May 18, 2023 I opened <span class="co">[</span><span class="ot">my first PR</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/287)</span>. It had a function called <span class="in">`budget_allocator`</span>, a plot where I wrote *plato* instead of *plateau* (Spanish and English fight for space in my head, sorry), and a lot of confidence.</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>it never merged lol.</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>It never merged lol.</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>but Juan Orduz replied like two hours later. he liked the idea, asked for tests, and pointed out something I had completely missed: carryover. if you see an ad on friday and buy on monday, and my curves only count friday, I'm undervaluing that channel. then my optimizer happily moves money away from it. oops. (side note: I also sent him screenshots to prove <span class="in">`pre-commit`</span> was working on my machine. CI did not agree. classic.)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>But Juan Orduz replied like two hours later. He liked the idea, asked for tests, and pointed out something I had completely missed: carryover. If you see an ad on Friday and buy on Monday, and my curves only count Friday, I'm undervaluing that channel. Then my optimizer happily moves money away from it. Oops. (Side note: I also sent him screenshots to prove <span class="in">`pre-commit`</span> was working on my machine. CI did not agree. Classic.)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>second try was <span class="co">[</span><span class="ot">#329</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/329)</span>, merged in october. the tutorial went in on a friday, and on saturday I was opening <span class="co">[</span><span class="ot">another PR</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/389)</span> because the notebook wasn't showing up in the docs. so much for the weekend. that tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>Second try was <span class="co">[</span><span class="ot">#329</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/329)</span>, merged in October. The tutorial went in on a Friday, and on Saturday I was opening <span class="co">[</span><span class="ot">another PR</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/389)</span> because the notebook wasn't showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>then I got greedy. say you sell in venezuela, colombia, chile and argentina. the obvious move is to fit the same MMM four times, one per country. same equation, copy-pasted four times, four separate fits. but the thing is, the equation was fine. the problem was that it only knew about two indexes, time $t$ and channel $c$:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Then I got greedy. Say you sell in Venezuela, Colombia, Chile and Argentina. The obvious move is to fit the same MMM four times, one per country. Same equation, copy-pasted four times, four separate fits. But here's the thing: the equation was fine. The problem was that it only knew about two indexes, time $t$ and channel $c$:</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>y_t = \alpha + \sum_c \beta_c \, f(x_{t,c}) + \varepsilon_t</span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>where $f$ is adstock followed by saturation. so what if, instead of looping over countries *outside* the model, you just... add the index *inside* the equation?</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>where $f$ is adstock followed by saturation. So what if, instead of looping over countries *outside* the model, you just... add the index *inside* the equation?</span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{t,g,c}) + \varepsilon_{t,g}</span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>that's basically what I did. same equation, one more letter. and once $g$ is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. you choose, parameter by parameter, what varies over what. each country can have its own intercept while sharing the adstock decay. you can go hierarchical and let the countries with little data borrow from the others. and $g$ doesn't even have to be a country. it can be a product, a retailer, or geo × product. today that's literally <span class="in">`dims=("geo",)`</span> when you build the model.</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>That's basically what I did. Same equation, one more letter. And once $g$ is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. You choose, parameter by parameter, what varies over what. Each country can have its own intercept while sharing the adstock decay. You can go hierarchical and let the countries with little data borrow from the others. And $g$ doesn't even have to be a country. It can be a product, a retailer, or geo × product. Today that's literally <span class="in">`dims=("geo",)`</span> when you build the model.</span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="al">![from my slide deck. started with countries, then the dimensions became whatever you need.](assets/pymc-marketing-story/dimensions.png)</span>{fig-alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?"}</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="al">![](assets/pymc-marketing-story/dimensions.png)</span>{fig-alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?"}</span>
 <span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>that took me four tries. the one that finally landed was <span class="co">[</span><span class="ot">#1036</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/1036)</span>. and my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. he tried it on his own regions, it blew up with a beautiful <span class="in">`Cannot drop a non-broadcastable dimension`</span> error, and he just... found the line and posted the fix. the irony? I had told adstock and saturation to only expect the <span class="in">`channel`</span> dimension. I forgot my own new index lol. someone debugging my half-finished code before I'd even finished it. I love open source.</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>That took me four tries. The one that finally landed was <span class="co">[</span><span class="ot">#1036</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/1036)</span>. And my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. He tried it on his own regions, it blew up with a beautiful <span class="in">`Cannot drop a non-broadcastable dimension`</span> error, and he just... found the line and posted the fix. The irony? I had told adstock and saturation to only expect the <span class="in">`channel`</span> dimension. I forgot my own new index lol. Someone debugging my half-finished code before I'd even finished it. I love open source.</span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>and then the part I'm most proud of, and honestly had the least to do with. Ricardo moved the model to <span class="in">`pymc.dims`</span>, Juan moved it into <span class="in">`mmm.py`</span>, Will led the 1.0 branch merge. and on august 7 that multidimensional MMM became **the default** in <span class="co">[</span><span class="ot">pymc-marketing 1.0</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0)</span>. that's insane to me. still.</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>And then the part I'm most proud of, and honestly had the least to do with. Ricardo moved the model to <span class="in">`pymc.dims`</span>, Juan moved it into <span class="in">`mmm.py`</span>, Will led the 1.0 branch merge. And on August 7 that multidimensional MMM became **the default** in <span class="co">[</span><span class="ot">PyMC-Marketing 1.0</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0)</span>. That's insane to me. Still.</span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="al">![every tall mark is one of my commits, every short one is somebody else's. I started both files, the band made them.](assets/pymc-marketing-story/commits.png)</span>{fig-alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine. Multidimensional MMM: 22 of 154 commits are mine. Tall marks are my commits; short marks are everyone else's."}</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="al">![](assets/pymc-marketing-story/commits.png)</span>{fig-alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine. Multidimensional MMM: 22 of 154 commits are mine. Tall marks are my commits; short marks are everyone else's."}</span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>some numbers, because I can't help myself:</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>Some numbers, because I can't help myself:</span>
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>when I joined, the latest version was 0.1.1. now it's 1.5.0. 43 releases in between.</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>157 PRs opened, 132 merged. 33 of them in july 2026 alone. a perfectly normal hobby.</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Juan reviewed 102 of them. the first one? changes requested. thanks for sticking with me man.</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>and at some point it flipped. in the last two years I reviewed 105 PRs from other people.</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>that last one is the one I keep thinking about. somewhere in there I stopped being the guy asking "can you look at my thing?" and started being the one looking. no idea when it happened. it's not like you get a badge.</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="al">![](assets/pymc-marketing-story/pull-requests.png)</span>{fig-alt="Cumulative pull requests from May 2023 to December 2026: 10 by 2023, 29 by 2024, 99 by 2025 and 157 by 2026. Text reads: 33 in July 2026 alone. A perfectly normal hobby."}</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When I joined, the latest version was 0.1.1. Now it's 1.5.0. 43 releases in between.</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>157 PRs opened, 132 merged. 33 of them in July 2026 alone. A perfectly normal hobby.</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>And at some point it flipped. In the last two years I reviewed 105 PRs from other people.</span>
 <span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>anyway. if you've been lurking on a repo thinking you don't know enough to contribute, you probably know enough to open an issue. run a notebook, see where it breaks, <span class="co">[</span><span class="ot">tell us</span><span class="co">](https://www.pymc-marketing.io/en/stable/contributing/index.html)</span>. got a half-baked idea? open the PR anyway. worst case it doesn't merge and someone explains carryover to you. that's literally how I got here.</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking "can you look at my thing?" and started being the one looking. No idea when it happened. It's not like you get a badge.</span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>came for the math. stayed for the people.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>Anyway. If you've been lurking on a repo thinking you don't know enough to contribute, you probably know enough to open an issue. Run a notebook, see where it breaks, <span class="co">[</span><span class="ot">tell us</span><span class="co">](https://www.pymc-marketing.io/en/stable/contributing/index.html)</span>. Got a half-baked idea? Open the PR anyway. Worst case it doesn't merge and someone explains carryover to you. That's literally how I got here.</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>Came for the math. Stayed for the people.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

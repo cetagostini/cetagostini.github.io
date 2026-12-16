@@ -1,54 +1,56 @@
 ---
-title: "came for the math, stayed for the people"
+title: "Came for the math, stayed for the people"
 date: "2026-12-16"
-description: "Spent the day digging through three years of PyMC-Marketing history for a little slide deck. Got way more emotional than expected."
+description: "Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected."
 categories: [pymc, mmm, open-source]
 schema-section: diary
 ---
 
-ok so today I made a little slide deck about my story with [PyMC-Marketing](https://www.pymc-marketing.io/). which meant going back through three years of github. issues, PRs, review comments, all of it. honestly? way more emotional than I expected for something that's mostly diffs and CI logs.
+Ok, so today I went back through my whole history with [PyMC-Marketing](https://www.pymc-marketing.io/). Three years of GitHub. Issues, PRs, review comments, all of it. Honestly? Way more emotional than I expected for something that's mostly diffs and CI logs.
 
-short version: I tried it once for fun and it turned into a hobby. long version below.
+Short version: I tried it once for fun and it turned into a hobby. Long version below.
 
-it all started with **one question**. you have a marketing mix model, you have a fixed budget, how do you split it across channels? that's it. that was my whole idea. so on may 18, 2023 I opened [my first PR](https://github.com/pymc-labs/pymc-marketing/pull/287). it had a function called `budget_allocator`, a plot where I wrote *plato* instead of *plateau* (spanish and english fight for space in my head, sorry), and a lot of confidence.
+It all started with **one question**. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That's it. That was my whole idea. So on May 18, 2023 I opened [my first PR](https://github.com/pymc-labs/pymc-marketing/pull/287). It had a function called `budget_allocator`, a plot where I wrote *plato* instead of *plateau* (Spanish and English fight for space in my head, sorry), and a lot of confidence.
 
-it never merged lol.
+It never merged lol.
 
-but Juan Orduz replied like two hours later. he liked the idea, asked for tests, and pointed out something I had completely missed: carryover. if you see an ad on friday and buy on monday, and my curves only count friday, I'm undervaluing that channel. then my optimizer happily moves money away from it. oops. (side note: I also sent him screenshots to prove `pre-commit` was working on my machine. CI did not agree. classic.)
+But Juan Orduz replied like two hours later. He liked the idea, asked for tests, and pointed out something I had completely missed: carryover. If you see an ad on Friday and buy on Monday, and my curves only count Friday, I'm undervaluing that channel. Then my optimizer happily moves money away from it. Oops. (Side note: I also sent him screenshots to prove `pre-commit` was working on my machine. CI did not agree. Classic.)
 
-second try was [#329](https://github.com/pymc-labs/pymc-marketing/pull/329), merged in october. the tutorial went in on a friday, and on saturday I was opening [another PR](https://github.com/pymc-labs/pymc-marketing/pull/389) because the notebook wasn't showing up in the docs. so much for the weekend. that tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.
+Second try was [#329](https://github.com/pymc-labs/pymc-marketing/pull/329), merged in October. The tutorial went in on a Friday, and on Saturday I was opening [another PR](https://github.com/pymc-labs/pymc-marketing/pull/389) because the notebook wasn't showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.
 
-then I got greedy. say you sell in venezuela, colombia, chile and argentina. the obvious move is to fit the same MMM four times, one per country. same equation, copy-pasted four times, four separate fits. but the thing is, the equation was fine. the problem was that it only knew about two indexes, time $t$ and channel $c$:
+Then I got greedy. Say you sell in Venezuela, Colombia, Chile and Argentina. The obvious move is to fit the same MMM four times, one per country. Same equation, copy-pasted four times, four separate fits. But here's the thing: the equation was fine. The problem was that it only knew about two indexes, time $t$ and channel $c$:
 
 $$
 y_t = \alpha + \sum_c \beta_c \, f(x_{t,c}) + \varepsilon_t
 $$
 
-where $f$ is adstock followed by saturation. so what if, instead of looping over countries *outside* the model, you just... add the index *inside* the equation?
+where $f$ is adstock followed by saturation. So what if, instead of looping over countries *outside* the model, you just... add the index *inside* the equation?
 
 $$
 y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{t,g,c}) + \varepsilon_{t,g}
 $$
 
-that's basically what I did. same equation, one more letter. and once $g$ is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. you choose, parameter by parameter, what varies over what. each country can have its own intercept while sharing the adstock decay. you can go hierarchical and let the countries with little data borrow from the others. and $g$ doesn't even have to be a country. it can be a product, a retailer, or geo × product. today that's literally `dims=("geo",)` when you build the model.
+That's basically what I did. Same equation, one more letter. And once $g$ is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. You choose, parameter by parameter, what varies over what. Each country can have its own intercept while sharing the adstock decay. You can go hierarchical and let the countries with little data borrow from the others. And $g$ doesn't even have to be a country. It can be a product, a retailer, or geo × product. Today that's literally `dims=("geo",)` when you build the model.
 
-![from my slide deck. started with countries, then the dimensions became whatever you need.](assets/pymc-marketing-story/dimensions.png){fig-alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?"}
+![](assets/pymc-marketing-story/dimensions.png){fig-alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C); each cell has a dot of a different size. Text reads: Geo × product. Or any mix. I started with countries. Then I made dimensions flexible. Could the equations be next?"}
 
-that took me four tries. the one that finally landed was [#1036](https://github.com/pymc-labs/pymc-marketing/pull/1036). and my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. he tried it on his own regions, it blew up with a beautiful `Cannot drop a non-broadcastable dimension` error, and he just... found the line and posted the fix. the irony? I had told adstock and saturation to only expect the `channel` dimension. I forgot my own new index lol. someone debugging my half-finished code before I'd even finished it. I love open source.
+That took me four tries. The one that finally landed was [#1036](https://github.com/pymc-labs/pymc-marketing/pull/1036). And my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. He tried it on his own regions, it blew up with a beautiful `Cannot drop a non-broadcastable dimension` error, and he just... found the line and posted the fix. The irony? I had told adstock and saturation to only expect the `channel` dimension. I forgot my own new index lol. Someone debugging my half-finished code before I'd even finished it. I love open source.
 
-and then the part I'm most proud of, and honestly had the least to do with. Ricardo moved the model to `pymc.dims`, Juan moved it into `mmm.py`, Will led the 1.0 branch merge. and on august 7 that multidimensional MMM became **the default** in [pymc-marketing 1.0](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0). that's insane to me. still.
+And then the part I'm most proud of, and honestly had the least to do with. Ricardo moved the model to `pymc.dims`, Juan moved it into `mmm.py`, Will led the 1.0 branch merge. And on August 7 that multidimensional MMM became **the default** in [PyMC-Marketing 1.0](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0). That's insane to me. Still.
 
-![every tall mark is one of my commits, every short one is somebody else's. I started both files, the band made them.](assets/pymc-marketing-story/commits.png){fig-alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine. Multidimensional MMM: 22 of 154 commits are mine. Tall marks are my commits; short marks are everyone else's."}
+![](assets/pymc-marketing-story/commits.png){fig-alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine. Multidimensional MMM: 22 of 154 commits are mine. Tall marks are my commits; short marks are everyone else's."}
 
-some numbers, because I can't help myself:
+Some numbers, because I can't help myself:
 
-- when I joined, the latest version was 0.1.1. now it's 1.5.0. 43 releases in between.
-- 157 PRs opened, 132 merged. 33 of them in july 2026 alone. a perfectly normal hobby.
-- Juan reviewed 102 of them. the first one? changes requested. thanks for sticking with me man.
-- and at some point it flipped. in the last two years I reviewed 105 PRs from other people.
+![](assets/pymc-marketing-story/pull-requests.png){fig-alt="Cumulative pull requests from May 2023 to December 2026: 10 by 2023, 29 by 2024, 99 by 2025 and 157 by 2026. Text reads: 33 in July 2026 alone. A perfectly normal hobby."}
 
-that last one is the one I keep thinking about. somewhere in there I stopped being the guy asking "can you look at my thing?" and started being the one looking. no idea when it happened. it's not like you get a badge.
+- When I joined, the latest version was 0.1.1. Now it's 1.5.0. 43 releases in between.
+- 157 PRs opened, 132 merged. 33 of them in July 2026 alone. A perfectly normal hobby.
+- Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.
+- And at some point it flipped. In the last two years I reviewed 105 PRs from other people.
 
-anyway. if you've been lurking on a repo thinking you don't know enough to contribute, you probably know enough to open an issue. run a notebook, see where it breaks, [tell us](https://www.pymc-marketing.io/en/stable/contributing/index.html). got a half-baked idea? open the PR anyway. worst case it doesn't merge and someone explains carryover to you. that's literally how I got here.
+That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking "can you look at my thing?" and started being the one looking. No idea when it happened. It's not like you get a badge.
 
-came for the math. stayed for the people.
+Anyway. If you've been lurking on a repo thinking you don't know enough to contribute, you probably know enough to open an issue. Run a notebook, see where it breaks, [tell us](https://www.pymc-marketing.io/en/stable/contributing/index.html). Got a half-baked idea? Open the PR anyway. Worst case it doesn't merge and someone explains carryover to you. That's literally how I got here.
+
+Came for the math. Stayed for the people.
