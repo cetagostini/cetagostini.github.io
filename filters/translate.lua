@@ -568,6 +568,37 @@ local function walk_blocks(blocks, context, out)
       b.content = walk_blocks(b.content, context, pandoc.List())
       out:insert(b)
 
+    elseif b.t == "Table" then
+      -- Markdown tables: every cell holds ordinary blocks (usually one Plain).
+      -- Table parts are marshalled copies, so each level is reassigned.
+      local function walk_rows(rows)
+        local walked = pandoc.List()
+        for _, row in ipairs(rows) do
+          local cells = pandoc.List()
+          for _, cell in ipairs(row.cells) do
+            cell.contents = walk_blocks(cell.contents, { kind = "table" }, pandoc.List())
+            cells:insert(cell)
+          end
+          row.cells = cells
+          walked:insert(row)
+        end
+        return walked
+      end
+      local head = b.head
+      head.rows = walk_rows(head.rows)
+      b.head = head
+      local bodies = pandoc.List()
+      for _, body in ipairs(b.bodies) do
+        body.head = walk_rows(body.head)
+        body.body = walk_rows(body.body)
+        bodies:insert(body)
+      end
+      b.bodies = bodies
+      local foot = b.foot
+      foot.rows = walk_rows(foot.rows)
+      b.foot = foot
+      out:insert(b)
+
     elseif b.t == "RawBlock" and b.format == "html" then
       if MODE == "dump" then
         dump_emit_raw(b.text)
