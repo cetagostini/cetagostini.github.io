@@ -12,7 +12,7 @@ Short version: I tried it once for fun and it turned into a hobby. A very normal
 
 ![](assets/pymc-marketing-story/pull-requests.png){fig-alt="Cumulative pull requests from May 2023 to December 2026: 10 by 2023, 29 by 2024, 99 by 2025 and 157 by 2026. Text reads: 33 in July 2026 alone. A perfectly normal hobby."}
 
-Long version below.
+Prepare for the long version...
 
 It all started with **one question** at Bolt. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That's it. That was my whole idea. So on May 18, 2023 I opened [my first PR](https://github.com/pymc-labs/pymc-marketing/pull/287). It had a function called `budget_allocator`, a plot where I wrote *plato* instead of *plateau* (Spanish and English fight for space in my head, sorry), and a lot of confidence.
 
@@ -54,6 +54,12 @@ Some numbers, because I can't help myself:
 - And at some point it flipped. In the last two years I reviewed 105 PRs from other people.
 
 That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking "can you look at my thing?" and started being the one looking. No idea when it happened. It's not like you get a badge.
+
+And then there's the part that still blows my mind. PyMC-Marketing has been [downloaded around 2.5 million times](https://pepy.tech/projects/pymc-marketing) (that counts CI too, so grain of salt) and forked 465 times on GitHub. People I've never met open issues because they're trying to split budget [across eight channels](https://github.com/pymc-labs/pymc-marketing/issues/1659), [across geographies](https://github.com/pymc-labs/pymc-marketing/issues/1940), or [across the stages of a funnel](https://github.com/pymc-labs/pymc-marketing/issues/2019). Same question I had at Bolt, just bigger.
+
+And it's not only tech companies. Working with PyMC Labs, [HelloFresh](https://www.pymc-labs.com/case-studies/hellofresh) used it to figure out which channels actually bring in new customers. [Nürnberger](https://www.pymc-labs.com/case-studies/nurnberger), a German insurer, got a funnel-aware MMM built on top of it. [Colgate-Palmolive](https://www.pymc-labs.com/case-studies/colgate-palmolive) used it to check whether new products steal sales from their own catalog, and then agreed to give that work back to the library as the `customer_choice` module. Ride-hailing, meal kits, insurance, toothpaste. That's a wild list.
+
+For me that's always been the whole point of open source: put good science in the hands of as many people as possible. Not long ago, a proper Bayesian MMM was something only teams with a big budget could build. Now it's `pip install pymc-marketing` and a notebook. Seeing the work spread to so many places, and coming back better, is honestly the best part of all this. I'm really proud to be a small piece of it. And really grateful that the PyMC folks let me in. Back in 2023 I was just a guy with an optimizer and a typo.
 
 Anyway. If you've been lurking on a repo thinking you don't know enough to contribute, you probably know enough to open an issue. Run a notebook, see where it breaks, [tell us](https://www.pymc-marketing.io/en/stable/contributing/index.html). Got a half-baked idea? Open the PR anyway. Worst case it doesn't merge and someone explains carryover to you. That's literally how I got here.
 
