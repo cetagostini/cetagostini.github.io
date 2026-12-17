@@ -1,0 +1,48 @@
+diary/2026-12-16.qmd
+  h_d36ca8649a0e95 1-78
+diary/2026-12-16/portrait/draw.py
+  h_d36ca8649a0e95 1-280
+diary/2026-12-16/portrait/portrait.svg
+  h_d36ca8649a0e95 1-170
+diary/2026-12-16/portrait/shape_data.py
+  h_d36ca8649a0e95 1-29
+diary/assets/pymc-marketing-story/commits.svg
+  h_d36ca8649a0e95 1-279
+diary/assets/pymc-marketing-story/dimensions.svg
+  h_d36ca8649a0e95 1-74
+diary/assets/pymc-marketing-story/pull-requests.svg
+  h_d36ca8649a0e95 1-84
+diary/assets/pymc-marketing-story/spread.svg
+  h_d36ca8649a0e95 1-107
+docs/diary.html
+  h_d36ca8649a0e95 236,291,294,299,303,305,307,311,325,361,399,433
+docs/diary.html.md
+  h_d36ca8649a0e95 9,11,13,15
+docs/diary.xml
+  h_d36ca8649a0e95 20,45-80,86,90-92,95
+docs/diary/2026-12-16.html
+  h_d36ca8649a0e95 1-941
+docs/diary/2026-12-16.html.md
+  h_d36ca8649a0e95 1-72
+docs/diary/assets/pymc-marketing-story/commits.svg
+  h_d36ca8649a0e95 1-279
+docs/diary/assets/pymc-marketing-story/dimensions.svg
+  h_d36ca8649a0e95 1-74
+docs/diary/assets/pymc-marketing-story/pull-requests.svg
+  h_d36ca8649a0e95 1-84
+docs/diary/assets/pymc-marketing-story/spread.svg
+  h_d36ca8649a0e95 1-107
+docs/search.json
+  h_d36ca8649a0e95 26,28,546
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5f7431bc0b3c68958efc0177cc3d5e57d137d8b6",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
