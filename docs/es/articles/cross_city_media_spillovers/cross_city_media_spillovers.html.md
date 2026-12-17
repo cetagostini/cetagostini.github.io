@@ -454,71 +454,71 @@ display(article_table(pd.DataFrame(schema_rows), "Input panel schema"))
 <table id="T_f8cdb" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_f8cdb_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Column</th>
-<th id="T_f8cdb_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Type</th>
-<th id="T_f8cdb_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Role</th>
+<th id="T_f8cdb_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Columna</th>
+<th id="T_f8cdb_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Tipo</th>
+<th id="T_f8cdb_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Rol</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td id="T_f8cdb_row0_col0" class="data row0 col0">date</td>
 <td id="T_f8cdb_row0_col1" class="data row0 col1">datetime</td>
-<td id="T_f8cdb_row0_col2" class="data row0 col2">time index</td>
+<td id="T_f8cdb_row0_col2" class="data row0 col2">índice temporal</td>
 </tr>
 <tr class="even">
 <td id="T_f8cdb_row1_col0" class="data row1 col0">city</td>
 <td id="T_f8cdb_row1_col1" class="data row1 col1">str</td>
-<td id="T_f8cdb_row1_col2" class="data row1 col2">panel dimension</td>
+<td id="T_f8cdb_row1_col2" class="data row1 col2">dimensión del panel</td>
 </tr>
 <tr class="odd">
 <td id="T_f8cdb_row2_col0" class="data row2 col0">facebook</td>
 <td id="T_f8cdb_row2_col1" class="data row2 col1">float</td>
-<td id="T_f8cdb_row2_col2" class="data row2 col2">media channel</td>
+<td id="T_f8cdb_row2_col2" class="data row2 col2">canal de medios</td>
 </tr>
 <tr class="even">
 <td id="T_f8cdb_row3_col0" class="data row3 col0">google_search</td>
 <td id="T_f8cdb_row3_col1" class="data row3 col1">float</td>
-<td id="T_f8cdb_row3_col2" class="data row3 col2">media channel</td>
+<td id="T_f8cdb_row3_col2" class="data row3 col2">canal de medios</td>
 </tr>
 <tr class="odd">
 <td id="T_f8cdb_row4_col0" class="data row4 col0">linear_tv</td>
 <td id="T_f8cdb_row4_col1" class="data row4 col1">float</td>
-<td id="T_f8cdb_row4_col2" class="data row4 col2">media channel</td>
+<td id="T_f8cdb_row4_col2" class="data row4 col2">canal de medios</td>
 </tr>
 <tr class="even">
 <td id="T_f8cdb_row5_col0" class="data row5 col0">instagram</td>
 <td id="T_f8cdb_row5_col1" class="data row5 col1">float</td>
-<td id="T_f8cdb_row5_col2" class="data row5 col2">media channel</td>
+<td id="T_f8cdb_row5_col2" class="data row5 col2">canal de medios</td>
 </tr>
 <tr class="odd">
 <td id="T_f8cdb_row6_col0" class="data row6 col0">youtube</td>
 <td id="T_f8cdb_row6_col1" class="data row6 col1">float</td>
-<td id="T_f8cdb_row6_col2" class="data row6 col2">media channel</td>
+<td id="T_f8cdb_row6_col2" class="data row6 col2">canal de medios</td>
 </tr>
 <tr class="even">
 <td id="T_f8cdb_row7_col0" class="data row7 col0">radio</td>
 <td id="T_f8cdb_row7_col1" class="data row7 col1">float</td>
-<td id="T_f8cdb_row7_col2" class="data row7 col2">media channel</td>
+<td id="T_f8cdb_row7_col2" class="data row7 col2">canal de medios</td>
 </tr>
 <tr class="odd">
 <td id="T_f8cdb_row8_col0" class="data row8 col0">programmatic_display</td>
 <td id="T_f8cdb_row8_col1" class="data row8 col1">float</td>
-<td id="T_f8cdb_row8_col2" class="data row8 col2">media channel</td>
+<td id="T_f8cdb_row8_col2" class="data row8 col2">canal de medios</td>
 </tr>
 <tr class="even">
 <td id="T_f8cdb_row9_col0" class="data row9 col0">out_of_home</td>
 <td id="T_f8cdb_row9_col1" class="data row9 col1">float</td>
-<td id="T_f8cdb_row9_col2" class="data row9 col2">media channel</td>
+<td id="T_f8cdb_row9_col2" class="data row9 col2">canal de medios</td>
 </tr>
 <tr class="odd">
 <td id="T_f8cdb_row10_col0" class="data row10 col0">podcast</td>
 <td id="T_f8cdb_row10_col1" class="data row10 col1">float</td>
-<td id="T_f8cdb_row10_col2" class="data row10 col2">media channel</td>
+<td id="T_f8cdb_row10_col2" class="data row10 col2">canal de medios</td>
 </tr>
 <tr class="even">
 <td id="T_f8cdb_row11_col0" class="data row11 col0">email</td>
 <td id="T_f8cdb_row11_col1" class="data row11 col1">float</td>
-<td id="T_f8cdb_row11_col2" class="data row11 col2">media channel</td>
+<td id="T_f8cdb_row11_col2" class="data row11 col2">canal de medios</td>
 </tr>
 <tr class="odd">
 <td id="T_f8cdb_row12_col0" class="data row12 col0">Z1</td>
@@ -533,7 +533,7 @@ display(article_table(pd.DataFrame(schema_rows), "Input panel schema"))
 <tr class="odd">
 <td id="T_f8cdb_row14_col0" class="data row14 col0">Y</td>
 <td id="T_f8cdb_row14_col1" class="data row14 col1">float</td>
-<td id="T_f8cdb_row14_col2" class="data row14 col2">target</td>
+<td id="T_f8cdb_row14_col2" class="data row14 col2">variable objetivo</td>
 </tr>
 </tbody>
 </table>
@@ -1078,26 +1078,26 @@ display(article_table(model_structure, "What the model samples"))
 <table id="T_a32e1" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_a32e1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Layer</th>
-<th id="T_a32e1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Estimated structure</th>
+<th id="T_a32e1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Capa</th>
+<th id="T_a32e1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Estructura estimada</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td id="T_a32e1_row0_col0" class="data row0 col0">Panel</td>
-<td id="T_a32e1_row0_col1" class="data row0 col1">2 city intercepts + 4 control coefficients</td>
+<td id="T_a32e1_row0_col1" class="data row0 col1">2 interceptos de ciudad + 4 coeficientes de control</td>
 </tr>
 <tr class="even">
-<td id="T_a32e1_row1_col0" class="data row1 col0">Direct media</td>
-<td id="T_a32e1_row1_col1" class="data row1 col1">6 active city-channel response curves</td>
+<td id="T_a32e1_row1_col0" class="data row1 col0">Medios directos</td>
+<td id="T_a32e1_row1_col1" class="data row1 col1">6 curvas de respuesta para pares ciudad-canal activos</td>
 </tr>
 <tr class="odd">
-<td id="T_a32e1_row2_col0" class="data row2 col0">Cross-city spill</td>
-<td id="T_a32e1_row2_col1" class="data row2 col1">3 bounded shares from 20 candidates</td>
+<td id="T_a32e1_row2_col0" class="data row2 col0">Derrame entre ciudades</td>
+<td id="T_a32e1_row2_col1" class="data row2 col1">3 proporciones acotadas de entre 20 candidatas</td>
 </tr>
 <tr class="even">
-<td id="T_a32e1_row3_col0" class="data row3 col0">Likelihood</td>
-<td id="T_a32e1_row3_col1" class="data row3 col1">2 city-specific residual scales</td>
+<td id="T_a32e1_row3_col0" class="data row3 col0">Verosimilitud</td>
+<td id="T_a32e1_row3_col1" class="data row3 col1">2 escalas residuales, una por ciudad</td>
 </tr>
 </tbody>
 </table>
@@ -1192,36 +1192,36 @@ assert min_ess_tail > 400
 <table id="T_2ae69" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_2ae69_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Metric</th>
-<th id="T_2ae69_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Observed</th>
-<th id="T_2ae69_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Gate</th>
-<th id="T_2ae69_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Status</th>
+<th id="T_2ae69_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Métrica</th>
+<th id="T_2ae69_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Valor observado</th>
+<th id="T_2ae69_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Umbral</th>
+<th id="T_2ae69_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Estado</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_2ae69_row0_col0" class="data row0 col0">Divergences</td>
+<td id="T_2ae69_row0_col0" class="data row0 col0">Divergencias</td>
 <td id="T_2ae69_row0_col1" class="data row0 col1">0</td>
 <td id="T_2ae69_row0_col2" class="data row0 col2">= 0</td>
-<td id="T_2ae69_row0_col3" class="data row0 col3">Pass</td>
+<td id="T_2ae69_row0_col3" class="data row0 col3">Cumple</td>
 </tr>
 <tr class="even">
-<td id="T_2ae69_row1_col0" class="data row1 col0">Maximum r-hat</td>
+<td id="T_2ae69_row1_col0" class="data row1 col0">r-hat máximo</td>
 <td id="T_2ae69_row1_col1" class="data row1 col1">1.010</td>
 <td id="T_2ae69_row1_col2" class="data row1 col2">&lt; 1.01</td>
-<td id="T_2ae69_row1_col3" class="data row1 col3">Pass</td>
+<td id="T_2ae69_row1_col3" class="data row1 col3">Cumple</td>
 </tr>
 <tr class="odd">
-<td id="T_2ae69_row2_col0" class="data row2 col0">Minimum bulk ESS</td>
+<td id="T_2ae69_row2_col0" class="data row2 col0">ESS de masa mínimo</td>
 <td id="T_2ae69_row2_col1" class="data row2 col1">835</td>
-<td id="T_2ae69_row2_col2" class="data row2 col2">&gt; 400 (4 chains)</td>
-<td id="T_2ae69_row2_col3" class="data row2 col3">Pass</td>
+<td id="T_2ae69_row2_col2" class="data row2 col2">&gt; 400 (4 cadenas)</td>
+<td id="T_2ae69_row2_col3" class="data row2 col3">Cumple</td>
 </tr>
 <tr class="even">
-<td id="T_2ae69_row3_col0" class="data row3 col0">Minimum tail ESS</td>
+<td id="T_2ae69_row3_col0" class="data row3 col0">ESS de cola mínimo</td>
 <td id="T_2ae69_row3_col1" class="data row3 col1">881</td>
-<td id="T_2ae69_row3_col2" class="data row3 col2">&gt; 400 (4 chains)</td>
-<td id="T_2ae69_row3_col3" class="data row3 col3">Pass</td>
+<td id="T_2ae69_row3_col2" class="data row3 col2">&gt; 400 (4 cadenas)</td>
+<td id="T_2ae69_row3_col3" class="data row3 col3">Cumple</td>
 </tr>
 </tbody>
 </table>
@@ -1262,22 +1262,22 @@ display(article_table(graph_checks, "Spill-graph structural invariants (by const
 <table id="T_a8c27" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_a8c27_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Invariant</th>
-<th id="T_a8c27_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Status</th>
+<th id="T_a8c27_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Invariante</th>
+<th id="T_a8c27_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Estado</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_a8c27_row0_col0" class="data row0 col0">All shares are bounded between 0% and 20%</td>
-<td id="T_a8c27_row0_col1" class="data row0 col1">Pass</td>
+<td id="T_a8c27_row0_col0" class="data row0 col0">Todas las proporciones están acotadas entre 0% y 20%</td>
+<td id="T_a8c27_row0_col1" class="data row0 col1">Cumple</td>
 </tr>
 <tr class="even">
-<td id="T_a8c27_row1_col0" class="data row1 col0">Inactive source-receiver-channel paths are exactly zero</td>
-<td id="T_a8c27_row1_col1" class="data row1 col1">Pass</td>
+<td id="T_a8c27_row1_col0" class="data row1 col0">Las rutas inactivas de origen, destino y canal valen exactamente cero</td>
+<td id="T_a8c27_row1_col1" class="data row1 col1">Cumple</td>
 </tr>
 <tr class="odd">
-<td id="T_a8c27_row2_col0" class="data row2 col0">Every same-city spill path is exactly zero</td>
-<td id="T_a8c27_row2_col1" class="data row2 col1">Pass</td>
+<td id="T_a8c27_row2_col0" class="data row2 col0">Todas las rutas de derrame dentro de una misma ciudad valen exactamente cero</td>
+<td id="T_a8c27_row2_col1" class="data row2 col1">Cumple</td>
 </tr>
 </tbody>
 </table>
@@ -1341,11 +1341,11 @@ display(article_table(
 <table id="T_35cbb" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_35cbb_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">City</th>
-<th id="T_35cbb_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Channel</th>
-<th id="T_35cbb_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Truth</th>
-<th id="T_35cbb_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Posterior mean</th>
-<th id="T_35cbb_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Relative error</th>
+<th id="T_35cbb_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Ciudad</th>
+<th id="T_35cbb_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Canal</th>
+<th id="T_35cbb_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Valor verdadero</th>
+<th id="T_35cbb_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Media posterior</th>
+<th id="T_35cbb_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Error relativo</th>
 </tr>
 </thead>
 <tbody>
@@ -1470,30 +1470,30 @@ display(article_table(
 <table id="T_b73c1" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_b73c1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Route</th>
-<th id="T_b73c1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Truth</th>
-<th id="T_b73c1_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Posterior median</th>
+<th id="T_b73c1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Ruta</th>
+<th id="T_b73c1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Valor verdadero</th>
+<th id="T_b73c1_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Mediana posterior</th>
 <th id="T_b73c1_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">3%</th>
 <th id="T_b73c1_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">97%</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_b73c1_row0_col0" class="data row0 col0">Caracas Facebook to Valencia</td>
+<td id="T_b73c1_row0_col0" class="data row0 col0">Facebook en Caracas hacia Valencia</td>
 <td id="T_b73c1_row0_col1" class="data row0 col1">10.0%</td>
 <td id="T_b73c1_row0_col2" class="data row0 col2">3.1%</td>
 <td id="T_b73c1_row0_col3" class="data row0 col3">0.2%</td>
 <td id="T_b73c1_row0_col4" class="data row0 col4">13.1%</td>
 </tr>
 <tr class="even">
-<td id="T_b73c1_row1_col0" class="data row1 col0">Caracas Google Search to Valencia</td>
+<td id="T_b73c1_row1_col0" class="data row1 col0">Google Search en Caracas hacia Valencia</td>
 <td id="T_b73c1_row1_col1" class="data row1 col1">10.0%</td>
 <td id="T_b73c1_row1_col2" class="data row1 col2">15.0%</td>
 <td id="T_b73c1_row1_col3" class="data row1 col3">7.9%</td>
 <td id="T_b73c1_row1_col4" class="data row1 col4">19.5%</td>
 </tr>
 <tr class="odd">
-<td id="T_b73c1_row2_col0" class="data row2 col0">Valencia Linear TV to Caracas</td>
+<td id="T_b73c1_row2_col0" class="data row2 col0">Linear TV en Valencia hacia Caracas</td>
 <td id="T_b73c1_row2_col1" class="data row2 col1">10.0%</td>
 <td id="T_b73c1_row2_col2" class="data row2 col2">7.1%</td>
 <td id="T_b73c1_row2_col3" class="data row2 col3">1.6%</td>
@@ -1580,9 +1580,9 @@ display(article_table(
 <table id="T_e2454" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_e2454_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">City</th>
-<th id="T_e2454_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Truth</th>
-<th id="T_e2454_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Posterior median</th>
+<th id="T_e2454_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Ciudad</th>
+<th id="T_e2454_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Valor verdadero</th>
+<th id="T_e2454_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Mediana posterior</th>
 <th id="T_e2454_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">3%</th>
 <th id="T_e2454_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">97%</th>
 </tr>

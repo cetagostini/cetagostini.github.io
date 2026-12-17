@@ -94,13 +94,13 @@ A maioria dos tensores neste GGUF não são matrizes de vírgula flutuante. São
 
 A auditoria estática dá-nos, portanto:
 
-| Check | Result | Why |
+| Verificação | Resultado | Porquê |
 |----|----|----|
-| Provenance and syntax | pass | the artifact is pinned and valid Python |
-| GGUF dequantization | `STATIC_FAIL` | packed weights are never dequantized |
-| Attention head reshape | `STATIC_FAIL` audit flag | symbolic reshapes do not preserve the repaired runtime’s static contracts |
-| Runtime | `BLOCKED` | generated code is never executed |
-| Semantics | `UNVERIFIED` | valid syntax does not establish correct logits |
+| Proveniência e sintaxe | aprovado | o artefacto tem uma versão fixada e é código Python válido |
+| Desquantização de GGUF | `STATIC_FAIL` | os pesos empacotados nunca são desquantizados |
+| Alteração da forma das cabeças de atenção | Indicador de auditoria `STATIC_FAIL` | as alterações simbólicas de forma não preservam os contratos estáticos do ambiente de execução corrigido |
+| Execução | `BLOCKED` | o código gerado nunca é executado |
+| Semântica | `UNVERIFIED` | uma sintaxe válida não garante que os logits estejam corretos |
 
 Isto não é um fracasso. É um mapa.
 
@@ -112,18 +112,18 @@ Uma resposta correta depende de uma cadeia de contratos: desquantização de pes
 
 O nosso alvo é Gemma 3n E4B — um modelo muito maior e mais invulgar do que uma primeira experiência típica. Adiciona quatro fluxos residuais AltUp, um caminho LAuReL de baixo posto aprendido, embeddings de token por camada, variantes de ativação esparsa e densa, atenção deslizante e completa, e um vocabulário de 262.400 tokens. Podemos expressar tudo isso na linguagem simbólica do PyTensor sem alterar a framework?
 
-| Component           | E4B configuration |
-|---------------------|------------------:|
-| Decoder layers      |                35 |
-| Hidden size         |             2,048 |
-| Query / KV heads    |             8 / 2 |
-| Head dimension      |               256 |
-| MLP width           |            16,384 |
-| Vocabulary          |           262,400 |
-| AltUp streams       |                 4 |
-| LAuReL rank         |                64 |
-| Sliding window      |               512 |
-| Final logit softcap |                30 |
+| Componente                        | Configuração E4B |
+|-----------------------------------|-----------------:|
+| Camadas do descodificador         |               35 |
+| Dimensão do estado oculto         |            2,048 |
+| Cabeças de consulta / KV          |            8 / 2 |
+| Dimensão de cada cabeça           |              256 |
+| Largura do MLP                    |           16,384 |
+| Vocabulário                       |          262,400 |
+| Fluxos AltUp                      |                4 |
+| Posto de LAuReL                   |               64 |
+| Janela deslizante                 |              512 |
+| Limitação suave dos logits finais |               30 |
 
 Este caso valida deliberadamente a **geração multi-token de prefixo completo**. Não retém um cache KV entre passos de descodificação. Em vez disso, cada passo reconstrói o prefixo completo, cria a topologia de KV partilhado do modelo para essa forward, e descarta-a depois.
 
@@ -250,15 +250,15 @@ O prompt inicial de 15 tokens passa os limiares de publicação e seleciona o me
 
 As primeiras 20 decisões geradas concordam. No token 21, PyTensor escolhe `9911` enquanto o oráculo MLX de prefixo fresco escolhe `2135`. O relatório regista essa divergência e continua a avaliar MLX no **prefixo PyTensor** subsequente, para que comparações posteriores permaneçam bem definidas. Não compara dois fluxos independentes em deriva, e já não descarta uma geração concluída custosa porque `stream_generate` em cache segue um caminho diferente.
 
-| Multi-token result              |        Value |
-|---------------------------------|-------------:|
-| Visible tokens                  |           32 |
-| Matching fresh-prefix decisions |      31 / 32 |
-| First divergence                |     token 21 |
-| Prefix graph compilations       |           32 |
-| Additional generation wall time |  1,612.038 s |
-| Peak process RSS                | 9,668.61 MiB |
-| Stop reason                     | `max_tokens` |
+| Resultado com vários tokens                                 |        Valor |
+|-------------------------------------------------------------|-------------:|
+| Tokens visíveis                                             |           32 |
+| Decisões que coincidem com a reavaliação do prefixo de raiz |      31 / 32 |
+| Primeira divergência                                        |     token 21 |
+| Compilações do grafo para prefixos                          |           32 |
+| Tempo real adicional de geração                             |  1,612.038 s |
+| Pico de RSS do processo                                     | 9,668.61 MiB |
+| Motivo da paragem                                           | `max_tokens` |
 
 O custo é a lição. Após o primeiro passo validado do prompt, o restante ciclo de geração de prefixo completo demorou **1.612,038 segundos**, ou aproximadamente **26,9 minutos**. Esta é uma estratégia de execução educacional que expõe cada grafo e comparação; não é um descodificador eficiente.
 
@@ -266,13 +266,13 @@ O custo é a lição. Após o primeiro passo validado do prompt, o restante cicl
 
 Todos os três backends compilam as mesmas equações simbólicas e selecionam o mesmo token top-1 que o oráculo independente MLX-LM em todas as 20 posições do prompt. A sua correlação Pearson média de todos os logits com o oráculo é 0.9986, e a sua sobreposição média top-10 é 9.7 em 10.
 
-| Metric                          |         C/CVM |     Numba |          MLX |
-|---------------------------------|--------------:|----------:|-------------:|
-| Graph compilation               |       7.738 s |   0.775 s |  **0.755 s** |
-| One full forward (20 positions) |      51.441 s |  53.800 s | **50.211 s** |
-| Mean per-layer time             |       1.272 s |   1.266 s |  **1.246 s** |
-| Logit projection                |   **3.024 s** |   4.700 s |      3.086 s |
-| Whole-process peak RSS          | **4,523 MiB** | 4,663 MiB |    5,111 MiB |
+| Métrica | C/CVM | Numba | MLX |
+|----|---:|---:|---:|
+| Compilação do grafo | 7.738 s | 0.775 s | **0.755 s** |
+| Uma passagem direta completa (20 posições) | 51.441 s | 53.800 s | **50.211 s** |
+| Tempo médio por camada | 1.272 s | 1.266 s | **1.246 s** |
+| Projeção dos logits | **3.024 s** | 4.700 s | 3.086 s |
+| Pico de RSS de todo o processo | **4,523 MiB** | 4,663 MiB | 5,111 MiB |
 
 Estas são medições de execução única de um pipeline educacional intencionalmente transmitido, não um benchmark de débito. MLX compila cerca de 10 vezes mais rápido que C e regista a forward mais curta, mas apenas por 2,4%. C ainda vence na projeção de vocabulário de 262.400. Desquantização de pesos, orquestração Python e transmissão por camada dominam o suficiente para que as três forwards completas permaneçam na mesma gama.
 
@@ -292,12 +292,12 @@ Gemma 3n através de regeneração de prefixo completo executa a aproximadamente
 
 O roteiro de engenharia a partir daqui é claro:
 
-| Bottleneck | Current state | What unlocks it |
+| Estrangulamento | Estado atual | O que permite ultrapassá-lo |
 |----|----|----|
-| KV cache | fixed-capacity, O(C) write per layer | paged or ring-buffer cache, continuous batching |
-| Weight loading | per-layer streaming (dequantize on demand) | mmap zero-copy, quantized kernels |
-| Backend execution | C/CVM, Numba, and MLX on Apple Silicon | backend-native quantized kernels and less host-device movement |
-| Graph compilation | recompilation per prefix length | cached compiled functions per shape, or JIT |
+| Cache KV | capacidade fixa, escrita O(C) por camada | cache paginada ou em buffer circular, processamento contínuo em lotes |
+| Carregamento dos pesos | leitura em fluxo por camada (desquantização a pedido) | mmap sem cópia, kernels quantizados |
+| Execução no backend | C/CVM, Numba e MLX em Apple Silicon | kernels quantizados nativos do backend e menos transferências entre o anfitrião e o dispositivo |
+| Compilação do grafo | recompilação para cada comprimento do prefixo | funções compiladas em cache para cada forma, ou JIT |
 
 `llama.cpp` passou anos em cada linha dessa tabela. PyTensor tem o compilador de grafos e a arquitetura multi-backend; ainda não tem a infraestrutura de serviçagem. A questão não é se PyTensor consegue igualar o débito de `llama.cpp` hoje — não consegue — mas se as peças estão no lugar para construir essa infraestrutura em Python. A resposta, após esta experiência, é sim.
 
@@ -309,18 +309,18 @@ A vantagem da composabilidade
 
 Agora podemos tornar a comparação precisa:
 
-| Capability | This PyTensor stack | `llama.cpp` |
+| Funcionalidade | Esta stack PyTensor | `llama.cpp` |
 |----|----|----|
-| Inspectable symbolic graph | yes | not its primary user abstraction |
-| User-defined graph rewrites | yes | no equivalent Python rewrite database |
-| C, Numba, and MLX experiments | demonstrated on Gemma 3n E4B | purpose-built CPU, Metal, CUDA, and other backends |
-| GGUF parsing | supplied by `gguf-py` adapter | built in |
-| Native quantized matmul | not implemented here | built in |
-| Tokenization and chat templates | Python adapters | built in |
-| Autoregressive loop | Python, model-specific | built in |
-| Production KV cache and batching | no | built in |
-| Broad architecture support | one validated fixture (Gemma 3n) | broad, maintained model coverage |
-| Composability with scientific Python | native | not designed for it |
+| Grafo simbólico inspecionável | sim | não é a principal abstração que oferece ao utilizador |
+| Reescritas de grafos definidas pelo utilizador | sim | não tem uma base de dados equivalente de reescritas em Python |
+| Experiências com C, Numba e MLX | demonstrado com o Gemma 3n E4B | backends dedicados para CPU, Metal, CUDA, entre outros |
+| Leitura de GGUF | fornecida pelo adaptador `gguf-py` | integrado |
+| Multiplicação nativa de matrizes quantizadas | não implementado aqui | integrado |
+| Tokenização e modelos de conversa | Adaptadores em Python | integrado |
+| Ciclo autorregressivo | Python, específico de cada modelo | integrado |
+| Cache KV e processamento em lotes para produção | não | integrado |
+| Suporte alargado de arquiteturas | um caso de teste validado (Gemma 3n) | suporte alargado de modelos, com manutenção ativa |
+| Composição com o ecossistema científico do Python | nativo | não foi concebido para isso |
 
 `llama.cpp` vence na engenharia de inferência integrada. Isso é exatamente para o que foi construído.
 
@@ -359,7 +359,7 @@ Leituras recomendadas:
 
 A experiência registada utilizou:
 
-| Component   | Version or pin                             |
+| Componente  | Versão ou revisão fixada                   |
 |-------------|--------------------------------------------|
 | Python      | `3.13.14`                                  |
 | PyTensor    | `3.1.2`                                    |
@@ -367,7 +367,7 @@ A experiência registada utilizou:
 | MLX         | `0.32.0`                                   |
 | Numba       | `0.65.1`                                   |
 | MLX-LM      | `0.31.3`                                   |
-| Machine     | Apple M3 Max, 128 GB unified memory        |
+| Máquina     | Apple M3 Max, 128 GB de memória unificada  |
 
 O ambiente exato está registado em [`environment.yml`](environment.yml). As células de código não são executadas durante a construção do website porque os artefactos do modelo são intencionalmente excluídos do Git; os relatórios JSON submetidos preservam os hashes dos artefactos e as saídas medidas. A suíte do PyTensor passou em 934 testes com 30 saltos, e os testes do runner real com gates passaram em todas as 189 verificações; o registo compacto está em [`gemma3n_test_summary.json`](results/gemma3n_test_summary.json).
 

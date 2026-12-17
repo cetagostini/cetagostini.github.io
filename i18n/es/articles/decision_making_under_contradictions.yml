@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: articles/decision_making_under_contradictions/decision_making_under_contradictions.qmd
-source_sha256: 84309280751a43591dd272218e35faeb7bd150c86941ca097ec215082afe7495
+source_sha256: 883b28db763b65a951389f67f12f028d33d93b7afcd572a3d60e454bc8b3c13f
 qmd_sha256: ad8674e39c54ceb89d7f8b57ef988b29da1273b38b23cb4c0c18656963971f09
 quarto_version: 1.7.31
 meta:
@@ -1553,6 +1553,21 @@ blocks:
     context: body
     en: 'where:'
     es: 'donde:'
+  plain-1be4b3a69e58:
+    kind: plain
+    context: table
+    en: '**Attribution**'
+    es: '**Atribución**'
+  plain-37dd38dc155b:
+    kind: plain
+    context: table
+    en: '**Experiment**'
+    es: '**Experimento**'
+  plain-a4af8518f7c1:
+    kind: plain
+    context: table
+    en: '**Regression (MMM)**'
+    es: '**Regresión (MMM)**'
   plain-ebac14c79871:
     kind: plain
     context: body
@@ -1563,31 +1578,157 @@ blocks:
     context: body
     en: Assumption
     es: Supuesto
+  plain-f5a0621f78a7:
+    kind: plain
+    context: table
+    en: Attributed contacts per unit spend --- *not necessarily incremental*
+    es: Contactos atribuidos por unidad de gasto --- *no necesariamente incrementales*
+  plain-b98eca4b45df:
+    kind: plain
+    context: table
+    en: Average incremental contribution of marketing across time
+    es: Contribución incremental promedio del marketing a lo largo del tiempo
+  plain-ab15b2c0c4ff:
+    kind: plain
+    context: table
+    en: Budget allocation across channels
+    es: Asignación del presupuesto entre canales
+  plain-37ab60d1dcda:
+    kind: plain
+    context: table
+    en: Contacts or conversions attributed to marketing by the platform
+    es: Contactos o conversiones que la plataforma atribuye al marketing
   plain-51f94655eaaf:
     kind: plain
     context: body
     en: Dimensional error
     es: Error dimensional
+  plain-824bc9e84137:
+    kind: plain
+    context: table
+    en: Each analyst's belief about asset returns
+    es: Creencia de cada analista sobre los rendimientos de los activos
+  plain-70dd7943818c:
+    kind: plain
+    context: table
+    en: Each model's belief about channel returns
+    es: Creencia de cada modelo sobre los rendimientos de los canales
+  plain-6c1370afe8a0:
+    kind: plain
+    context: table
+    en: Finance
+    es: Finanzas
+  plain-6d3cc086e752:
+    kind: plain
+    context: table
+    en: Incremental conversions per unit spend, holding everything else fixed
+    es: Conversiones incrementales por unidad de gasto si todo lo demás se mantiene constante
+  plain-05d03eb3f025:
+    kind: plain
+    context: table
+    en: |-
+      Incremental lift during a specific controlled period, not necessarily
+      representative of average across larger periods
+    es: Lift incremental durante un período controlado, que no necesariamente representa el promedio de
+      períodos más largos
+  plain-71e43b2118a9:
+    kind: plain
+    context: table
+    en: Incremental sales per unit spend, averaged over the observation window
+    es: Ventas incrementales por unidad de gasto, promediadas en la ventana de observación
   plain-e2ee9dacc5f0:
     kind: plain
     context: body
     en: Key insight
     es: Idea clave
+  plain-96d297c8682e:
+    kind: plain
+    context: table
+    en: Marketing
+    es: Marketing
+  plain-3ae43edeedd1:
+    kind: plain
+    context: table
+    en: Minimax regret allocation
+    es: Asignación por arrepentimiento minimax
+  plain-c76c44ae8459:
+    kind: plain
+    context: table
+    en: Model uncertainty
+    es: Incertidumbre del modelo
+  plain-b30c6c52b8b9:
+    kind: plain
+    context: table
+    en: |-
+      Moderate --- many data points, but confounders and model
+      misspecification add noise
+    es: Moderada --- hay muchos datos, pero los factores de confusión y una especificación incorrecta
+      del modelo añaden ruido
+  plain-626c76f1c14c:
+    kind: plain
+    context: table
+    en: |-
+      Moderate --- randomisation or quasi-experimental design controls for
+      confounders but validity depends on the assumptions being met
+    es: Moderada --- la aleatorización o el diseño cuasiexperimental permite controlar los factores de
+      confusión, pero la validez depende de que se cumplan los supuestos
+  plain-fc6e87014ac8:
+    kind: plain
+    context: table
+    en: Parameter uncertainty / estimation risk
+    es: Incertidumbre sobre los parámetros / riesgo de estimación
+  plain-76a9332b4dc4:
+    kind: plain
+    context: table
+    en: Portfolio allocation across assets
+    es: Asignación de la cartera entre activos
   plain-eb89b2f24d69:
     kind: plain
     context: body
     en: Portfolio analogy
     es: Analogía de portafolio
+  plain-3c124a2b70e4:
+    kind: plain
+    context: table
+    en: Robust portfolio that hedges model risk
+    es: Cartera robusta que protege frente al riesgo del modelo
   plain-a6811dc9e4e6:
     kind: plain
     context: body
     en: Scale-invariance guarantee
     es: Garantía de invarianza de escala
+  plain-f2b3426a0d33:
+    kind: plain
+    context: table
+    en: System
+    es: Sistema
   plain-ec36357eae2c:
     kind: plain
     context: body
     en: The practical lesson
     es: La lección práctica
+  plain-19a27093398c:
+    kind: plain
+    context: table
+    en: Typical uncertainty
+    es: Incertidumbre habitual
+  plain-42b3e7734d7b:
+    kind: plain
+    context: table
+    en: Units (conceptual)
+    es: Unidades (conceptuales)
+  plain-4fa5d6b94958:
+    kind: plain
+    context: table
+    en: |-
+      Variable --- high precision for what it measures, but what it measures
+      may not be causal
+    es: Variable --- gran precisión en lo que mide, aunque esa medida puede no ser causal
+  plain-aa1e4a412397:
+    kind: plain
+    context: table
+    en: What it measures
+    es: Qué mide
   plain-d9b773b3dd76:
     kind: plain
     context: body

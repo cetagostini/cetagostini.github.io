@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carlos Trujillo">
+<meta name="description" content="Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que esperaba.">
+
+<title>Vine por las matemáticas, me quedé por la gente – Blog de ciencia del marketing</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/icon/fav.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fc539113232677d296c547e50173fa21.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  .navbar-title { background: none; -webkit-text-fill-color: initial; }
+</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Vine por las matemáticas, me quedé por la gente – Blog de ciencia del marketing">
+<meta property="og:description" content="Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que esperaba.">
+<meta property="og:image" content="https://cetagostini.github.io/es/images/pymc_marketing_story.jpg">
+<meta property="og:site_name" content="Blog de ciencia del marketing">
+<meta property="og:image:alt" content="A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward three open circles and one dashed circle.">
+<meta name="twitter:title" content="Vine por las matemáticas, me quedé por la gente – Blog de ciencia del marketing">
+<meta name="twitter:description" content="Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que esperaba.">
+<meta name="twitter:image" content="https://cetagostini.github.io/es/images/pymc_marketing_story.jpg">
+<meta name="twitter:image:alt" content="A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward three open circles and one dashed circle.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Blog de ciencia del marketing</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Acerca de</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../articles.html"> 
+<span class="menu-text">Artículos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../diary.html"> 
+<span class="menu-text">Diario</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../talks.html"> 
+<span class="menu-text">Charlas</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-language" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Idioma</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-language">    
+        <li>
+    <a class="dropdown-item" href="https://cetagostini.github.io/">
+ <span class="dropdown-text">English</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://cetagostini.github.io/es/">
+ <span class="dropdown-text">Español</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://cetagostini.github.io/pt/">
+ <span class="dropdown-text">Português</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+<a class="skip-link" href="#quarto-document-content" data-i18n="skip.toContent">Skip to content</a>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Vine por las matemáticas, me quedé por la gente</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+  <div class="quarto-categories">
+    <div class="quarto-category">PyMC</div>
+    <div class="quarto-category">MMM</div>
+    <div class="quarto-category">código abierto</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que esperaba.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carlos Trujillo </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">16 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<link rel="canonical" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<p>Bueno, hoy me puse a repasar toda mi historia con <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. Tres años de GitHub. Issues, PRs, comentarios de revisión, todo. ¿La verdad? No esperaba que volver a leer tantos diffs y logs de CI me emocionara tanto.</p>
+<p>Versión corta: lo probé una vez por diversión y acabó siendo un hobby. Un hobby de lo más normal, de lo más sano:</p>
+<p><a href="assets/pymc-marketing-story/pull-requests.svg"><img src="assets/pymc-marketing-story/pull-requests.svg" class="img-fluid" alt="Total acumulado de pull requests abiertos de mayo de 2023 a diciembre de 2026: 10 al cierre de 2023, 29 al cierre de 2024, 99 al cierre de 2025 y 157 en diciembre de 2026. Las barras mensuales alcanzan un máximo de 33 en julio de 2026."></a></p>
+<p>Prepárate para la versión larga…</p>
+<p>Todo empezó con <strong>una pregunta</strong> en Bolt. Tienes un modelo de marketing mix. Tienes un presupuesto fijo. ¿Cómo lo repartes entre canales? Y ya. Esa era toda mi idea. Así que el 18 de mayo de 2023 abrí <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">mi primer PR</a>. Traía una función llamada <code>budget_allocator</code>, un gráfico en el que escribí <em>plato</em> en vez de <em>plateau</em> (perdón, el español y el inglés se pelean por el espacio en mi cabeza) y muchísima confianza.</p>
+<p>Nunca se integró, jaja.</p>
+<p>Pero Juan Orduz me respondió como a las dos horas. Le gustó la idea, pidió pruebas y señaló algo que se me había escapado por completo: el arrastre. Si ves un anuncio el viernes y compras el lunes, pero mis curvas solo cuentan lo del viernes, estoy subestimando ese canal. Y mi optimizador, feliz, le quita presupuesto. Ups. (Por cierto: también le mandé capturas para demostrar que <code>pre-commit</code> funcionaba en mi máquina. CI no estuvo de acuerdo. Un clásico.)</p>
+<p>El segundo intento fue <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">#329</a>. Mientras seguía abierto, hice <a href="https://www.youtube.com/watch?v=djXoPq60bRM">un webinar con Thomas Wiecki sobre cómo Bolt llegó a hacer MMM con PyMC</a>. En buena parte del webinar explico las curvas de rendimientos decrecientes y cómo se las pasamos a <code>minimize</code> de SciPy, con restricciones de presupuesto, para obtener una asignación. En algún momento termino vendiendo el PR: ya resolvimos esto para nosotros, ¿por qué no ponérselo más fácil a los demás?</p>
+<p>Se integró en octubre. El tutorial entró un viernes y para el sábado ya había entrado <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">otro PR</a> porque el notebook no aparecía en la documentación. Adiós, fin de semana. Ese tutorial ya lleva 34 commits de 10 personas distintas. Yo escribí la primera versión; los demás hicieron que quedara bien.</p>
+<p>Entonces quise más. Digamos que vendes en Venezuela, Colombia, Chile y Argentina. Lo obvio es ajustar el mismo MMM cuatro veces, una por país. Copiar y pegar la misma ecuación cuatro veces, cuatro ajustes separados. Pero la ecuación estaba bien. El problema era que solo conocía dos índices: el tiempo <span class="math inline">t</span> y el canal <span class="math inline">c</span>:</p>
+<p><span class="math display">
+y_t = \alpha + \sum_c \beta_c \, f(x_{\le t,c}) + \varepsilon_t
+</span></p>
+<p>donde <span class="math inline">f</span> es el adstock (que tiene en cuenta el gasto pasado, de ahí el <span class="math inline">\le t</span>) seguido de la saturación. ¿Y si, en vez de recorrer los países <em>fuera</em> del modelo, simplemente… añadimos el índice <em>dentro</em> de la ecuación?</p>
+<p><span class="math display">
+y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{\le t,g,c}) + \varepsilon_{t,g}
+</span></p>
+<p>Eso fue, básicamente, lo que hice. La misma ecuación, una letra más. Y cuando <span class="math inline">g</span> pasa a ser una dimensión del modelo y no el índice de un bucle for por fuera, salen varias cosas buenas. Puedes decidir, parámetro por parámetro, en qué dimensiones varía cada uno. Cada país puede tener su propio intercepto y compartir con los demás el decaimiento del adstock. Puedes hacer el modelo jerárquico y dejar que los países con pocos datos tomen prestada información de los demás. Y <span class="math inline">g</span> no tiene por qué ser un país. Puede ser un producto, un minorista o zona × producto. Hoy es literalmente <code>dims=("geo",)</code> al construir el modelo.</p>
+<p><a href="assets/pymc-marketing-story/dimensions.svg"><img src="assets/pymc-marketing-story/dimensions.svg" class="img-fluid" alt="Una cuadrícula cruza cuatro países (Venezuela, Colombia, Chile, Argentina) con tres productos (A, B, C). Al lado, tres formas de indexar el mismo modelo: por zona geográfica, por producto o por zona y producto a la vez. La ecuación es la misma; solo cambia el índice."></a></p>
+<p>Me tomó cuatro intentos. El que al fin entró fue <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">#1036</a>. Y mi momento favorito de todo esto es un comentario de Tim McWilliams de antes de que se integrara. Lo probó con sus propias regiones, todo explotó con un precioso error <code>Cannot drop a non-broadcastable dimension</code> y él, sin más… encontró la línea y publicó el arreglo. ¿La ironía? Yo había hecho que el adstock y la saturación solo esperaran la dimensión <code>channel</code>. Se me olvidó mi propio índice nuevo, jaja. Alguien depurando mi código a medio hacer antes de que yo mismo lo terminara. Me encanta el código abierto.</p>
+<p>Y luego viene la parte que más orgullo me da y en la que, sinceramente, menos tuve que ver. Ricardo migró el modelo a <code>pymc.dims</code>, Juan lo pasó a <code>mmm.py</code> y Will lideró la integración de la rama 1.0. Y el 7 de agosto ese MMM multidimensional pasó a ser <strong>el modelo por defecto</strong> en <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">PyMC-Marketing 1.0</a>. Me parece una locura. Todavía.</p>
+<p><a href="assets/pymc-marketing-story/commits.svg"><img src="assets/pymc-marketing-story/commits.svg" class="img-fluid" alt="Cronologías de commits de dos archivos en la rama main. Optimizador de presupuesto: 16 de 84 commits son míos, de octubre de 2023 a noviembre de 2026. MMM multidimensional: 22 de 154 commits son míos, de febrero de 2025 a diciembre de 2026. Las marcas altas y oscuras son mis commits; las bajas y claras son de los demás."></a></p>
+<p>Algunos números, porque no me puedo contener:</p>
+<ul>
+<li>Cuando llegué, la última versión era la 0.1.1. Ahora va por la 1.5.0, 43 lanzamientos después.</li>
+<li>Abrí 157 PRs y se integraron 132. Solo en julio de 2026 abrí 33. Sí, ya sé.</li>
+<li>Juan revisó 102. ¿El primero? Me pidió cambios. Gracias por aguantarme, Juan.</li>
+<li>Y en algún momento se invirtieron los papeles. En los últimos dos años revisé 105 PRs de otras personas.</li>
+</ul>
+<p>Ese último dato es al que más vueltas le doy. En algún momento dejé de ser el tipo que preguntaba «¿le puedes echar un ojo a lo mío?» y pasé a ser el que revisaba. Ni idea de cuándo pasó. Tampoco es que te den una insignia.</p>
+<p>Y hay algo que todavía no me entra en la cabeza. PyMC-Marketing se ha <a href="https://pepy.tech/projects/pymc-marketing">descargado unos 2.5 millones de veces</a> (ahí cuentan también las descargas de CI, así que tómalo con pinzas) y tiene 465 forks en GitHub. Gente que nunca he conocido abre hilos en GitHub porque quiere repartir el presupuesto <a href="https://github.com/pymc-labs/pymc-marketing/discussions/1659">entre ocho canales</a>, <a href="https://github.com/pymc-labs/pymc-marketing/issues/1940">entre distintas zonas geográficas</a> o <a href="https://github.com/pymc-labs/pymc-marketing/discussions/2019">entre las etapas de un embudo</a>. La misma pregunta que me hice en Bolt, solo que a otra escala.</p>
+<p>Y no son solo empresas de tecnología. <a href="https://www.pymc-labs.com/case-studies/nurnberger">Nürnberger</a>, una aseguradora alemana, trabajó con PyMC Labs en un MMM que tiene en cuenta el embudo y que usa la biblioteca como base. El <a href="https://www.pymc-labs.com/case-studies/hellofresh">caso de estudio de HelloFresh</a> de PyMC Labs, sobre qué canales de verdad atraen clientes nuevos, la incluye entre sus herramientas. Y <a href="https://www.pymc-labs.com/case-studies/colgate-palmolive">Colgate-Palmolive</a>, después de comprobar si los nuevos productos les quitan ventas a otros de su propio catálogo, dio permiso para reincorporar ese trabajo al módulo <code>customer_choice</code> de la biblioteca. Viajes por app, kits de comida, seguros, pasta de dientes. Menuda lista.</p>
+<p>Y al final PyMC-Marketing era solo la puerta de entrada. Una vez adentro, te das cuenta de que la casa es enorme y de que la misma gente trabaja en todas las habitaciones. Así que, poco a poco, me fui asomando a las que más me gustan.</p>
+<p><strong>Inferencia causal</strong>, primero. El marketing es solo uno de los lugares donde necesitas saber qué causó qué. ¿La nueva política redujo los tiempos de espera? ¿El cambio de precio movió la demanda? Muchas veces no puedes hacer un experimento, y para eso está precisamente <a href="https://github.com/pymc-labs/CausalPy">CausalPy</a>. Contribuyo al proyecto desde finales de 2023: trabajé en series temporales estructurales bayesianas y este año en buena parte de la migración a PyMC 6, que llegó a la versión candidata a 1.0. Después, <a href="https://github.com/pymc-labs/pathmc">pathmc</a>, donde dejas por escrito tus supuestos causales y luego los <em>pones a prueba</em> con los datos (falsación de DAGs, pruebas placebo, descubrimiento causal). Y <a href="https://github.com/pymc-labs/pymc-generator">pymc-generator</a>, que simula al azar mundos causales en los que se conoce la respuesta verdadera, con las piezas de arrastre y saturación del propio PyMC-Marketing. Así se cierra el círculo.</p>
+<p><strong>Modelos fundacionales</strong>, segundo. ¿Y si, en vez de ajustar un modelo nuevo para cada conjunto de datos, una red aprendiera a hacer inferencia una sola vez a partir de muchos mundos de marketing simulados con grafos causales conocidos? Eso es <a href="https://github.com/pymc-labs/pymc-mfm">River</a>, el primer modelo fundacional de marketing que entrenamos en PyMC Labs. La biblioteca es de código abierto y está <a href="https://pypi.org/project/pymc-mfm/">en PyPI</a>. En noviembre, Teemu y yo presentamos sus capacidades de inferencia causal en el <a href="https://github.com/pymc-labs/CausalDataScienceMeeting2026">Causal Data Science Meeting</a>, con las diapositivas disponibles para todos.</p>
+<p><strong>El motor matemático</strong>, tercero. PyMC-Marketing, CausalPy y los mundos simulados de los que aprende River funcionan sobre <a href="https://github.com/pymc-devs/pytensor">PyTensor</a>. He estado ayudando con su backend de MLX para que esos modelos puedan correr en el chip Apple silicon de la MacBook que ya tienes en el escritorio. De paso, <a href="https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini">reporté algunos errores</a> del propio MLX y abrí <a href="https://github.com/pymc-devs/nutpie/pull/254">un PR para llevar MLX a nutpie</a>, el muestreador (sigue abierto, crucemos los dedos). Y, solo por diversión, <a href="https://github.com/pymc-devs/pytensor/pull/2163">un ejemplo diminuto de un LLM con arquitectura transformer escrito en PyTensor</a>. ¿Por qué no?</p>
+<p><a href="assets/pymc-marketing-story/spread.svg"><img src="assets/pymc-marketing-story/spread.svg" class="img-fluid" alt="Un grafo parte de PyMC-Marketing en 2023 (157 PRs) y se ramifica en inferencia causal (CausalPy, pathmc, pymc-generator), modelos fundacionales (pymc-mfm y River, la charla del Causal Data Science Meeting 2026) y el motor matemático (PyTensor, pytensor-ml, MLX, nutpie)."></a></p>
+<p>Para mí, de eso se ha tratado siempre el código abierto: de poner la buena ciencia al alcance de tanta gente como sea posible. Hasta hace poco, solo los equipos con mucho presupuesto podían construir un MMM bayesiano en condiciones. Ahora basta con <code>pip install pymc-marketing</code> y un notebook. Lo mismo pasa con la inferencia causal, los modelos fundacionales y los cálculos rápidos en una laptop normal. Esas son las áreas que más me gustan y en las que creo que más puedo aportar, en marketing y mucho más allá. Ver que el trabajo llega a tantos sitios y vuelve mejorado es, de verdad, lo mejor de todo esto. Me enorgullece aportar mi granito de arena. Y le agradezco un montón a la gente de PyMC que me abriera la puerta. En 2023 yo solo era un tipo con un optimizador y una errata.</p>
+<p>En fin. Si llevas un tiempo mirando un repo desde fuera y piensas que no sabes lo suficiente para contribuir, probablemente sabes lo suficiente para abrir un issue. Corre un notebook, mira dónde se rompe y <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">cuéntanos</a>. ¿Tienes una idea a medio hacer? Abre el PR igual. En el peor de los casos no se integra y alguien te explica el efecto de arrastre. Así fue, tal cual, como llegué aquí.</p>
+<p>Vine por las matemáticas. Me quedé por la gente.</p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"PyMC","author":[{"name":"Carlos Trujillo"}],"datePublished":"16 de diciembre de 2026","description":"Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que esperaba.","headline":"Vine por las matemáticas, me quedé por la gente","inLanguage":"es","keywords":["PyMC","MMM","código abierto"],"mainEntityOfPage":"https://cetagostini.github.io/es/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/es/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Inicio","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary.html","name":"Diario","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary/2026-12-16.html","name":"Vine por las matemáticas, me quedé por la gente","position":3}]}]}
+</script>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cetagostini\.github\.io\/es");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Ejecutar el código</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Came for the math, stayed for the people"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-16"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected."</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> "../images/pymc_marketing_story.jpg"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">image-alt:</span><span class="co"> "A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward three open circles and one dashed circle."</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [pymc, mmm, open-source]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="an">schema-section:</span><span class="co"> diary</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Ok, so today I went back through my whole history with <span class="co">[</span><span class="ot">PyMC-Marketing</span><span class="co">](https://www.pymc-marketing.io/)</span>. Three years of GitHub. Issues, PRs, review comments, all of it. Honestly? Way more emotional than I expected for something that's mostly diffs and CI logs.</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>Short version: I tried it once for fun and it turned into a hobby. A very normal, very healthy hobby:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![](assets/pymc-marketing-story/pull-requests.svg)</span><span class="ot">{fig-alt="Running total of pull requests opened from May 2023 to December 2026: 10 by the end of 2023, 29 by the end of 2024, 99 by the end of 2025 and 157 by December 2026, with monthly bars peaking at 33 in July 2026."}</span><span class="co">](assets/pymc-marketing-story/pull-requests.svg)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Prepare for the long version...</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>It all started with **one question** at Bolt. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That's it. That was my whole idea. So on May 18, 2023 I opened <span class="co">[</span><span class="ot">my first PR</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/287)</span>. It had a function called <span class="in">`budget_allocator`</span>, a plot where I wrote *plato* instead of *plateau* (Spanish and English fight for space in my head, sorry), and a lot of confidence.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>It never merged lol.</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>But Juan Orduz replied like two hours later. He liked the idea, asked for tests, and pointed out something I had completely missed: carryover. If you see an ad on Friday and buy on Monday, and my curves only count Friday, I'm undervaluing that channel. Then my optimizer happily moves money away from it. Oops. (Side note: I also sent him screenshots to prove <span class="in">`pre-commit`</span> was working on my machine. CI did not agree. Classic.)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>Second try was <span class="co">[</span><span class="ot">#329</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/329)</span>. While it was still open, I did <span class="co">[</span><span class="ot">a webinar with Thomas Wiecki about Bolt's road to MMM with PyMC</span><span class="co">](https://www.youtube.com/watch?v=djXoPq60bRM)</span>. A good chunk of it is me walking through diminishing-returns curves and how we fed them into SciPy's <span class="in">`minimize`</span> with budget constraints to get an allocation. And somewhere in there I basically pitch the PR: we already solved this for ourselves, so why not make it easier for everyone else?</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>It merged in October. The tutorial went in on a Friday, and by Saturday <span class="co">[</span><span class="ot">another PR</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/389)</span> had landed because the notebook wasn't showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>Then I got greedy. Say you sell in Venezuela, Colombia, Chile and Argentina. The obvious move is to fit the same MMM four times, one per country. Same equation, copy-pasted four times, four separate fits. But here's the thing: the equation was fine. The problem was that it only knew about two indexes, time $t$ and channel $c$:</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>y_t = \alpha + \sum_c \beta_c \, f(x_{\le t,c}) + \varepsilon_t</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>where $f$ is adstock (which looks back at past spend, hence the $\le t$) followed by saturation. So what if, instead of looping over countries *outside* the model, you just... add the index *inside* the equation?</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>y_{t,g} = \alpha_g + \sum_c \beta_{g,c} \, f(x_{\le t,g,c}) + \varepsilon_{t,g}</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>That's basically what I did. Same equation, one more letter. And once $g$ is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. You choose, parameter by parameter, what varies over what. Each country can have its own intercept while sharing the adstock decay. You can go hierarchical and let the countries with little data borrow from the others. And $g$ doesn't even have to be a country. It can be a product, a retailer, or geo × product. Today that's literally <span class="in">`dims=("geo",)`</span> when you build the model.</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![](assets/pymc-marketing-story/dimensions.svg)</span><span class="ot">{fig-alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C), next to three ways to index the same model: by geo, by product, or by geo and product together. Same equation, only the index changes."}</span><span class="co">](assets/pymc-marketing-story/dimensions.svg)</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>That took me four tries. The one that finally landed was <span class="co">[</span><span class="ot">#1036</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/pull/1036)</span>. And my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. He tried it on his own regions, it blew up with a beautiful <span class="in">`Cannot drop a non-broadcastable dimension`</span> error, and he just... found the line and posted the fix. The irony? I had told adstock and saturation to only expect the <span class="in">`channel`</span> dimension. I forgot my own new index lol. Someone debugging my half-finished code before I'd even finished it. I love open source.</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>And then the part I'm most proud of, and honestly had the least to do with. Ricardo moved the model to <span class="in">`pymc.dims`</span>, Juan moved it into <span class="in">`mmm.py`</span>, Will led the 1.0 branch merge. And on August 7 that multidimensional MMM became **the default** in <span class="co">[</span><span class="ot">PyMC-Marketing 1.0</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0)</span>. That's insane to me. Still.</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![](assets/pymc-marketing-story/commits.svg)</span><span class="ot">{fig-alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine, October 2023 to November 2026. Multidimensional MMM: 22 of 154 commits are mine, February 2025 to December 2026. Tall dark marks are my commits; short light marks are everyone else's."}</span><span class="co">](assets/pymc-marketing-story/commits.svg)</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>Some numbers, because I can't help myself:</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When I joined, the latest version was 0.1.1. Now it's 1.5.0, 43 releases later.</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>157 PRs opened, 132 merged. 33 of them in July 2026 alone. Yeah, I know.</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>And at some point it flipped. In the last two years I reviewed 105 PRs from other people.</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking "can you look at my thing?" and started being the one looking. No idea when it happened. It's not like you get a badge.</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>And then there's the part that still blows my mind. PyMC-Marketing has been <span class="co">[</span><span class="ot">downloaded around 2.5 million times</span><span class="co">](https://pepy.tech/projects/pymc-marketing)</span> (that counts CI too, so grain of salt) and forked 465 times on GitHub. People I've never met start threads on GitHub because they're trying to split budget <span class="co">[</span><span class="ot">across eight channels</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/discussions/1659)</span>, <span class="co">[</span><span class="ot">across geographies</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/issues/1940)</span>, or <span class="co">[</span><span class="ot">across the stages of a funnel</span><span class="co">](https://github.com/pymc-labs/pymc-marketing/discussions/2019)</span>. Same question I had at Bolt, just bigger.</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>And it's not only tech companies. <span class="co">[</span><span class="ot">Nürnberger</span><span class="co">](https://www.pymc-labs.com/case-studies/nurnberger)</span>, a German insurer, got a funnel-aware MMM built on top of it with PyMC Labs. PyMC Labs' <span class="co">[</span><span class="ot">HelloFresh case study</span><span class="co">](https://www.pymc-labs.com/case-studies/hellofresh)</span>, about which channels actually bring in new customers, lists it among its tools. And <span class="co">[</span><span class="ot">Colgate-Palmolive</span><span class="co">](https://www.pymc-labs.com/case-studies/colgate-palmolive)</span>, after checking whether new products steal sales from their own catalog, cleared that work to go back into the library's <span class="in">`customer_choice`</span> module. Ride-hailing, meal kits, insurance, toothpaste. That's a wild list.</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>And PyMC-Marketing turned out to be just the front door. Once you're in, you notice the house is huge, and that the same people are working in every room. So little by little I started wandering into the rooms I like the most.</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>**Causal inference**, first. Marketing is only one place where you need to know what actually caused something. Did the new policy reduce waiting times? Did the price change move demand? A lot of the time you can't run an experiment, and that's exactly what <span class="co">[</span><span class="ot">CausalPy</span><span class="co">](https://github.com/pymc-labs/CausalPy)</span> is for. I've been contributing there since late 2023: Bayesian structural time series, and this year a big chunk of the PyMC 6 migration that ended up in its 1.0 release candidate. Then <span class="co">[</span><span class="ot">pathmc</span><span class="co">](https://github.com/pymc-labs/pathmc)</span>, where you write down your causal assumptions and then *test* them against the data (DAG falsification, placebo refuters, causal discovery). And <span class="co">[</span><span class="ot">pymc-generator</span><span class="co">](https://github.com/pymc-labs/pymc-generator)</span>, which draws random causal worlds with a known truth, using PyMC-Marketing's own carryover and saturation pieces. Full circle.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>**Foundation models**, second. What if, instead of fitting a new model for every dataset, a network learned inference once from lots of simulated marketing worlds whose causal graphs are known? That's <span class="co">[</span><span class="ot">River</span><span class="co">](https://github.com/pymc-labs/pymc-mfm)</span>, the first marketing foundation model we trained at PyMC Labs. The library is open and <span class="co">[</span><span class="ot">on PyPI</span><span class="co">](https://pypi.org/project/pymc-mfm/)</span>, and in November Teemu and I presented its causal capabilities at the <span class="co">[</span><span class="ot">Causal Data Science Meeting</span><span class="co">](https://github.com/pymc-labs/CausalDataScienceMeeting2026)</span>, slides in the open.</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>**The math engine**, third. PyMC-Marketing, CausalPy and the simulated worlds River learns from all run on <span class="co">[</span><span class="ot">PyTensor</span><span class="co">](https://github.com/pymc-devs/pytensor)</span>. I've been helping with its MLX backend, so those models can run on the Apple silicon in the MacBook you already have on your desk. Along the way I also filed <span class="co">[</span><span class="ot">a few bug reports</span><span class="co">](https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini)</span> for MLX itself, and opened <span class="co">[</span><span class="ot">a PR to bring MLX to nutpie</span><span class="co">](https://github.com/pymc-devs/nutpie/pull/254)</span>, the sampler (still open, fingers crossed). And just for fun, a <span class="co">[</span><span class="ot">tiny transformer LLM example written in PyTensor</span><span class="co">](https://github.com/pymc-devs/pytensor/pull/2163)</span>. Because why not.</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![](assets/pymc-marketing-story/spread.svg)</span><span class="ot">{fig-alt="A graph starting at PyMC-Marketing in 2023 (157 PRs) and branching into causal inference (CausalPy, pathmc, pymc-generator), foundation models (pymc-mfm and River, the Causal Data Science Meeting 2026 talk) and the math engine (PyTensor, pytensor-ml, MLX, nutpie)."}</span><span class="co">](assets/pymc-marketing-story/spread.svg)</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>For me that's always been the whole point of open source: put good science in the hands of as many people as possible. Not long ago, a proper Bayesian MMM was something only teams with a big budget could build. Now it's <span class="in">`pip install pymc-marketing`</span> and a notebook. The same goes for causal inference, for foundation models, for fast math on a normal laptop. Those are the areas I like the most, and where I think I can do the most good, for marketing and way beyond it. Seeing the work spread to so many places, and coming back better, is honestly the best part of all this. I'm really proud to be a small piece of it. And really grateful that the PyMC folks let me in. Back in 2023 I was just a guy with an optimizer and a typo.</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>Anyway. If you've been lurking on a repo thinking you don't know enough to contribute, you probably know enough to open an issue. Run a notebook, see where it breaks, <span class="co">[</span><span class="ot">tell us</span><span class="co">](https://www.pymc-marketing.io/en/stable/contributing/index.html)</span>. Got a half-baked idea? Open the PR anyway. Worst case it doesn't merge and someone explains carryover to you. That's literally how I got here.</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>Came for the math. Stayed for the people.</span></code><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+ Connect with me:
+  </li>  
+</ul>
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+ © 2026 Carlos Trujillo
+  </li>  
+</ul>
+    <div class="toc-actions"><ul><li><a href="https://github.com/cetagostini/cetagostini.github.io/edit/main/diary/2026-12-16.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/cetagostini/cetagostini.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/cetagostini">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/cetagostini">
+      <i class="bi bi-twitter" role="img" aria-label="Twitter">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://linkedin.com/in/cetagostini">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://instagram.com/cetagostini">
+      <i class="bi bi-instagram" role="img" aria-label="Instagram">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="mailto:carlos.trujillo.agostini@gmail.com">
+      <i class="bi bi-envelope" role="img" aria-label="Email">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script src="../js/cookie-consent.js"></script>
+<script src="../js/reading-tree.js"></script>
+
+
+
+
+</body></html>

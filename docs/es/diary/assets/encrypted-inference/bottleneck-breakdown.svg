@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" role="img" aria-labelledby="title desc">
+  <title id="title">Where pure 2PC server-to-server traffic goes and what architectural workarounds remove</title>
+  <desc id="desc">Top panel shows the share of server-to-server traffic in stock Qwen3-0.6B pure 2PC: linear projections use 95 percent of math but 0 percent of peer bytes, while bitwise comparisons in SiLU and Softmax consume over 94 percent of all peer traffic. Bottom panel compares stock SwiGLU at 9.98 MB per token per layer against distilled QuadGLU at 0.15 MB (68x smaller), and full turn traffic dropping from 31 to 309 GiB down to roughly 1 to 10.5 GiB (15 to 35x smaller).</desc>
+  <defs>
+    <style>
+      .bg      { fill: #FDF6ED; }
+      .eyebrow { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .05em; text-transform: uppercase; }
+      .head    { font: 600 20px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .sub     { font: 400 13.5px Inter, sans-serif; fill: #6B665C; }
+      .sec-h   { font: 600 14px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .lbl     { font: 600 13px Inter, sans-serif; fill: #2B2A26; }
+      .lbl-m   { font: 400 12px Inter, sans-serif; fill: #6B665C; }
+      .bar-w   { font: 600 12px Inter, sans-serif; fill: #FDF6ED; text-anchor: middle; dominant-baseline: central; }
+      .bar-d   { font: 600 12px Inter, sans-serif; fill: #2B2A26; text-anchor: middle; dominant-baseline: central; }
+      .mono-g  { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4F6B4A; }
+      .mono-b  { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B5A48; }
+      .mono-m  { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #6B665C; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="840" height="420"/>
+
+  <!-- Header -->
+  <text class="eyebrow" x="24" y="30">Anatomy of the bottleneck · Pure 2-server 2PC</text>
+  <text class="head" x="24" y="54">95% of the math costs 0 bytes; 5% of the model creates &gt;94% of traffic</text>
+  <text class="sub" x="24" y="76">Stock Transformer nonlinearities (bitwise comparisons in SiLU and Softmax) dominate peer-to-peer chatter.</text>
+
+  <!-- Panel 1: Stacked breakdown of peer bytes on a realistic pi coding-agent turn -->
+  <text class="sec-h" x="24" y="112">1. Share of server-to-server bytes on a stock Qwen3-0.6B agent turn</text>
+
+  <!-- Zero-byte highlight callout for linear layers -->
+  <rect x="24" y="124" width="792" height="30" rx="6" fill="#FFFFFF" stroke="#A1BC98" stroke-width="1.3"/>
+  <text class="lbl" x="38" y="143">Linear projections (matrix multiplies):</text>
+  <text class="mono-g" x="288" y="143">~95% of GPU FLOPs</text>
+  <text class="mono-m" x="424" y="143">→</text>
+  <text class="mono-g" x="444" y="143">0.0 GB peer traffic · 0 rounds</text>
+
+  <!-- Stacked horizontal bar (total width 792px from x=24 to x=816) -->
+  <!-- SiLU 52% = 412px | Softmax 42% = 333px | Argmax + Norms + Trunc 6% = 47px -->
+  <g transform="translate(24, 166)">
+    <rect x="0" y="0" width="410" height="34" rx="6" fill="#4F6B4A"/>
+    <rect x="404" y="0" width="6" height="34" fill="#4F6B4A"/>
+    <rect x="412" y="0" width="331" height="34" fill="#778873"/>
+    <rect x="745" y="0" width="47" height="34" rx="6" fill="#DCCFC0"/>
+    <rect x="745" y="0" width="6" height="34" fill="#DCCFC0"/>
+
+    <text class="bar-w" x="205" y="17">SiLU 7-threshold splines (~52%)</text>
+    <text class="bar-w" x="577" y="17">Softmax tree-max &amp; exp (~42%)</text>
+    <text class="bar-d" x="768" y="17">~6%</text>
+  </g>
+
+  <!-- Legend / detail row -->
+  <g transform="translate(24, 218)">
+    <circle cx="6" cy="-4" r="4.5" fill="#4F6B4A"/>
+    <text class="lbl-m" x="17" y="0">SiLU: ~280 MB/tok across 28 layers</text>
+    <circle cx="268" cy="-4" r="4.5" fill="#778873"/>
+    <text class="lbl-m" x="279" y="0">Softmax: O(T²) pairwise comparisons</text>
+    <circle cx="536" cy="-4" r="4.5" fill="#DCCFC0"/>
+    <text class="lbl-m" x="547" y="0">Argmax, norms &amp; truncations (~6%)</text>
+  </g>
+
+  <!-- Hairline divider -->
+  <line x1="24" y1="242" x2="816" y2="242" stroke="#DCCFC0" stroke-width="1.2"/>
+
+  <!-- Panel 2: Before vs After architectural workarounds -->
+  <text class="sec-h" x="24" y="272">2. What happens when we remove bitwise comparisons (workarounds)</text>
+
+  <!-- Sub-row A: Per-layer MLP traffic (9.98 MB -> 0.15 MB = 68x smaller) -->
+  <g transform="translate(24, 290)">
+    <text class="lbl" x="0" y="13">MLP per token / layer</text>
+    <text class="lbl-m" x="0" y="29">Stock SwiGLU vs. QuadGLU</text>
+
+    <!-- Stock bar: 380px -->
+    <rect x="216" y="0" width="380" height="16" rx="4" fill="#DCCFC0"/>
+    <text class="mono-b" x="606" y="12">9.98 MB (10 rounds)</text>
+
+    <!-- Distilled bar: 6px (~68x smaller) -->
+    <rect x="216" y="22" width="6" height="16" rx="3" fill="#4F6B4A"/>
+    <text class="mono-g" x="232" y="34">0.15 MB (2 rounds) · ~68× less traffic</text>
+  </g>
+
+  <!-- Sub-row B: Full coding-agent turn (309 GiB -> ~10.5 GiB = 15-35x smaller) -->
+  <g transform="translate(24, 352)">
+    <text class="lbl" x="0" y="13">Full coding-agent turn</text>
+    <text class="lbl-m" x="0" y="29">Stock vs. 3:1 DeltaNet + QuadGLU</text>
+
+    <!-- Stock bar: 380px -->
+    <rect x="216" y="0" width="380" height="16" rx="4" fill="#DCCFC0"/>
+    <text class="mono-b" x="606" y="12">31–309 GiB (~1 tok/s)</text>
+
+    <!-- Distilled bar: 14px (~25-30x smaller) -->
+    <rect x="216" y="22" width="14" height="16" rx="3" fill="#4F6B4A"/>
+    <text class="mono-g" x="240" y="34">~1–10.5 GiB (15–35× cut · path to 20–50+ tok/s)</text>
+  </g>
+</svg>

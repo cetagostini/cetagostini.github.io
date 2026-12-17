@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.qmd
-source_sha256: d9152d1d98b74b239b3bef628b640f00df563277413821e1e09f9085ba18a2f5
+source_sha256: c54b9bee7de2fe52e63ef37c6f3c9d7cc0df2142d78a750cd19926dc7e6fa19a
 qmd_sha256: 0aff542d70dd4a9fb4e98df3e8c8c6c3184b505991aaf85086d17c6b9bdc7f8a
 quarto_version: 1.7.31
 meta:
@@ -1224,6 +1224,111 @@ blocks:
     es: que mistura a variabilidade aleatória (o termo interno) e a variabilidade epistémica (integração
       sobre $\theta$). O nosso estimador de Monte Carlo amostra $\theta^{(s)}$ do posterior, simula o
       arrastamento e a saturação sob $b$, e extrai resultados preditivos.
+  plain-6b872ce12b75:
+    kind: plain
+    context: table
+    en: app_installs
+    es: app_installs
+  plain-c0ae450e0f75:
+    kind: plain
+    context: table
+    en: date_week
+    es: date_week
+  plain-69f45d79364d:
+    kind: plain
+    context: table
+    en: epsilon
+    es: epsilon
+  plain-24b5c5bbfba1:
+    kind: plain
+    context: table
+    en: intercept
+    es: intercept
+  plain-195b803c5a05:
+    kind: plain
+    context: table
+    en: monthly_effect
+    es: monthly_effect
+  plain-b68a3b394130:
+    kind: plain
+    context: table
+    en: trend
+    es: trend
+  plain-4f4000f23125:
+    kind: plain
+    context: table
+    en: x1
+    es: x1
+  plain-107b84ec9e61:
+    kind: plain
+    context: table
+    en: x1_adstock
+    es: x1_adstock
+  plain-fc07ca561698:
+    kind: plain
+    context: table
+    en: x1_adstock_saturated
+    es: x1_adstock_saturated
+  plain-94a1aa771921:
+    kind: plain
+    context: table
+    en: x1_original_scale
+    es: x1_original_scale
+  plain-b35c92902e00:
+    kind: plain
+    context: table
+    en: x2
+    es: x2
+  plain-34cf075ef143:
+    kind: plain
+    context: table
+    en: x2_adstock
+    es: x2_adstock
+  plain-a84e438afbab:
+    kind: plain
+    context: table
+    en: x2_adstock_saturated
+    es: x2_adstock_saturated
+  plain-00a75033923e:
+    kind: plain
+    context: table
+    en: x2_original_scale
+    es: x2_original_scale
+  plain-da4e70bb9aa2:
+    kind: plain
+    context: table
+    en: x3
+    es: x3
+  plain-fceea6149163:
+    kind: plain
+    context: table
+    en: x3_adstock
+    es: x3_adstock
+  plain-217e63064db9:
+    kind: plain
+    context: table
+    en: x3_adstock_saturated
+    es: x3_adstock_saturated
+  plain-0586987a5e6d:
+    kind: plain
+    context: table
+    en: x3_original_scale
+    es: x3_original_scale
+  plain-5f76916da028:
+    kind: plain
+    context: table
+    en: x4
+    es: x4
+  plain-b045c54268c0:
+    kind: plain
+    context: table
+    en: x4_adstock
+    es: x4_adstock
+  plain-aeada786f90b:
+    kind: plain
+    context: table
+    en: x4_adstock_saturated
+    es: x4_adstock_saturated
   plain-b89a83e0dd02:
     kind: plain
     context: body

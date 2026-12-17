@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.qmd
-source_sha256: 81066a1290c8f1ea69e22581b325eff3399d6feeacd8c956247315a1044f5092
+source_sha256: b500ee4fa3effb5841bb7972073474c6c6ce010e762e89bc48dba6e1ec0c785d
 qmd_sha256: a6c0897998af5f3555bace3d02aafcfed77584792a8c00edab582798bf7278aa
 quarto_version: 1.7.31
 meta:
@@ -955,16 +955,376 @@ blocks:
       `llama.cpp` wins on integrated inference engineering. That is exactly
       what it is built for.
     es: '`llama.cpp` gana en ingeniería de inferencia integrada. Eso es exactamente para lo que fue construido.'
+  plain-44cacfd0a024:
+    kind: plain
+    context: table
+    en: '**0.755 s**'
+    es: '**0.755 s**'
+  plain-23394d0df6fd:
+    kind: plain
+    context: table
+    en: '**1.246 s**'
+    es: '**1.246 s**'
+  plain-526b88696737:
+    kind: plain
+    context: table
+    en: '**3.024 s**'
+    es: '**3.024 s**'
+  plain-b2559a00131a:
+    kind: plain
+    context: table
+    en: '**4,523 MiB**'
+    es: '**4,523 MiB**'
+  plain-cbe06aa998d7:
+    kind: plain
+    context: table
+    en: '**50.211 s**'
+    es: '**50.211 s**'
+  plain-0c498b5f6745:
+    kind: plain
+    context: table
+    en: 0.775 s
+    es: 0.775 s
+  plain-9fb0ead8724e:
+    kind: plain
+    context: table
+    en: 1,612.038 s
+    es: 1,612.038 s
+  plain-3eb5017137a2:
+    kind: plain
+    context: table
+    en: 1.266 s
+    es: 1.266 s
+  plain-9c73289c8911:
+    kind: plain
+    context: table
+    en: 1.272 s
+    es: 1.272 s
+  plain-91d175e197bc:
+    kind: plain
+    context: table
+    en: 3.086 s
+    es: 3.086 s
+  plain-eae6bb3a89fe:
+    kind: plain
+    context: table
+    en: 4,663 MiB
+    es: 4,663 MiB
+  plain-3fad8cfb9072:
+    kind: plain
+    context: table
+    en: 4.700 s
+    es: 4.700 s
+  plain-4721381ea43d:
+    kind: plain
+    context: table
+    en: 5,111 MiB
+    es: 5,111 MiB
+  plain-8d80ec648371:
+    kind: plain
+    context: table
+    en: 51.441 s
+    es: 51.441 s
+  plain-0df76397dee7:
+    kind: plain
+    context: table
+    en: 53.800 s
+    es: 53.800 s
+  plain-1a69baa6ad01:
+    kind: plain
+    context: table
+    en: 7.738 s
+    es: 7.738 s
+  plain-cace46f7fd8e:
+    kind: plain
+    context: table
+    en: 9,668.61 MiB
+    es: 9,668.61 MiB
+  plain-966cf63cfcf5:
+    kind: plain
+    context: table
+    en: Additional generation wall time
+    es: Tiempo transcurrido adicional de generación
+  plain-47ecda8458e2:
+    kind: plain
+    context: table
+    en: AltUp streams
+    es: Flujos de AltUp
+  plain-3a5bfcaeaa7f:
+    kind: plain
+    context: table
+    en: Apple M3 Max, 128 GB unified memory
+    es: Apple M3 Max, 128 GB de memoria unificada
+  plain-fffd8651149d:
+    kind: plain
+    context: table
+    en: Attention head reshape
+    es: Reshape de las cabezas de atención
+  plain-780b51c95ab9:
+    kind: plain
+    context: table
+    en: Autoregressive loop
+    es: Bucle autorregresivo
+  plain-9b3b54054271:
+    kind: plain
+    context: table
+    en: Backend execution
+    es: Ejecución en el backend
+  plain-73e37b48285e:
+    kind: plain
+    context: table
+    en: Bottleneck
+    es: Cuello de botella
+  plain-e90f58f41f06:
+    kind: plain
+    context: table
+    en: Broad architecture support
+    es: Soporte amplio de arquitecturas
+  plain-c439831f13c6:
+    kind: plain
+    context: table
+    en: C, Numba, and MLX experiments
+    es: Experimentos con C, Numba y MLX
+  plain-5d42a4a3eb3e:
+    kind: plain
+    context: table
+    en: C/CVM
+    es: C/CVM
+  plain-16277ea9f697:
+    kind: plain
+    context: table
+    en: C/CVM, Numba, and MLX on Apple Silicon
+    es: C/CVM, Numba y MLX en Apple Silicon
+  plain-35d27f3e762c:
+    kind: plain
+    context: table
+    en: Capability
+    es: Capacidad
+  plain-bcbf0b3fd97b:
+    kind: plain
+    context: table
+    en: Check
+    es: Comprobación
+  plain-3d4503ceeed7:
+    kind: plain
+    context: table
+    en: Component
+    es: Componente
+  plain-1ef57bb9bd85:
+    kind: plain
+    context: table
+    en: Composability with scientific Python
+    es: Composición con el ecosistema científico de Python
+  plain-1bd9370c58b4:
+    kind: plain
+    context: table
+    en: Current state
+    es: Estado actual
+  plain-f20b61f10c80:
+    kind: plain
+    context: table
+    en: Decoder layers
+    es: Capas del decodificador
+  plain-ccba7e65cabc:
+    kind: plain
+    context: table
+    en: E4B configuration
+    es: Configuración E4B
+  plain-f8bf44f00601:
+    kind: plain
+    context: table
+    en: Final logit softcap
+    es: Límite suave de los logits finales
+  plain-0d560085a456:
+    kind: plain
+    context: table
+    en: First divergence
+    es: Primera divergencia
+  plain-4707c774508a:
+    kind: plain
+    context: table
+    en: GGUF dequantization
+    es: Descuantización de GGUF
+  plain-f4625dbd0eea:
+    kind: plain
+    context: table
+    en: GGUF parsing
+    es: Análisis de GGUF
+  plain-7907c415d76d:
+    kind: plain
+    context: table
+    en: Graph compilation
+    es: Compilación del grafo
+  plain-b4eedc48d672:
+    kind: plain
+    context: table
+    en: Head dimension
+    es: Dimensión de cada cabeza
+  plain-a6a4ef095a13:
+    kind: plain
+    context: table
+    en: Hidden size
+    es: Dimensión oculta
   plain-5167493e35bd:
     kind: plain
     context: body
     en: How the failed MLX probe became a working backend
     es: Cómo la sonda MLX fallida se convirtió en un backend funcional
+  plain-a3c534fca510:
+    kind: plain
+    context: table
+    en: Inspectable symbolic graph
+    es: Grafo simbólico que se puede inspeccionar
+  plain-f5d5bfdf4518:
+    kind: plain
+    context: table
+    en: KV cache
+    es: Caché KV
+  plain-a8e9d6311296:
+    kind: plain
+    context: table
+    en: LAuReL rank
+    es: Rango de LAuReL
+  plain-9e7b23e88bb3:
+    kind: plain
+    context: table
+    en: Logit projection
+    es: Proyección de logits
+  plain-6bd2e04dd87b:
+    kind: plain
+    context: table
+    en: MLP width
+    es: Ancho de la MLP
+  plain-2e3c5d3760bc:
+    kind: plain
+    context: table
+    en: MLX
+    es: MLX
+  plain-a10e5d211596:
+    kind: plain
+    context: table
+    en: MLX-LM
+    es: MLX-LM
+  plain-42c741464c36:
+    kind: plain
+    context: table
+    en: Machine
+    es: Equipo
+  plain-ab75194ba22c:
+    kind: plain
+    context: table
+    en: Matching fresh-prefix decisions
+    es: Decisiones coincidentes al recalcular el prefijo
+  plain-c57d695b1203:
+    kind: plain
+    context: table
+    en: Mean per-layer time
+    es: Tiempo medio por capa
+  plain-9850ebb4c797:
+    kind: plain
+    context: table
+    en: Metric
+    es: Métrica
+  plain-84a6b77df46e:
+    kind: plain
+    context: table
+    en: Multi-token result
+    es: Resultado con varios tokens
+  plain-0b4ced5ec1e5:
+    kind: plain
+    context: table
+    en: Native quantized matmul
+    es: Multiplicación matricial cuantizada nativa
+  plain-c4592d64124c:
+    kind: plain
+    context: table
+    en: Numba
+    es: Numba
+  plain-934025e929f0:
+    kind: plain
+    context: table
+    en: One full forward (20 positions)
+    es: Una pasada completa hacia delante (20 posiciones)
   plain-8830f2d80219:
     kind: plain
     context: body
     en: One model, multiple compiler experiments
     es: Un modelo, múltiples experimentos con el compilador
+  plain-79adb67c06ce:
+    kind: plain
+    context: table
+    en: Peak process RSS
+    es: RSS máximo del proceso
+  plain-6de67fa94162:
+    kind: plain
+    context: table
+    en: Prefix graph compilations
+    es: Compilaciones del grafo con el prefijo
+  plain-95a5b1c3765c:
+    kind: plain
+    context: table
+    en: Production KV cache and batching
+    es: Caché KV y batching en producción
+  plain-294b259360dc:
+    kind: plain
+    context: table
+    en: Provenance and syntax
+    es: Procedencia y sintaxis
+  plain-e9a855e1bada:
+    kind: plain
+    context: table
+    en: PyTensor
+    es: PyTensor
+  plain-b138ef20a33e:
+    kind: plain
+    context: table
+    en: PyTensor-ML
+    es: PyTensor-ML
+  plain-202c5ce77920:
+    kind: plain
+    context: table
+    en: Python
+    es: Python
+  plain-4c9c790050f0:
+    kind: plain
+    context: table
+    en: Python adapters
+    es: Adaptadores de Python
+  plain-f7b67c2c9417:
+    kind: plain
+    context: table
+    en: Python, model-specific
+    es: Python, específico de cada modelo
+  plain-142853d91204:
+    kind: plain
+    context: table
+    en: Query / KV heads
+    es: Cabezas de consulta / KV
+  plain-35d89916cb3e:
+    kind: plain
+    context: table
+    en: Result
+    es: Resultado
+  plain-169ff577285a:
+    kind: plain
+    context: table
+    en: Runtime
+    es: Runtime
+  plain-a09458e1f45d:
+    kind: plain
+    context: table
+    en: Semantics
+    es: Semántica
+  plain-7465207d8520:
+    kind: plain
+    context: table
+    en: Sliding window
+    es: Ventana deslizante
+  plain-76724394fed6:
+    kind: plain
+    context: table
+    en: Stop reason
+    es: Motivo de detención
   plain-d1b5598b3966:
     kind: plain
     context: body
@@ -975,11 +1335,208 @@ blocks:
     context: body
     en: The composability advantage
     es: La ventaja de composabilidad
+  plain-ff4914e47e02:
+    kind: plain
+    context: table
+    en: This PyTensor stack
+    es: Este stack de PyTensor
+  plain-51ebac1c5333:
+    kind: plain
+    context: table
+    en: Tokenization and chat templates
+    es: Tokenización y plantillas de chat
+  plain-eaef93453fa0:
+    kind: plain
+    context: table
+    en: User-defined graph rewrites
+    es: Reescrituras del grafo definidas por el usuario
+  plain-52c7634bd3bf:
+    kind: plain
+    context: table
+    en: Value
+    es: Valor
+  plain-81aae2b04564:
+    kind: plain
+    context: table
+    en: Version or pin
+    es: Versión o revisión fijada
+  plain-0d1aec687b0a:
+    kind: plain
+    context: table
+    en: Visible tokens
+    es: Tokens visibles
+  plain-f8afa852f72c:
+    kind: plain
+    context: table
+    en: Vocabulary
+    es: Vocabulario
+  plain-237371300e16:
+    kind: plain
+    context: table
+    en: Weight loading
+    es: Carga de pesos
   plain-aa1d17df929d:
     kind: plain
     context: body
     en: What is Alchemize?
     es: ¿Qué es Alchemize?
+  plain-05b572d49342:
+    kind: plain
+    context: table
+    en: What unlocks it
+    es: Qué lo hace posible
+  plain-e7b4a847efcb:
+    kind: plain
+    context: table
+    en: Whole-process peak RSS
+    es: RSS máximo de todo el proceso
+  plain-ca16b40de4fd:
+    kind: plain
+    context: table
+    en: Why
+    es: Por qué
+  plain-ae23334ee03b:
+    kind: plain
+    context: table
+    en: '`STATIC_FAIL` audit flag'
+    es: Indicador de auditoría `STATIC_FAIL`
+  plain-f5fe77539fae:
+    kind: plain
+    context: table
+    en: backend-native quantized kernels and less host-device movement
+    es: kernels cuantizados nativos del backend y menos transferencias entre host y dispositivo
+  plain-cc2e42239c97:
+    kind: plain
+    context: table
+    en: broad, maintained model coverage
+    es: amplia compatibilidad con modelos, con mantenimiento activo
+  plain-c0a83ff1e0f4:
+    kind: plain
+    context: table
+    en: built in
+    es: integrado
+  plain-3fdd41851ee3:
+    kind: plain
+    context: table
+    en: cached compiled functions per shape, or JIT
+    es: funciones compiladas en caché para cada forma, o compilación JIT
+  plain-71b96d280f2d:
+    kind: plain
+    context: table
+    en: demonstrated on Gemma 3n E4B
+    es: demostrado con Gemma 3n E4B
+  plain-68c9ff650b6a:
+    kind: plain
+    context: table
+    en: fixed-capacity, O(C) write per layer
+    es: capacidad fija, escritura O(C) por capa
+  plain-d7abfcffb787:
+    kind: plain
+    context: table
+    en: generated code is never executed
+    es: el código generado nunca se ejecuta
+  plain-3a01cceaf2de:
+    kind: plain
+    context: table
+    en: mmap zero-copy, quantized kernels
+    es: mmap sin copias, kernels cuantizados
+  plain-a6ce7c0e6aa1:
+    kind: plain
+    context: table
+    en: native
+    es: nativo
+  plain-98270f16cd5c:
+    kind: plain
+    context: table
+    en: 'no'
+    es: 'no'
+  plain-1424e47b470f:
+    kind: plain
+    context: table
+    en: no equivalent Python rewrite database
+    es: sin una base de datos de reescrituras equivalente en Python
+  plain-1d71f2d5ba87:
+    kind: plain
+    context: table
+    en: not designed for it
+    es: no se diseñó para esto
+  plain-43d5d88c0f54:
+    kind: plain
+    context: table
+    en: not implemented here
+    es: no se implementa aquí
+  plain-3398fa1f8d2e:
+    kind: plain
+    context: table
+    en: not its primary user abstraction
+    es: no es la abstracción principal que ofrece al usuario
+  plain-4e70ace8e55e:
+    kind: plain
+    context: table
+    en: one validated fixture (Gemma 3n)
+    es: un caso de prueba validado (Gemma 3n)
+  plain-1217d551b2f2:
+    kind: plain
+    context: table
+    en: packed weights are never dequantized
+    es: los pesos empaquetados nunca se descuantizan
+  plain-9a2b40f85326:
+    kind: plain
+    context: table
+    en: paged or ring-buffer cache, continuous batching
+    es: caché paginada o en búfer circular, batching continuo
+  plain-afd6ad178ac2:
+    kind: plain
+    context: table
+    en: pass
+    es: correcto
+  plain-44c2395aa7cf:
+    kind: plain
+    context: table
+    en: per-layer streaming (dequantize on demand)
+    es: carga progresiva por capa (descuantización bajo demanda)
+  plain-633c03410712:
+    kind: plain
+    context: table
+    en: purpose-built CPU, Metal, CUDA, and other backends
+    es: backends específicos para CPU, Metal, CUDA y otros
+  plain-7333b52ce967:
+    kind: plain
+    context: table
+    en: recompilation per prefix length
+    es: recompilación por longitud del prefijo
+  plain-a2b22124464b:
+    kind: plain
+    context: table
+    en: supplied by `gguf-py` adapter
+    es: lo proporciona el adaptador `gguf-py`
+  plain-7c847b0ec288:
+    kind: plain
+    context: table
+    en: |-
+      symbolic reshapes do not preserve the repaired runtime's static
+      contracts
+    es: los reshapes simbólicos no conservan los contratos estáticos del runtime reparado
+  plain-22a60d999d4b:
+    kind: plain
+    context: table
+    en: the artifact is pinned and valid Python
+    es: el artefacto está fijado y es código Python válido
+  plain-da468cd11cc2:
+    kind: plain
+    context: table
+    en: token 21
+    es: token 21
+  plain-4ca3db20366e:
+    kind: plain
+    context: table
+    en: valid syntax does not establish correct logits
+    es: una sintaxis válida no garantiza logits correctos
+  plain-1dfb2d8980f5:
+    kind: plain
+    context: table
+    en: 'yes'
+    es: sí
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:

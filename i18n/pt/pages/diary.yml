@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: diary.qmd
-source_sha256: 6d56f752bb7b4bfebee4df6db49ecead2a17967f720e520ccaff126a140e1e62
+source_sha256: cb7e89d40da70b45f8ebbfbee27a83530dfc749e7061d6a4d111c3a967f36420
 qmd_sha256: 4da6e6b4b748a5f6926f177d8d1d335c7f119cd5a4d15a2ca92315fe21e372b0
 quarto_version: 1.7.31
 meta:
@@ -23,6 +23,25 @@ meta:
     en: []
     es: []
 blocks:
+  para-f9e466a697f1:
+    kind: para
+    context: body
+    en: |-
+      A research diary on prior-data fitted networks, the Bayesian generator
+      behind them, the experiments that broke along the way, and the
+      graph-conditioned architecture of River.
+    es: Um diário de investigação sobre as redes PFN, o gerador bayesiano que as alimenta, as experiências
+      que falharam pelo caminho e a arquitetura do River condicionada por grafos.
+  para-9cb892db2315:
+    kind: para
+    context: body
+    en: |-
+      Early prototype notes on balancing uncensored models, split-trust
+      privacy, and interactive velocity using additive secret sharing across
+      local and cloud GPU clusters.
+    es: Notas de um protótipo inicial sobre como conciliar modelos sem censura, privacidade com confiança
+      repartida e rapidez de resposta, recorrendo à partilha aditiva de segredos em clusters de GPUs locais
+      e na nuvem.
   para-604d13b8d3a6:
     kind: para
     context: body
@@ -38,6 +57,15 @@ blocks:
       MiMo voice is insane.
     es: Configurei o Hermes num HP Pavilion antigo. Chamei ao meu bot Merlin Vieira saar. A voz do MiMo
       é incrível.
+  para-b8b1336940cd:
+    kind: para
+    context: body
+    en: |-
+      Spent the day digging through three years of PyMC-Marketing history. Got
+      way more emotional than expected.
+    es: >-
+      Passei o dia a vasculhar três anos de história do PyMC-Marketing.
+      Mexeu muito mais comigo do que esperava.
   para-1999439d2d47:
     kind: para
     context: body
@@ -63,6 +91,21 @@ blocks:
     context: body
     en: Carlos Trujillo
     es: Carlos Trujillo
+  plain-3137b678eba5:
+    kind: plain
+    context: body
+    en: Dec 12, 2026
+    es: Dec 12, 2026
+  plain-c15e9ba42a09:
+    kind: plain
+    context: body
+    en: Dec 16, 2026
+    es: Dec 16, 2026
+  plain-2a0d0aac5b31:
+    kind: plain
+    context: body
+    en: Dec 17, 2026
+    es: Dec 17, 2026
   plain-5fdd3bebefd9:
     kind: plain
     context: body
@@ -95,6 +138,28 @@ blocks:
       billing is dead, long live the hybrid`</a>`{=html}
     es: '`<a href="/diary/2026-08-09.qmd" class="no-external">`{=html}a faturação por horas morreu, longa
       vida ao híbrido`</a>`{=html}'
+  plain-e53ab750ef6d:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-12.qmd" class="no-external">`{=html}Cheap
+      encryption for LLM clusters`</a>`{=html}
+    es: '`<a href="/diary/2026-12-12.qmd" class="no-external">`{=html}Cifragem de baixo custo para clusters
+      de LLM`</a>`{=html}'
+  plain-8dc5a631e736:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Came for
+      the math, stayed for the people`</a>`{=html}
+    es: '`<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Vim pela matemática, fiquei pelas pessoas`</a>`{=html}'
+  plain-d09f187dfade:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Learning
+      what drove sales: From PFNs to River`</a>`{=html}
+    es: '`<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Perceber o que impulsionou as vendas: das PFNs ao River`</a>`{=html}'
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:
@@ -153,4 +218,12 @@ envelope:
     en: Diary — Carlos Trujillo
     es: Diário — Carlos Trujillo
 overrides: []
-obsolete: {}
+obsolete:
+  plain-9bd477483406:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Learning
+      what drove sales: From PFNs to River`</a>`{=html}
+    es: '`<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Perceber o que impulsionou as vendas:
+      das PFNs ao River`</a>`{=html}'

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 688" role="img" aria-labelledby="title desc">
+  <title id="title">From a public sketch to River 1.0</title>
+  <desc id="desc">A vertical timeline from July to November 2026 with nine turns: a public sketch, a prototype that forecast well but assigned credit poorly, saved simulated worlds, a detour through Bayesian graph inference, a return to one shared encoder, a graph-conditioned decoder that first lost to the joint one, a units fix that broke calibration, four separate scorecards, and the River 1.0 research preview.</desc>
+  <style>
+    text{font:15px Inter,Helvetica,Arial,sans-serif;fill:#2B2A26}
+    .h{font:600 17px Manrope,Inter,Helvetica,Arial,sans-serif;fill:#6B5A48}
+    .t{font:600 15px Manrope,Inter,Helvetica,Arial,sans-serif;fill:#2B2A26}
+    .k{font:600 12px Manrope,Inter,Helvetica,Arial,sans-serif;fill:#4F6B4A;letter-spacing:.08em}
+    .sub{font-size:13px;fill:#6B665C}
+    .s{font-size:13px}
+    .c{text-anchor:middle}
+    .e{text-anchor:end}
+  </style>
+  <defs>
+    <marker id="a" orient="auto-start-reverse" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse">
+      <path d="M1.5 1.5 7.5 5 1.5 8.5" fill="none" stroke="#778873" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="aw" orient="auto-start-reverse" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse">
+      <path d="M1.5 1.5 7.5 5 1.5 8.5" fill="none" stroke="#6B5A48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <path fill="#FDF6ED" d="M0 0H780V688H0Z"/>
+  <circle cx="37" cy="36" r="6" fill="#778873" stroke="#778873" stroke-width="2"/>
+  <text class="s" x="50" y="41">Kept</text>
+  <circle cx="123" cy="36" r="6" fill="#6B5A48" stroke="#6B5A48" stroke-width="2"/>
+  <text class="s" x="136" y="41">Broke something</text>
+  <circle cx="297" cy="36" r="6" fill="#FDF6ED" stroke="#6B665C" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <text class="s" x="310" y="41">Tried, then turned back</text>
+  <path d="M118 82V632" stroke="#E6DFD2" stroke-width="2"/>
+  <text class="k" x="30" y="109">JUL</text>
+  <circle cx="118" cy="104" r="7" fill="#FDF6ED" stroke="#4F6B4A" stroke-width="2.4"/>
+  <text class="t" x="148" y="109">A public sketch</text>
+  <text class="sub" x="148" y="130">Train one network on simulated marketing worlds, then reuse it on new data.</text>
+  <circle cx="118" cy="170" r="7" fill="#6B5A48" stroke="#6B5A48" stroke-width="2"/>
+  <text class="t" x="148" y="175">Forecasts fine, credit wrong</text>
+  <text class="sub" x="148" y="196">The first prototype predicted sales well and split them across channels poorly.</text>
+  <circle cx="118" cy="236" r="7" fill="#778873" stroke="#778873" stroke-width="2"/>
+  <text class="t" x="148" y="241">Freeze the worlds</text>
+  <text class="sub" x="148" y="262">Simulating on the fly hid failures. Saved worlds with known truth made them traceable.</text>
+  <text class="k" x="30" y="307">AUG</text>
+  <circle cx="118" cy="302" r="7" fill="#FDF6ED" stroke="#6B665C" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <text class="t" x="148" y="307">A detour through Bayesian graphs</text>
+  <text class="sub" x="148" y="328">Data often points to a class of graphs, and the prior over graphs moves the answer.</text>
+  <text class="k" x="30" y="373">SEP</text>
+  <circle cx="118" cy="368" r="7" fill="#FDF6ED" stroke="#6B665C" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <text class="t" x="148" y="373">One network per kind of world?</text>
+  <text class="sub" x="148" y="394">Channel count does not reveal causal structure. One shared encoder stayed.</text>
+  <circle cx="118" cy="434" r="7" fill="#6B5A48" stroke="#6B5A48" stroke-width="2"/>
+  <text class="t" x="148" y="439">Condition on the graph</text>
+  <text class="sub" x="148" y="460">The first graph-conditioned decoder lost to the joint one. The idea stayed anyway.</text>
+  <text class="k" x="30" y="505">OCT</text>
+  <circle cx="118" cy="500" r="7" fill="#6B5A48" stroke="#6B5A48" stroke-width="2"/>
+  <text class="t" x="148" y="505">Fix the units, break calibration</text>
+  <text class="sub" x="148" y="526">Flat controls slid into the baseline, and their intervals stopped covering the truth.</text>
+  <circle cx="118" cy="566" r="7" fill="#778873" stroke="#778873" stroke-width="2"/>
+  <text class="t" x="148" y="571">Four scorecards, not one</text>
+  <text class="sub" x="148" y="592">Forecast, decomposition, calibration and graph recovery are now scored apart.</text>
+  <text class="k" x="30" y="637">NOV</text>
+  <circle cx="118" cy="632" r="9" fill="#DCCFC0" stroke="#4F6B4A" stroke-width="2.6"/>
+  <text class="t" x="148" y="637">River 1.0 research preview</text>
+  <text class="sub" x="148" y="658">Transformer encoder, graph router and a graph-conditioned flow decoder.</text>
+</svg>

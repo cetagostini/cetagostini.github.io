@@ -204,8 +204,9 @@ def structure_hash(html: str) -> str:
 # ---------------------------------------------------------------------------
 
 _PAT_CODE = re.compile(r"`([^`]+)`")
-_PAT_MATH_D = re.compile(r"\$\$(.+?)\$\$", re.DOTALL)
-_PAT_MATH_I = re.compile(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", re.DOTALL)
+# A backslash-escaped `\$` is a literal currency sign, never a math delimiter.
+_PAT_MATH_D = re.compile(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", re.DOTALL)
+_PAT_MATH_I = re.compile(r"(?<![\\$])\$(?!\$)(.+?)(?<![\\$])\$(?!\$)", re.DOTALL)
 _PAT_CITE = re.compile(r"\[?@([\w:-]+)\]?")
 _PAT_IMG = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 _PAT_LINK = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)]+)\)")
@@ -217,9 +218,11 @@ def extract_protected(text: str) -> Counter[str]:
     c: Counter[str] = Counter()
     for m in _PAT_CODE.finditer(text):
         c[f"code:{m.group(0)}"] += 1
-    for m in _PAT_MATH_D.finditer(text):
+    # A `$` inside inline code is literal, so math is scanned with code removed.
+    no_code = _PAT_CODE.sub(" ", text)
+    for m in _PAT_MATH_D.finditer(no_code):
         c[f"math:{m.group(0)}"] += 1
-    for m in _PAT_MATH_I.finditer(text):
+    for m in _PAT_MATH_I.finditer(no_code):
         c[f"math:{m.group(0)}"] += 1
     for m in _PAT_CITE.finditer(text):
         c[f"cite:@{m.group(1)}"] += 1

@@ -1,0 +1,589 @@
+schema_version: 4
+language: es
+source: diary/2026-12-16.qmd
+source_sha256: 9670b2ad9b9d08d09533590bfa8c02ab201c36c89f7f1892597e91959d751fe1
+qmd_sha256: 199fd60c8fcd313ff5669bbbc0edce94c270699bf596d4005206e6690546e750
+quarto_version: 1.7.31
+meta:
+  title:
+    en: Came for the math, stayed for the people
+    es: Vine por las matemáticas, me quedé por la gente
+  pagetitle:
+    en: ''
+    es: ''
+  description:
+    en: Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than
+      expected.
+    es: Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que
+      esperaba.
+  image-alt:
+    en: A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward
+      three open circles and one dashed circle.
+    es: Un entramado suelto de líneas a lápiz confluye en un nodo de tono cálido, del que salen flechas
+      dibujadas con marcador hacia tres círculos sin relleno y uno de trazo discontinuo.
+  categories:
+    en:
+    - pymc
+    - mmm
+    - open-source
+    es:
+    - PyMC
+    - MMM
+    - código abierto
+blocks:
+  image-alt-a12b885810b1:
+    kind: image-alt
+    context: body
+    en: A graph starting at PyMC-Marketing in 2023 (157 PRs) and branching into causal inference (CausalPy,
+      pathmc, pymc-generator), foundation models (pymc-mfm and River, the Causal Data Science Meeting
+      2026 talk) and the math engine (PyTensor, pytensor-ml, MLX, nutpie).
+    es: Un grafo parte de PyMC-Marketing en 2023 (157 PRs) y se ramifica en inferencia causal (CausalPy,
+      pathmc, pymc-generator), modelos fundacionales (pymc-mfm y River, la charla del Causal Data Science
+      Meeting 2026) y el motor matemático (PyTensor, pytensor-ml, MLX, nutpie).
+  image-alt-217db0d4eadc:
+    kind: image-alt
+    context: body
+    en: 'A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A,
+      B, C), next to three ways to index the same model: by geo, by product, or by geo and product together.
+      Same equation, only the index changes.'
+    es: >-
+      Una cuadrícula cruza cuatro países (Venezuela, Colombia, Chile, Argentina) con tres productos
+      (A, B, C). Al lado, tres formas de indexar el mismo modelo: por zona geográfica, por producto o
+      por zona y producto a la vez. La ecuación es la misma; solo cambia el índice.
+  image-alt-b4c52e727b1f:
+    kind: image-alt
+    context: body
+    en: 'Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine, October
+      2023 to November 2026. Multidimensional MMM: 22 of 154 commits are mine, February 2025 to December
+      2026. Tall dark marks are my commits; short light marks are everyone else\''s.'
+    es: >-
+      Cronologías de commits de dos archivos en la rama main. Optimizador de presupuesto: 16 de 84
+      commits son míos, de octubre de 2023 a noviembre de 2026. MMM multidimensional: 22 de 154 commits
+      son míos, de febrero de 2025 a diciembre de 2026. Las marcas altas y oscuras son mis commits;
+      las bajas y claras son de los demás.
+  image-alt-439ce27ea973:
+    kind: image-alt
+    context: body
+    en: 'Running total of pull requests opened from May 2023 to December 2026: 10 by the end of 2023,
+      29 by the end of 2024, 99 by the end of 2025 and 157 by December 2026, with monthly bars peaking
+      at 33 in July 2026.'
+    es: >-
+      Total acumulado de pull requests abiertos de mayo de 2023 a diciembre de 2026: 10 al cierre
+      de 2023, 29 al cierre de 2024, 99 al cierre de 2025 y 157 en diciembre de 2026. Las barras
+      mensuales alcanzan un máximo de 33 en julio de 2026.
+  list-item-030bf63b2166:
+    kind: list-item
+    context: list
+    en: 157 PRs opened, 132 merged. 33 of them in July 2026 alone. Yeah, I know.
+    es: Abrí 157 PRs y se integraron 132. Solo en julio de 2026 abrí 33. Sí, ya sé.
+  list-item-fec3cb63b716:
+    kind: list-item
+    context: list
+    en: |-
+      And at some point it flipped. In the last two years I reviewed 105 PRs
+      from other people.
+    es: |-
+      Y en algún momento se invirtieron los papeles. En los últimos dos
+      años revisé 105 PRs de otras personas.
+  list-item-bff86fd5ae08:
+    kind: list-item
+    context: list
+    en: |-
+      Juan reviewed 102 of them. The first one? Changes requested. Thanks for
+      sticking with me, man.
+    es: |-
+      Juan revisó 102. ¿El primero? Me pidió cambios. Gracias por
+      aguantarme, Juan.
+  list-item-9c57deec8fcf:
+    kind: list-item
+    context: list
+    en: |-
+      When I joined, the latest version was 0.1.1. Now it's 1.5.0, 43 releases
+      later.
+    es: |-
+      Cuando llegué, la última versión era la 0.1.1. Ahora va por la
+      1.5.0, 43 lanzamientos después.
+  para-60658cd6bd85:
+    kind: para
+    context: body
+    en: |-
+      **Causal inference**, first. Marketing is only one place where you need
+      to know what actually caused something. Did the new policy reduce
+      waiting times? Did the price change move demand? A lot of the time you
+      can't run an experiment, and that's exactly what
+      [CausalPy](https://github.com/pymc-labs/CausalPy) is for. I've been
+      contributing there since late 2023: Bayesian structural time series, and
+      this year a big chunk of the PyMC 6 migration that ended up in its 1.0
+      release candidate. Then [pathmc](https://github.com/pymc-labs/pathmc),
+      where you write down your causal assumptions and then *test* them
+      against the data (DAG falsification, placebo refuters, causal
+      discovery). And
+      [pymc-generator](https://github.com/pymc-labs/pymc-generator), which
+      draws random causal worlds with a known truth, using PyMC-Marketing's
+      own carryover and saturation pieces. Full circle.
+    es: |-
+      **Inferencia causal**, primero. El marketing es solo uno de los
+      lugares donde necesitas saber qué causó qué. ¿La nueva política
+      redujo los tiempos de espera? ¿El cambio de precio movió la demanda?
+      Muchas veces no puedes hacer un experimento, y para eso está
+      precisamente [CausalPy](https://github.com/pymc-labs/CausalPy).
+      Contribuyo al proyecto desde finales de 2023: trabajé en series
+      temporales estructurales bayesianas y este año en buena parte de la
+      migración a PyMC 6, que llegó a la versión candidata a 1.0.
+      Después, [pathmc](https://github.com/pymc-labs/pathmc), donde dejas
+      por escrito tus supuestos causales y luego los *pones a prueba* con
+      los datos (falsación de DAGs, pruebas placebo, descubrimiento causal).
+      Y [pymc-generator](https://github.com/pymc-labs/pymc-generator), que
+      simula al azar mundos causales en los que se conoce la respuesta
+      verdadera, con las piezas de arrastre y saturación del propio
+      PyMC-Marketing. Así se cierra el círculo.
+  para-f7727270bfb6:
+    kind: para
+    context: body
+    en: |-
+      **Foundation models**, second. What if, instead of fitting a new model
+      for every dataset, a network learned inference once from lots of
+      simulated marketing worlds whose causal graphs are known? That's
+      [River](https://github.com/pymc-labs/pymc-mfm), the first marketing
+      foundation model we trained at PyMC Labs. The library is open and [on
+      PyPI](https://pypi.org/project/pymc-mfm/), and in November Teemu and I
+      presented its causal capabilities at the [Causal Data Science
+      Meeting](https://github.com/pymc-labs/CausalDataScienceMeeting2026),
+      slides in the open.
+    es: |-
+      **Modelos fundacionales**, segundo. ¿Y si, en vez de ajustar un
+      modelo nuevo para cada conjunto de datos, una red aprendiera a hacer
+      inferencia una sola vez a partir de muchos mundos de marketing
+      simulados con grafos causales conocidos? Eso es
+      [River](https://github.com/pymc-labs/pymc-mfm), el primer modelo
+      fundacional de marketing que entrenamos en PyMC Labs. La biblioteca
+      es de código abierto y está [en PyPI](https://pypi.org/project/pymc-mfm/).
+      En noviembre, Teemu y yo presentamos sus capacidades de inferencia
+      causal en el [Causal Data Science Meeting](https://github.com/pymc-labs/CausalDataScienceMeeting2026),
+      con las diapositivas disponibles para todos.
+  para-1d989ebc0e87:
+    kind: para
+    context: body
+    en: |-
+      **The math engine**, third. PyMC-Marketing, CausalPy and the simulated
+      worlds River learns from all run on
+      [PyTensor](https://github.com/pymc-devs/pytensor). I've been helping
+      with its MLX backend, so those models can run on the Apple silicon in
+      the MacBook you already have on your desk. Along the way I also filed [a
+      few bug
+      reports](https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini)
+      for MLX itself, and opened [a PR to bring MLX to
+      nutpie](https://github.com/pymc-devs/nutpie/pull/254), the sampler
+      (still open, fingers crossed). And just for fun, a [tiny transformer LLM
+      example written in
+      PyTensor](https://github.com/pymc-devs/pytensor/pull/2163). Because why
+      not.
+    es: |-
+      **El motor matemático**, tercero. PyMC-Marketing, CausalPy y los
+      mundos simulados de los que aprende River funcionan sobre
+      [PyTensor](https://github.com/pymc-devs/pytensor). He estado ayudando
+      con su backend de MLX para que esos modelos puedan correr en el
+      chip Apple silicon de la MacBook que ya tienes en el escritorio.
+      De paso, [reporté algunos errores](https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini)
+      del propio MLX y abrí [un PR para llevar MLX a nutpie](https://github.com/pymc-devs/nutpie/pull/254),
+      el muestreador (sigue abierto, crucemos los dedos). Y, solo por
+      diversión, [un ejemplo diminuto de un LLM con arquitectura transformer escrito en PyTensor](https://github.com/pymc-devs/pytensor/pull/2163).
+      ¿Por qué no?
+  para-a9cae30efb28:
+    kind: para
+    context: body
+    en: |-
+      And PyMC-Marketing turned out to be just the front door. Once you're in,
+      you notice the house is huge, and that the same people are working in
+      every room. So little by little I started wandering into the rooms I
+      like the most.
+    es: |-
+      Y al final PyMC-Marketing era solo la puerta de entrada. Una vez
+      adentro, te das cuenta de que la casa es enorme y de que la misma
+      gente trabaja en todas las habitaciones. Así que, poco a poco, me
+      fui asomando a las que más me gustan.
+  para-a87df89202e9:
+    kind: para
+    context: body
+    en: |-
+      And it's not only tech companies.
+      [Nürnberger](https://www.pymc-labs.com/case-studies/nurnberger), a
+      German insurer, got a funnel-aware MMM built on top of it with PyMC
+      Labs. PyMC Labs' [HelloFresh case
+      study](https://www.pymc-labs.com/case-studies/hellofresh), about which
+      channels actually bring in new customers, lists it among its tools. And
+      [Colgate-Palmolive](https://www.pymc-labs.com/case-studies/colgate-palmolive),
+      after checking whether new products steal sales from their own catalog,
+      cleared that work to go back into the library's `customer_choice`
+      module. Ride-hailing, meal kits, insurance, toothpaste. That's a wild
+      list.
+    es: |-
+      Y no son solo empresas de tecnología.
+      [Nürnberger](https://www.pymc-labs.com/case-studies/nurnberger), una
+      aseguradora alemana, trabajó con PyMC Labs en un MMM que tiene en
+      cuenta el embudo y que usa la biblioteca como base. El
+      [caso de estudio de HelloFresh](https://www.pymc-labs.com/case-studies/hellofresh)
+      de PyMC Labs, sobre qué canales de verdad atraen clientes nuevos,
+      la incluye entre sus herramientas. Y
+      [Colgate-Palmolive](https://www.pymc-labs.com/case-studies/colgate-palmolive),
+      después de comprobar si los nuevos productos les quitan ventas a
+      otros de su propio catálogo, dio permiso para reincorporar ese
+      trabajo al módulo `customer_choice` de la biblioteca. Viajes por
+      app, kits de comida, seguros, pasta de dientes. Menuda lista.
+  para-e1e3609ab74b:
+    kind: para
+    context: body
+    en: |-
+      And then the part I'm most proud of, and honestly had the least to do
+      with. Ricardo moved the model to `pymc.dims`, Juan moved it into
+      `mmm.py`, Will led the 1.0 branch merge. And on August 7 that
+      multidimensional MMM became **the default** in [PyMC-Marketing
+      1.0](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0).
+      That's insane to me. Still.
+    es: |-
+      Y luego viene la parte que más orgullo me da y en la que,
+      sinceramente, menos tuve que ver. Ricardo migró el modelo a
+      `pymc.dims`, Juan lo pasó a `mmm.py` y Will lideró la integración de
+      la rama 1.0. Y el 7 de agosto ese MMM multidimensional pasó a ser
+      **el modelo por defecto** en
+      [PyMC-Marketing 1.0](https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0).
+      Me parece una locura. Todavía.
+  para-35bcb9a17441:
+    kind: para
+    context: body
+    en: |-
+      And then there's the part that still blows my mind. PyMC-Marketing has
+      been [downloaded around 2.5 million
+      times](https://pepy.tech/projects/pymc-marketing) (that counts CI too,
+      so grain of salt) and forked 465 times on GitHub. People I've never met
+      start threads on GitHub because they're trying to split budget [across
+      eight
+      channels](https://github.com/pymc-labs/pymc-marketing/discussions/1659),
+      [across
+      geographies](https://github.com/pymc-labs/pymc-marketing/issues/1940),
+      or [across the stages of a
+      funnel](https://github.com/pymc-labs/pymc-marketing/discussions/2019).
+      Same question I had at Bolt, just bigger.
+    es: |-
+      Y hay algo que todavía no me entra en la cabeza. PyMC-Marketing se ha
+      [descargado unos 2.5 millones de veces](https://pepy.tech/projects/pymc-marketing)
+      (ahí cuentan también las descargas de CI, así que tómalo con pinzas)
+      y tiene 465 forks en GitHub. Gente que nunca he conocido abre hilos
+      en GitHub porque quiere repartir el presupuesto
+      [entre ocho canales](https://github.com/pymc-labs/pymc-marketing/discussions/1659),
+      [entre distintas zonas geográficas](https://github.com/pymc-labs/pymc-marketing/issues/1940)
+      o [entre las etapas de un embudo](https://github.com/pymc-labs/pymc-marketing/discussions/2019).
+      La misma pregunta que me hice en Bolt, solo que a otra escala.
+  para-aeb6c72035df:
+    kind: para
+    context: body
+    en: |-
+      Anyway. If you've been lurking on a repo thinking you don't know enough
+      to contribute, you probably know enough to open an issue. Run a
+      notebook, see where it breaks, [tell
+      us](https://www.pymc-marketing.io/en/stable/contributing/index.html).
+      Got a half-baked idea? Open the PR anyway. Worst case it doesn't merge
+      and someone explains carryover to you. That's literally how I got here.
+    es: |-
+      En fin. Si llevas un tiempo mirando un repo desde fuera y piensas
+      que no sabes lo suficiente para contribuir, probablemente sabes lo
+      suficiente para abrir un issue. Corre un notebook, mira dónde se
+      rompe y [cuéntanos](https://www.pymc-marketing.io/en/stable/contributing/index.html).
+      ¿Tienes una idea a medio hacer? Abre el PR igual. En el peor de los
+      casos no se integra y alguien te explica el efecto de arrastre.
+      Así fue, tal cual, como llegué aquí.
+  para-08337db68af2:
+    kind: para
+    context: body
+    en: |-
+      But Juan Orduz replied like two hours later. He liked the idea, asked
+      for tests, and pointed out something I had completely missed: carryover.
+      If you see an ad on Friday and buy on Monday, and my curves only count
+      Friday, I'm undervaluing that channel. Then my optimizer happily moves
+      money away from it. Oops. (Side note: I also sent him screenshots to
+      prove `pre-commit` was working on my machine. CI did not agree.
+      Classic.)
+    es: |-
+      Pero Juan Orduz me respondió como a las dos horas. Le gustó la
+      idea, pidió pruebas y señaló algo que se me había escapado por
+      completo: el arrastre. Si ves un anuncio el viernes y compras el
+      lunes, pero mis curvas solo cuentan lo del viernes, estoy
+      subestimando ese canal. Y mi optimizador, feliz, le quita
+      presupuesto. Ups. (Por cierto: también le mandé capturas para
+      demostrar que `pre-commit` funcionaba en mi máquina. CI no estuvo
+      de acuerdo. Un clásico.)
+  para-c874ce801f14:
+    kind: para
+    context: body
+    en: Came for the math. Stayed for the people.
+    es: Vine por las matemáticas. Me quedé por la gente.
+  para-c43b85590fa2:
+    kind: para
+    context: body
+    en: |-
+      For me that's always been the whole point of open source: put good
+      science in the hands of as many people as possible. Not long ago, a
+      proper Bayesian MMM was something only teams with a big budget could
+      build. Now it's `pip install pymc-marketing` and a notebook. The same
+      goes for causal inference, for foundation models, for fast math on a
+      normal laptop. Those are the areas I like the most, and where I think I
+      can do the most good, for marketing and way beyond it. Seeing the work
+      spread to so many places, and coming back better, is honestly the best
+      part of all this. I'm really proud to be a small piece of it. And really
+      grateful that the PyMC folks let me in. Back in 2023 I was just a guy
+      with an optimizer and a typo.
+    es: |-
+      Para mí, de eso se ha tratado siempre el código abierto: de poner
+      la buena ciencia al alcance de tanta gente como sea posible. Hasta
+      hace poco, solo los equipos con mucho presupuesto podían construir
+      un MMM bayesiano en condiciones. Ahora basta con
+      `pip install pymc-marketing` y un notebook. Lo mismo pasa con la
+      inferencia causal, los modelos fundacionales y los cálculos rápidos
+      en una laptop normal. Esas son las áreas que más me gustan y en las
+      que creo que más puedo aportar, en marketing y mucho más allá. Ver
+      que el trabajo llega a tantos sitios y vuelve mejorado es, de verdad,
+      lo mejor de todo esto. Me enorgullece aportar mi granito de arena.
+      Y le agradezco un montón a la gente de PyMC que me abriera la puerta.
+      En 2023 yo solo era un tipo con un optimizador y una errata.
+  para-33e3c2828d4d:
+    kind: para
+    context: body
+    en: |-
+      It all started with **one question** at Bolt. You have a marketing mix
+      model, you have a fixed budget, how do you split it across channels?
+      That's it. That was my whole idea. So on May 18, 2023 I opened [my first
+      PR](https://github.com/pymc-labs/pymc-marketing/pull/287). It had a
+      function called `budget_allocator`, a plot where I wrote *plato* instead
+      of *plateau* (Spanish and English fight for space in my head, sorry),
+      and a lot of confidence.
+    es: |-
+      Todo empezó con **una pregunta** en Bolt. Tienes un modelo de
+      marketing mix. Tienes un presupuesto fijo. ¿Cómo lo repartes entre
+      canales? Y ya. Esa era toda mi idea. Así que el 18 de mayo de 2023
+      abrí [mi primer PR](https://github.com/pymc-labs/pymc-marketing/pull/287).
+      Traía una función llamada `budget_allocator`, un gráfico en el que
+      escribí *plato* en vez de *plateau* (perdón, el español y el inglés
+      se pelean por el espacio en mi cabeza) y muchísima confianza.
+  para-f2a829915eb4:
+    kind: para
+    context: body
+    en: |-
+      It merged in October. The tutorial went in on a Friday, and by Saturday
+      [another PR](https://github.com/pymc-labs/pymc-marketing/pull/389) had
+      landed because the notebook wasn't showing up in the docs. So much for
+      the weekend. That tutorial now has 34 commits from 10 different people.
+      I wrote the first version, everyone else made it good.
+    es: |-
+      Se integró en octubre. El tutorial entró un viernes y para el
+      sábado ya había entrado
+      [otro PR](https://github.com/pymc-labs/pymc-marketing/pull/389)
+      porque el notebook no aparecía en la documentación. Adiós, fin de
+      semana. Ese tutorial ya lleva 34 commits de 10 personas distintas.
+      Yo escribí la primera versión; los demás hicieron que quedara bien.
+  para-cf5440dfbbfe:
+    kind: para
+    context: body
+    en: It never merged lol.
+    es: Nunca se integró, jaja.
+  para-5028991c4da8:
+    kind: para
+    context: body
+    en: |-
+      Ok, so today I went back through my whole history with
+      [PyMC-Marketing](https://www.pymc-marketing.io/). Three years of GitHub.
+      Issues, PRs, review comments, all of it. Honestly? Way more emotional
+      than I expected for something that's mostly diffs and CI logs.
+    es: |-
+      Bueno, hoy me puse a repasar toda mi historia con
+      [PyMC-Marketing](https://www.pymc-marketing.io/). Tres años de
+      GitHub. Issues, PRs, comentarios de revisión, todo. ¿La verdad?
+      No esperaba que volver a leer tantos diffs y logs de CI me
+      emocionara tanto.
+  para-586360f04435:
+    kind: para
+    context: body
+    en: Prepare for the long version...
+    es: Prepárate para la versión larga...
+  para-02e4f4e6eb53:
+    kind: para
+    context: body
+    en: |-
+      Second try was
+      [#329](https://github.com/pymc-labs/pymc-marketing/pull/329). While it
+      was still open, I did [a webinar with Thomas Wiecki about Bolt's road to
+      MMM with PyMC](https://www.youtube.com/watch?v=djXoPq60bRM). A good
+      chunk of it is me walking through diminishing-returns curves and how we
+      fed them into SciPy's `minimize` with budget constraints to get an
+      allocation. And somewhere in there I basically pitch the PR: we already
+      solved this for ourselves, so why not make it easier for everyone else?
+    es: |-
+      El segundo intento fue
+      [#329](https://github.com/pymc-labs/pymc-marketing/pull/329).
+      Mientras seguía abierto, hice
+      [un webinar con Thomas Wiecki sobre cómo Bolt llegó a hacer MMM con PyMC](https://www.youtube.com/watch?v=djXoPq60bRM).
+      En buena parte del webinar explico las curvas de rendimientos
+      decrecientes y cómo se las pasamos a `minimize` de SciPy, con
+      restricciones de presupuesto, para obtener una asignación. En
+      algún momento termino vendiendo el PR: ya resolvimos esto para
+      nosotros, ¿por qué no ponérselo más fácil a los demás?
+  para-61862ed824bb:
+    kind: para
+    context: body
+    en: |-
+      Short version: I tried it once for fun and it turned into a hobby. A
+      very normal, very healthy hobby:
+    es: |-
+      Versión corta: lo probé una vez por diversión y acabó siendo un
+      hobby. Un hobby de lo más normal, de lo más sano:
+  para-d82771fa206a:
+    kind: para
+    context: body
+    en: 'Some numbers, because I can''t help myself:'
+    es: 'Algunos números, porque no me puedo contener:'
+  para-e78f513a66b7:
+    kind: para
+    context: body
+    en: |-
+      That last one is the one I keep thinking about. Somewhere in there I
+      stopped being the guy asking "can you look at my thing?" and started
+      being the one looking. No idea when it happened. It's not like you get a
+      badge.
+    es: |-
+      Ese último dato es al que más vueltas le doy. En algún momento
+      dejé de ser el tipo que preguntaba «¿le puedes echar un ojo a lo
+      mío?» y pasé a ser el que revisaba. Ni idea de cuándo pasó.
+      Tampoco es que te den una insignia.
+  para-255ea79fbbeb:
+    kind: para
+    context: body
+    en: |-
+      That took me four tries. The one that finally landed was
+      [#1036](https://github.com/pymc-labs/pymc-marketing/pull/1036). And my
+      favorite moment of the whole thing is a comment from Tim McWilliams,
+      before it was even merged. He tried it on his own regions, it blew up
+      with a beautiful `Cannot drop a non-broadcastable dimension` error, and
+      he just... found the line and posted the fix. The irony? I had told
+      adstock and saturation to only expect the `channel` dimension. I forgot
+      my own new index lol. Someone debugging my half-finished code before I'd
+      even finished it. I love open source.
+    es: |-
+      Me tomó cuatro intentos. El que al fin entró fue
+      [#1036](https://github.com/pymc-labs/pymc-marketing/pull/1036).
+      Y mi momento favorito de todo esto es un comentario de Tim McWilliams
+      de antes de que se integrara. Lo probó con sus propias regiones,
+      todo explotó con un precioso error `Cannot drop a non-broadcastable dimension`
+      y él, sin más... encontró la línea y publicó el arreglo. ¿La ironía?
+      Yo había hecho que el adstock y la saturación solo esperaran la
+      dimensión `channel`. Se me olvidó mi propio índice nuevo, jaja.
+      Alguien depurando mi código a medio hacer antes de que yo mismo lo
+      terminara. Me encanta el código abierto.
+  para-b5764efff0d8:
+    kind: para
+    context: body
+    en: |-
+      That's basically what I did. Same equation, one more letter. And once
+      $g$ is a real dimension of the model instead of a for loop around it, a
+      lot of nice things fall out. You choose, parameter by parameter, what
+      varies over what. Each country can have its own intercept while sharing
+      the adstock decay. You can go hierarchical and let the countries with
+      little data borrow from the others. And $g$ doesn't even have to be a
+      country. It can be a product, a retailer, or geo × product. Today that's
+      literally `dims=("geo",)` when you build the model.
+    es: |-
+      Eso fue, básicamente, lo que hice. La misma ecuación, una letra más.
+      Y cuando $g$ pasa a ser una dimensión del modelo y no el índice de
+      un bucle for por fuera, salen varias cosas buenas.
+      Puedes decidir, parámetro por parámetro, en qué dimensiones varía
+      cada uno. Cada país puede tener su propio intercepto y compartir
+      con los demás el decaimiento del adstock. Puedes hacer el modelo
+      jerárquico y dejar que los países con pocos datos tomen prestada
+      información de los demás. Y $g$ no tiene por qué ser un país.
+      Puede ser un producto, un minorista o zona × producto. Hoy es
+      literalmente `dims=("geo",)` al construir el modelo.
+  para-f2fa00639935:
+    kind: para
+    context: body
+    en: |-
+      Then I got greedy. Say you sell in Venezuela, Colombia, Chile and
+      Argentina. The obvious move is to fit the same MMM four times, one per
+      country. Same equation, copy-pasted four times, four separate fits. But
+      here's the thing: the equation was fine. The problem was that it only
+      knew about two indexes, time $t$ and channel $c$:
+    es: |-
+      Entonces quise más. Digamos que vendes en Venezuela, Colombia,
+      Chile y Argentina. Lo obvio es ajustar el mismo MMM cuatro veces,
+      una por país. Copiar y pegar la misma ecuación cuatro veces,
+      cuatro ajustes separados. Pero la ecuación estaba bien. El
+      problema era que solo conocía dos índices: el tiempo $t$ y el
+      canal $c$:
+  para-4d9777e032eb:
+    kind: para
+    context: body
+    en: |-
+      where $f$ is adstock (which looks back at past spend, hence the $\le t$)
+      followed by saturation. So what if, instead of looping over countries
+      *outside* the model, you just... add the index *inside* the equation?
+    es: |-
+      donde $f$ es el adstock (que tiene en cuenta el gasto pasado, de
+      ahí el $\le t$) seguido de la saturación. ¿Y si, en vez de recorrer
+      los países *fuera* del modelo, simplemente... añadimos el índice
+      *dentro* de la ecuación?
+raw_blocks: {}
+envelope:
+  cXVhcnRvLW1ldGF0aXRsZQ==:
+    en: Came for the math, stayed for the people – Marketing Science Blog
+    es: Vine por las matemáticas, me quedé por la gente – Blog de ciencia del marketing
+  cXVhcnRvLW1ldGFzaXRlbmFtZQ==:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLW9nY2FyZGRkZXNj:
+    en: Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than
+      expected.
+    es: Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que
+      esperaba.
+  cXVhcnRvLW9nY2FyZHRpdGxl:
+    en: Came for the math, stayed for the people – Marketing Science Blog
+    es: Vine por las matemáticas, me quedé por la gente – Blog de ciencia del marketing
+  cXVhcnRvLWludC1uYXZiYXI6QWJvdXQ=:
+    en: About
+    es: Acerca de
+  cXVhcnRvLWludC1uYXZiYXI6QXJ0aWNsZXM=:
+    en: Articles
+    es: Artículos
+  cXVhcnRvLWludC1uYXZiYXI6RGlhcnk=:
+    en: Diary
+    es: Diario
+  cXVhcnRvLWludC1uYXZiYXI6RW5nbGlzaA==:
+    en: English
+    es: ''
+  cXVhcnRvLWludC1uYXZiYXI6RXNwYcOxb2w=:
+    en: Español
+    es: ''
+  cXVhcnRvLWludC1uYXZiYXI6SG9tZQ==:
+    en: Home
+    es: Inicio
+  cXVhcnRvLWludC1uYXZiYXI6TGFuZ3VhZ2U=:
+    en: Language
+    es: Idioma
+  cXVhcnRvLWludC1uYXZiYXI6UG9ydHVndcOqcw==:
+    en: Português
+    es: ''
+  cXVhcnRvLWludC1uYXZiYXI6VGFsa3M=:
+    en: Talks
+    es: Charlas
+  cXVhcnRvLWludC1uYXZiYXItdGl0bGU=:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl:
+    en: Marketing Science Blog
+    es: Blog de ciencia del marketing
+  cXVhcnRvLXR3aXR0ZXJjYXJkZGVzYw==:
+    en: Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than
+      expected.
+    es: Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que
+      esperaba.
+  cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU=:
+    en: Came for the math, stayed for the people – Marketing Science Blog
+    es: Vine por las matemáticas, me quedé por la gente – Blog de ciencia del marketing
+overrides: []
+obsolete: {}

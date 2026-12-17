@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: articles/nomore_experiments_without_causality/nomore_experiments_without_causality.qmd
-source_sha256: 8650f22ceebc77210f4a29a28085854a1ec8cc39c0cff2d679759fcc66893483
+source_sha256: 58375988e2900c952572f83c97f407fc0fe87d865e54e4d6815890371e72f601
 qmd_sha256: 3c169ffc6314f8fbba9b39aae8d6b9c060c0b0eb4098bf64ab679f2d667f0947
 quarto_version: 1.7.31
 meta:
@@ -997,6 +997,181 @@ blocks:
     context: body
     en: Visualizing the computational graph
     es: Visualizar o grafo computacional
+  plain-c49ee897a2bd:
+    kind: plain
+    context: table
+    en: adstock_alpha\[impressions_x1\]
+    es: adstock_alpha\[impressions_x1\]
+  plain-309ad2f24b3b:
+    kind: plain
+    context: table
+    en: adstock_alpha\[impressions_x2\]
+    es: adstock_alpha\[impressions_x2\]
+  plain-f405e2f490c1:
+    kind: plain
+    context: table
+    en: adstock_alpha\[impressions_x3\]
+    es: adstock_alpha\[impressions_x3\]
+  plain-1bbf52b4e4d0:
+    kind: plain
+    context: table
+    en: adstock_alpha\[impressions_x4\]
+    es: adstock_alpha\[impressions_x4\]
+  plain-4c5bcdfdd5b6:
+    kind: plain
+    context: table
+    en: date
+    es: date
+  plain-f50d8a123f27:
+    kind: plain
+    context: table
+    en: ess_bulk
+    es: ess_bulk
+  plain-adfcc9d99110:
+    kind: plain
+    context: table
+    en: ess_tail
+    es: ess_tail
+  plain-4f7e5aff638f:
+    kind: plain
+    context: table
+    en: event_2020_09
+    es: event_2020_09
+  plain-32f486a0e755:
+    kind: plain
+    context: table
+    en: event_2020_12
+    es: event_2020_12
+  plain-d26d6f3398ed:
+    kind: plain
+    context: table
+    en: event_2021_09
+    es: event_2021_09
+  plain-9c3acd8cdc43:
+    kind: plain
+    context: table
+    en: event_2021_12
+    es: event_2021_12
+  plain-ebccd39158d8:
+    kind: plain
+    context: table
+    en: event_2022_09
+    es: event_2022_09
+  plain-e9516b9b22b4:
+    kind: plain
+    context: table
+    en: hdi_3%
+    es: hdi_3%
+  plain-84e23e1016ed:
+    kind: plain
+    context: table
+    en: hdi_97%
+    es: hdi_97%
+  plain-51f7c6b5a104:
+    kind: plain
+    context: table
+    en: impressions_x1
+    es: impressions_x1
+  plain-f1eae0232e0f:
+    kind: plain
+    context: table
+    en: impressions_x2
+    es: impressions_x2
+  plain-0318f30561b1:
+    kind: plain
+    context: table
+    en: impressions_x3
+    es: impressions_x3
+  plain-58443f279175:
+    kind: plain
+    context: table
+    en: impressions_x4
+    es: impressions_x4
+  plain-24b5c5bbfba1:
+    kind: plain
+    context: table
+    en: intercept
+    es: intercept
+  plain-5941e4f65bf8:
+    kind: plain
+    context: table
+    en: mcse_mean
+    es: mcse_mean
+  plain-52a00f81bed7:
+    kind: plain
+    context: table
+    en: mcse_sd
+    es: mcse_sd
+  plain-8368424c0447:
+    kind: plain
+    context: table
+    en: mean
+    es: mean
+  plain-3e00384accfd:
+    kind: plain
+    context: table
+    en: r_hat
+    es: r_hat
+  plain-44292887bc49:
+    kind: plain
+    context: table
+    en: saturation_alpha\[impressions_x1\]
+    es: saturation_alpha\[impressions_x1\]
+  plain-433e8fd2ff4c:
+    kind: plain
+    context: table
+    en: saturation_alpha\[impressions_x2\]
+    es: saturation_alpha\[impressions_x2\]
+  plain-dc04c08d50a4:
+    kind: plain
+    context: table
+    en: saturation_alpha\[impressions_x3\]
+    es: saturation_alpha\[impressions_x3\]
+  plain-19d3734fd6ac:
+    kind: plain
+    context: table
+    en: saturation_alpha\[impressions_x4\]
+    es: saturation_alpha\[impressions_x4\]
+  plain-cb5504f19eb9:
+    kind: plain
+    context: table
+    en: saturation_lam\[impressions_x1\]
+    es: saturation_lam\[impressions_x1\]
+  plain-fe4992678880:
+    kind: plain
+    context: table
+    en: saturation_lam\[impressions_x2\]
+    es: saturation_lam\[impressions_x2\]
+  plain-76ffb0cf3d43:
+    kind: plain
+    context: table
+    en: saturation_lam\[impressions_x3\]
+    es: saturation_lam\[impressions_x3\]
+  plain-90bb19ed43ad:
+    kind: plain
+    context: table
+    en: saturation_lam\[impressions_x4\]
+    es: saturation_lam\[impressions_x4\]
+  plain-1fd7db12c1da:
+    kind: plain
+    context: table
+    en: sd
+    es: sd
+  plain-d3e029b74fec:
+    kind: plain
+    context: table
+    en: target_var
+    es: target_var
+  plain-b68a3b394130:
+    kind: plain
+    context: table
+    en: trend
+    es: trend
+  plain-0122023394a9:
+    kind: plain
+    context: table
+    en: y_sigma
+    es: y_sigma
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:

@@ -1,0 +1,17 @@
+<div class="share-lab">
+  <img src="assets/encrypted-inference/shares.png" width="1800" height="608" alt="Two random tile patterns sum modulo two to reveal a padlock.">
+  <div class="share-live" hidden>
+    <div class="share-boards">
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Share A" aria-describedby="share-help"></canvas>Share A</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Share B" aria-describedby="share-help"></canvas>Share B</div>
+      <div><canvas width="600" height="600" tabindex="0" aria-label="Reconstructed padlock" aria-describedby="share-help"></canvas>Client sum</div>
+    </div>
+    <div class="share-controls">
+      <button type="button">New mask</button>
+      <label>View angle <input type="range" min="38" max="90" value="60" aria-label="View angle in degrees"></label>
+      <output aria-live="polite"></output>
+    </div>
+    <p id="share-help">Select a tile or use the arrow keys to inspect the same position on all three boards. Change the mask to split the image again.</p>
+  </div>
+</div>
+<script src="assets/encrypted-inference/shares.js"></script>

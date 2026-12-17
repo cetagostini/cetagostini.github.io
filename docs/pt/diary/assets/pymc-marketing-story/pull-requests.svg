@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">157 pull requests to PyMC-Marketing</title>
+  <desc id="desc">Running total of pull requests opened from May 2023 to December 2026: 10 by the end of 2023, 29 by the end of 2024, 99 by the end of 2025 and 157 by December 14, 2026. Monthly bars show new pull requests, with a peak of 33 in July 2026.</desc>
+  <defs>
+    <style>
+      .bg    { fill: #FDF6ED; }
+      .eye   { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .08em; }
+      .head  { font: 600 26px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .lede  { font: 400 14px Inter, sans-serif; fill: #6B665C; }
+      .label { font: 600 15.5px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .area  { font: 600 17px Manrope, Inter, sans-serif; fill: #6B5A48; }
+      .big   { font: 600 44px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .num   { font: 600 16px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .meta  { font: 400 12.5px Inter, sans-serif; fill: #6B665C; }
+      .tick  { font: 500 12px Inter, sans-serif; fill: #6B665C; }
+      .mono  { font: 500 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #2B2A26; }
+      .rule  { stroke: #DCCFC0; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="500" rx="14"/>
+  <text class="eye" x="48" y="56">MAY 2023 → DECEMBER 2026</text>
+  <text class="head" x="48" y="90">157 pull requests.</text>
+  <text class="lede" x="952" y="90" text-anchor="end">A perfectly normal hobby.</text>
+  <line class="rule" x1="48" y1="112" x2="952" y2="112"/>
+  <polygon points="72,420 72.0,416.9 92.0,416.9 111.9,415.3 131.9,413.8 151.8,412.2 171.8,407.5 191.7,405.9 211.7,404.4 231.6,404.4 251.6,402.8 271.5,398.1 291.5,391.9 311.4,391.9 331.4,385.6 351.3,385.6 371.3,384.1 391.3,379.4 411.2,379.4 431.2,374.7 451.1,374.7 471.1,373.1 491.0,370.0 511.0,368.4 530.9,366.9 550.9,365.3 570.8,357.5 590.8,348.1 610.7,330.9 630.7,310.6 650.7,268.4 670.6,266.9 690.6,265.3 710.5,260.6 730.5,257.5 750.4,248.1 770.4,246.6 790.3,246.6 810.3,243.4 830.2,191.9 850.2,190.3 870.1,187.2 890.1,177.8 910.0,174.7 930.0,174.7 930,420" fill="#A1BC98" fill-opacity=".22"/>
+  <rect x="66.5" y="415.2" width="11.0" height="4.8" rx="1.5" fill="#778873"/>
+  <rect x="106.4" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="126.4" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="146.3" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="166.3" y="412.7" width="11.0" height="7.3" rx="1.5" fill="#778873"/>
+  <rect x="186.2" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="206.2" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="246.1" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="266.0" y="412.7" width="11.0" height="7.3" rx="1.5" fill="#778873"/>
+  <rect x="286.0" y="410.3" width="11.0" height="9.7" rx="1.5" fill="#778873"/>
+  <rect x="325.9" y="410.3" width="11.0" height="9.7" rx="1.5" fill="#778873"/>
+  <rect x="365.8" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="385.8" y="412.7" width="11.0" height="7.3" rx="1.5" fill="#778873"/>
+  <rect x="425.7" y="412.7" width="11.0" height="7.3" rx="1.5" fill="#778873"/>
+  <rect x="465.6" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="485.5" y="415.2" width="11.0" height="4.8" rx="1.5" fill="#778873"/>
+  <rect x="505.5" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="525.4" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="545.4" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="565.4" y="407.9" width="11.0" height="12.1" rx="1.5" fill="#778873"/>
+  <rect x="585.3" y="405.5" width="11.0" height="14.5" rx="1.5" fill="#778873"/>
+  <rect x="605.3" y="393.3" width="11.0" height="26.7" rx="1.5" fill="#778873"/>
+  <rect x="625.2" y="388.5" width="11.0" height="31.5" rx="1.5" fill="#778873"/>
+  <rect x="645.2" y="354.5" width="11.0" height="65.5" rx="1.5" fill="#778873"/>
+  <rect x="665.1" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="685.1" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="705.0" y="412.7" width="11.0" height="7.3" rx="1.5" fill="#778873"/>
+  <rect x="725.0" y="415.2" width="11.0" height="4.8" rx="1.5" fill="#778873"/>
+  <rect x="744.9" y="405.5" width="11.0" height="14.5" rx="1.5" fill="#778873"/>
+  <rect x="764.9" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="804.8" y="415.2" width="11.0" height="4.8" rx="1.5" fill="#778873"/>
+  <rect x="824.7" y="340.0" width="11.0" height="80.0" rx="1.5" fill="#4F6B4A"/>
+  <rect x="844.7" y="417.6" width="11.0" height="2.4" rx="1.5" fill="#778873"/>
+  <rect x="864.7" y="415.2" width="11.0" height="4.8" rx="1.5" fill="#778873"/>
+  <rect x="884.6" y="405.5" width="11.0" height="14.5" rx="1.5" fill="#778873"/>
+  <rect x="904.6" y="415.2" width="11.0" height="4.8" rx="1.5" fill="#778873"/>
+  <polyline points="72.0,416.9 92.0,416.9 111.9,415.3 131.9,413.8 151.8,412.2 171.8,407.5 191.7,405.9 211.7,404.4 231.6,404.4 251.6,402.8 271.5,398.1 291.5,391.9 311.4,391.9 331.4,385.6 351.3,385.6 371.3,384.1 391.3,379.4 411.2,379.4 431.2,374.7 451.1,374.7 471.1,373.1 491.0,370.0 511.0,368.4 530.9,366.9 550.9,365.3 570.8,357.5 590.8,348.1 610.7,330.9 630.7,310.6 650.7,268.4 670.6,266.9 690.6,265.3 710.5,260.6 730.5,257.5 750.4,248.1 770.4,246.6 790.3,246.6 810.3,243.4 830.2,191.9 850.2,190.3 870.1,187.2 890.1,177.8 910.0,174.7 930.0,174.7" fill="none" stroke="#4F6B4A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <line class="rule" x1="72" y1="420" x2="930" y2="420"/>
+  <line x1="231.6" y1="420" x2="231.6" y2="426" stroke="#DCCFC0"/>
+  <text class="tick" x="231.6" y="444" text-anchor="middle">2024</text>
+  <line x1="471.1" y1="420" x2="471.1" y2="426" stroke="#DCCFC0"/>
+  <text class="tick" x="471.1" y="444" text-anchor="middle">2025</text>
+  <line x1="710.5" y1="420" x2="710.5" y2="426" stroke="#DCCFC0"/>
+  <text class="tick" x="710.5" y="444" text-anchor="middle">2026</text>
+  <line x1="211.7" y1="404.4" x2="211.7" y2="420" stroke="#A1BC98" stroke-dasharray="2 4"/>
+  <circle cx="211.7" cy="404.4" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+  <text class="num" x="211.7" y="390.4" text-anchor="middle">10</text>
+  <line x1="451.1" y1="374.7" x2="451.1" y2="420" stroke="#A1BC98" stroke-dasharray="2 4"/>
+  <circle cx="451.1" cy="374.7" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+  <text class="num" x="451.1" y="360.7" text-anchor="middle">29</text>
+  <line x1="690.6" y1="265.3" x2="690.6" y2="420" stroke="#A1BC98" stroke-dasharray="2 4"/>
+  <circle cx="690.6" cy="265.3" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+  <text class="num" x="690.6" y="251.3" text-anchor="middle">99</text>
+  <line x1="930.0" y1="174.7" x2="930.0" y2="420" stroke="#A1BC98" stroke-dasharray="2 4"/>
+  <circle cx="930.0" cy="174.7" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+  <text class="num" x="930.0" y="160.7" text-anchor="middle">157</text>
+  <text class="meta" x="816.7" y="358" text-anchor="end">33 in July 2026 alone</text>
+  <text class="meta" x="48" y="474">Line: pull requests opened, running total. Bars: new pull requests each month.</text>
+</svg>
