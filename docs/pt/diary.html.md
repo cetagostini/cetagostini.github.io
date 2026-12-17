@@ -6,13 +6,21 @@ Source: https://cetagostini.github.io/pt/diary.html
 
 apenas pensamentos aleatórios, coisas em que estou a trabalhar, coisas que acho interessante. sem estrutura, sem plano. por vezes sobre bayesiano, por vezes sobre o site, por vezes sobre o que calhar.
 
-<a href="./diary/2026-12-16.html" class="no-external"><img src="./images/pfn-structure.jpg" class="thumbnail-image" alt="Sage pencil strands feed into two crossed layers of nodes and meet at a warm circle." /></a>
+<a href="./diary/2026-12-17.html" class="no-external"><img src="./images/pfn-structure.jpg" class="thumbnail-image" alt="Sage pencil strands feed into two crossed layers of nodes and meet at a warm circle." /></a>
 
-### <a href="./diary/2026-12-16.html" class="no-external">Perceber o que impulsionou as vendas: das PFNs ao River</a>
+### <a href="./diary/2026-12-17.html" class="no-external">Perceber o que impulsionou as vendas: das PFNs ao River</a>
 
-bayesian causal marketing machine learning <a href="./diary/2026-12-16.html" class="no-external"></a>
+bayesian causal marketing machine learning <a href="./diary/2026-12-17.html" class="no-external"></a>
 
 Um diário de investigação sobre as redes PFN, o gerador bayesiano que as alimenta, as experiências que falharam pelo caminho e a arquitetura do River condicionada por grafos.
+
+<a href="./diary/2026-12-17.html" class="no-external">17 de dez. de 2026 Carlos Trujillo</a> <a href="./diary/2026-12-16.html" class="no-external"><img src="./images/pymc_marketing_story.jpg" class="thumbnail-image" alt="A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward three open circles and one dashed circle." /></a>
+
+### <a href="./diary/2026-12-16.html" class="no-external">Vim pela matemática, fiquei pelas pessoas</a>
+
+pymc mmm open-source <a href="./diary/2026-12-16.html" class="no-external"></a>
+
+Passei o dia a vasculhar três anos de história do PyMC-Marketing. Mexeu muito mais comigo do que esperava.
 
 <a href="./diary/2026-12-16.html" class="no-external">16 de dez. de 2026 Carlos Trujillo</a> <a href="./diary/2026-12-12.html" class="no-external"><img src="./images/encrypted_inference.jpg" class="thumbnail-image" alt="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle." /></a>
 

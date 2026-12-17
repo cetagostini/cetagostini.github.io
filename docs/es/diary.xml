@@ -15,11 +15,11 @@
 <link>https://cetagostini.github.io/es/diary.html</link>
 </image>
 <generator>quarto-1.7.31</generator>
-<lastBuildDate>Tue, 15 Dec 2026 22:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 22:00:00 GMT</lastBuildDate>
 <item>
   <title>Entender qué impulsó las ventas: de las PFN a River</title>
   <dc:creator>Carlos Trujillo</dc:creator>
-  <link>https://cetagostini.github.io/es/diary/2026-12-16.html</link>
+  <link>https://cetagostini.github.io/es/diary/2026-12-17.html</link>
   <description><![CDATA[ 
 <script src="../js/site-i18n.js"></script>
 <script src="../js/language-switcher.js"></script>
@@ -37,11 +37,11 @@ Skip to content
 
 
 
-<link rel="canonical" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
-<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-16.html">
-<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
-<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
-<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="canonical" href="https://cetagostini.github.io/es/diary/2026-12-17.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-17.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-17.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-17.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-17.html">
 <p>Durante años, seguí el mismo ciclo al construir modelos. Elegir una función de arrastre, una curva de saturación y un conjunto de variables de control. Ajustar el modelo, revisar los diagnósticos y discutir el resultado. Luego, cambiar un supuesto y volver a empezar.</p>
 <p>Cada ajuste es una respuesta bayesiana cuidadosa a una pregunta que elegí a mano. Esa elección queda fuera del muestreo. En la práctica, <strong>yo soy el muestreador discreto de las especificaciones del modelo</strong>: lento, caro y lleno de opiniones.</p>
 <p>Ese ciclo se vuelve más frustrante cuando los datos no permiten elegir entre explicaciones. Dos modelos de marketing mix pueden predecir las mismas ventas semanales y discrepar sobre qué las impulsó. Uno se las atribuye a la publicidad en buscadores. El otro, a una promoción que coincidió en las mismas semanas. Los dos se ajustan al historial y recomiendan presupuestos opuestos.</p>
@@ -234,7 +234,7 @@ Figura&nbsp;5: River separa dos preguntas: qué grafo de efectos directos es pla
 <!-- -->
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"bayesiano","author":[{"name":"Carlos Trujillo"}],"datePublished":"16 de diciembre de 2026","description":"Un diario de investigación sobre las redes PFN, el generador bayesiano que las alimenta, los experimentos que fallaron por el camino y la arquitectura de River, diseñada para estimar contribuciones bajo un grafo causal.","headline":"Entender qué impulsó las ventas: de las PFN a River","inLanguage":"es","keywords":["bayesiano","causal","marketing","aprendizaje automático"],"mainEntityOfPage":"https://cetagostini.github.io/es/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/es/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Inicio","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary.html","name":"Diario","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary/2026-12-16.html","name":"Entender qué impulsó las ventas: de las PFN a River","position":3}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"bayesiano","author":[{"name":"Carlos Trujillo"}],"datePublished":"17 de diciembre de 2026","description":"Un diario de investigación sobre las redes PFN, el generador bayesiano que las alimenta, los experimentos que fallaron por el camino y la arquitectura de River, diseñada para estimar contribuciones bajo un grafo causal.","headline":"Entender qué impulsó las ventas: de las PFN a River","inLanguage":"es","keywords":["bayesiano","causal","marketing","aprendizaje automático"],"mainEntityOfPage":"https://cetagostini.github.io/es/diary/2026-12-17.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/es/diary/2026-12-17.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Inicio","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary.html","name":"Diario","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary/2026-12-17.html","name":"Entender qué impulsó las ventas: de las PFN a River","position":3}]}]}
 </script>
 </section>
 
@@ -243,9 +243,87 @@ Figura&nbsp;5: River separa dos preguntas: qué grafo de efectos directos es pla
   <category>causal</category>
   <category>marketing</category>
   <category>machine learning</category>
+  <guid>https://cetagostini.github.io/es/diary/2026-12-17.html</guid>
+  <pubDate>Wed, 16 Dec 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://cetagostini.github.io/es/images/pfn-structure.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Vine por las matemáticas, me quedé por la gente</title>
+  <dc:creator>Carlos Trujillo</dc:creator>
+  <link>https://cetagostini.github.io/es/diary/2026-12-16.html</link>
+  <description><![CDATA[ 
+<script src="../js/site-i18n.js"></script>
+<script src="../js/language-switcher.js"></script>
+Skip to content
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add the navbar-title class to the navbar brand
+    const navbarBrand = document.querySelector('.navbar-brand');
+    if (navbarBrand) {
+      navbarBrand.classList.add('navbar-title');
+    }
+  });
+</script>
+
+
+
+
+<link rel="canonical" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="en" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
+<link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
+<link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
+<p>Bueno, hoy me puse a repasar toda mi historia con <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. Tres años de GitHub. Issues, PRs, comentarios de revisión, todo. ¿La verdad? No esperaba que volver a leer tantos diffs y logs de CI me emocionara tanto.</p>
+<p>Versión corta: lo probé una vez por diversión y acabó siendo un hobby. Un hobby de lo más normal, de lo más sano:</p>
+<p><a href="assets/pymc-marketing-story/pull-requests.svg"><img src="https://cetagostini.github.io/es/diary/assets/pymc-marketing-story/pull-requests.svg" class="img-fluid" alt="Total acumulado de pull requests abiertos de mayo de 2023 a diciembre de 2026: 10 al cierre de 2023, 29 al cierre de 2024, 99 al cierre de 2025 y 157 en diciembre de 2026. Las barras mensuales alcanzan un máximo de 33 en julio de 2026."></a></p>
+<p>Prepárate para la versión larga…</p>
+<p>Todo empezó con <strong>una pregunta</strong> en Bolt. Tienes un modelo de marketing mix. Tienes un presupuesto fijo. ¿Cómo lo repartes entre canales? Y ya. Esa era toda mi idea. Así que el 18 de mayo de 2023 abrí <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">mi primer PR</a>. Traía una función llamada <code>budget_allocator</code>, un gráfico en el que escribí <em>plato</em> en vez de <em>plateau</em> (perdón, el español y el inglés se pelean por el espacio en mi cabeza) y muchísima confianza.</p>
+<p>Nunca se integró, jaja.</p>
+<p>Pero Juan Orduz me respondió como a las dos horas. Le gustó la idea, pidió pruebas y señaló algo que se me había escapado por completo: el arrastre. Si ves un anuncio el viernes y compras el lunes, pero mis curvas solo cuentan lo del viernes, estoy subestimando ese canal. Y mi optimizador, feliz, le quita presupuesto. Ups. (Por cierto: también le mandé capturas para demostrar que <code>pre-commit</code> funcionaba en mi máquina. CI no estuvo de acuerdo. Un clásico.)</p>
+<p>El segundo intento fue <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">#329</a>. Mientras seguía abierto, hice <a href="https://www.youtube.com/watch?v=djXoPq60bRM">un webinar con Thomas Wiecki sobre cómo Bolt llegó a hacer MMM con PyMC</a>. En buena parte del webinar explico las curvas de rendimientos decrecientes y cómo se las pasamos a <code>minimize</code> de SciPy, con restricciones de presupuesto, para obtener una asignación. En algún momento termino vendiendo el PR: ya resolvimos esto para nosotros, ¿por qué no ponérselo más fácil a los demás?</p>
+<p>Se integró en octubre. El tutorial entró un viernes y para el sábado ya había entrado <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">otro PR</a> porque el notebook no aparecía en la documentación. Adiós, fin de semana. Ese tutorial ya lleva 34 commits de 10 personas distintas. Yo escribí la primera versión; los demás hicieron que quedara bien.</p>
+<p>Entonces quise más. Digamos que vendes en Venezuela, Colombia, Chile y Argentina. Lo obvio es ajustar el mismo MMM cuatro veces, una por país. Copiar y pegar la misma ecuación cuatro veces, cuatro ajustes separados. Pero la ecuación estaba bien. El problema era que solo conocía dos índices: el tiempo <img src="https://latex.codecogs.com/png.latex?t"> y el canal <img src="https://latex.codecogs.com/png.latex?c">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ay_t%20=%20%5Calpha%20+%20%5Csum_c%20%5Cbeta_c%20%5C,%20f(x_%7B%5Cle%20t,c%7D)%20+%20%5Cvarepsilon_t%0A"></p>
+<p>donde <img src="https://latex.codecogs.com/png.latex?f"> es el adstock (que tiene en cuenta el gasto pasado, de ahí el <img src="https://latex.codecogs.com/png.latex?%5Cle%20t">) seguido de la saturación. ¿Y si, en vez de recorrer los países <em>fuera</em> del modelo, simplemente… añadimos el índice <em>dentro</em> de la ecuación?</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ay_%7Bt,g%7D%20=%20%5Calpha_g%20+%20%5Csum_c%20%5Cbeta_%7Bg,c%7D%20%5C,%20f(x_%7B%5Cle%20t,g,c%7D)%20+%20%5Cvarepsilon_%7Bt,g%7D%0A"></p>
+<p>Eso fue, básicamente, lo que hice. La misma ecuación, una letra más. Y cuando <img src="https://latex.codecogs.com/png.latex?g"> pasa a ser una dimensión del modelo y no el índice de un bucle for por fuera, salen varias cosas buenas. Puedes decidir, parámetro por parámetro, en qué dimensiones varía cada uno. Cada país puede tener su propio intercepto y compartir con los demás el decaimiento del adstock. Puedes hacer el modelo jerárquico y dejar que los países con pocos datos tomen prestada información de los demás. Y <img src="https://latex.codecogs.com/png.latex?g"> no tiene por qué ser un país. Puede ser un producto, un minorista o zona × producto. Hoy es literalmente <code>dims=("geo",)</code> al construir el modelo.</p>
+<p><a href="assets/pymc-marketing-story/dimensions.svg"><img src="https://cetagostini.github.io/es/diary/assets/pymc-marketing-story/dimensions.svg" class="img-fluid" alt="Una cuadrícula cruza cuatro países (Venezuela, Colombia, Chile, Argentina) con tres productos (A, B, C). Al lado, tres formas de indexar el mismo modelo: por zona geográfica, por producto o por zona y producto a la vez. La ecuación es la misma; solo cambia el índice."></a></p>
+<p>Me tomó cuatro intentos. El que al fin entró fue <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">#1036</a>. Y mi momento favorito de todo esto es un comentario de Tim McWilliams de antes de que se integrara. Lo probó con sus propias regiones, todo explotó con un precioso error <code>Cannot drop a non-broadcastable dimension</code> y él, sin más… encontró la línea y publicó el arreglo. ¿La ironía? Yo había hecho que el adstock y la saturación solo esperaran la dimensión <code>channel</code>. Se me olvidó mi propio índice nuevo, jaja. Alguien depurando mi código a medio hacer antes de que yo mismo lo terminara. Me encanta el código abierto.</p>
+<p>Y luego viene la parte que más orgullo me da y en la que, sinceramente, menos tuve que ver. Ricardo migró el modelo a <code>pymc.dims</code>, Juan lo pasó a <code>mmm.py</code> y Will lideró la integración de la rama 1.0. Y el 7 de agosto ese MMM multidimensional pasó a ser <strong>el modelo por defecto</strong> en <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">PyMC-Marketing 1.0</a>. Me parece una locura. Todavía.</p>
+<p><a href="assets/pymc-marketing-story/commits.svg"><img src="https://cetagostini.github.io/es/diary/assets/pymc-marketing-story/commits.svg" class="img-fluid" alt="Cronologías de commits de dos archivos en la rama main. Optimizador de presupuesto: 16 de 84 commits son míos, de octubre de 2023 a noviembre de 2026. MMM multidimensional: 22 de 154 commits son míos, de febrero de 2025 a diciembre de 2026. Las marcas altas y oscuras son mis commits; las bajas y claras son de los demás."></a></p>
+<p>Algunos números, porque no me puedo contener:</p>
+<ul>
+<li>Cuando llegué, la última versión era la 0.1.1. Ahora va por la 1.5.0, 43 lanzamientos después.</li>
+<li>Abrí 157 PRs y se integraron 132. Solo en julio de 2026 abrí 33. Sí, ya sé.</li>
+<li>Juan revisó 102. ¿El primero? Me pidió cambios. Gracias por aguantarme, Juan.</li>
+<li>Y en algún momento se invirtieron los papeles. En los últimos dos años revisé 105 PRs de otras personas.</li>
+</ul>
+<p>Ese último dato es al que más vueltas le doy. En algún momento dejé de ser el tipo que preguntaba «¿le puedes echar un ojo a lo mío?» y pasé a ser el que revisaba. Ni idea de cuándo pasó. Tampoco es que te den una insignia.</p>
+<p>Y hay algo que todavía no me entra en la cabeza. PyMC-Marketing se ha <a href="https://pepy.tech/projects/pymc-marketing">descargado unos 2.5 millones de veces</a> (ahí cuentan también las descargas de CI, así que tómalo con pinzas) y tiene 465 forks en GitHub. Gente que nunca he conocido abre hilos en GitHub porque quiere repartir el presupuesto <a href="https://github.com/pymc-labs/pymc-marketing/discussions/1659">entre ocho canales</a>, <a href="https://github.com/pymc-labs/pymc-marketing/issues/1940">entre distintas zonas geográficas</a> o <a href="https://github.com/pymc-labs/pymc-marketing/discussions/2019">entre las etapas de un embudo</a>. La misma pregunta que me hice en Bolt, solo que a otra escala.</p>
+<p>Y no son solo empresas de tecnología. <a href="https://www.pymc-labs.com/case-studies/nurnberger">Nürnberger</a>, una aseguradora alemana, trabajó con PyMC Labs en un MMM que tiene en cuenta el embudo y que usa la biblioteca como base. El <a href="https://www.pymc-labs.com/case-studies/hellofresh">caso de estudio de HelloFresh</a> de PyMC Labs, sobre qué canales de verdad atraen clientes nuevos, la incluye entre sus herramientas. Y <a href="https://www.pymc-labs.com/case-studies/colgate-palmolive">Colgate-Palmolive</a>, después de comprobar si los nuevos productos les quitan ventas a otros de su propio catálogo, dio permiso para reincorporar ese trabajo al módulo <code>customer_choice</code> de la biblioteca. Viajes por app, kits de comida, seguros, pasta de dientes. Menuda lista.</p>
+<p>Y al final PyMC-Marketing era solo la puerta de entrada. Una vez adentro, te das cuenta de que la casa es enorme y de que la misma gente trabaja en todas las habitaciones. Así que, poco a poco, me fui asomando a las que más me gustan.</p>
+<p><strong>Inferencia causal</strong>, primero. El marketing es solo uno de los lugares donde necesitas saber qué causó qué. ¿La nueva política redujo los tiempos de espera? ¿El cambio de precio movió la demanda? Muchas veces no puedes hacer un experimento, y para eso está precisamente <a href="https://github.com/pymc-labs/CausalPy">CausalPy</a>. Contribuyo al proyecto desde finales de 2023: trabajé en series temporales estructurales bayesianas y este año en buena parte de la migración a PyMC 6, que llegó a la versión candidata a 1.0. Después, <a href="https://github.com/pymc-labs/pathmc">pathmc</a>, donde dejas por escrito tus supuestos causales y luego los <em>pones a prueba</em> con los datos (falsación de DAGs, pruebas placebo, descubrimiento causal). Y <a href="https://github.com/pymc-labs/pymc-generator">pymc-generator</a>, que simula al azar mundos causales en los que se conoce la respuesta verdadera, con las piezas de arrastre y saturación del propio PyMC-Marketing. Así se cierra el círculo.</p>
+<p><strong>Modelos fundacionales</strong>, segundo. ¿Y si, en vez de ajustar un modelo nuevo para cada conjunto de datos, una red aprendiera a hacer inferencia una sola vez a partir de muchos mundos de marketing simulados con grafos causales conocidos? Eso es <a href="https://github.com/pymc-labs/pymc-mfm">River</a>, el primer modelo fundacional de marketing que entrenamos en PyMC Labs. La biblioteca es de código abierto y está <a href="https://pypi.org/project/pymc-mfm/">en PyPI</a>. En noviembre, Teemu y yo presentamos sus capacidades de inferencia causal en el <a href="https://github.com/pymc-labs/CausalDataScienceMeeting2026">Causal Data Science Meeting</a>, con las diapositivas disponibles para todos.</p>
+<p><strong>El motor matemático</strong>, tercero. PyMC-Marketing, CausalPy y los mundos simulados de los que aprende River funcionan sobre <a href="https://github.com/pymc-devs/pytensor">PyTensor</a>. He estado ayudando con su backend de MLX para que esos modelos puedan correr en el chip Apple silicon de la MacBook que ya tienes en el escritorio. De paso, <a href="https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini">reporté algunos errores</a> del propio MLX y abrí <a href="https://github.com/pymc-devs/nutpie/pull/254">un PR para llevar MLX a nutpie</a>, el muestreador (sigue abierto, crucemos los dedos). Y, solo por diversión, <a href="https://github.com/pymc-devs/pytensor/pull/2163">un ejemplo diminuto de un LLM con arquitectura transformer escrito en PyTensor</a>. ¿Por qué no?</p>
+<p><a href="assets/pymc-marketing-story/spread.svg"><img src="https://cetagostini.github.io/es/diary/assets/pymc-marketing-story/spread.svg" class="img-fluid" alt="Un grafo parte de PyMC-Marketing en 2023 (157 PRs) y se ramifica en inferencia causal (CausalPy, pathmc, pymc-generator), modelos fundacionales (pymc-mfm y River, la charla del Causal Data Science Meeting 2026) y el motor matemático (PyTensor, pytensor-ml, MLX, nutpie)."></a></p>
+<p>Para mí, de eso se ha tratado siempre el código abierto: de poner la buena ciencia al alcance de tanta gente como sea posible. Hasta hace poco, solo los equipos con mucho presupuesto podían construir un MMM bayesiano en condiciones. Ahora basta con <code>pip install pymc-marketing</code> y un notebook. Lo mismo pasa con la inferencia causal, los modelos fundacionales y los cálculos rápidos en una laptop normal. Esas son las áreas que más me gustan y en las que creo que más puedo aportar, en marketing y mucho más allá. Ver que el trabajo llega a tantos sitios y vuelve mejorado es, de verdad, lo mejor de todo esto. Me enorgullece aportar mi granito de arena. Y le agradezco un montón a la gente de PyMC que me abriera la puerta. En 2023 yo solo era un tipo con un optimizador y una errata.</p>
+<p>En fin. Si llevas un tiempo mirando un repo desde fuera y piensas que no sabes lo suficiente para contribuir, probablemente sabes lo suficiente para abrir un issue. Corre un notebook, mira dónde se rompe y <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">cuéntanos</a>. ¿Tienes una idea a medio hacer? Abre el PR igual. En el peor de los casos no se integra y alguien te explica el efecto de arrastre. Así fue, tal cual, como llegué aquí.</p>
+<p>Vine por las matemáticas. Me quedé por la gente.</p>
+
+
+<!-- -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"PyMC","author":[{"name":"Carlos Trujillo"}],"datePublished":"16 de diciembre de 2026","description":"Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que esperaba.","headline":"Vine por las matemáticas, me quedé por la gente","inLanguage":"es","keywords":["PyMC","MMM","código abierto"],"mainEntityOfPage":"https://cetagostini.github.io/es/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/es/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Inicio","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary.html","name":"Diario","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/es/diary/2026-12-16.html","name":"Vine por las matemáticas, me quedé por la gente","position":3}]}]}
+</script>
+
+ ]]></description>
+  <category>pymc</category>
+  <category>mmm</category>
+  <category>open-source</category>
   <guid>https://cetagostini.github.io/es/diary/2026-12-16.html</guid>
   <pubDate>Tue, 15 Dec 2026 22:00:00 GMT</pubDate>
-  <media:content url="https://cetagostini.github.io/es/images/pfn-structure.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://cetagostini.github.io/es/images/pymc_marketing_story.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
   <title>Cifrado de bajo costo para clústeres de LLM</title>

@@ -1,7 +1,7 @@
 schema_version: 4
 language: es
 source: diary.qmd
-source_sha256: 822254a93b0467b0a3284e327fd60ce2e519cf46c23a0c6edc9c6ac64931a442
+source_sha256: cb7e89d40da70b45f8ebbfbee27a83530dfc749e7061d6a4d111c3a967f36420
 qmd_sha256: 4da6e6b4b748a5f6926f177d8d1d335c7f119cd5a4d15a2ca92315fe21e372b0
 quarto_version: 1.7.31
 meta:
@@ -61,6 +61,14 @@ blocks:
     es: |-
       Instalé Hermes en una vieja HP Pavilion. Le puse Merlin Vieira saar a mi
       bot. La voz de MiMo es una locura.
+  para-b8b1336940cd:
+    kind: para
+    context: body
+    en: |-
+      Spent the day digging through three years of PyMC-Marketing history. Got
+      way more emotional than expected.
+    es: Pasé el día repasando tres años de historia de PyMC-Marketing. Me emocioné mucho más de lo que
+      esperaba.
   para-1999439d2d47:
     kind: para
     context: body
@@ -81,32 +89,37 @@ blocks:
     kind: plain
     context: body
     en: Aug 9, 2026
-    es: ''
+    es: 9 ago 2026
   plain-cb0b5519694e:
     kind: plain
     context: body
     en: Carlos Trujillo
-    es: ''
+    es: Carlos Trujillo
   plain-3137b678eba5:
     kind: plain
     context: body
     en: Dec 12, 2026
-    es: ''
+    es: 12 dic 2026
   plain-c15e9ba42a09:
     kind: plain
     context: body
     en: Dec 16, 2026
-    es: ''
+    es: 16 dic 2026
+  plain-2a0d0aac5b31:
+    kind: plain
+    context: body
+    en: Dec 17, 2026
+    es: 17 dic 2026
   plain-5fdd3bebefd9:
     kind: plain
     context: body
     en: Jul 5, 2026
-    es: ''
+    es: 5 jul 2026
   plain-cdbfe7eb7cd5:
     kind: plain
     context: body
     en: Jul 6, 2026
-    es: ''
+    es: 6 jul 2026
   plain-80658bbefd7c:
     kind: plain
     context: body
@@ -142,7 +155,15 @@ blocks:
       encryption for LLM clusters`</a>`{=html}
     es: '`<a href="/diary/2026-12-12.qmd" class="no-external">`{=html}Cifrado de bajo costo para clústeres
       de LLM`</a>`{=html}'
-  plain-9bd477483406:
+  plain-8dc5a631e736:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Came for
+      the math, stayed for the people`</a>`{=html}
+    es: '`<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Vine por las matemáticas, me quedé
+      por la gente`</a>`{=html}'
+  plain-d09f187dfade:
     kind: plain
     context: body
     en: |-
@@ -209,6 +230,14 @@ envelope:
     es: Diario — Carlos Trujillo
 overrides: []
 obsolete:
+  plain-9bd477483406:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Learning
+      what drove sales: From PFNs to River`</a>`{=html}
+    es: '`<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Entender qué impulsó las ventas:
+      de las PFN a River`</a>`{=html}'
   cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU==:
     en: Diary — Carlos Trujillo
     es: Diario — Carlos Trujillo

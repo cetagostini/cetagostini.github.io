@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc">
+  <title id="title">From PyMC-Marketing to the rest of the open-source stack</title>
+  <desc id="desc">A graph that starts at PyMC-Marketing in 2023 with 157 pull requests and branches into three areas. Causal inference: CausalPy (since 2023, 57 PRs, BSTS, the PyMC 6 migration and the 1.0 release candidate), pathmc (2026, DAG falsification and causal discovery) and pymc-generator (2026, random causal worlds built with PyMC-Marketing transforms). Foundation models: pymc-mfm, the library behind River (2026, 77 PRs, on PyPI) and the Causal Data Science Meeting 2026 talk. The math engine: PyTensor (since 2025, MLX backend for Apple silicon), pytensor-ml (2026, transformers written in PyTensor), MLX (2025, bug reports) and nutpie (2025, open PR adding an MLX backend to the sampler).</desc>
+  <defs>
+    <style>
+      .bg    { fill: #FDF6ED; }
+      .eye   { font: 600 12.5px Manrope, Inter, sans-serif; fill: #4F6B4A; letter-spacing: .08em; }
+      .head  { font: 600 26px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .root  { font: 600 19px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .area  { font: 600 17px Manrope, Inter, sans-serif; fill: #6B5A48; }
+      .areas { font: 400 12.5px Inter, sans-serif; fill: #6B665C; }
+      .proj  { font: 600 15.5px Manrope, Inter, sans-serif; fill: #2B2A26; }
+      .meta  { font: 400 12.5px Inter, sans-serif; fill: #6B665C; }
+      .year  { font: 600 11px Inter, sans-serif; fill: #4F6B4A; }
+      .trunk { fill: none; stroke: #778873; stroke-width: 3; stroke-linecap: round; }
+      .twig  { fill: none; stroke: #778873; stroke-width: 1.6; stroke-linecap: round; }
+      .rule  { stroke: #DCCFC0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1000" height="670" rx="14"/>
+
+  <text class="eye" x="48" y="56">MAY 2023 → DECEMBER 2026</text>
+  <text class="head" x="48" y="90">It started with one library.</text>
+  <line class="rule" x1="48" y1="112" x2="952" y2="112"/>
+
+  <!-- trunks: root → areas -->
+  <path class="trunk" d="M152 370 C 260 370, 260 200, 372 200"/>
+  <path class="trunk" d="M152 370 C 260 370, 260 370, 372 370"/>
+  <path class="trunk" d="M152 370 C 260 370, 260 547, 372 547"/>
+
+  <!-- twigs: areas → projects -->
+  <path class="twig" d="M380 200 C 500 200, 500 152, 620 152"/>
+  <path class="twig" d="M380 200 C 500 200, 500 202, 620 202"/>
+  <path class="twig" d="M380 200 C 500 200, 500 252, 620 252"/>
+  <path class="twig" d="M380 370 C 500 370, 500 344, 620 344"/>
+  <path class="twig" d="M380 370 C 500 370, 500 394, 620 394"/>
+  <path class="twig" d="M380 547 C 500 547, 500 472, 620 472"/>
+  <path class="twig" d="M380 547 C 500 547, 500 522, 620 522"/>
+  <path class="twig" d="M380 547 C 500 547, 500 572, 620 572"/>
+  <path class="twig" d="M380 547 C 500 547, 500 622, 620 622"/>
+
+  <!-- root -->
+  <circle cx="118" cy="370" r="38" fill="#4F6B4A"/>
+  <circle cx="118" cy="370" r="46" fill="none" stroke="#A1BC98" stroke-width="1.5"/>
+  <text x="118" y="376" text-anchor="middle" style="font: 600 15px Manrope, Inter, sans-serif; fill: #FDF6ED;">2023</text>
+  <text class="root" x="118" y="444" text-anchor="middle">PyMC-Marketing</text>
+  <text class="meta" x="118" y="464" text-anchor="middle">157 PRs · where it all began</text>
+
+  <!-- areas -->
+  <circle cx="380" cy="200" r="9" fill="#778873"/>
+  <text class="area" x="380" y="160" text-anchor="middle">Causal inference</text>
+  <text class="areas" x="380" y="180" text-anchor="middle">what actually caused it?</text>
+
+  <circle cx="380" cy="370" r="9" fill="#778873"/>
+  <text class="area" x="380" y="348" text-anchor="middle">Foundation models</text>
+  <text class="areas" x="380" y="396" text-anchor="middle">learn once, no new fit</text>
+
+  <circle cx="380" cy="547" r="9" fill="#778873"/>
+  <text class="area" x="380" y="577" text-anchor="middle">The math engine</text>
+  <text class="areas" x="380" y="597" text-anchor="middle">fast Bayes on your own laptop</text>
+
+  <!-- projects: causal inference -->
+  <g>
+    <circle cx="626" cy="152" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="150">CausalPy<tspan class="year" dx="8">2023</tspan></text>
+    <text class="meta" x="644" y="168">57 PRs · BSTS, the PyMC 6 migration, the 1.0 RC</text>
+
+    <circle cx="626" cy="202" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="200">pathmc<tspan class="year" dx="8">2026</tspan></text>
+    <text class="meta" x="644" y="218">DAG falsification, causal discovery, placebo refuter</text>
+
+    <circle cx="626" cy="252" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="250">pymc-generator<tspan class="year" dx="8">2026</tspan></text>
+    <text class="meta" x="644" y="268">random causal worlds, built with PyMC-Marketing pieces</text>
+  </g>
+
+  <!-- projects: foundation models -->
+  <g>
+    <circle cx="626" cy="344" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="342">pymc-mfm · River<tspan class="year" dx="8">2026</tspan></text>
+    <text class="meta" x="644" y="360">77 PRs · the library behind River, on PyPI</text>
+
+    <circle cx="626" cy="394" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="392">Causal Data Science Meeting<tspan class="year" dx="8">2026</tspan></text>
+    <text class="meta" x="644" y="410">talk on River's causal capabilities, slides in the open</text>
+  </g>
+
+  <!-- projects: math engine -->
+  <g>
+    <circle cx="626" cy="472" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="470">PyTensor<tspan class="year" dx="8">2025</tspan></text>
+    <text class="meta" x="644" y="488">MLX backend for Apple silicon · 21 PRs, 23 issues</text>
+
+    <circle cx="626" cy="522" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="520">pytensor-ml<tspan class="year" dx="8">2026</tspan></text>
+    <text class="meta" x="644" y="538">transformers written in PyTensor</text>
+
+    <circle cx="626" cy="572" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="570">MLX<tspan class="year" dx="8">2025</tspan></text>
+    <text class="meta" x="644" y="588">bug reports from the PyTensor side</text>
+
+    <circle cx="626" cy="622" r="6" fill="#FFFFFF" stroke="#4F6B4A" stroke-width="2"/>
+    <text class="proj" x="644" y="620">nutpie<tspan class="year" dx="8">2025</tspan></text>
+    <text class="meta" x="644" y="638">open PR: MLX backend for the sampler</text>
+  </g>
+</svg>

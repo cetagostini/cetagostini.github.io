@@ -1,8 +1,8 @@
 schema_version: 4
 language: pt
 source: diary/2026-12-17.qmd
-source_sha256: 58ed2246dbcd43e9e4d352f0f256a4caf06cd4e7e64291deb1f33635afb4f9ef
-qmd_sha256: ef68613ad84282086232da52394675a7acc928bdfacf7884358f908f3f81e75b
+source_sha256: 5984d3576f3523c91f535ee67022d8d6350a69761434a1e608af7b87c8ed5f0b
+qmd_sha256: 6c23e0a69d3b84e6820d3bca2d53208ebb9d65ed3c7d35da70aba7c597e9c442
 quarto_version: 1.7.31
 meta:
   title:
@@ -458,8 +458,14 @@ blocks:
       saturation, and how inputs move against each other all carry that
       signal. A careful analyst reads those same signals one model at a time,
       while a PFN learns them across hundreds of thousands of worlds.
-    es: |-
-      A aprendizagem por simulação já resulta na previsão de séries temporais, na previsão com dados tabulares e na otimização bayesiana. A decomposição é mais difícil, porque os dados reais só revelam a resposta em alguns casos, como as experiências, enquanto um mundo simulado a conhece sempre. Se o gerador abranger as estruturas causais dos negócios reais, a rede pode aprender a reconhecer os sinais que distinguem um efeito real do ruído. Os padrões temporais, a persistência dos efeitos, a forma da curva de saturação e a evolução de cada variável em relação às outras contêm esses sinais. Um analista atento interpreta-os um modelo de cada vez; uma PFN aprende a reconhecê-los em centenas de milhares de mundos.
+    es: A aprendizagem por simulação já resulta na previsão de séries temporais, na previsão com dados
+      tabulares e na otimização bayesiana. A decomposição é mais difícil, porque os dados reais só revelam
+      a resposta em alguns casos, como as experiências, enquanto um mundo simulado a conhece sempre. Se
+      o gerador abranger as estruturas causais dos negócios reais, a rede pode aprender a reconhecer os
+      sinais que distinguem um efeito real do ruído. Os padrões temporais, a persistência dos efeitos,
+      a forma da curva de saturação e a evolução de cada variável em relação às outras contêm esses sinais.
+      Um analista atento interpreta-os um modelo de cada vez; uma PFN aprende a reconhecê-los em centenas
+      de milhares de mundos.
   para-656dfc17de40:
     kind: para
     context: body

@@ -1,8 +1,8 @@
 schema_version: 4
 language: es
 source: diary/2026-12-17.qmd
-source_sha256: 58ed2246dbcd43e9e4d352f0f256a4caf06cd4e7e64291deb1f33635afb4f9ef
-qmd_sha256: ef68613ad84282086232da52394675a7acc928bdfacf7884358f908f3f81e75b
+source_sha256: 5984d3576f3523c91f535ee67022d8d6350a69761434a1e608af7b87c8ed5f0b
+qmd_sha256: 6c23e0a69d3b84e6820d3bca2d53208ebb9d65ed3c7d35da70aba7c597e9c442
 quarto_version: 1.7.31
 meta:
   title:
@@ -468,8 +468,14 @@ blocks:
       saturation, and how inputs move against each other all carry that
       signal. A careful analyst reads those same signals one model at a time,
       while a PFN learns them across hundreds of thousands of worlds.
-    es: |-
-      Aprender de simulaciones ya funciona para el pronóstico, la predicción con datos tabulares y la optimización bayesiana. Descomponer las ventas es más difícil, porque los datos reales revelan su respuesta solo en algunos casos, como los experimentos, mientras que un mundo simulado siempre la conoce. Si el generador representa las estructuras causales de los negocios reales, la red puede aprender a reconocer las señales que distinguen un efecto real del ruido. El momento en que ocurren las cosas, el arrastre, la forma de la saturación y cómo se mueven las variables unas con respecto a otras aportan pistas. Un analista cuidadoso busca esas mismas señales modelo por modelo, mientras que una PFN las aprende en cientos de miles de mundos.
+    es: Aprender de simulaciones ya funciona para el pronóstico, la predicción con datos tabulares y la
+      optimización bayesiana. Descomponer las ventas es más difícil, porque los datos reales revelan su
+      respuesta solo en algunos casos, como los experimentos, mientras que un mundo simulado siempre la
+      conoce. Si el generador representa las estructuras causales de los negocios reales, la red puede
+      aprender a reconocer las señales que distinguen un efecto real del ruido. El momento en que ocurren
+      las cosas, el arrastre, la forma de la saturación y cómo se mueven las variables unas con respecto
+      a otras aportan pistas. Un analista cuidadoso busca esas mismas señales modelo por modelo, mientras
+      que una PFN las aprende en cientos de miles de mundos.
   para-656dfc17de40:
     kind: para
     context: body

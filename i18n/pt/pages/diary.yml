@@ -1,7 +1,7 @@
 schema_version: 4
 language: pt
 source: diary.qmd
-source_sha256: 822254a93b0467b0a3284e327fd60ce2e519cf46c23a0c6edc9c6ac64931a442
+source_sha256: cb7e89d40da70b45f8ebbfbee27a83530dfc749e7061d6a4d111c3a967f36420
 qmd_sha256: 4da6e6b4b748a5f6926f177d8d1d335c7f119cd5a4d15a2ca92315fe21e372b0
 quarto_version: 1.7.31
 meta:
@@ -57,6 +57,15 @@ blocks:
       MiMo voice is insane.
     es: Configurei o Hermes num HP Pavilion antigo. Chamei ao meu bot Merlin Vieira saar. A voz do MiMo
       é incrível.
+  para-b8b1336940cd:
+    kind: para
+    context: body
+    en: |-
+      Spent the day digging through three years of PyMC-Marketing history. Got
+      way more emotional than expected.
+    es: >-
+      Passei o dia a vasculhar três anos de história do PyMC-Marketing.
+      Mexeu muito mais comigo do que esperava.
   para-1999439d2d47:
     kind: para
     context: body
@@ -92,6 +101,11 @@ blocks:
     context: body
     en: Dec 16, 2026
     es: Dec 16, 2026
+  plain-2a0d0aac5b31:
+    kind: plain
+    context: body
+    en: Dec 17, 2026
+    es: Dec 17, 2026
   plain-5fdd3bebefd9:
     kind: plain
     context: body
@@ -132,14 +146,20 @@ blocks:
       encryption for LLM clusters`</a>`{=html}
     es: '`<a href="/diary/2026-12-12.qmd" class="no-external">`{=html}Cifragem de baixo custo para clusters
       de LLM`</a>`{=html}'
-  plain-9bd477483406:
+  plain-8dc5a631e736:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Came for
+      the math, stayed for the people`</a>`{=html}
+    es: '`<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Vim pela matemática, fiquei pelas pessoas`</a>`{=html}'
+  plain-d09f187dfade:
     kind: plain
     context: body
     en: |-
       `<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Learning
       what drove sales: From PFNs to River`</a>`{=html}
-    es: '`<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Perceber o que impulsionou as vendas:
-      das PFNs ao River`</a>`{=html}'
+    es: '`<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Perceber o que impulsionou as vendas: das PFNs ao River`</a>`{=html}'
 raw_blocks: {}
 envelope:
   cXVhcnRvLW1ldGF0aXRsZQ==:
@@ -198,4 +218,12 @@ envelope:
     en: Diary — Carlos Trujillo
     es: Diário — Carlos Trujillo
 overrides: []
-obsolete: {}
+obsolete:
+  plain-9bd477483406:
+    kind: plain
+    context: body
+    en: |-
+      `<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Learning
+      what drove sales: From PFNs to River`</a>`{=html}
+    es: '`<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Perceber o que impulsionou as vendas:
+      das PFNs ao River`</a>`{=html}'
