@@ -1,10 +1,18 @@
-# Learning what drove sales: From PFNs to River
-
-> A research diary on prior-data fitted networks, the Bayesian generator behind them, the experiments that broke along the way, and the graph-conditioned architecture of River.
-
-By Carlos Trujillo · 2026-12-16
-
-Source: https://cetagostini.github.io/diary/2026-12-16.html
+---
+title: "Learning what drove sales: From PFNs to River"
+date: "2026-12-17"
+description: "A research diary on prior-data fitted networks, the Bayesian generator behind them, the experiments that broke along the way, and the graph-conditioned architecture of River."
+image: "../images/pfn-structure.jpg"
+image-alt: "Sage pencil strands feed into two crossed layers of nodes and meet at a warm circle."
+categories: [bayesian, causal, marketing, machine learning]
+schema-section: diary
+resources:
+  - assets/pfn-river/two-stories.svg
+  - assets/pfn-river/pfn-loop.svg
+  - assets/pfn-river/timeline.svg
+  - assets/pfn-river/hidden-driver.svg
+  - assets/pfn-river/river-architecture.svg
+---
 
 For years, my modeling work ran on the same loop. Pick a carryover function, a saturation curve, and a set of controls. Fit the model, check the diagnostics, and argue about the result. Then change one assumption and start again.
 
@@ -12,10 +20,7 @@ Each fit is a careful Bayesian answer to a question I picked by hand. The pickin
 
 That loop hurts most when the data cannot choose between explanations. Two marketing mix models can predict the same weekly sales and still disagree about what drove them. One gives the credit to paid search. The other gives it to a promotion that ran in the same weeks. Both fit the history, and they recommend opposite budgets.
 
-<figure class="quarto-float quarto-float-fig figure">
-<img src="assets/pfn-river/two-stories.svg" class="img-fluid figure-img" style="width:100.0%" alt="Two stacked area charts of the same 52 weeks of sales over a beige baseline. In story A, paid search fills most of the four sales peaks and gets 83% of the marketing credit. In story B, the promotion fills the peaks and paid search gets 28%. The observed weekly sales points sit on top of both stacks." />
-<figcaption>Figure 1: Both stories reach the same total and fit the same observed weeks. Only the credit moves, and the credit is what the budget decision depends on.</figcaption>
-</figure>
+![Both stories reach the same total and fit the same observed weeks. Only the credit moves, and the credit is what the budget decision depends on.](assets/pfn-river/two-stories.svg){#fig-stories width=100% fig-alt="Two stacked area charts of the same 52 weeks of sales over a beige baseline. In story A, paid search fills most of the four sales peaks and gets 83% of the marketing credit. In story B, the promotion fills the peaks and paid search gets 28%. The observed weekly sales points sit on top of both stacks."}
 
 So in July, I [shared a sketch](https://www.linkedin.com/feed/update/urn:li:activity:7480199026391351296/) of a different idea. **What if a network learned the model-building loop once, and we reused it everywhere?**
 
@@ -27,10 +32,7 @@ Most people meet transformers through chatbots, so it is easy to think their job
 
 A prior-data fitted network, or PFN, points that engine at Bayesian inference. In the [original paper](https://arxiv.org/abs/2112.10510), a simulator draws a dataset from a prior. The network sees part of it and learns to predict the rest. After many simulated datasets, its predictions approximate the posterior predictive distribution under that prior.
 
-<figure class="quarto-float quarto-float-fig figure">
-<img src="assets/pfn-river/pfn-loop.svg" class="img-fluid figure-img" style="width:100.0%" alt="Diagram in two rows. Training, once: a prior over which inputs matter, carryover, saturation, trends and noise feeds a simulator that draws one world and keeps its truth; a network reads the observed part and predicts the hidden part; a loss scores it against the known truth and loops back to update the weights. Inference, every new dataset: your weekly sales, media and controls go into the same network with frozen weights, which returns approximate posterior draws." />
-<figcaption>Figure 2: Training happens once, on simulated worlds with known truth. At inference, a new dataset goes in as context and the weights stay fixed.</figcaption>
-</figure>
+![Training happens once, on simulated worlds with known truth. At inference, a new dataset goes in as context and the weights stay fixed.](assets/pfn-river/pfn-loop.svg){#fig-pfn width=100% fig-alt="Diagram in two rows. Training, once: a prior over which inputs matter, carryover, saturation, trends and noise feeds a simulator that draws one world and keeps its truth; a network reads the observed part and predicts the hidden part; a loss scores it against the known truth and loops back to update the weights. Inference, every new dataset: your weekly sales, media and controls go into the same network with frozen weights, which returns approximate posterior draws."}
 
 The magic happens at inference time. A new dataset goes in as context, and nothing refits. There is no sampler to tune and no chain to wait for. The price is paid up front, in the simulator.
 
@@ -39,14 +41,14 @@ The simulator decides which worlds the network has reason to expect. It sets whi
 Once you see the trick, you find it everywhere. The same transformer, trained on a different family of simulated worlds, learns a different kind of inference:
 
 | Paper | What the network learns to infer |
-|:---|:---|
+|:--|:--|
 | [TabPFN](https://www.nature.com/articles/s41586-024-08328-6) | Predictions on small tables, after training on millions of synthetic datasets |
 | [ForecastPFN](https://proceedings.neurips.cc/paper_files/paper/2023/file/0731f0e65559059eb9cd9d6f44ce2dd8-Paper-Conference.pdf) | Zero-shot forecasts, trained only on synthetic time series |
 | [LC-PFN](https://proceedings.neurips.cc/paper_files/paper/2023/hash/3f1a5e8bfcc3005724d246abe454c1e5-Abstract.html) | Bayesian extrapolation of learning curves |
 | [PFNs4BO](https://proceedings.mlr.press/v202/muller23a.html) | Surrogate models for Bayesian optimization |
 | [Do-PFN](https://arxiv.org/abs/2506.06039) | Causal effects from observational data, without a known causal graph |
 
-Industry moves in the same direction, though not always with PFNs. Revolut trained [PRAGMA](https://arxiv.org/abs/2604.08649), a family of transformers pre-trained on billions of banking events. According to [NVIDIA’s case study](https://www.nvidia.com/en-us/case-studies/revolut/), Revolut set out to replace separate systems for fraud, credit, engagement, and recommendations with that one shared model. PRAGMA learns from real event streams, while a PFN learns from simulations. The bet is the same: train one model once, and stop rebuilding a bespoke pipeline for every new question.
+Industry moves in the same direction, though not always with PFNs. Revolut trained [PRAGMA](https://arxiv.org/abs/2604.08649), a family of transformers pre-trained on billions of banking events. According to [NVIDIA's case study](https://www.nvidia.com/en-us/case-studies/revolut/), Revolut set out to replace separate systems for fraud, credit, engagement, and recommendations with that one shared model. PRAGMA learns from real event streams, while a PFN learns from simulations. The bet is the same: train one model once, and stop rebuilding a bespoke pipeline for every new question.
 
 ## A data generating process was already my native language
 
@@ -59,13 +61,13 @@ The step from one model to a generator felt natural to me. In a normal MMM, the 
 The generator also lets me plant the classic traps on purpose. Hidden demand can drive both spend and sales. A promotion can trigger more spend. A channel can sit in the data with no effect at all.
 
 | Step | A Bayesian MMM | River |
-|:---|:---|:---|
+|:--|:--|:--|
 | Write the story | One PyMC model, chosen by the analyst | A generator that draws a new graph and new mechanisms for each world |
 | Prior predictive | A check that simulated sales look plausible | The training set: 196,000 simulated worlds |
 | Posterior | MCMC on each new dataset | Draws from a trained network, with no refitting |
 | Model choice | The analyst fits another specification | The router samples graphs |
 
-Knowing the true answer in a simulated world does not guarantee that the data reveal it, and the generator’s documentation says so plainly. But that known answer is what teaches the network where the data carry the effect. It also teaches it how uncertain to be where they do not.
+Knowing the true answer in a simulated world does not guarantee that the data reveal it, and the generator's documentation says so plainly. But that known answer is what teaches the network where the data carry the effect. It also teaches it how uncertain to be where they do not.
 
 ## Forecasting sales was the easy part
 
@@ -75,12 +77,9 @@ The simulator can supply that answer, because it generated both the sales and th
 
 ## Test, break, repeat
 
-The road from that idea to River was not straight. <a href="#fig-timeline" class="quarto-xref">Figure 3</a> keeps the turns that taught me the most.
+The road from that idea to River was not straight. @fig-timeline keeps the turns that taught me the most.
 
-<figure class="quarto-float quarto-float-fig figure">
-<img src="assets/pfn-river/timeline.svg" class="img-fluid figure-img" style="width:100.0%" alt="Vertical timeline from July to November 2026. July: a public sketch; a prototype that forecast well but split credit poorly, marked as broken; saved simulated worlds, marked as kept. August: a detour through Bayesian graphs, marked as tried and turned back. September: one network per kind of world, turned back; a graph-conditioned decoder that first lost to the joint one, marked as broken. October: a units fix that broke calibration, broken; four separate scorecards, kept. November: the River 1.0 research preview." />
-<figcaption>Figure 3: The research moved forward by breaking things. Each broken step changed what the next model had to do.</figcaption>
-</figure>
+![The research moved forward by breaking things. Each broken step changed what the next model had to do.](assets/pfn-river/timeline.svg){#fig-timeline width=100% fig-alt="Vertical timeline from July to November 2026. July: a public sketch; a prototype that forecast well but split credit poorly, marked as broken; saved simulated worlds, marked as kept. August: a detour through Bayesian graphs, marked as tried and turned back. September: one network per kind of world, turned back; a graph-conditioned decoder that first lost to the joint one, marked as broken. October: a units fix that broke calibration, broken; four separate scorecards, kept. November: the River 1.0 research preview."}
 
 The first lesson sounds boring, but it mattered most. At first, I simulated data on the fly. When a prediction looked wrong, I could not tell if the data, a filter, or the model was at fault. Saving every world with its known truth made each failure traceable.
 
@@ -94,14 +93,11 @@ The last lesson came from a fix that broke something else. I made the model inva
 
 ## A hidden driver keeps the forecast and steals the credit
 
-The most useful test was also the simplest. Remove a driver from the model’s inputs, but keep its effect in the simulated sales. The model can still forecast well. It gives the missing signal to a visible input that moves with it.
+The most useful test was also the simplest. Remove a driver from the model's inputs, but keep its effect in the simulated sales. The model can still forecast well. It gives the missing signal to a visible input that moves with it.
 
-<figure class="quarto-float quarto-float-fig figure">
-<img src="assets/pfn-river/hidden-driver.svg" class="img-fluid figure-img" style="width:100.0%" alt="Two causal diagrams. Left, what the simulator did: promotion and search run in the same weeks, and both have arrows into sales. Right, what the model sees: the promotion is a dashed, missing node, and a thick brown arrow from search to sales takes the promotion&#39;s credit." />
-<figcaption>Figure 4: A missing driver does not disappear from the sales. Its effect moves to the visible input that runs in the same weeks.</figcaption>
-</figure>
+![A missing driver does not disappear from the sales. Its effect moves to the visible input that runs in the same weeks.](assets/pfn-river/hidden-driver.svg){#fig-hidden width=100% fig-alt="Two causal diagrams. Left, what the simulator did: promotion and search run in the same weeks, and both have arrows into sales. Right, what the model sees: the promotion is a dashed, missing node, and a thick brown arrow from search to sales takes the promotion's credit."}
 
-The [hidden-channel test](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel) in the River release scores exactly this case, using only the inputs that stay visible. Even after averaging over graphs, River overestimated the visible media total on average. Giving it the simulator’s graph for the visible inputs did not remove the bias. A missing variable is the hardest case for any MMM, Bayesian or neural, and River 1.0 does not solve it yet. It is also the kind of world a generator can produce on purpose, as often as a network needs to learn from it.
+The [hidden-channel test](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel) in the River release scores exactly this case, using only the inputs that stay visible. Even after averaging over graphs, River overestimated the visible media total on average. Giving it the simulator's graph for the visible inputs did not remove the bias. A missing variable is the hardest case for any MMM, Bayesian or neural, and River 1.0 does not solve it yet. It is also the kind of world a generator can produce on purpose, as often as a network needs to learn from it.
 
 Across the [six synthetic tests](https://mktfm.pymc-labs.com/docs/models/river-1/index.html#what), graph-averaged River had lower median absolute relative error on holdout media and control totals than a constant-intercept Bayesian MMM. Its mean absolute sales forecast error was higher. That trade is this whole diary in one line: River was trained to explain sales, not to win at forecasting them.
 
@@ -109,16 +105,13 @@ One caveat matters for fairness. Many of the Bayesian comparison fits failed the
 
 ## River samples a graph, then the contributions
 
-[River 1.0](https://mktfm.pymc-labs.com/docs/models/river-1/index.html) is PyMC Labs’ first [Marketing Foundational Model](https://www.pymc-labs.com/white-papers/marketing-foundational-models). It keeps the PFN idea and splits the posterior into two steps.
+[River 1.0](https://mktfm.pymc-labs.com/docs/models/river-1/index.html) is PyMC Labs' first [Marketing Foundational Model](https://www.pymc-labs.com/white-papers/marketing-foundational-models). It keeps the PFN idea and splits the posterior into two steps.
 
-<figure class="quarto-float quarto-float-fig figure">
-<img src="assets/pfn-river/river-architecture.svg" class="img-fluid figure-img" style="width:100.0%" alt="Architecture diagram. A grid of weekly inputs, with sales observed for some weeks and dashed for the weeks to estimate, enters a transformer encoder with 4 blocks and 8 heads that attends across weeks and across inputs. A router samples graphs of direct effects, shown as three small graphs G1, G2 and G3 with different edges. A flow decoder conditioned on the graph turns noise into contribution draws, shown as a stacked bar of baseline, media and controls. A dashed path shows that a user can supply a graph and skip the router. Footer: trained once on 196,000 simulated worlds from 50 prior combinations, 2.4M parameters, 12 hours on one H100." />
-<figcaption>Figure 5: River separates two questions: which graph of direct effects is plausible, and what the contributions look like under that graph.</figcaption>
-</figure>
+![River separates two questions: which graph of direct effects is plausible, and what the contributions look like under that graph.](assets/pfn-river/river-architecture.svg){#fig-river width=100% fig-alt="Architecture diagram. A grid of weekly inputs, with sales observed for some weeks and dashed for the weeks to estimate, enters a transformer encoder with 4 blocks and 8 heads that attends across weeks and across inputs. A router samples graphs of direct effects, shown as three small graphs G1, G2 and G3 with different edges. A flow decoder conditioned on the graph turns noise into contribution draws, shown as a stacked bar of baseline, media and controls. A dashed path shows that a user can supply a graph and skip the router. Footer: trained once on 196,000 simulated worlds from 50 prior combinations, 2.4M parameters, 12 hours on one H100."}
 
-1.  A **transformer encoder** reads weekly media and controls, plus sales for the weeks you observed. Attention runs in two directions: across weeks for each input, and across inputs within each week.
-2.  A **router** samples a graph of direct effects on sales from that representation.
-3.  A **graph conditioner** adapts the representation to that graph. A **flow decoder** then turns noise into one draw of baseline, media, and control contributions.
+1. A **transformer encoder** reads weekly media and controls, plus sales for the weeks you observed. Attention runs in two directions: across weeks for each input, and across inputs within each week.
+2. A **router** samples a graph of direct effects on sales from that representation.
+3. A **graph conditioner** adapts the representation to that graph. A **flow decoder** then turns noise into one draw of baseline, media, and control contributions.
 
 The flow networks learn through conditional flow matching.
 
@@ -138,16 +131,16 @@ Still, I see no reason to think decomposition is out of reach for this approach.
 
 Learning from simulation already works for forecasting, tabular prediction, and Bayesian optimization. Decomposition is harder, because real data reveal its answer only in some cases, such as experiments, while a simulated world always knows it. If the generator covers the structures real businesses have, the network can learn the signals that separate a real effect from noise. Timing, carryover, the shape of saturation, and how inputs move against each other all carry that signal. A careful analyst reads those same signals one model at a time, while a PFN learns them across hundreds of thousands of worlds.
 
-What the field lacks today is less the method than the evaluations. Forecasting has a scoreboard, because next week’s sales always arrive. Decomposition does not have one yet: there is no shared benchmark of real businesses with known contributions. Those evaluations will come as the field matures, and I think they will come from two places: richer generators and real experiments.
+What the field lacks today is less the method than the evaluations. Forecasting has a scoreboard, because next week's sales always arrive. Decomposition does not have one yet: there is no shared benchmark of real businesses with known contributions. Those evaluations will come as the field matures, and I think they will come from two places: richer generators and real experiments.
 
 ## Every experiment becomes an evaluation
 
-Go back to the two stories in <a href="#fig-stories" class="quarto-xref">Figure 1</a>. They agree on every week of history, but they disagree about what happens if you act. If paid search drove the peaks, pausing search during the next promotion should cut sales sharply. If the promotion drove them, sales should barely move.
+Go back to the two stories in @fig-stories. They agree on every week of history, but they disagree about what happens if you act. If paid search drove the peaks, pausing search during the next promotion should cut sales sharply. If the promotion drove them, sales should barely move.
 
-A model that learns causal structure makes exactly this kind of claim, and that is its strength. Give River the spend plan for a test, and it predicts the outcome under the graphs it believes. Run the test as an A/B test or a geo lift test, or as a quasi-experiment such as a planned pause when you cannot randomize. The result tells you how close the model got. I wrote before about [auditing quasi-experiments](../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html) and [turning their results into priors](../articles/from_experiments_to_priors/from_experiments_to_priors.html), and both fit naturally into this loop.
+A model that learns causal structure makes exactly this kind of claim, and that is its strength. Give River the spend plan for a test, and it predicts the outcome under the graphs it believes. Run the test as an A/B test or a geo lift test, or as a quasi-experiment such as a planned pause when you cannot randomize. The result tells you how close the model got. I wrote before about [auditing quasi-experiments](../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.qmd) and [turning their results into priors](../articles/from_experiments_to_priors/from_experiments_to_priors.qmd), and both fit naturally into this loop.
 
 Each of those experiments is a real-world answer key for decomposition, the scoreboard the field is still missing. Collect enough of them, and they show where the generator needs richer worlds. **The model learns from simulated interventions. Real interventions tell it how close it got, and that loop is how decomposition earns its scoreboard.**
 
-------------------------------------------------------------------------
+---
 
 *River 1.0 is a research preview. These are notes from the road, not a finish line. If you work on amortized inference, simulation-based calibration, or causal structure in marketing data, I would love to compare notes. Feel free to [grab 30 minutes on my calendar](https://calendar.app.google/z5LrWvnDCZermoQa9).*

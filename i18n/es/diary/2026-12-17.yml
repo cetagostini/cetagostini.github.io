@@ -1,6 +1,6 @@
 schema_version: 4
 language: es
-source: diary/2026-12-16.qmd
+source: diary/2026-12-17.qmd
 source_sha256: 58ed2246dbcd43e9e4d352f0f256a4caf06cd4e7e64291deb1f33635afb4f9ef
 qmd_sha256: ef68613ad84282086232da52394675a7acc928bdfacf7884358f908f3f81e75b
 quarto_version: 1.7.31

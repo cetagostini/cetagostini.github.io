@@ -136,9 +136,9 @@ blocks:
     kind: plain
     context: body
     en: |-
-      `<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Learning
+      `<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Learning
       what drove sales: From PFNs to River`</a>`{=html}
-    es: '`<a href="/diary/2026-12-16.qmd" class="no-external">`{=html}Perceber o que impulsionou as vendas:
+    es: '`<a href="/diary/2026-12-17.qmd" class="no-external">`{=html}Perceber o que impulsionou as vendas:
       das PFNs ao River`</a>`{=html}'
 raw_blocks: {}
 envelope:
