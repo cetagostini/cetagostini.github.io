@@ -6,13 +6,13 @@ Source: https://cetagostini.github.io/diary.html
 
 just random thoughts, things I’m working on, stuff I find interesting. no structure, no plan. sometimes about Bayesian stuff, sometimes about the site, sometimes just whatever.
 
-<a href="./diary/2026-12-16.html" class="no-external"><img src="./images/pfn-structure.jpg" class="thumbnail-image" alt="Sage pencil strands feed into two crossed layers of nodes and meet at a warm circle." /></a>
+<a href="./diary/2026-12-16.html" class="no-external"><img src="./images/pymc_marketing_story.jpg" class="thumbnail-image" alt="A loose pencil tangle gathers into one warm node, which branches out into marker arrows toward three open circles and one dashed circle." /></a>
 
-### <a href="./diary/2026-12-16.html" class="no-external">Learning what drove sales: From PFNs to River</a>
+### <a href="./diary/2026-12-16.html" class="no-external">Came for the math, stayed for the people</a>
 
-bayesian causal marketing machine learning <a href="./diary/2026-12-16.html" class="no-external"></a>
+pymc mmm open-source <a href="./diary/2026-12-16.html" class="no-external"></a>
 
-A research diary on prior-data fitted networks, the Bayesian generator behind them, the experiments that broke along the way, and the graph-conditioned architecture of River.
+Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.
 
 <a href="./diary/2026-12-16.html" class="no-external">Dec 16, 2026 Carlos Trujillo</a> <a href="./diary/2026-12-12.html" class="no-external"><img src="./images/encrypted_inference.jpg" class="thumbnail-image" alt="A pencil tangle splits into two paths through separate nodes and rejoins in a single warm circle." /></a>
 

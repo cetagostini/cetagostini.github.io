@@ -17,7 +17,7 @@
 <generator>quarto-1.7.31</generator>
 <lastBuildDate>Tue, 15 Dec 2026 22:00:00 GMT</lastBuildDate>
 <item>
-  <title>Learning what drove sales: From PFNs to River</title>
+  <title>Came for the math, stayed for the people</title>
   <dc:creator>Carlos Trujillo</dc:creator>
   <link>https://cetagostini.github.io/diary/2026-12-16.html</link>
   <description><![CDATA[ 
@@ -42,210 +42,57 @@ Skip to content
 <link rel="alternate" hreflang="es" href="https://cetagostini.github.io/es/diary/2026-12-16.html">
 <link rel="alternate" hreflang="pt-PT" href="https://cetagostini.github.io/pt/diary/2026-12-16.html">
 <link rel="alternate" hreflang="x-default" href="https://cetagostini.github.io/diary/2026-12-16.html">
-<p>For years, my modeling work ran on the same loop. Pick a carryover function, a saturation curve, and a set of controls. Fit the model, check the diagnostics, and argue about the result. Then change one assumption and start again.</p>
-<p>Each fit is a careful Bayesian answer to a question I picked by hand. The picking itself is never sampled. In practice, <strong>I am the discrete sampler over model specifications</strong>: slow, expensive, and full of opinions.</p>
-<p>That loop hurts most when the data cannot choose between explanations. Two marketing mix models can predict the same weekly sales and still disagree about what drove them. One gives the credit to paid search. The other gives it to a promotion that ran in the same weeks. Both fit the history, and they recommend opposite budgets.</p>
-<div id="fig-stories" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two stacked area charts of the same 52 weeks of sales over a beige baseline. In story A, paid search fills most of the four sales peaks and gets 83% of the marketing credit. In story B, the promotion fills the peaks and paid search gets 28%. The observed weekly sales points sit on top of both stacks.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-stories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://cetagostini.github.io/diary/assets/pfn-river/two-stories.svg" class="img-fluid figure-img" style="width:100.0%" alt="Two stacked area charts of the same 52 weeks of sales over a beige baseline. In story A, paid search fills most of the four sales peaks and gets 83% of the marketing credit. In story B, the promotion fills the peaks and paid search gets 28%. The observed weekly sales points sit on top of both stacks.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Both stories reach the same total and fit the same observed weeks. Only the credit moves, and the credit is what the budget decision depends on.
-</figcaption>
-</figure>
-</div>
-<p>So in July, I <a href="https://www.linkedin.com/feed/update/urn:li:activity:7480199026391351296/">shared a sketch</a> of a different idea. <strong>What if a network learned the model-building loop once, and we reused it everywhere?</strong></p>
-<p>That question took me through prior-data fitted networks, a detour through Bayesian graph discovery, several broken models, and finally River. River is the research preview we released at PyMC Labs in November. This diary is how we got there.</p>
-<section id="transformers-do-more-than-predict-the-next-word" class="level2">
-<h2 class="anchored" data-anchor-id="transformers-do-more-than-predict-the-next-word">Transformers do more than predict the next word</h2>
-<p>Most people meet transformers through chatbots, so it is easy to think their job is to guess the next word. The architecture is more general than that. Attention lets a network read a whole set of examples and condition on all of them at once. Show it a dataset, and it can infer something about that dataset without updating a single weight.</p>
-<p>A prior-data fitted network, or PFN, points that engine at Bayesian inference. In the <a href="https://arxiv.org/abs/2112.10510">original paper</a>, a simulator draws a dataset from a prior. The network sees part of it and learns to predict the rest. After many simulated datasets, its predictions approximate the posterior predictive distribution under that prior.</p>
-<div id="fig-pfn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram in two rows. Training, once: a prior over which inputs matter, carryover, saturation, trends and noise feeds a simulator that draws one world and keeps its truth; a network reads the observed part and predicts the hidden part; a loss scores it against the known truth and loops back to update the weights. Inference, every new dataset: your weekly sales, media and controls go into the same network with frozen weights, which returns approximate posterior draws.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-pfn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://cetagostini.github.io/diary/assets/pfn-river/pfn-loop.svg" class="img-fluid figure-img" style="width:100.0%" alt="Diagram in two rows. Training, once: a prior over which inputs matter, carryover, saturation, trends and noise feeds a simulator that draws one world and keeps its truth; a network reads the observed part and predicts the hidden part; a loss scores it against the known truth and loops back to update the weights. Inference, every new dataset: your weekly sales, media and controls go into the same network with frozen weights, which returns approximate posterior draws.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pfn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Training happens once, on simulated worlds with known truth. At inference, a new dataset goes in as context and the weights stay fixed.
-</figcaption>
-</figure>
-</div>
-<p>The magic happens at inference time. A new dataset goes in as context, and nothing refits. There is no sampler to tune and no chain to wait for. The price is paid up front, in the simulator.</p>
-<p>The simulator decides which worlds the network has reason to expect. It sets which inputs matter, how long effects carry over, and where returns start to fall. More simulations give more examples of those assumptions. They never add a mechanism that the simulator does not allow.</p>
-<p>Once you see the trick, you find it everywhere. The same transformer, trained on a different family of simulated worlds, learns a different kind of inference:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Paper</th>
-<th style="text-align: left;">What the network learns to infer</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><a href="https://www.nature.com/articles/s41586-024-08328-6">TabPFN</a></td>
-<td style="text-align: left;">Predictions on small tables, after training on millions of synthetic datasets</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/0731f0e65559059eb9cd9d6f44ce2dd8-Paper-Conference.pdf">ForecastPFN</a></td>
-<td style="text-align: left;">Zero-shot forecasts, trained only on synthetic time series</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/3f1a5e8bfcc3005724d246abe454c1e5-Abstract.html">LC-PFN</a></td>
-<td style="text-align: left;">Bayesian extrapolation of learning curves</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="https://proceedings.mlr.press/v202/muller23a.html">PFNs4BO</a></td>
-<td style="text-align: left;">Surrogate models for Bayesian optimization</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="https://arxiv.org/abs/2506.06039">Do-PFN</a></td>
-<td style="text-align: left;">Causal effects from observational data, without a known causal graph</td>
-</tr>
-</tbody>
-</table>
-<p>Industry moves in the same direction, though not always with PFNs. Revolut trained <a href="https://arxiv.org/abs/2604.08649">PRAGMA</a>, a family of transformers pre-trained on billions of banking events. According to <a href="https://www.nvidia.com/en-us/case-studies/revolut/">NVIDIA’s case study</a>, Revolut set out to replace separate systems for fraud, credit, engagement, and recommendations with that one shared model. PRAGMA learns from real event streams, while a PFN learns from simulations. The bet is the same: train one model once, and stop rebuilding a bespoke pipeline for every new question.</p>
-</section>
-<section id="a-data-generating-process-was-already-my-native-language" class="level2">
-<h2 class="anchored" data-anchor-id="a-data-generating-process-was-already-my-native-language">A data generating process was already my native language</h2>
-<p>For a Bayesian, this part felt like home. Every PyMC model I write starts as a story about how the data came to be: priors, mechanisms, and noise. Before fitting anything, I run a prior predictive check and look at the fake datasets that story produces. A PFN asks for exactly that, at scale. <strong>Its training set is a prior predictive sample.</strong></p>
-<p>That made the generator the most Bayesian piece of this research, and PyMC Labs <a href="https://github.com/pymc-labs/pymc-generator">open-sourced it</a>. The generator draws a random causal graph first. Then it builds that world as a PyMC model, with carryover and saturation from <a href="https://www.pymc-marketing.io">PyMC-Marketing</a>, and samples it. Each world comes with its sales and the exact split of those sales into baseline, channels, controls, and hidden demand. The <a href="https://github.com/pymc-labs/pymc-mfm">River library</a> builds its training corpora with it.</p>
-<p>The step from one model to a generator felt natural to me. In a normal MMM, the prior covers parameters inside one structure that I chose. Here, the prior also covers the structure. It decides which arrows exist, which carryover and saturation shapes apply, and how the inputs move over time.</p>
-<p>The generator also lets me plant the classic traps on purpose. Hidden demand can drive both spend and sales. A promotion can trigger more spend. A channel can sit in the data with no effect at all.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Step</th>
-<th style="text-align: left;">A Bayesian MMM</th>
-<th style="text-align: left;">River</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Write the story</td>
-<td style="text-align: left;">One PyMC model, chosen by the analyst</td>
-<td style="text-align: left;">A generator that draws a new graph and new mechanisms for each world</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Prior predictive</td>
-<td style="text-align: left;">A check that simulated sales look plausible</td>
-<td style="text-align: left;">The training set: 196,000 simulated worlds</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Posterior</td>
-<td style="text-align: left;">MCMC on each new dataset</td>
-<td style="text-align: left;">Draws from a trained network, with no refitting</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Model choice</td>
-<td style="text-align: left;">The analyst fits another specification</td>
-<td style="text-align: left;">The router samples graphs</td>
-</tr>
-</tbody>
-</table>
-<p>Knowing the true answer in a simulated world does not guarantee that the data reveal it, and the generator’s documentation says so plainly. But that known answer is what teaches the network where the data carry the effect. It also teaches it how uncertain to be where they do not.</p>
-</section>
-<section id="forecasting-sales-was-the-easy-part" class="level2">
-<h2 class="anchored" data-anchor-id="forecasting-sales-was-the-easy-part">Forecasting sales was the easy part</h2>
-<p>My first prototypes were good at the wrong thing. They predicted held-out sales well and split those sales across channels poorly. In hindsight, that makes sense. A forecast has an answer you can check: wait for next week. A contribution does not, because no sales report tells you how much came from paid search.</p>
-<p>The simulator can supply that answer, because it generated both the sales and the parts behind them. That changed what I trained for. A model can get the total right and still give credit to a channel with no direct effect. So the network had to learn two kinds of uncertainty: which inputs matter at all, and how much each one contributes under a given structure.</p>
-</section>
-<section id="test-break-repeat" class="level2">
-<h2 class="anchored" data-anchor-id="test-break-repeat">Test, break, repeat</h2>
-<p>The road from that idea to River was not straight. Figure&nbsp;3 keeps the turns that taught me the most.</p>
-<div id="fig-timeline" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Vertical timeline from July to November 2026. July: a public sketch; a prototype that forecast well but split credit poorly, marked as broken; saved simulated worlds, marked as kept. August: a detour through Bayesian graphs, marked as tried and turned back. September: one network per kind of world, turned back; a graph-conditioned decoder that first lost to the joint one, marked as broken. October: a units fix that broke calibration, broken; four separate scorecards, kept. November: the River 1.0 research preview.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-timeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://cetagostini.github.io/diary/assets/pfn-river/timeline.svg" class="img-fluid figure-img" style="width:100.0%" alt="Vertical timeline from July to November 2026. July: a public sketch; a prototype that forecast well but split credit poorly, marked as broken; saved simulated worlds, marked as kept. August: a detour through Bayesian graphs, marked as tried and turned back. September: one network per kind of world, turned back; a graph-conditioned decoder that first lost to the joint one, marked as broken. October: a units fix that broke calibration, broken; four separate scorecards, kept. November: the River 1.0 research preview.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The research moved forward by breaking things. Each broken step changed what the next model had to do.
-</figcaption>
-</figure>
-</div>
-<p>The first lesson sounds boring, but it mattered most. At first, I simulated data on the fly. When a prediction looked wrong, I could not tell if the data, a filter, or the model was at fault. Saving every world with its known truth made each failure traceable.</p>
-<p>The second lesson came from a detour with no neural network at all. I ran exact Bayesian inference over small causal graphs to see what the data alone could say. The answer humbled me. Observational data often points to a class of graphs, not one graph. A different prior over graphs moved the answer, and a hard cap on parents could remove the true graph before inference even started.</p>
-<p>That detour shaped the next decision. One tempting design used a separate specialist network for each kind of world. But the number of channels does not tell you the causal structure, so one shared encoder stayed.</p>
-<p>Then I split the problem in two: first decide which graph, then estimate the contributions under it. My first graph-conditioned decoder lost to the simpler joint version, even when I gave it the true graph. I kept the idea anyway. The decoder needed more work, but the question was right.</p>
-<p>The last lesson came from a fix that broke something else. I made the model invariant to the units of its inputs, and that part worked. But a control with a high, flat level now looked constant. Its effect slid into the baseline, and its intervals stopped covering the truth. Since then, I score four things apart: the forecast, the decomposition, interval calibration, and graph recovery.</p>
-</section>
-<section id="a-hidden-driver-keeps-the-forecast-and-steals-the-credit" class="level2">
-<h2 class="anchored" data-anchor-id="a-hidden-driver-keeps-the-forecast-and-steals-the-credit">A hidden driver keeps the forecast and steals the credit</h2>
-<p>The most useful test was also the simplest. Remove a driver from the model’s inputs, but keep its effect in the simulated sales. The model can still forecast well. It gives the missing signal to a visible input that moves with it.</p>
-<div id="fig-hidden" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two causal diagrams. Left, what the simulator did: promotion and search run in the same weeks, and both have arrows into sales. Right, what the model sees: the promotion is a dashed, missing node, and a thick brown arrow from search to sales takes the promotion's credit.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-hidden-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://cetagostini.github.io/diary/assets/pfn-river/hidden-driver.svg" class="img-fluid figure-img" style="width:100.0%" alt="Two causal diagrams. Left, what the simulator did: promotion and search run in the same weeks, and both have arrows into sales. Right, what the model sees: the promotion is a dashed, missing node, and a thick brown arrow from search to sales takes the promotion's credit.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hidden-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: A missing driver does not disappear from the sales. Its effect moves to the visible input that runs in the same weeks.
-</figcaption>
-</figure>
-</div>
-<p>The <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#test-hidden-channel">hidden-channel test</a> in the River release scores exactly this case, using only the inputs that stay visible. Even after averaging over graphs, River overestimated the visible media total on average. Giving it the simulator’s graph for the visible inputs did not remove the bias. A missing variable is the hardest case for any MMM, Bayesian or neural, and River 1.0 does not solve it yet. It is also the kind of world a generator can produce on purpose, as often as a network needs to learn from it.</p>
-<p>Across the <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#what">six synthetic tests</a>, graph-averaged River had lower median absolute relative error on holdout media and control totals than a constant-intercept Bayesian MMM. Its mean absolute sales forecast error was higher. That trade is this whole diary in one line: River was trained to explain sales, not to win at forecasting them.</p>
-<p>One caveat matters for fairness. Many of the Bayesian comparison fits failed their sampling checks: only 19 of 75 passed in the all-inputs test. Filtering those fits out can leave different cases for each method.</p>
-</section>
-<section id="river-samples-a-graph-then-the-contributions" class="level2">
-<h2 class="anchored" data-anchor-id="river-samples-a-graph-then-the-contributions">River samples a graph, then the contributions</h2>
-<p><a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html">River 1.0</a> is PyMC Labs’ first <a href="https://www.pymc-labs.com/white-papers/marketing-foundational-models">Marketing Foundational Model</a>. It keeps the PFN idea and splits the posterior into two steps.</p>
-<div id="fig-river" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Architecture diagram. A grid of weekly inputs, with sales observed for some weeks and dashed for the weeks to estimate, enters a transformer encoder with 4 blocks and 8 heads that attends across weeks and across inputs. A router samples graphs of direct effects, shown as three small graphs G1, G2 and G3 with different edges. A flow decoder conditioned on the graph turns noise into contribution draws, shown as a stacked bar of baseline, media and controls. A dashed path shows that a user can supply a graph and skip the router. Footer: trained once on 196,000 simulated worlds from 50 prior combinations, 2.4M parameters, 12 hours on one H100.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-river-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://cetagostini.github.io/diary/assets/pfn-river/river-architecture.svg" class="img-fluid figure-img" style="width:100.0%" alt="Architecture diagram. A grid of weekly inputs, with sales observed for some weeks and dashed for the weeks to estimate, enters a transformer encoder with 4 blocks and 8 heads that attends across weeks and across inputs. A router samples graphs of direct effects, shown as three small graphs G1, G2 and G3 with different edges. A flow decoder conditioned on the graph turns noise into contribution draws, shown as a stacked bar of baseline, media and controls. A dashed path shows that a user can supply a graph and skip the router. Footer: trained once on 196,000 simulated worlds from 50 prior combinations, 2.4M parameters, 12 hours on one H100.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-river-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: River separates two questions: which graph of direct effects is plausible, and what the contributions look like under that graph.
-</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li>A <strong>transformer encoder</strong> reads weekly media and controls, plus sales for the weeks you observed. Attention runs in two directions: across weeks for each input, and across inputs within each week.</li>
-<li>A <strong>router</strong> samples a graph of direct effects on sales from that representation.</li>
-<li>A <strong>graph conditioner</strong> adapts the representation to that graph. A <strong>flow decoder</strong> then turns noise into one draw of baseline, media, and control contributions.</li>
-</ol>
-<p>The flow networks learn through conditional flow matching.</p>
-<p>The whole model has 2.4 million parameters. It trained once, for 12 hours on one H100, on 196,000 simulated worlds. Those worlds come from 50 combinations of saturation form, carryover, and input pattern.</p>
-<p>Sampling many graphs carries structural uncertainty into the contributions. You can also supply your own graph and see what River estimates under that assumption. Neither route refits anything. The <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html#speed">timing benchmark</a> reports the two routes apart: a supplied graph skips discovery, but River still estimates the contributions.</p>
-<p>A supplied graph works as a hypothesis: it shows what River estimates if that structure is true. Averaging over sampled graphs carries the structural uncertainty into every estimate, the same way a Bayesian posterior would.</p>
-<p>If you want to go deeper, the PyMC Labs <a href="https://www.pymc-labs.com/white-papers/marketing-foundational-models">white paper page</a> walks through the method and its limits. The <a href="https://mktfm.pymc-labs.com/docs/models/river-1/index.html">model card</a> has every benchmark, and the <a href="https://mktfm.pymc-labs.com/docs/guide/concepts.html">documentation</a> explains the encoder, router, and decoder in detail. The <a href="https://github.com/pymc-labs/pymc-mfm">library</a> and the <a href="https://github.com/pymc-labs/pymc-generator">generator</a> are open source.</p>
-</section>
-<section id="river-is-early.-the-idea-is-not." class="level2">
-<h2 class="anchored" data-anchor-id="river-is-early.-the-idea-is-not.">River is early. The idea is not.</h2>
-<p>River 1.0 is a first step, and its benchmarks say so. It was validated on simulated data only. Its structure scores cover direct links from visible inputs to sales, not a whole business graph. The release also reports weaker structure recovery for some relationships outside the training family.</p>
-<p>Still, I see no reason to think decomposition is out of reach for this approach. Large language models already learn a lot from data nobody collected in the wild. Think of synthetic text, self-play, and reinforcement learning on tasks with checkable answers. The current talk of recursive self-improvement pushes this further: models try ideas, test them, and learn from what survives. In essence, that loop runs inside a simulation, and a PFN runs the same loop on a smaller scale.</p>
-<p>Learning from simulation already works for forecasting, tabular prediction, and Bayesian optimization. Decomposition is harder, because real data reveal its answer only in some cases, such as experiments, while a simulated world always knows it. If the generator covers the structures real businesses have, the network can learn the signals that separate a real effect from noise. Timing, carryover, the shape of saturation, and how inputs move against each other all carry that signal. A careful analyst reads those same signals one model at a time, while a PFN learns them across hundreds of thousands of worlds.</p>
-<p>What the field lacks today is less the method than the evaluations. Forecasting has a scoreboard, because next week’s sales always arrive. Decomposition does not have one yet: there is no shared benchmark of real businesses with known contributions. Those evaluations will come as the field matures, and I think they will come from two places: richer generators and real experiments.</p>
-</section>
-<section id="every-experiment-becomes-an-evaluation" class="level2">
-<h2 class="anchored" data-anchor-id="every-experiment-becomes-an-evaluation">Every experiment becomes an evaluation</h2>
-<p>Go back to the two stories in Figure&nbsp;1. They agree on every week of history, but they disagree about what happens if you act. If paid search drove the peaks, pausing search during the next promotion should cut sales sharply. If the promotion drove them, sales should barely move.</p>
-<p>A model that learns causal structure makes exactly this kind of claim, and that is its strength. Give River the spend plan for a test, and it predicts the outcome under the graphs it believes. Run the test as an A/B test or a geo lift test, or as a quasi-experiment such as a planned pause when you cannot randomize. The result tells you how close the model got. I wrote before about <a href="../articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html">auditing quasi-experiments</a> and <a href="../articles/from_experiments_to_priors/from_experiments_to_priors.html">turning their results into priors</a>, and both fit naturally into this loop.</p>
-<p>Each of those experiments is a real-world answer key for decomposition, the scoreboard the field is still missing. Collect enough of them, and they show where the generator needs richer worlds. <strong>The model learns from simulated interventions. Real interventions tell it how close it got, and that loop is how decomposition earns its scoreboard.</strong></p>
-<hr>
-<p><em>River 1.0 is a research preview. These are notes from the road, not a finish line. If you work on amortized inference, simulation-based calibration, or causal structure in marketing data, I would love to compare notes. Feel free to <a href="https://calendar.app.google/z5LrWvnDCZermoQa9">grab 30 minutes on my calendar</a>.</em></p>
+<p>Ok, so today I went back through my whole history with <a href="https://www.pymc-marketing.io/">PyMC-Marketing</a>. Three years of GitHub. Issues, PRs, review comments, all of it. Honestly? Way more emotional than I expected for something that’s mostly diffs and CI logs.</p>
+<p>Short version: I tried it once for fun and it turned into a hobby. A very normal, very healthy hobby:</p>
+<p><a href="assets/pymc-marketing-story/pull-requests.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/pull-requests.svg" class="img-fluid" alt="Running total of pull requests opened from May 2023 to December 2026: 10 by the end of 2023, 29 by the end of 2024, 99 by the end of 2025 and 157 by December 2026, with monthly bars peaking at 33 in July 2026."></a></p>
+<p>Prepare for the long version…</p>
+<p>It all started with <strong>one question</strong> at Bolt. You have a marketing mix model, you have a fixed budget, how do you split it across channels? That’s it. That was my whole idea. So on May 18, 2023 I opened <a href="https://github.com/pymc-labs/pymc-marketing/pull/287">my first PR</a>. It had a function called <code>budget_allocator</code>, a plot where I wrote <em>plato</em> instead of <em>plateau</em> (Spanish and English fight for space in my head, sorry), and a lot of confidence.</p>
+<p>It never merged lol.</p>
+<p>But Juan Orduz replied like two hours later. He liked the idea, asked for tests, and pointed out something I had completely missed: carryover. If you see an ad on Friday and buy on Monday, and my curves only count Friday, I’m undervaluing that channel. Then my optimizer happily moves money away from it. Oops. (Side note: I also sent him screenshots to prove <code>pre-commit</code> was working on my machine. CI did not agree. Classic.)</p>
+<p>Second try was <a href="https://github.com/pymc-labs/pymc-marketing/pull/329">#329</a>. While it was still open, I did <a href="https://www.youtube.com/watch?v=djXoPq60bRM">a webinar with Thomas Wiecki about Bolt’s road to MMM with PyMC</a>. A good chunk of it is me walking through diminishing-returns curves and how we fed them into SciPy’s <code>minimize</code> with budget constraints to get an allocation. And somewhere in there I basically pitch the PR: we already solved this for ourselves, so why not make it easier for everyone else?</p>
+<p>It merged in October. The tutorial went in on a Friday, and by Saturday <a href="https://github.com/pymc-labs/pymc-marketing/pull/389">another PR</a> had landed because the notebook wasn’t showing up in the docs. So much for the weekend. That tutorial now has 34 commits from 10 different people. I wrote the first version, everyone else made it good.</p>
+<p>Then I got greedy. Say you sell in Venezuela, Colombia, Chile and Argentina. The obvious move is to fit the same MMM four times, one per country. Same equation, copy-pasted four times, four separate fits. But here’s the thing: the equation was fine. The problem was that it only knew about two indexes, time <img src="https://latex.codecogs.com/png.latex?t"> and channel <img src="https://latex.codecogs.com/png.latex?c">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ay_t%20=%20%5Calpha%20+%20%5Csum_c%20%5Cbeta_c%20%5C,%20f(x_%7B%5Cle%20t,c%7D)%20+%20%5Cvarepsilon_t%0A"></p>
+<p>where <img src="https://latex.codecogs.com/png.latex?f"> is adstock (which looks back at past spend, hence the <img src="https://latex.codecogs.com/png.latex?%5Cle%20t">) followed by saturation. So what if, instead of looping over countries <em>outside</em> the model, you just… add the index <em>inside</em> the equation?</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ay_%7Bt,g%7D%20=%20%5Calpha_g%20+%20%5Csum_c%20%5Cbeta_%7Bg,c%7D%20%5C,%20f(x_%7B%5Cle%20t,g,c%7D)%20+%20%5Cvarepsilon_%7Bt,g%7D%0A"></p>
+<p>That’s basically what I did. Same equation, one more letter. And once <img src="https://latex.codecogs.com/png.latex?g"> is a real dimension of the model instead of a for loop around it, a lot of nice things fall out. You choose, parameter by parameter, what varies over what. Each country can have its own intercept while sharing the adstock decay. You can go hierarchical and let the countries with little data borrow from the others. And <img src="https://latex.codecogs.com/png.latex?g"> doesn’t even have to be a country. It can be a product, a retailer, or geo × product. Today that’s literally <code>dims=("geo",)</code> when you build the model.</p>
+<p><a href="assets/pymc-marketing-story/dimensions.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/dimensions.svg" class="img-fluid" alt="A grid crossing four countries (Venezuela, Colombia, Chile, Argentina) with three products (A, B, C), next to three ways to index the same model: by geo, by product, or by geo and product together. Same equation, only the index changes."></a></p>
+<p>That took me four tries. The one that finally landed was <a href="https://github.com/pymc-labs/pymc-marketing/pull/1036">#1036</a>. And my favorite moment of the whole thing is a comment from Tim McWilliams, before it was even merged. He tried it on his own regions, it blew up with a beautiful <code>Cannot drop a non-broadcastable dimension</code> error, and he just… found the line and posted the fix. The irony? I had told adstock and saturation to only expect the <code>channel</code> dimension. I forgot my own new index lol. Someone debugging my half-finished code before I’d even finished it. I love open source.</p>
+<p>And then the part I’m most proud of, and honestly had the least to do with. Ricardo moved the model to <code>pymc.dims</code>, Juan moved it into <code>mmm.py</code>, Will led the 1.0 branch merge. And on August 7 that multidimensional MMM became <strong>the default</strong> in <a href="https://github.com/pymc-labs/pymc-marketing/releases/tag/1.0.0">PyMC-Marketing 1.0</a>. That’s insane to me. Still.</p>
+<p><a href="assets/pymc-marketing-story/commits.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/commits.svg" class="img-fluid" alt="Commit timelines for two files on main. Budget optimizer: 16 of 84 commits are mine, October 2023 to November 2026. Multidimensional MMM: 22 of 154 commits are mine, February 2025 to December 2026. Tall dark marks are my commits; short light marks are everyone else's."></a></p>
+<p>Some numbers, because I can’t help myself:</p>
+<ul>
+<li>When I joined, the latest version was 0.1.1. Now it’s 1.5.0, 43 releases later.</li>
+<li>157 PRs opened, 132 merged. 33 of them in July 2026 alone. Yeah, I know.</li>
+<li>Juan reviewed 102 of them. The first one? Changes requested. Thanks for sticking with me, man.</li>
+<li>And at some point it flipped. In the last two years I reviewed 105 PRs from other people.</li>
+</ul>
+<p>That last one is the one I keep thinking about. Somewhere in there I stopped being the guy asking “can you look at my thing?” and started being the one looking. No idea when it happened. It’s not like you get a badge.</p>
+<p>And then there’s the part that still blows my mind. PyMC-Marketing has been <a href="https://pepy.tech/projects/pymc-marketing">downloaded around 2.5 million times</a> (that counts CI too, so grain of salt) and forked 465 times on GitHub. People I’ve never met start threads on GitHub because they’re trying to split budget <a href="https://github.com/pymc-labs/pymc-marketing/discussions/1659">across eight channels</a>, <a href="https://github.com/pymc-labs/pymc-marketing/issues/1940">across geographies</a>, or <a href="https://github.com/pymc-labs/pymc-marketing/discussions/2019">across the stages of a funnel</a>. Same question I had at Bolt, just bigger.</p>
+<p>And it’s not only tech companies. <a href="https://www.pymc-labs.com/case-studies/nurnberger">Nürnberger</a>, a German insurer, got a funnel-aware MMM built on top of it with PyMC Labs. PyMC Labs’ <a href="https://www.pymc-labs.com/case-studies/hellofresh">HelloFresh case study</a>, about which channels actually bring in new customers, lists it among its tools. And <a href="https://www.pymc-labs.com/case-studies/colgate-palmolive">Colgate-Palmolive</a>, after checking whether new products steal sales from their own catalog, cleared that work to go back into the library’s <code>customer_choice</code> module. Ride-hailing, meal kits, insurance, toothpaste. That’s a wild list.</p>
+<p>And PyMC-Marketing turned out to be just the front door. Once you’re in, you notice the house is huge, and that the same people are working in every room. So little by little I started wandering into the rooms I like the most.</p>
+<p><strong>Causal inference</strong>, first. Marketing is only one place where you need to know what actually caused something. Did the new policy reduce waiting times? Did the price change move demand? A lot of the time you can’t run an experiment, and that’s exactly what <a href="https://github.com/pymc-labs/CausalPy">CausalPy</a> is for. I’ve been contributing there since late 2023: Bayesian structural time series, and this year a big chunk of the PyMC 6 migration that ended up in its 1.0 release candidate. Then <a href="https://github.com/pymc-labs/pathmc">pathmc</a>, where you write down your causal assumptions and then <em>test</em> them against the data (DAG falsification, placebo refuters, causal discovery). And <a href="https://github.com/pymc-labs/pymc-generator">pymc-generator</a>, which draws random causal worlds with a known truth, using PyMC-Marketing’s own carryover and saturation pieces. Full circle.</p>
+<p><strong>Foundation models</strong>, second. What if, instead of fitting a new model for every dataset, a network learned inference once from lots of simulated marketing worlds whose causal graphs are known? That’s <a href="https://github.com/pymc-labs/pymc-mfm">River</a>, the first marketing foundation model we trained at PyMC Labs. The library is open and <a href="https://pypi.org/project/pymc-mfm/">on PyPI</a>, and in November Teemu and I presented its causal capabilities at the <a href="https://github.com/pymc-labs/CausalDataScienceMeeting2026">Causal Data Science Meeting</a>, slides in the open.</p>
+<p><strong>The math engine</strong>, third. PyMC-Marketing, CausalPy and the simulated worlds River learns from all run on <a href="https://github.com/pymc-devs/pytensor">PyTensor</a>. I’ve been helping with its MLX backend, so those models can run on the Apple silicon in the MacBook you already have on your desk. Along the way I also filed <a href="https://github.com/ml-explore/mlx/issues?q=author%3Acetagostini">a few bug reports</a> for MLX itself, and opened <a href="https://github.com/pymc-devs/nutpie/pull/254">a PR to bring MLX to nutpie</a>, the sampler (still open, fingers crossed). And just for fun, a <a href="https://github.com/pymc-devs/pytensor/pull/2163">tiny transformer LLM example written in PyTensor</a>. Because why not.</p>
+<p><a href="assets/pymc-marketing-story/spread.svg"><img src="https://cetagostini.github.io/diary/assets/pymc-marketing-story/spread.svg" class="img-fluid" alt="A graph starting at PyMC-Marketing in 2023 (157 PRs) and branching into causal inference (CausalPy, pathmc, pymc-generator), foundation models (pymc-mfm and River, the Causal Data Science Meeting 2026 talk) and the math engine (PyTensor, pytensor-ml, MLX, nutpie)."></a></p>
+<p>For me that’s always been the whole point of open source: put good science in the hands of as many people as possible. Not long ago, a proper Bayesian MMM was something only teams with a big budget could build. Now it’s <code>pip install pymc-marketing</code> and a notebook. The same goes for causal inference, for foundation models, for fast math on a normal laptop. Those are the areas I like the most, and where I think I can do the most good, for marketing and way beyond it. Seeing the work spread to so many places, and coming back better, is honestly the best part of all this. I’m really proud to be a small piece of it. And really grateful that the PyMC folks let me in. Back in 2023 I was just a guy with an optimizer and a typo.</p>
+<p>Anyway. If you’ve been lurking on a repo thinking you don’t know enough to contribute, you probably know enough to open an issue. Run a notebook, see where it breaks, <a href="https://www.pymc-marketing.io/en/stable/contributing/index.html">tell us</a>. Got a half-baked idea? Open the PR anyway. Worst case it doesn’t merge and someone explains carryover to you. That’s literally how I got here.</p>
+<p>Came for the math. Stayed for the people.</p>
 
 
 <!-- -->
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"bayesian","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"A research diary on prior-data fitted networks, the Bayesian generator behind them, the experiments that broke along the way, and the graph-conditioned architecture of River.","headline":"Learning what drove sales: From PFNs to River","inLanguage":"en","keywords":["bayesian","causal","marketing","machine learning"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"Learning what drove sales: From PFNs to River","position":3}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","articleSection":"pymc","author":[{"name":"Carlos Trujillo"}],"datePublished":"2026-12-16","description":"Spent the day digging through three years of PyMC-Marketing history. Got way more emotional than expected.","headline":"Came for the math, stayed for the people","inLanguage":"en","keywords":["pymc","mmm","open-source"],"mainEntityOfPage":"https://cetagostini.github.io/diary/2026-12-16.html","publisher":{"@type":"Person","name":"Carlos Trujillo"},"url":"https://cetagostini.github.io/diary/2026-12-16.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://cetagostini.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://cetagostini.github.io/diary.html","name":"Diary","position":2},{"@type":"ListItem","item":"https://cetagostini.github.io/diary/2026-12-16.html","name":"Came for the math, stayed for the people","position":3}]}]}
 </script>
-</section>
 
  ]]></description>
-  <category>bayesian</category>
-  <category>causal</category>
-  <category>marketing</category>
-  <category>machine learning</category>
+  <category>pymc</category>
+  <category>mmm</category>
+  <category>open-source</category>
   <guid>https://cetagostini.github.io/diary/2026-12-16.html</guid>
   <pubDate>Tue, 15 Dec 2026 22:00:00 GMT</pubDate>
-  <media:content url="https://cetagostini.github.io/images/pfn-structure.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://cetagostini.github.io/images/pymc_marketing_story.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
   <title>Cheap encryption for LLM clusters</title>
