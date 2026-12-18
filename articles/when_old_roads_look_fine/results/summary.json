@@ -1,0 +1,70 @@
+{
+  "n_raw": 126936,
+  "n_cobble_excluded": 3,
+  "n_modeled": 126933,
+  "total_km": 12582.161000000002,
+  "n_train": 63598,
+  "n_test_2026": 63335,
+  "train_crit_share": 0.08594609893392874,
+  "test_2026_crit_share": 0.09228704507776112,
+  "overall_crit_share": 0.08911000291492362,
+  "fit_seconds": 46.81879925727844,
+  "divergences": 0,
+  "max_rhat": 1.005165893104266,
+  "min_ess_bulk": 558.2599189189854,
+  "audit_metrics": {
+    "OLS": {
+      "mae": 0.6508096527774793,
+      "cov80": 0.8183310965500908,
+      "brier": 0.07676312750956944,
+      "calib_slope": 0.6822556112869493,
+      "heal_5yr_pct": 0.0,
+      "top10_crit_capture": 0.3360136869118905,
+      "top10_ruc_capture_unweighted_rank": 0.23467278454075166,
+      "top10_ruc_capture_traffic_weighted_rank": 0.3180342536504695
+    },
+    "LightGBM": {
+      "mae": 0.6482929603824641,
+      "cov80": 0.6977500592089682,
+      "brier": 0.08115613596558854,
+      "calib_slope": 0.6462133345890125,
+      "heal_5yr_pct": 33.34333307018236,
+      "top10_crit_capture": 0.2810949529512404,
+      "top10_ruc_capture_unweighted_rank": 0.21694162802309636,
+      "top10_ruc_capture_traffic_weighted_rank": 0.2601746921792287
+    },
+    "Bayesian (pymc.dims)": {
+      "mae": 0.7121118419436866,
+      "cov80": 0.8195942212047052,
+      "brier": 0.08057204912370727,
+      "calib_slope": 1.0390153385061351,
+      "heal_5yr_pct": 0.0,
+      "top10_crit_capture": 0.3082976903336185,
+      "top10_ruc_capture_unweighted_rank": 0.2391659787141826,
+      "top10_ruc_capture_traffic_weighted_rank": 0.2999978960519177
+    }
+  },
+  "paired_brier": {
+    "bayes_minus_lgb_mean": -0.0005840868418812605,
+    "bayes_minus_lgb_se": 0.0003247589569782844,
+    "bayes_minus_ols_mean": 0.003808921614137843,
+    "bayes_minus_ols_se": 0.00027507992783596367
+  },
+  "high_risk_2031_km_total": 1275.906,
+  "high_risk_2031_km_by_class": {
+    "local": 1162.036,
+    "main": 4.705,
+    "secondary": 109.165
+  },
+  "high_risk_2031_no_heavy_by_class": {
+    "local": 1154.0990000000002,
+    "main": 5.005,
+    "secondary": 109.89800000000001
+  },
+  "silent_2031_km_total": 184.58700000000002,
+  "silent_2031_km_by_class": {
+    "local": 169.937,
+    "main": 0.383,
+    "secondary": 14.267000000000001
+  }
+}

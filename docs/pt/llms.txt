@@ -18,6 +18,7 @@ Notas:
 
 ## Artigos
 
+- [Quando as estradas velhas parecem estar bem: modelação da deterioração rodoviária com PyMC Dims](https://cetagostini.github.io/pt/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md): Modelo bayesiano hierárquico por troços de deterioração rodoviária construído com PyMC 6.5 (pymc.dims) e nutpie sobre o Registo Rodoviário aberto da Estónia, auditado em 63.335 segmentos não vistos de 2026. Dezembro de 2026.
 - [Os media não param na fronteira da cidade: transbordamentos entre cidades com PyMC-Marketing](https://cetagostini.github.io/pt/articles/cross_city_media_spillovers/cross_city_media_spillovers.html.md): Transbordamentos de media entre cidades, esparsos e limitados, num MMM multidimensional de PyMC-Marketing com um MuEffect e um MaskedPrior próprios. Agosto de 2026.
 - [PyTensor para além do PyMC: construir inferência de LLM em Python](https://cetagostini.github.io/pt/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html.md): Construir e validar a inferência do Gemma 3n a partir de um único grafo simbólico de PyTensor compilado com C/CVM, Numba e MLX. Julho de 2026.
 - [Pode confiar no seu quase-experimento? Uma abordagem bayesiana para auditar estimativas causais em séries temporais](https://cetagostini.github.io/pt/articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html.md): Testes placebo bayesianos com inferência baseada em ROPE para auditar estimativas causais quase-experimentais. Abril de 2026.
