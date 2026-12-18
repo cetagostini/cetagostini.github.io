@@ -1,0 +1,138 @@
+_freeze/articles/when_old_roads_look_fine/when_old_roads_look_fine/execute-results/html.json
+  h_d36ca8649a0e95 1-12
+articles.qmd
+  h_d36ca8649a0e95 68
+articles/when_old_roads_look_fine/environment.yml
+  h_d36ca8649a0e95 1-260
+articles/when_old_roads_look_fine/portrait/draw.py
+  h_d36ca8649a0e95 1-123
+articles/when_old_roads_look_fine/portrait/portrait.svg
+  h_d36ca8649a0e95 1-66
+articles/when_old_roads_look_fine/portrait/shape_data.py
+  h_d36ca8649a0e95 1-23
+articles/when_old_roads_look_fine/results/budget_frontier.csv
+  h_d36ca8649a0e95 1-205
+articles/when_old_roads_look_fine/results/budget_frontier_static_scored.csv
+  h_d36ca8649a0e95 1-205
+articles/when_old_roads_look_fine/results/fit_meta.json
+  h_d36ca8649a0e95 1-6
+articles/when_old_roads_look_fine/results/posterior_summary.csv
+  h_d36ca8649a0e95 1-29
+articles/when_old_roads_look_fine/results/summary.json
+  h_d36ca8649a0e95 1-70
+articles/when_old_roads_look_fine/src/data.py
+  h_d36ca8649a0e95 1-409
+articles/when_old_roads_look_fine/src/model.py
+  h_d36ca8649a0e95 1-442
+articles/when_old_roads_look_fine/src/plots.py
+  h_d36ca8649a0e95 1-567
+articles/when_old_roads_look_fine/src/run_pipeline.py
+  h_d36ca8649a0e95 1-451
+articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd
+  h_d36ca8649a0e95 1-617
+docs/articles-network.json
+  h_d36ca8649a0e95 2,4-24,209,214-218,231-235,242-243
+docs/articles.html
+  h_d36ca8649a0e95 251
+docs/articles.html.md
+  h_d36ca8649a0e95 27
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 395,408,536,551,565,597,622
+docs/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 1-2625
+docs/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 1-927
+docs/diary.html
+  h_d36ca8649a0e95 291,327,361,397,435,469
+docs/es/articles-network.json
+  h_d36ca8649a0e95 2,4-24,209,214-218,231-235,242-243
+docs/es/articles.html
+  h_d36ca8649a0e95 251-256,262-264
+docs/es/articles.html.md
+  h_d36ca8649a0e95 27-32,36-38
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/es/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 1-2624
+docs/es/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 1-927
+docs/es/diary.html
+  h_d36ca8649a0e95 291,327,361,397,435,469
+docs/es/llms.txt
+  h_d36ca8649a0e95 21
+docs/es/search.json
+  h_d36ca8649a0e95 157-159,164-168,171-175,178-182,185-189,192-196,199-203,206-210,213-217,220-224,227-231,234-238,241-245,248-252,255-257,262-266,269-273,388-390,395-399,402-579,581,584-593,598-600,602,605-609,612-616,619-623,626-630,633-637,640-644,647-651,654-658,661-665,668-672,675-679,682-686
+docs/es/sitemap.xml
+  h_d36ca8649a0e95 6,16,26,36,46,56,66,76,86,96,106,116,126,136,146,156,166,176,186,196,206,216,226,236,246,256,266,276,286,296,304-333,336,346,356,366,376,386,396,406,416,426,436,446,456,466,476,486,496,506,516,526,536,546,556,566,576,586,596
+docs/llms.txt
+  h_d36ca8649a0e95 20
+docs/pt/articles-network.json
+  h_d36ca8649a0e95 2,4-24,209,214-218,231-235,242-243
+docs/pt/articles.html
+  h_d36ca8649a0e95 251-256,262-264
+docs/pt/articles.html.md
+  h_d36ca8649a0e95 27-32,36-38
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/pt/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 1-2624
+docs/pt/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 1-927
+docs/pt/diary.html
+  h_d36ca8649a0e95 291,327,361,397,435,469
+docs/pt/llms.txt
+  h_d36ca8649a0e95 21
+docs/pt/search.json
+  h_d36ca8649a0e95 157-159,164-168,171-175,178-182,185-189,192-196,199-203,206-210,213-217,220-224,227-231,234-238,241-245,248-252,255-257,262-266,269-273,388-390,395-399,402-406,409-425,430-600,602,605-609,612-616,619-623,626-630,633-637,640-644,647-651,654-658,661-665,668-672,675-679,682-686
+docs/pt/sitemap.xml
+  h_d36ca8649a0e95 6,16,26,36,46,56,66,76,86,96,106,116,126,136,146,156,166,176,186,196,206,216,226,236,246,256,266,276,286,296,304-333,336,346,356,366,376,386,396,406,416,426,436,446,456,466,476,486,496,506,516,526,536,546,556,566,576,586,596
+docs/search.json
+  h_d36ca8649a0e95 157-159,164-168,171-175,178-182,185-189,192-196,199-203,206-210,213-217,220-224,227-231,234-238,241-245,248-252,255-257,262-266,269-273,388-390,395-399,402-579,581,584-593,598-600,602,605-609,612-616,619-623,626-630,633-637,640-644,647-651,654-658,661-665,668-672,675-679,682-686
+docs/sitemap.xml
+  h_d36ca8649a0e95 6,16,26,36,46,56,66,76,86,96,106,116,126,136,146,156,166,176,186,196,206,216,226,236,246,256,266,276,286,296,304-333,336,346,356,366,376,386,396,406,416,426,436,446,456,466,476,486,496,506,516,526,536,546,556,566,576,586,596
+i18n/es/_extracted/articles/when_old_roads_look_fine.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/articles/when_old_roads_look_fine.stats.json
+  h_d36ca8649a0e95 1
+i18n/es/_extracted/pages/articles.json
+  h_d36ca8649a0e95 1
+i18n/es/articles/when_old_roads_look_fine.yml
+  h_d36ca8649a0e95 1-2173
+i18n/es/pages/articles.yml
+  h_d36ca8649a0e95 4-5,47,53,70-71,224-267
+i18n/es/pages/articles/raw-html-8d213d58fa45.en.html
+  h_d36ca8649a0e95 1-21
+i18n/es/pages/articles/raw-html-8d213d58fa45.es.html
+  h_d36ca8649a0e95 1-21
+i18n/pt/_extracted/articles/when_old_roads_look_fine.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/articles/when_old_roads_look_fine.stats.json
+  h_d36ca8649a0e95 1
+i18n/pt/_extracted/pages/articles.json
+  h_d36ca8649a0e95 1
+i18n/pt/articles/when_old_roads_look_fine.yml
+  h_d36ca8649a0e95 1-2166
+i18n/pt/pages/articles.yml
+  h_d36ca8649a0e95 4-5,44,50,67-68,218-262
+i18n/pt/pages/articles/raw-html-8d213d58fa45.en.html
+  h_d36ca8649a0e95 1-21
+i18n/pt/pages/articles/raw-html-8d213d58fa45.es.html
+  h_d36ca8649a0e95 1-21
+llms-es.txt
+  h_d36ca8649a0e95 21
+llms-pt.txt
+  h_d36ca8649a0e95 21
+llms.txt
+  h_d36ca8649a0e95 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f50a7982af952efa00f2b35b92f7167290fa7c9",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
