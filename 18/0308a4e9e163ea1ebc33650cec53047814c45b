@@ -1,0 +1,42 @@
+_freeze/articles/when_old_roads_look_fine/when_old_roads_look_fine/execute-results/html.json
+  h_d36ca8649a0e95 2,5
+articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd
+  h_d36ca8649a0e95 21
+docs/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 343,689,1957
+docs/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 13,321
+docs/es/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 342,688,1956
+docs/es/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 13,321
+docs/es/search.json
+  h_d36ca8649a0e95 602,630
+docs/pt/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 342,688,1956
+docs/pt/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 13,321
+docs/pt/search.json
+  h_d36ca8649a0e95 602,630
+docs/search.json
+  h_d36ca8649a0e95 602,630
+i18n/es/_extracted/articles/when_old_roads_look_fine.json
+  h_d36ca8649a0e95 1
+i18n/es/articles/when_old_roads_look_fine.yml
+  h_d36ca8649a0e95 4-5,1003,1007-1022,2144-2160
+i18n/pt/_extracted/articles/when_old_roads_look_fine.json
+  h_d36ca8649a0e95 1
+i18n/pt/articles/when_old_roads_look_fine.yml
+  h_d36ca8649a0e95 4-5,999,1003-1018,2137-2153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "180308a4e9e163ea1ebc33650cec53047814c45b",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
