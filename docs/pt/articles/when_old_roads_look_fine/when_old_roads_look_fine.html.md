@@ -10,7 +10,7 @@ Source: https://cetagostini.github.io/pt/articles/when_old_roads_look_fine/when_
 
 Um registo de manutenção rodoviária está cheio de armadilhas silenciosas. Abra o Registo Rodoviário público da Estónia numa manhã qualquer e pode obter a irregularidade da superfície medida a laser para cada troço de 100 metros da rede nacional pavimentada. Ordene a tabela pela idade do pavimento ou pelo volume de camiões pesados e os números em bruto oferecem-lhe duas conclusões tentadoras: os pavimentos mais velhos mal se tornam mais irregulares, e as autoestradas com o tráfego pesado mais intenso são as estradas mais regulares do país.
 
-Ambos os padrões são reais no ficheiro e ambos são falsos enquanto física. Os corredores pesados parecem regulares porque o Estado os constrói com camadas mais robustas e os repavimenta cedo. As superfícies com trinta anos ainda de pé no registo parecem calmas porque os troços de desgaste rápido foram repavimentados há anos e voltaram a entrar na tabela com idade zero. O registo instantâneo regista como a Estónia gere a sua rede, a par de qualquer degradação física que tenha sobrevivido tempo suficiente para ser medida.
+Ambos os padrões aparecem no ficheiro, mas nenhum reflete como o asfalto se deteriora. Os corredores pesados parecem lisos porque o Estado os constrói com camadas mais resistentes e os repavimenta cedo. As superfícies com trinta anos que ainda constam no registo parecem calmas porque os troços de desgaste rápido foram repavimentados há anos e voltaram a entrar na tabela com idade zero. O retrato regista como a Estónia gere a sua rede, a par de qualquer desgaste físico que tenha sobrevivido o suficiente para ser medido.
 
 Isto cria uma dor de cabeça prática para quem gere um orçamento fixo de reparações. Duas secções de estrada podem apresentar quase a mesma leitura de irregularidade no ficheiro de hoje enquanto seguem trajetórias muito distintas: uma medida este verão após oito anos tranquilos num troço secundário, a outra medida um ano antes num troço local mais jovem que se tornou irregular rapidamente. Uma ordenação estática pela irregularidade trata-as como idênticas.
 
@@ -318,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 10.2s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00

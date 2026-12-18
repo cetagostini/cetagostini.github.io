@@ -10,7 +10,7 @@ Source: https://cetagostini.github.io/es/articles/when_old_roads_look_fine/when_
 
 Un registro de mantenimiento vial está lleno de trampas silenciosas. Abre el Registro Vial público de Estonia cualquier mañana y podrás descargar la rugosidad superficial medida por láser de cada tramo de 100 metros de carretera nacional pavimentada. Ordena la tabla por edad del pavimento o por volumen de camiones pesados, y los números brutos te servirán en bandeja dos conclusiones tentadoras: los pavimentos más viejos apenas se vuelven más rugosos, y las autopistas que soportan el transporte de mercancías más pesado son las carreteras más lisas del país.
 
-Ambos patrones son reales en el archivo, y ambos son falsos como física. Los corredores pesados parecen lisos porque el Estado los construye con capas más resistentes y los reasfalta pronto. Las superficies de treinta años que siguen en pie en el registro parecen tranquilas porque los tramos de desgaste rápido fueron repavimentados hace años y volvieron a entrar en la tabla con edad cero. La instantánea registra cómo gestiona Estonia su red, junto con el deterioro físico que logró sobrevivir el tiempo suficiente como para ser medido.
+Ambos patrones aparecen en el archivo, pero ninguno refleja cómo se deteriora el asfalto. Los corredores pesados se ven lisos porque el Estado los construye con capas más resistentes y los reasfalta pronto. Las superficies de treinta años que siguen en el registro parecen tranquilas porque los tramos de desgaste rápido se repavimentaron hace años y volvieron a entrar en la tabla con edad cero. La fotografía registra cómo gestiona Estonia su red, junto con cualquier deterioro físico que haya sobrevivido lo suficiente para ser medido.
 
 Eso crea un quebradero de cabeza práctico para quien gestiona un presupuesto fijo de reparación. Dos secciones de carretera pueden mostrar casi la misma lectura de rugosidad en el archivo actual y encontrarse en trayectorias muy distintas: una medida este verano tras ocho años tranquilos en un tramo secundario, la otra medida un año antes en un tramo local más joven que se volvió rugoso rápidamente. Una ordenación estática por rugosidad las trata como idénticas.
 
@@ -318,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 10.2s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00

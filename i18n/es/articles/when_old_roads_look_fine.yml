@@ -1,8 +1,8 @@
 schema_version: 4
 language: es
 source: articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd
-source_sha256: 65e3ad92bf352565f92cab30604aa5e205e900f8484ee2423fe5577ce63eb396
-qmd_sha256: 254d34c6a007ece418b3b5a59791eb913ec2976ac9b98e071891f3111369fc48
+source_sha256: 69037ea5053e8d12df712f150cbb19c40f84936a8246762eaa34aa6cf1191ecc
+qmd_sha256: 6a1886a019b0019a00963a2cf414ae0145c88bd00278e0e32fe047faae866188
 quarto_version: 1.7.31
 meta:
   title:
@@ -1000,23 +1000,26 @@ blocks:
     es: Antes de confiar en ninguna probabilidad, comprobemos lo que podemos probar directamente. El modelo
       anterior se ajustó estrictamente con segmentos medidos en **2025 o antes** (`63,598` segmentos).
       Ninguna medición de rugosidad de la **campaña de 2026** (`63,335` segmentos) tocó el entrenamiento.
-  para-a7f4435d2c1d:
+  para-af292a233b5e:
     kind: para
     context: body
     en: |-
-      Both patterns are real in the file, and both are false as physics. Heavy
-      corridors look smooth because the state builds them with stronger layers
-      and resurfaces them early. Thirty-year-old surfaces still standing in
-      the register look calm because the fast-wearing stretches were paved
-      over years ago and re-entered the table at age zero. The snapshot
-      records how Estonia manages its network, alongside whatever physical
-      decay survived long enough to be measured.
-    es: Ambos patrones son reales en el archivo, y ambos son falsos como física. Los corredores pesados
-      parecen lisos porque el Estado los construye con capas más resistentes y los reasfalta pronto. Las
-      superficies de treinta años que siguen en pie en el registro parecen tranquilas porque los tramos
-      de desgaste rápido fueron repavimentados hace años y volvieron a entrar en la tabla con edad cero.
-      La instantánea registra cómo gestiona Estonia su red, junto con el deterioro físico que logró sobrevivir
-      el tiempo suficiente como para ser medido.
+      Both patterns show up in the file, yet neither reflects how asphalt
+      deteriorates. Heavy corridors look smooth because the state builds them
+      with stronger layers and resurfaces them early. Thirty-year-old surfaces
+      still standing in the register look calm because the fast-wearing
+      stretches were paved over years ago and re-entered the table at age
+      zero. The snapshot records how Estonia manages its network, alongside
+      whatever physical decay survived long enough to be measured.
+    es: |-
+      Ambos patrones aparecen en el archivo, pero ninguno refleja cómo se
+      deteriora el asfalto. Los corredores pesados se ven lisos porque el
+      Estado los construye con capas más resistentes y los reasfalta pronto.
+      Las superficies de treinta años que siguen en el registro parecen
+      tranquilas porque los tramos de desgaste rápido se repavimentaron hace
+      años y volvieron a entrar en la tabla con edad cero. La fotografía
+      registra cómo gestiona Estonia su red, junto con cualquier deterioro
+      físico que haya sobrevivido lo suficiente para ser medido.
   para-8fb2a9c6050e:
     kind: para
     context: body
@@ -2138,6 +2141,23 @@ envelope:
       Blog de ciencia del marketing'
 overrides: []
 obsolete:
+  para-a7f4435d2c1d:
+    kind: para
+    context: body
+    en: |-
+      Both patterns are real in the file, and both are false as physics. Heavy
+      corridors look smooth because the state builds them with stronger layers
+      and resurfaces them early. Thirty-year-old surfaces still standing in
+      the register look calm because the fast-wearing stretches were paved
+      over years ago and re-entered the table at age zero. The snapshot
+      records how Estonia manages its network, alongside whatever physical
+      decay survived long enough to be measured.
+    es: Ambos patrones son reales en el archivo, y ambos son falsos como física. Los corredores pesados
+      parecen lisos porque el Estado los construye con capas más resistentes y los reasfalta pronto. Las
+      superficies de treinta años que siguen en pie en el registro parecen tranquilas porque los tramos
+      de desgaste rápido fueron repavimentados hace años y volvieron a entrar en la tabla con edad cero.
+      La instantánea registra cómo gestiona Estonia su red, junto con el deterioro físico que logró sobrevivir
+      el tiempo suficiente como para ser medido.
   figure-caption-e6e2d3c233f3:
     kind: figure-caption
     context: figure

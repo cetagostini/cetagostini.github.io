@@ -10,7 +10,7 @@ Source: https://cetagostini.github.io/articles/when_old_roads_look_fine/when_old
 
 A highway maintenance register is full of quiet traps. Open Estonia’s public Road Register on any morning and you can pull laser-measured surface roughness for every 100-metre stretch of national paved road. Sort the table by pavement age or heavy-truck volume, and the raw numbers hand you two tempting conclusions: older pavements barely get rougher, and the highways carrying the heaviest freight are the smoothest roads in the country.
 
-Both patterns are real in the file, and both are false as physics. Heavy corridors look smooth because the state builds them with stronger layers and resurfaces them early. Thirty-year-old surfaces still standing in the register look calm because the fast-wearing stretches were paved over years ago and re-entered the table at age zero. The snapshot records how Estonia manages its network, alongside whatever physical decay survived long enough to be measured.
+Both patterns show up in the file, yet neither reflects how asphalt deteriorates. Heavy corridors look smooth because the state builds them with stronger layers and resurfaces them early. Thirty-year-old surfaces still standing in the register look calm because the fast-wearing stretches were paved over years ago and re-entered the table at age zero. The snapshot records how Estonia manages its network, alongside whatever physical decay survived long enough to be measured.
 
 That creates a practical headache for anyone holding a fixed repair budget. Two road sections can carry nearly the same roughness reading in today’s file while sitting on very different trajectories: one measured this summer after eight calm years on a secondary stretch, the other measured a year earlier on a younger local stretch that roughened quickly. A static roughness ranking treats them as identical.
 
@@ -318,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 10.2s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00
