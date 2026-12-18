@@ -178,11 +178,8 @@ fig = plot_network_map(df)
 plt.show()
 ```
 
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-2.png" class="img-fluid figure-img" />
+<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-1.png" class="img-fluid figure-img" />
 <figcaption>Figura 1: Red nacional pavimentada de Estonia (126,933 segmentos, 12,582 km), trazada directamente a partir de los puntos medios de los segmentos WFS y coloreada según el IRI medido dividido por el límite crítico oficial de cada segmento.</figcaption>
 </figure>
 
@@ -321,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 7.9s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00
@@ -588,10 +585,8 @@ fig = plot_dot_vs_shape(audit_df, draws, enc, oid=15066018)
 plt.show()
 ```
 
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-2.png" class="img-fluid figure-img" />
+<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-1.png" class="img-fluid figure-img" />
 <figcaption>Figura 5: Una carretera no vista de 2026 (22252 Lohkva-Kabina-Vanamõisa tee, límite crítico 3.8, valor real 3.82). El modelo del percentil 90 de LightGBM alcanza 4.13 (por encima de 3.8), mientras que su clasificador binario independiente afirma solo un 6.3% de probabilidad de superar 3.8. La posterior bayesiana genera todos los resúmenes a partir de una única distribución conjunta.</figcaption>
 </figure>
 
@@ -718,10 +713,8 @@ fig = plot_budget_frontier(frontier_df)
 plt.show()
 ```
 
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-2.png" class="img-fluid figure-img" />
+<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-1.png" class="img-fluid figure-img" />
 <figcaption>Figura 7: Coste evitado esperado a 5 años para los usuarios de la vía en presupuestos de reparación de hasta €100M bajo cuatro ordenaciones (precios y tabla de costes de usuario de KT_025_J7_r1). Incluir la línea base estática de beneficio por euro revela que valorar el tráfico explica la mayor parte de la ganancia frente a ordenar de peor a mejor.</figcaption>
 </figure>
 

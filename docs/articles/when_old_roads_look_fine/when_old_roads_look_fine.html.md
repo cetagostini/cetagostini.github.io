@@ -178,11 +178,8 @@ fig = plot_network_map(df)
 plt.show()
 ```
 
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-2.png" class="img-fluid figure-img" />
+<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-1.png" class="img-fluid figure-img" />
 <figcaption>Figure 1: Estonia’s national paved network (126,933 segments, 12,582 km), drawn directly from WFS segment midpoints and coloured by measured IRI divided by each segment’s official critical limit.</figcaption>
 </figure>
 
@@ -321,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 7.9s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00
@@ -588,10 +585,8 @@ fig = plot_dot_vs_shape(audit_df, draws, enc, oid=15066018)
 plt.show()
 ```
 
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-2.png" class="img-fluid figure-img" />
+<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-1.png" class="img-fluid figure-img" />
 <figcaption>Figure 5: One unseen 2026 road (22252 Lohkva-Kabina-Vanamõisa tee, critical limit 3.8, actual 3.82). LightGBM’s 90th-percentile model reaches 4.13 (past 3.8) while its separate binary classifier claims only a 6.3% chance of exceeding 3.8. The Bayesian posterior produces every summary from one joint distribution.</figcaption>
 </figure>
 
@@ -718,10 +713,8 @@ fig = plot_budget_frontier(frontier_df)
 plt.show()
 ```
 
-    findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-2.png" class="img-fluid figure-img" />
+<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-1.png" class="img-fluid figure-img" />
 <figcaption>Figure 7: Expected 5-year avoided road-user cost across repair budgets up to €100M under four rankings (KT_025_J7_r1 prices and user-cost table). Including the static benefit-per-euro baseline reveals that traffic pricing drives most of the gain over worst-first sorting.</figcaption>
 </figure>
 

@@ -55,7 +55,7 @@ def apply_style() -> None:
         "axes.labelcolor": PALETTE["ink"],
         "axes.titlecolor": PALETTE["ink"],
         "axes.titlesize": 12.5,
-        "axes.titleweight": "semibold",
+        "axes.titleweight": "bold",
         "axes.labelsize": 10.5,
         "xtick.color": PALETTE["ink_muted"],
         "ytick.color": PALETTE["ink_muted"],
@@ -65,7 +65,7 @@ def apply_style() -> None:
         "grid.linewidth": 0.8,
         "text.color": PALETTE["ink"],
         "font.family": "sans-serif",
-        "font.sans-serif": ["Inter", "Manrope", "DejaVu Sans", "Helvetica"],
+        "font.sans-serif": ["DejaVu Sans", "Helvetica", "Arial"],
         "axes.spines.top": False,
         "axes.spines.right": False,
         "legend.frameon": False,
@@ -102,7 +102,7 @@ def plot_network_map(df: pd.DataFrame) -> plt.Figure:
         ax.scatter([cx], [cy], s=26, color=PALETTE["ink"], zorder=5)
         ax.annotate(
             name, (cx, cy), xytext=(dx, dy), textcoords="offset points",
-            fontsize=9.2, fontweight="semibold", color=PALETTE["ink"], zorder=6,
+            fontsize=9.2, fontweight="bold", color=PALETTE["ink"], zorder=6,
         )
 
     ax.set_aspect("equal")
@@ -336,8 +336,8 @@ def plot_twin_roads(
     ax.fill_betweenx(grid[grid >= crit], 0, db[grid >= crit], color=PALETTE["rust"], alpha=0.45)
     ax.axhline(crit, color=PALETTE["rust"], ls="--", lw=1.6)
 
-    ax.text(da.max() * 0.56, 3.45, f"A: {pa:.0%} past {crit:.1f}", color=PALETTE["green_strong"], fontsize=9.2, fontweight="semibold")
-    ax.text(db.max() * 0.50, 4.00, f"B: {pb:.0%} past {crit:.1f}", color=PALETTE["rust"], fontsize=9.2, fontweight="semibold")
+    ax.text(da.max() * 0.56, 3.45, f"A: {pa:.0%} past {crit:.1f}", color=PALETTE["green_strong"], fontsize=9.2, fontweight="bold")
+    ax.text(db.max() * 0.50, 4.00, f"B: {pb:.0%} past {crit:.1f}", color=PALETTE["rust"], fontsize=9.2, fontweight="bold")
     ax.set_ylim(3.05, 4.10)
     ax.set_xticks([])
     ax.set_xlabel("2031 posterior density")
@@ -384,7 +384,7 @@ def plot_dot_vs_shape(audit_df: pd.DataFrame, draws: dict[str, np.ndarray], enc,
     ax.hlines(y_lgb, row["lgb_q10"], row["lgb_q90"], color=PALETTE["green"], lw=3.2)
     ax.scatter([row["lgb_med"]], [y_lgb], color=PALETTE["green"], s=60, zorder=5)
     ax.text(row["lgb_q90"] + 0.12, y_lgb, f"Classifier P(>{crit:.1f}) = {row['lgb_p_crit']:.1%}  (yet 90th pct = {row['lgb_q90']:.2f} > {crit:.1f}!)",
-            va="center", fontsize=9.0, color=PALETTE["rust"], fontweight="semibold")
+            va="center", fontsize=9.0, color=PALETTE["rust"], fontweight="bold")
 
     ax.axvline(crit, color=PALETTE["rust"], ls="--", lw=1.5)
     ax.axvline(actual, color=PALETTE["ink"], ls=":", lw=1.3)
@@ -501,7 +501,7 @@ def plot_budget_frontier(frontier_df: pd.DataFrame) -> plt.Figure:
     y_wor = f50.loc["Worst first (file IRI)", "benefit_meur"]
     ax.scatter([50, 50, 50], [y_bay, y_sta, y_wor], color=[PALETTE["green_strong"], PALETTE["rust_soft"], PALETTE["brown_strong"]], s=40, zorder=5)
     ax.annotate(f"Bayesian: €{y_bay:.2f}M\n(static: €{y_sta:.2f}M)", (50, y_bay), xytext=(52, y_bay + 4.4),
-                fontsize=8.8, color=PALETTE["green_strong"], fontweight="semibold",
+                fontsize=8.8, color=PALETTE["green_strong"], fontweight="bold",
                 arrowprops=dict(arrowstyle="-", color=PALETTE["green_strong"], lw=0.9))
     ax.annotate(f"Worst / threshold first: €{y_wor:.2f}M", (50, y_wor), xytext=(56, y_wor - 2.3),
                 fontsize=8.8, color=PALETTE["brown_strong"],
@@ -535,7 +535,7 @@ def plot_silent_and_van(fc_df: pd.DataFrame) -> plt.Figure:
     bars = ax.barh([CLASS_LABELS[c] for c in cls_order], vals, color=colors, height=0.52)
     for bar, v in zip(bars, vals):
         ax.text(v + tot * 0.02, bar.get_y() + bar.get_height() / 2, f"{v:.1f} km ({v/tot*100:.1f}%)",
-                va="center", fontsize=9.2, fontweight="semibold", color=PALETTE["ink"])
+                va="center", fontsize=9.2, fontweight="bold", color=PALETTE["ink"])
     ax.invert_yaxis()
     ax.set_xlim(0, max(vals) * 1.38)
     ax.set_xlabel("Kilometres acceptable today, ≥50% risk by 2031")
