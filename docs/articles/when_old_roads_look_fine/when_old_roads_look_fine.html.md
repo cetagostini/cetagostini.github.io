@@ -1,6 +1,6 @@
 # When Old Roads Look Fine: Modeling Road Deterioration with PyMC Dims
 
-> A stretch-hierarchical Bayesian road deterioration model built with PyMC 6.5 (pymc.dims) and nutpie on Estonia’s open Road Register, audited on 63,335 unseen 2026 road segments.
+> How well does a Bayesian road model in PyMC 6.5 predict roughness? A comparison with 63,335 readings from Estonia’s 2026 survey that the models did not use for fitting.
 
 By Carlos Trujillo · 2026-12-18
 
@@ -8,53 +8,49 @@ Source: https://cetagostini.github.io/articles/when_old_roads_look_fine/when_old
 
 ## Introduction
 
-A highway maintenance register is full of quiet traps. Open Estonia’s public Road Register on any morning and you can pull laser-measured surface roughness for every 100-metre stretch of national paved road. Sort the table by pavement age or heavy-truck volume, and the raw numbers hand you two tempting conclusions: older pavements barely get rougher, and the highways carrying the heaviest freight are the smoothest roads in the country.
+Two Estonian road segments have almost the same surface roughness: 3.16 and 3.17 mm/m. A repair list sorted by roughness puts them side by side. But the first reading dates from 2026, when the pavement was eight years old. The second dates from 2025, when the pavement was only five.
 
-Both patterns show up in the file, yet neither reflects how asphalt deteriorates. Heavy corridors look smooth because the state builds them with stronger layers and resurfaces them early. Thirty-year-old surfaces still standing in the register look calm because the fast-wearing stretches were paved over years ago and re-entered the table at age zero. The snapshot records how Estonia manages its network, alongside whatever physical decay survived long enough to be measured.
+Which road should the survey van visit next? Estonia’s public Road Register gives a laser reading for each segment, but only the latest one. A new surface replaces an old one in the file. The older pavements that remain tell a story about maintenance as well as wear.
 
-That creates a practical headache for anyone holding a fixed repair budget. Two road sections can carry nearly the same roughness reading in today’s file while sitting on very different trajectories: one measured this summer after eight calm years on a secondary stretch, the other measured a year earlier on a younger local stretch that roughened quickly. A static roughness ranking treats them as identical.
+A Bayesian model in **PyMC 6.5** pools readings from roads of similar construction. It can flag segments that look acceptable today under a scenario with no further repairs. It cannot turn a single snapshot into evidence of how fast either road will deteriorate.
 
-In this article I build a hierarchical Bayesian deterioration model on Estonia’s live public Road Register using **PyMC 6.5** and its dimension-aware **`pymc.dims`** API, sampled with **`nutpie`**. The workflow pulls six live WFS layers and Transpordiamet’s official reconstruction methodology, forces wear rates to stay strictly positive, tests cross-sectional generalization honestly on **63,335 unseen segments from the 2026 survey wave**, projects the full 126,933-segment network forward to **2031**, and checks what a €50 million repair budget buys once traffic economics and deterioration forecasting are separated cleanly.
-
-*(Everything below is an exploratory prototype built from a single public snapshot of the register downloaded in December 2026. Its scope and limits are collected in [Considerations](#considerations).)*
+The December 2026 snapshot allows a check against measurements. The model comes close to the right count overall, yet overstates risk for the segments it ranks highest. That matters when deciding where to send the van or how to spend **€50 million**.
 
 ## Quick summary
 
-This article covers five steps from public geodata to decision analysis:
-
-- **National asset table:** Joining six live WFS layers from Estonia’s Road Register yields **126,933** modeled 100 m paved segments (**12,582 km**), with 100% coverage of roughness (IRI), pavement family, construction year, traffic volume (AADT), frost-heave history, region, and road class.
-- **Why naive fits fail:** Cross-sectional snapshots confound pavement aging with maintenance policy and survivorship, leading flexible tree models to predict that one third of the network gets smoother when aged five years.
-- **Dimension-aware structure in `pymc.dims`:** Modeling wear across five named dimensions (`family`, `region`, `road_class`, `stretch`, `segment`) with a centered construction-stretch hierarchy resolves single-segment non-identifiability and samples 63,598 training segments in under 50 seconds (`0` divergences, `max R-hat = 1.005`).
-- **Honest separation of claims:** An out-of-sample audit on the unseen **2026 wave** evaluates covariate-based roughness detection and calibration (`slope = 1.04` vs `0.68` OLS and `0.65` LightGBM). That audit checks cross-sectional generalization; it does not directly test multiyear 2031 projections or the €50M portfolio rule.
-- **What the model adds:** On a €50M budget, moving from roughness-only sorting to traffic-weighted benefit-per-euro produces most of the economic gain (€8.8M to €13.16M in 5-year avoided user cost). The Bayesian model’s distinct contributions are catching **184.6 km of silent-risk roads** acceptable in today’s file (92% of them local national roads), shifting marginal capital toward faster-wearing stretches, and providing calibrated probabilities to target next summer’s survey van.
+- **The comparison:** The Bayesian model predicts a crossing rate of 8.71% for 63,335 readings left out of fitting. The observed rate is 9.23%. The errors informed model revisions, so this comparison is exploratory.
+- **The projection:** Without repairs, the model flags 208.0 km that met the threshold at their last survey. The register cannot verify how many will cross it by 2031.
+- **The budget:** Ranking repairs by estimated benefit per euro accounts for most of the gain over sorting by roughness. Projecting wear adds about €32,000 in modeled benefits on a €50 million budget.
 
 ## What Estonia publishes about its roads
 
-Few national transport agencies expose asset condition data at 100-metre resolution through an open map service. Through [Transpordiamet’s public WFS](https://andmed.eesti.ee/datasets/eesti-teeregister) (`teeregister.mnt.ee/290424/wfs`), anyone can query six layers and join them along the national road address system (road number, carriageway, and kilometre interval):
+[Transpordiamet’s public WFS](https://andmed.eesti.ee/datasets/eesti-teeregister) supplies six layers. Road numbers, carriageways and kilometre intervals link the records. The join falls back to road number and interval when carriageway data do not match.
 
-1.  **`ms:n_tasas`** — laser-measured International Roughness Index (IRI, in mm/m; Sayers et al., 1986) for every 100 m national paved section, plus survey date and EPSG:3301 geometry.
+1.  **`ms:n_tasas`** — International Roughness Index (IRI, mm/m), survey date and geometry in EPSG:3301. The laser survey reports roughness for sections of about 100 m.
 2.  **`ms:n_kate`** — surface material and construction year (`kataasta`).
-3.  **`ms:n_liiklussagedus`** — annual average daily traffic (AADT) split into passenger cars/vans (`SAPA`), rigid trucks and buses (`VAAB`), and heavy truck-trailers (`AR`).
-4.  **`ms:n_kulmakerked`** — mapped frost-heave damage intervals.
+3.  **`ms:n_liiklussagedus`** — annual average daily traffic (AADT) for 2025. The vehicle groups are cars and vans (`SAPA`), rigid trucks and buses (`VAAB`), and truck-trailers (`AR`).
+4.  **`ms:n_kulmakerked`** — mapped frost-heave damage. Any overlap on the same road sets a flag, regardless of the record date.
 5.  **`ms:n_mnta_haldus`** — management region (`Ida-Eesti`, `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).
-6.  **`ms:n_liigitus`** — official national road class (`main`, `secondary`, `local`).
+6.  **`ms:n_liigitus`** — every retained row says `riigitee` (national road). The analysis treats roads 1–11 and 92 as main roads. It groups the other numbers from 12 to 95 as secondary roads. The remaining roads in the snapshot have four or five digits and count as local.
 
-Official warning limits, critical limits, unit resurfacing prices (€/m², ex VAT), and road-user cost schedules (€/vehicle-km by IRI) come directly from Transpordiamet’s reconstruction methodology [`KT_025_J7_r1`](https://transpordiamet.ee/media/163/download). For rural highways, maintenance groups `C1` through `C4` set critical roughness limits from `3.0 mm/m` on busy main corridors to `4.5 mm/m` on quiet local roads. Crossing the critical limit means work needs to be planned.
+**What counts as critical?** Transpordiamet sets separate IRI limits for rural and built-up sections in [KT_025_J7_r1, sections 10.1–10.3](https://transpordiamet.ee/media/163/download). Above 6,000 vehicles per day, the rural C1 limit is 3.0 mm/m. The built-up D1 limit is 4.0 mm/m.
+
+The snapshot lacks that distinction. This analysis uses **rural thresholds as a proxy** across the network. The C1–C4 cutoffs are 3.0, 3.5, 3.8 and 4.5 mm/m. Table 1 leaves main roads with at most 500 vehicles per day unclassified. The analysis assigns C3 to those 19 segments.
+
+Here, “critical” means that IRI strictly exceeds the proxy threshold. It does not mean that the agency selected the segment for repair.
 
 Load assembled Estonia Road Register table and precomputed pipeline artifacts
 
 ``` sourceCode
-import json
+import inspect
 import sys
-import time
 from pathlib import Path
 
-import arviz as az
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pymc as pm
-import pymc.dims as pmd
+from IPython.display import Markdown, display
 
 ARTICLE_DIR = Path(".").resolve()
 if not (ARTICLE_DIR / "src").exists():
@@ -62,18 +58,15 @@ if not (ARTICLE_DIR / "src").exists():
 sys.path.insert(0, str(ARTICLE_DIR))
 
 from src.model import (
-    AGE_REF,
-    FAMILIES,
-    REGIONS,
-    ROAD_CLASSES,
     RoadEncoder,
     build_deterioration_model,
+    cohort_design,
+    cohort_index,
+    contiguous_pairs,
     forecast_anchored,
     make_stretch_id,
-    predict_unseen_segments,
 )
 from src.plots import (
-    FAMILY_LABELS,
     plot_2026_audit,
     plot_budget_frontier,
     plot_dot_vs_shape,
@@ -83,13 +76,7 @@ from src.plots import (
     plot_silent_and_van,
     plot_twin_roads,
 )
-from src.run_pipeline import (
-    fit_and_predict_lgbm,
-    fit_and_predict_ols,
-    realised_excess_ruc_1yr,
-)
-
-from IPython.display import Markdown
+from src.run_pipeline import audit_table, check_fit, verify_results
 
 
 def md_table(frame: pd.DataFrame) -> Markdown:
@@ -110,66 +97,34 @@ test_2026 = df[df["iriaasta"] == 2026].reset_index(drop=True)
 enc = RoadEncoder.fit(train)
 
 res_dir = ARTICLE_DIR / "results"
-summary_meta = json.loads((res_dir / "summary.json").read_text(encoding="utf-8"))
+summary_meta = verify_results()
 post_summary = pd.read_csv(res_dir / "posterior_summary.csv", index_col=0)
-draws = {k: np.asarray(v) for k, v in np.load(res_dir / "posterior_global_draws.npz").items()}
+with np.load(res_dir / "posterior_global_draws.npz") as archive:
+    draws = dict(archive)
 frontier_df = pd.read_csv(res_dir / "budget_frontier.csv")
 frontier_static_df = pd.read_csv(res_dir / "budget_frontier_static_scored.csv")
 
-# Recompute or load derived 2026 audit & 2031 forecast tables cleanly from cached draws
-audit_cache = res_dir / "audit_2026.parquet"
-fc_cache = res_dir / "forecast_2031.parquet"
-
-if audit_cache.exists():
-    audit_df = pd.read_parquet(audit_cache)
-else:
-    pred_bayes = predict_unseen_segments(test_2026, enc, draws, seed=123)
-    pred_ols = fit_and_predict_ols(train, test_2026, enc)
-    pred_lgb = fit_and_predict_lgbm(train, test_2026, enc)
-    audit_df = test_2026[[
-        "oid", "tee_number", "tee_nimi", "family", "regioon_nimi", "road_class",
-        "maint_group", "age_at_survey", "kal", "heavy_aadt", "iri", "iri_crit",
-        "is_critical", "pikkus", "repair_fresh_iri", "share_sapa", "share_vaab", "share_ar",
-    ]].copy()
-    audit_df["real_ruc_1yr"] = realised_excess_ruc_1yr(test_2026)
-    for tag, p in [("ols", pred_ols), ("lgb", pred_lgb), ("bayes", pred_bayes)]:
-        audit_df[f"{tag}_med"] = p["pred_median"]
-        audit_df[f"{tag}_q10"] = p["q10"]
-        audit_df[f"{tag}_q90"] = p["q90"]
-        audit_df[f"{tag}_p_crit"] = p["p_crit"]
-        audit_df[f"{tag}_d5"] = p["delta_5yr_median"]
-
-if fc_cache.exists():
-    fc_df = pd.read_parquet(fc_cache)
-else:
-    fc = forecast_anchored(df, enc, draws, target_year=2031, horizon_years=5, zero_heavy=False, seed=2026)
-    fc_df = df[[
-        "oid", "tee_number", "tee_nimi", "alguskm", "loppkm", "pikkus", "family",
-        "regioon_nimi", "road_class", "maint_group", "iriaasta", "kataasta",
-        "age_at_survey", "kal", "heavy_aadt", "frost", "iri", "iri_warn", "iri_crit",
-        "is_critical", "repair_cost_eur", "repair_fresh_iri",
-        "share_sapa", "share_vaab", "share_ar", "x_3301", "y_3301",
-    ]].copy()
-    for k, v in fc.items():
-        fc_df[k] = v
+# Rebuild the plotted predictions from the verified full fit.
+audit_df = audit_table(train, test_2026, enc, draws)
+fc_df = df.assign(**forecast_anchored(df, enc, draws, horizon_years=0))
 
 print(f"Register rows: {n_raw:,} | Excluded cobblestone: {n_cobble} | Modeled paved segments: {len(df):,}")
-print(f"Modeled length: {df['pikkus'].sum()/1000:,.1f} km | Past critical now: {df['is_critical'].mean()*100:.2f}%")
+print(f"Modeled length: {df['pikkus'].sum()/1000:,.1f} km | Above proxy at survey: {df['is_critical'].mean()*100:.2f}%")
 ```
 
     Register rows: 126,936 | Excluded cobblestone: 3 | Modeled paved segments: 126,933
-    Modeled length: 12,582.2 km | Past critical now: 8.91%
+    Modeled length: 12,582.2 km | Above proxy at survey: 8.91%
 
-Every count reconciles exactly before modeling begins. The raw WFS pull contains **126,936** segments; excluding three legacy cobblestone (`munakivitee`) segments leaves **126,933** paved segments (**12,582.1 km**), with zero missing covariates.
+The assembled table contains 126,936 segments. Removing three cobblestone sections (`munakivitee`) leaves 126,933. The recorded predictors have no missing values.
 
 | Metric | Value |
 |----|---:|
 | National paved segments modeled (100 m) | 126,933 (3 cobblestone excluded) |
-| Modeled network length | 12,582.1 km |
+| Modeled network length | 12,582.2 km |
 | Covariate coverage (pavement, age, traffic, region, class) | 100.0% |
 | Survey waves: 2023 / 2024 / 2025 (training split) | 429 / 439 / 62,730 (total 63,598) |
-| Survey wave: 2026 (unseen holdout audit) | 63,335 |
-| Above official critical IRI limit at survey | 8.91% (8.60% in ≤2025; 9.23% in 2026) |
+| Survey wave: 2026 (excluded from fitting) | 63,335 |
+| Above the proxy threshold at survey | 8.91% (8.59% in 2023–2025, 9.23% in 2026) |
 
 Code
 
@@ -179,15 +134,15 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 1: Estonia’s national paved network (126,933 segments, 12,582 km), drawn directly from WFS segment midpoints and coloured by measured IRI divided by each segment’s official critical limit.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-1.png" class="img-fluid figure-img" alt="Map of Estonia with the paved road network coloured by IRI relative to the rural cutoff." />
+<figcaption>Figure 1: Measured roughness relative to the rural threshold proxy. A value above one marks a crossing at the last survey.</figcaption>
 </figure>
 
-One detail stays invisible on a static map: the survey cadence. Transpordiamet’s laser vans cover roughly half of the national network each summer. Half of the readings in the December 2026 snapshot come from summer 2026, and the other half come from 2025 (with 868 segments still dated 2023 or 2024). A road register is always a composite of different survey summers, and the asphalt keeps aging after the van moves on.
+The map combines four survey years. About half the readings date from 2026. Most of the rest come from 2025, but 868 still date from 2023 or 2024. The asphalt keeps aging after the van moves on.
 
 ## Why old roads look fine in the register
 
-Suppose we inspect the 63,598 training segments (`<= 2025` waves) the standard way: plot roughness against pavement age by material, and plot roughness against heavy-vehicle traffic.
+Start with the 63,598 segments surveyed before 2026. How does roughness vary with pavement age and heavy traffic?
 
 Code
 
@@ -197,139 +152,192 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-naive-paradox-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 2: Two misleading patterns in the static register. Left: median measured IRI by pavement age flattens across decades for managed surfaces. Right: the heaviest-trafficked deciles are the smoothest roads in Estonia.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-naive-paradox-output-1.png" class="img-fluid figure-img" alt="Age curves for four pavement families and median IRI by heavy-traffic decile." />
+<figcaption>Figure 2: The age curves show bins up to 70 years with at least 40 readings per material. The busiest heavy-traffic decile has the lowest median roughness.</figcaption>
 </figure>
 
-During the Second World War, Abraham Wald examined bullet-hole maps on returning aircraft and pointed out that analysts were studying the survivors (Mangel & Samaniego, 1984). Estonia’s road table has the same selection geometry. A section that deteriorates quickly is milled and resurfaced, re-entering the file at age zero with fresh roughness near `0.8 mm/m`. A pavement that survives thirty years without resurfacing belongs disproportionately to gentle ground, lighter loads, or forgiving local standards. Meanwhile, the busiest freight corridors are built with deeper structural bases and stone-mastic asphalt (`killustikmastiksasfalt`), then repaired before roughness climbs.
+Stone mastic has a median IRI of 0.82 mm/m up to age three and 0.75 at 16–22 years. Asphalt concrete rises from 0.76 to 1.51 over the same bins. The busiest heavy-traffic decile has a median of 0.83, against 2.80 for the quietest.
 
-Any unconstrained regression or gradient-boosted tree trained directly on this snapshot absorbs that management policy as if it were physical wear. Ask it what happens if a stretch is left unmaintained for five more years, and a tree model happily predicts that many roads get smoother on their own. More flexible learners cannot cure a structural identification problem; the model itself has to encode what the static file hides.
+Abraham Wald faced a related selection problem when he studied damage to aircraft that returned from combat (Mangel & Samaniego, 1984). The register also shows survivors. If crews replace fast-wearing surfaces early, those surfaces disappear from the older age groups. Busy corridors may also have stronger construction or more frequent repairs.
+
+The pattern does not imply that trucks smooth asphalt. A flexible regression can learn these patterns without learning what happens when repairs stop.
 
 ## A dimension-aware wear model in `pymc.dims`
 
-Three domain facts narrow the space of plausible trajectories before MCMC draws a single sample:
+How much of a rough reading belongs to the individual segment, and how much does it share with other segments? With one reading per segment, an independent segment effect and measurement noise compete for the same variation.
 
-1.  **Pavements do not heal without repair.** Wear rates must be strictly positive.
-2.  **Materials start at different baselines.** Stone-mastic asphalt and dense asphalt concrete are laid near `0.8 mm/m`, whereas bitumen-stabilised mixes and surface-dressed gravel start rougher.
-3.  **Roads are built in stretches, not isolated 100-metre cubes.** Adjacent 100 m segments paved in the same year on the same road share subgrade, mix batch, and drainage.
+A **construction cohort** groups segments by road number, construction year, material family, survey year, management region and road class. The model calls this dimension `stretch`. Cohorts can include separate sections of the same road. They need not be contiguous or share a carriageway.
 
-That third point solves a subtle statistical pitfall. Earlier prototypes placed a latent random effect \eta_i on every single 100 m segment (N = 1 observation per latent parameter). With only one measurement per segment, per-segment \eta_i competes directly with observation noise \sigma\_{f(i)}, creating bimodal ridges and slow MCMC mixing. Grouping segments by **construction stretch** (road number \times construction year \times pavement family \times survey wave: **2,844 stretches** in training and **5,242** across the full network, median **11 segments per stretch**) cleanly separates within-stretch roughness variation (\sigma\_{f}) from between-stretch temperament (s\_\eta).
+Training covers **2,876 cohorts** with a median of 11 readings. Of the 5,312 cohorts across all waves, 907 contain one segment. Replicated cohorts help estimate the variation within and between groups. Singletons borrow those estimates.
 
-For each construction stretch g with family f_g, region r_g, road class c_g, age a_g, and standardised log heavy-vehicle count h_g:
+**Cohort size carries information.** Among the 502 singletons in training, 45.8% exceed the cutoff. Among the 11,341 segments in cohorts larger than 100, only 1.4% do. Each model gets the log of the cohort size relative to ten readings. Survey coverage and how crews divide up a road can affect that count.
+
+The model assumes positive wear without repairs. Let f_g, r_g, c_g and a_g denote the material family, region, class and age of cohort g. Age equals survey year minus construction year, with a minimum of half a year.
+
+Heavy traffic counts trucks and buses per day. The encoder standardises the log of one plus this count using the training mean and standard deviation. It clips the result to \[-2.5,2.5\] before averaging within each cohort. That mean, h_g, enters the ten-year wear scale:
 
 \text{wear}\_{10,g} = \exp\\\big(r_0 + r\_{\text{fam}}\[f_g\] + u\_{\text{reg}}\[r_g\] + u\_{\text{cls}}\[c_g\] + \beta\_{\text{heavy}}\\ h_g\big)
 
-\mu_g = \log\\\Big(\text{iri0}\[f_g\] + \text{wear}\_{10,g} \cdot \left(\frac{a_g}{10}\right)^{\gamma}\Big)
+s_g = \beta\_{\text{size}}\log(n_g/10), \qquad \mu_g = \log\\\Big(\text{iri0}\[f_g\] + \text{wear}\_{10,g} \cdot \left(\frac{a_g}{10}\right)^{\gamma}\Big) + s_g
 
 \theta_g \sim \mathcal{N}(\mu_g,\\ s\_\eta), \qquad \log(\text{IRI}\_i) \sim \mathcal{N}\\\big(\theta\_{g(i)} + \beta\_{\text{frost}}\\\text{frost}\_i,\\ \sigma\[f_i\]\big)
 
-Two parameterization choices make NUTS fly here:
+The model measures age in decades, with \gamma controlling the curvature of wear. The baseline \text{iri0} refers to a cohort of ten segments, where the size adjustment s_g vanishes. The cohort shares a log roughness \theta_g. The frost flag shifts individual readings. The Normal distributions above use standard deviations.
 
-- **Age scaling at 10 years (`age / 10`)** centers \log(a_g / 10) near zero, breaking the strong collinearity between baseline log-wear r_0 and the power-law exponent \gamma.
-- **Centered stretch means (`theta_stretch ~ Normal(mu_stretch, s_eta)`)** exploit the fact that each stretch holds ~11–22 segments on average. The 63,598 segment readings pin `theta_stretch` directly, leaving global parameters (`iri0`, `r0`, `u_cls`, `b_heavy`, `gamma`) orthogonal and fast to sample.
+**Adjacent readings carry less information than independent ones.** The last equation describes one reading at a time. Within a cohort and carriageway, residuals follow a first-order autoregression. Neighbours have correlation \rho, segments two steps apart have correlation \rho^2, and a gap starts a new run. The training sample contains 60,146 adjacent pairs.
 
-Writing this model in **PyMC 6.5’s `pymc.dims`** (`import pymc.dims as pmd`) makes all five structural axes explicit (`family`, `region`, `road_class`, `stretch`, and `segment`), so zero-sum constraints (`core_dims`) and cross-level indexing stay self-documenting without manual shape manipulation.
+The code uses five named dimensions: `family`, `region`, `road_class`, `stretch` and `segment`. Each cohort has a centered log roughness. The four regional offsets use a noncentered parameterization so the sampler can explore small regional spreads.
 
 ``` sourceCode
-def build_dims_model(df_in: pd.DataFrame, encoder: RoadEncoder) -> pm.Model:
-    stretch_codes, stretch_labels = pd.factorize(make_stretch_id(df_in), sort=True)
+def cohort_index(df):
+    """Count complete survey cohorts without consulting any roughness readings."""
+    codes, labels = pd.factorize(make_stretch_id(df), sort=True)
+    return codes, labels, np.log(np.bincount(codes) / 10.0)
+```
+
+``` sourceCode
+def contiguous_pairs(df, codes):
+    """Return positional indices of touching segments on the same carriageway and cohort."""
+    carriageway = df["soidutee_nr"].to_numpy()
+    start = df["alguskm"].to_numpy()
+    end = df["loppkm"].to_numpy()
+    order = np.lexsort((start, carriageway, codes))
+    left, right = order[:-1], order[1:]
+    linked = (
+        (codes[left] == codes[right]) & (carriageway[left] == carriageway[right])
+        & (end[left] == start[right])
+    )
+    return left[linked], right[linked]
+```
+
+``` sourceCode
+def cohort_design(df: pd.DataFrame, enc: RoadEncoder) -> tuple[np.ndarray, pd.DataFrame]:
+    """Encode complete cohorts before batching. Only traffic varies within the design keys."""
+    stretch_codes, stretch_labels, log_size = cohort_index(df)
     tmp = pd.DataFrame({
         "sc": stretch_codes,
-        "fam": encoder.encode_family(df_in),
-        "reg": encoder.encode_region(df_in),
-        "cls": encoder.encode_road_class(df_in),
-        "hz": encoder.encode_heavy(df_in),
-        "age_rel": df_in["age_at_survey"].to_numpy(dtype=float) / AGE_REF,
+        "fam": enc.encode_family(df),
+        "reg": enc.encode_region(df),
+        "cls": enc.encode_road_class(df),
+        "hz": enc.encode_heavy(df),
+        "age_rel": df["age_at_survey"].to_numpy(dtype=float) / AGE_REF,
     })
     st = tmp.groupby("sc", sort=True).agg(
-        fam=("fam", "first"), reg=("reg", "first"), cls=("cls", "first"),
-        hz=("hz", "mean"), age_rel=("age_rel", "first"),
+        fam=("fam", "first"),
+        reg=("reg", "first"),
+        cls=("cls", "first"),
+        hz=("hz", "mean"),
+        age_rel=("age_rel", "first"),
     )
 
+    st["log_size"] = log_size
+    st.index = stretch_labels
+    return stretch_codes, st
+```
+
+``` sourceCode
+def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
+    """Build the centered stretch-hierarchical deterioration model using `pymc.dims`."""
+    stretch_codes, st = cohort_design(df, enc)
+    left, right = contiguous_pairs(df, stretch_codes)
+    lag = np.arange(len(df), dtype=np.int32)
+    lag[right] = left
     coords = {
-        "family": encoder.families,
-        "region": encoder.regions,
-        "road_class": encoder.road_classes,
-        "stretch": stretch_labels.to_numpy(),
-        "segment": np.arange(len(df_in)),
+        "family": enc.families,
+        "region": enc.regions,
+        "road_class": enc.road_classes,
+        "stretch": st.index.to_numpy(),
+        "segment": np.arange(len(df)),
     }
     with pm.Model(coords=coords) as model:
-        # Stretch-level named inputs
+        # Stretch-level covariates
         str_fam = pmd.Data("str_fam", st["fam"].to_numpy(dtype=np.int32), dims="stretch")
         str_reg = pmd.Data("str_reg", st["reg"].to_numpy(dtype=np.int32), dims="stretch")
         str_cls = pmd.Data("str_cls", st["cls"].to_numpy(dtype=np.int32), dims="stretch")
         str_hz = pmd.Data("str_hz", st["hz"].to_numpy(dtype=float), dims="stretch")
+        log_size = pmd.Data("log_size", st["log_size"].to_numpy(), dims="stretch")
         str_age_rel = pmd.Data("str_age_rel", st["age_rel"].to_numpy(dtype=float), dims="stretch")
 
-        # Segment-level named inputs
-        fam_idx = pmd.Data("fam_idx", encoder.encode_family(df_in), dims="segment")
+        # Segment-level covariates & log-IRI response
+        fam_idx = pmd.Data("fam_idx", enc.encode_family(df), dims="segment")
         str_idx = pmd.Data("str_idx", stretch_codes.astype(np.int32), dims="segment")
-        frost = pmd.Data("frost", df_in["frost"].to_numpy(dtype=float), dims="segment")
-        log_iri_obs = pmd.Data("log_iri_obs", np.log(df_in["iri"].to_numpy(dtype=float)), dims="segment")
+        frost = pmd.Data("frost", df["frost"].to_numpy(dtype=float), dims="segment")
+        log_iri_obs = pmd.Data("log_iri_obs", np.log(df["iri"].to_numpy(dtype=float)), dims="segment")
+        prev = pmd.Data("prev", lag, dims="segment")
+        linked = pmd.Data("linked", (lag != np.arange(len(df))).astype(float), dims="segment")
 
-        # Priors with explicit named dims and core_dims
+        # Pavement-family baseline roughness at construction (age -> 0)
         iri0 = pmd.LogNormal("iri0", mu=np.log(1.3), sigma=0.45, dims="family")
+
+        # Strictly positive 10-year wear scale on the log scale
         r0 = pmd.Normal("r0", mu=np.log(0.5), sigma=0.8)
         r_fam = pmd.ZeroSumNormal("r_fam", sigma=1.0, core_dims="family", dims="family")
         sigma_reg = pmd.HalfNormal("sigma_reg", sigma=0.3)
-        u_reg = pmd.ZeroSumNormal("u_reg", sigma=sigma_reg, core_dims="region", dims="region")
+        # The four regional offsets can collapse toward zero in small samples.
+        z_reg = pmd.ZeroSumNormal("z_reg", sigma=1.0, core_dims="region", dims="region")
+        u_reg = pmd.Deterministic("u_reg", sigma_reg * z_reg)
         u_cls = pmd.ZeroSumNormal("u_cls", sigma=0.6, core_dims="road_class", dims="road_class")
-        b_heavy = pmd.Normal("b_heavy", mu=0.2, sigma=0.3)  # physics prior: axles wear roads
-        b_frost = pmd.Normal("b_frost", mu=0.2, sigma=0.3)  # physics prior: frost heave adds roughness
+        b_heavy = pmd.Normal("b_heavy", mu=0.2, sigma=0.3)  # gentle physics prior: axles wear roads
+        b_frost = pmd.Normal("b_frost", mu=0.2, sigma=0.3)  # gentle physics prior: frost heave adds roughness
         gamma = pmd.TruncatedNormal("gamma", mu=1.0, sigma=0.4, lower=0.15, upper=2.5)
 
         wear_10 = pmd.math.exp(
             r0 + r_fam[str_fam] + u_reg[str_reg] + u_cls[str_cls] + b_heavy * str_hz
         )
-        mu_stretch = pmd.math.log(iri0[str_fam] + wear_10 * (str_age_rel ** gamma))
+        b_size = pmd.Normal("b_size", mu=0, sigma=0.2)
+        mu_stretch = pmd.math.log(iri0[str_fam] + wear_10 * (str_age_rel ** gamma)) + b_size * log_size
 
+        # Each reading in a cohort shares this latent log roughness.
         s_eta = pmd.HalfNormal("s_eta", sigma=0.5)
         theta_stretch = pmd.Normal("theta_stretch", mu=mu_stretch, sigma=s_eta, dims="stretch")
 
+        # Exact AR(1) likelihood factored in road order. Previous readings are
+        # conditioned on here only, never supplied to unseen-wave predictions.
         sigma = pmd.HalfNormal("sigma", sigma=0.4, dims="family")
+        rho = pmd.Beta("rho", alpha=2, beta=2)
+        r = rho * linked
+        theta = theta_stretch[str_idx]
+        previous_error = log_iri_obs[prev] - theta - b_frost * frost[prev]
         pmd.Normal(
             "log_iri",
-            mu=theta_stretch[str_idx] + b_frost * frost,
-            sigma=sigma[fam_idx],
+            mu=theta + b_frost * frost + r * previous_error,
+            sigma=sigma[fam_idx] * pmd.math.sqrt(1 - r**2),
             observed=log_iri_obs,
         )
-    return model
 
-# Live verification fit on a 10,000-segment sample of the <=2025 training waves
-demo_df = train.sample(n=10_000, random_state=42).reset_index(drop=True)
-t0 = time.time()
-demo_model = build_dims_model(demo_df, enc)
-with demo_model:
-    demo_idata = pm.sample(
-        nuts_sampler="nutpie",
-        draws=500,
-        tune=500,
-        chains=4,
-        progressbar=False,
-        random_seed=42,
-    )
-demo_sec = time.time() - t0
-demo_summ = az.summary(demo_idata, var_names=["b_heavy", "b_frost", "gamma", "s_eta"])
-print(f"Live pymc.dims verification fit (10,000 segments, 4 chains): {demo_sec:.1f}s | "
-      f"divergences={int(demo_idata.sample_stats['diverging'].sum())} | "
-      f"max R-hat={demo_summ['r_hat'].max():.3f}")
-print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
+    return model
 ```
 
-    NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
+The live example selects 500 complete training cohorts rather than individual segments. It uses the same model as the full fit. The figures and decision tables use the separate full fit.
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
-               mean      sd ess_bulk r_hat
-    b_heavy  -0.303   0.024      886  1.01
-    b_frost   0.056  0.0194     1470  1.00
-    gamma     0.679   0.042      226  1.02
-    s_eta    0.2408  0.0061      795  1.00
+``` sourceCode
+ids = make_stretch_id(train)
+sample = np.random.default_rng(42).choice(np.unique(ids), size=500, replace=False)
+demo = train[ids.isin(sample)].reset_index(drop=True)
+with build_deterioration_model(demo, enc):
+    demo_idata = pm.sample(
+        nuts_sampler="nutpie", draws=2000, tune=1500, chains=4,
+        target_accept=0.95, progressbar=False, random_seed=42,
+    )
+demo_stats = check_fit(demo_idata)
+print(f"Live fit: {len(demo):,} segments in {len(sample)} cohorts")
+print(f"Divergences: {demo_stats['divergences']} | Max R-hat: {demo_stats['max_rhat']:.4f}")
+print(f"Min ESS: bulk {demo_stats['min_ess_bulk']:.0f}, tail {demo_stats['min_ess_tail']:.0f}")
+print(f"Min E-BFMI: {demo_stats['min_bfmi']:.3f}")
+```
 
-On the full **63,598-segment** training split (`2,000` draws \times `4` chains, `1,500` tune steps), `nutpie` completes in **46.8 seconds** with **0 divergences**, **`max R-hat = 1.005`**, and **`min bulk ESS = 558`** across every global parameter.
+    NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, z_reg, u_cls, b_heavy, b_frost, gamma, b_size, s_eta, theta_stretch, sigma, rho]
+
+    Live fit: 10,647 segments in 500 cohorts
+    Divergences: 0 | Max R-hat: 1.0058
+    Min ESS: bulk 593, tail 951
+    Min E-BFMI: 0.850
+
+The full fit uses four `nutpie` chains with 1,500 tuning steps and 4,000 retained draws per chain. The [appendix](#full-fit-sampling-diagnostics) reports diagnostics across all parameters, including the cohort effects.
 
 ### What 63,598 training segments taught the posterior
 
-Every global parameter from the full training fit is reported below, including frost heave, all five pavement families, all four management regions, and all three road classes.
+The table shows selected estimates from the full fit. The material baselines describe the model at age zero. They are extrapolations, especially for materials that no longer appear on new roads.
 
 Code
 
@@ -349,9 +357,11 @@ show_rows = [
     ("u_reg[Põhja-Eesti]", "Region log-wear: Põhja-Eesti (North)"),
     ("b_heavy", "Heavy-vehicle log-wear (per SD log heavy AADT)"),
     ("b_frost", "Frost-heave offset on log IRI (+1 if flagged)"),
+    ("b_size", "Log cohort size coefficient"),
+    ("rho", "Adjacent residual correlation"),
     ("gamma", "Age curve exponent (gamma)"),
-    ("s_eta", "Between-stretch temperament spread (s_eta)"),
-    ("sigma[asphalt_concrete]", "Within-stretch log-IRI SD (asphalt concrete)"),
+    ("s_eta", "Between-cohort log-IRI SD"),
+    ("sigma[asphalt_concrete]", "Within-cohort log-IRI SD (asphalt concrete)"),
 ]
 tbl = pd.DataFrame([
     {
@@ -387,129 +397,143 @@ md_table(tbl)
 <tbody>
 <tr class="odd">
 <td>Fresh baseline IRI: stone mastic (SMA)</td>
-<td>0.802</td>
-<td>0.067</td>
-<td>1,322</td>
-<td>1.002</td>
+<td>1.018</td>
+<td>0.054</td>
+<td>2,108</td>
+<td>1.001</td>
 </tr>
 <tr class="even">
 <td>Fresh baseline IRI: asphalt concrete</td>
-<td>0.779</td>
-<td>0.062</td>
-<td>629</td>
+<td>1.059</td>
+<td>0.049</td>
+<td>970</td>
 <td>1.003</td>
 </tr>
 <tr class="odd">
 <td>Fresh baseline IRI: stabilised mix</td>
-<td>1.285</td>
-<td>0.119</td>
-<td>1,196</td>
-<td>1.005</td>
+<td>2.279</td>
+<td>0.086</td>
+<td>1,466</td>
+<td>1.002</td>
 </tr>
 <tr class="even">
 <td>Fresh baseline IRI: oil-shale concrete*</td>
-<td>1.139</td>
-<td>0.322</td>
-<td>2,699</td>
+<td>1.393</td>
+<td>0.404</td>
+<td>2,436</td>
 <td>1.001</td>
 </tr>
 <tr class="odd">
 <td>Fresh baseline IRI: dressed gravel</td>
-<td>1.097</td>
-<td>0.174</td>
-<td>1,529</td>
-<td>1.001</td>
+<td>1.924</td>
+<td>0.126</td>
+<td>1,736</td>
+<td>1.002</td>
 </tr>
 <tr class="even">
 <td>Road class log-wear: main corridors</td>
-<td>-0.849</td>
-<td>0.150</td>
-<td>576</td>
+<td>-0.665</td>
+<td>0.134</td>
+<td>949</td>
 <td>1.003</td>
 </tr>
 <tr class="odd">
 <td>Road class log-wear: secondary roads</td>
-<td>+0.156</td>
-<td>0.071</td>
-<td>761</td>
-<td>1.002</td>
+<td>+0.142</td>
+<td>0.069</td>
+<td>1,218</td>
+<td>1.003</td>
 </tr>
 <tr class="even">
 <td>Road class log-wear: local national roads</td>
-<td>+0.693</td>
-<td>0.087</td>
-<td>579</td>
-<td>1.003</td>
+<td>+0.523</td>
+<td>0.075</td>
+<td>1,000</td>
+<td>1.002</td>
 </tr>
 <tr class="odd">
 <td>Region log-wear: Ida-Eesti (East)</td>
-<td>-0.033</td>
-<td>0.023</td>
-<td>11,979</td>
+<td>-0.003</td>
+<td>0.024</td>
+<td>8,649</td>
 <td>1.000</td>
 </tr>
 <tr class="even">
 <td>Region log-wear: Lääne-Eesti (West)</td>
-<td>+0.009</td>
-<td>0.017</td>
-<td>12,818</td>
-<td>1.001</td>
+<td>-0.033</td>
+<td>0.021</td>
+<td>10,690</td>
+<td>1.000</td>
 </tr>
 <tr class="odd">
 <td>Region log-wear: Lõuna-Eesti (South)</td>
-<td>+0.064</td>
-<td>0.019</td>
-<td>8,982</td>
+<td>+0.074</td>
+<td>0.022</td>
+<td>9,364</td>
 <td>1.000</td>
 </tr>
 <tr class="even">
 <td>Region log-wear: Põhja-Eesti (North)</td>
-<td>-0.040</td>
-<td>0.021</td>
-<td>11,622</td>
+<td>-0.039</td>
+<td>0.025</td>
+<td>8,946</td>
 <td>1.000</td>
 </tr>
 <tr class="odd">
 <td>Heavy-vehicle log-wear (per SD log heavy AADT)</td>
-<td>-0.249</td>
-<td>0.018</td>
-<td>2,807</td>
+<td>-0.225</td>
+<td>0.019</td>
+<td>6,637</td>
 <td>1.001</td>
 </tr>
 <tr class="even">
 <td>Frost-heave offset on log IRI (+1 if flagged)</td>
-<td>+0.060</td>
+<td>+0.057</td>
 <td>0.008</td>
-<td>9,370</td>
+<td>18,128</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>Log cohort size coefficient</td>
+<td>-0.168</td>
+<td>0.004</td>
+<td>7,428</td>
+<td>1.000</td>
+</tr>
+<tr class="even">
+<td>Adjacent residual correlation</td>
+<td>0.428</td>
+<td>0.004</td>
+<td>11,928</td>
 <td>1.000</td>
 </tr>
 <tr class="odd">
 <td>Age curve exponent (gamma)</td>
-<td>0.397</td>
-<td>0.024</td>
-<td>833</td>
+<td>0.635</td>
+<td>0.042</td>
+<td>1,051</td>
 <td>1.003</td>
 </tr>
 <tr class="even">
-<td>Between-stretch temperament spread (s_eta)</td>
-<td>0.318</td>
-<td>0.005</td>
-<td>9,427</td>
+<td>Between-cohort log-IRI SD</td>
+<td>0.233</td>
+<td>0.004</td>
+<td>10,022</td>
 <td>1.000</td>
 </tr>
 <tr class="odd">
-<td>Within-stretch log-IRI SD (asphalt concrete)</td>
-<td>0.277</td>
-<td>0.001</td>
-<td>17,605</td>
-<td>1.001</td>
+<td>Within-cohort log-IRI SD (asphalt concrete)</td>
+<td>0.284</td>
+<td>0.002</td>
+<td>18,140</td>
+<td>1.000</td>
 </tr>
 </tbody>
 </table>
-<figcaption>Table 1: Posterior summary of global parameters fit on the 63,598 training segments (&lt;= 2025 waves, 2,000 draws x 4 chains via nutpie).</figcaption>
+<figcaption>Table 1: Selected estimates from 16,000 draws across the four chains. The training sample contains 63,598 segments.</figcaption>
 </figure>
 
-*\*Estonia’s legacy Soviet-era oil-shale ash concrete (`põlevkivituhkbetoon`) has zero segments younger than 20 years in the register, which explains its wider baseline uncertainty (`SD = 0.32`).*
+*\*The youngest oil-shale ash concrete in the snapshot was 34 years old at survey.*
 
 Code
 
@@ -519,28 +543,39 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-prior-vs-posterior-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 3: Prior versus posterior on the parameters where data and physics argue (heavy traffic and age curvature), alongside the confirmed road-class hierarchy and positive frost-heave effect.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-prior-vs-posterior-output-1.png" class="img-fluid figure-img" alt="Prior and posterior distributions of the heavy-traffic coefficient and age exponent, with intervals for road class and frost." />
+<figcaption>Figure 3: The fitted heavy-traffic coefficient changes sign relative to the prior mean. The fitted age curve is concave.</figcaption>
 </figure>
 
-Four findings stand out immediately:
+**The traffic result survives adjustment.** The heavy-vehicle coefficient has a prior mean of +0.2 and a posterior mean of −0.225. Even within a road class and material family, heavier traffic predicts a smaller wear scale. The snapshot cannot tell whether construction, maintenance or another factor explains that association.
 
-- **Road class dominates regional differences.** Once `road_class` enters explicitly, local national roads (`u_cls = +0.69`) accumulate roughness roughly **4.7 times faster** than main corridors (`u_cls = -0.85`), holding pavement material, age, and traffic equal. Regional spreads tighten considerably (`Lõuna-Eesti` highest at `+0.065`, `Põhja-Eesti` lowest at `-0.040`).
-- **Two priors lost arguments with the data, openly.** We placed a gentle positive prior on heavy traffic (`Normal(+0.2, 0.3)`), reflecting axle-load physics; 63,598 segments pushed `b_heavy` to **`-0.249`**. We centered the age exponent `gamma` on linear wear (`1.0`); survivorship flattened it to **`0.397`**. Both numbers measure Estonia’s active maintenance policy inside the snapshot. Keeping `wear_10` strictly positive ensures that even with `b_heavy < 0`, the model never predicts that neglect heals a road, and the flattened `gamma` makes our forward wear projections conservative lower bounds.
-- **Frost heave is cleanly positive.** Segments intersecting Transpordiamet’s frost-heave layer sit **`+0.060`** higher on the log-IRI scale (about **+6.2%** rougher, `ESS = 9,370`, `R-hat = 1.00`).
-- **Between-stretch temperament separates from segment noise.** Between-stretch spread `s_eta = 0.318` (`ESS = 9,427`) and within-stretch noise `sigma = 0.255–0.277` (`ESS > 17,000`) converge cleanly with zero ridge pathology.
+The age exponent has a posterior mean of 0.635. At that value, the curve rises more slowly as pavement ages. The model rules out spontaneous improvement by construction. The data alone cannot establish that shape.
 
-## Two roads, one number, different odds
+Road class separates the fitted wear scales more than region does. The local and main coefficients differ by 1.19 on the log scale. The largest regional contrast is 0.11. The frost flag adds 0.057 to fitted log IRI.
 
-How do we turn a cross-sectional fit into a forward roughness projection to **2031** (five years past the 2026 snapshot)? Because \log(\text{IRI}\_i) is Gaussian given stretch log-roughness \theta_g, each construction stretch’s temperament residual \eta_g = \theta_g - \mu_g has an **exact closed-form conjugate Normal posterior** given all observed 100 m segments \\y_i\\\_{i \in g} on that stretch:
+The size coefficient is −0.168. Doubling the cohort size predicts about 11% lower median roughness, other inputs held fixed. Extending a survey would not make the road smoother.
 
-v_g = \left(\frac{1}{s\_\eta^2} + \sum\_{i \in g}\frac{1}{\sigma\_{f(i)}^2}\right)^{-1}, \qquad m_g = v_g \sum\_{i \in g}\frac{y_i - \mu\_{\text{det},i}}{\sigma\_{f(i)}^2}, \qquad \eta_g \mid \mathbf{y}\_g \sim \mathcal{N}(m_g, v_g).
+## Two roads, one reading, different risks
 
-Conditioning on the whole stretch pools away single-segment laser glitches while picking up stretches that wore unusually fast for their age and class. For any target year t after survey year t_i, we anchor each segment at its measured roughness \text{IRI}\_i and add strictly positive incremental wear:
+Return to the two roads in the opening. How much rougher is each cohort than the model would predict from its characteristics?
 
-\text{IRI}\_i(t) = \text{IRI}\_i + \exp\\\big(\eta\_{g(i)} + \beta\_{\text{frost}}\\\text{frost}\_i\big)\\\text{wear}\_{10,i} \left\[\left(\frac{a_i + (t - t_i)}{10}\right)^{\gamma} - \left(\frac{a_i}{10}\right)^{\gamma}\right\].
+Write y_i = \log(\text{IRI}\_i) and \mu\_{\text{det},i} = \mu\_{g(i)} + \beta\_{\text{frost}}\\\text{frost}\_i. The cohort offset is \eta_g = \theta_g - \mu_g. Conditional on a draw of the global parameters \phi, the Normal likelihood gives an exact update:
 
-Look at what that equation reveals on two real local asphalt-concrete segments in maintenance group `C3` (official critical limit `3.8 mm/m`), carrying nearly identical roughness in today’s register (`3.16` vs `3.17 mm/m`) and comparable daily traffic (`709` vs `640` vehicles/day):
+w_i = 1 - d_i \frac{\rho}{1+\rho}, \qquad v_g = \left(\frac{1}{s\_\eta^2} + \frac{\sum\_{i \in g} w_i}{\sigma\_{f_g}^2}\right)^{-1}
+
+m_g = \frac{v_g}{\sigma\_{f_g}^2}\sum\_{i \in g} w_i(y_i - \mu\_{\text{det},i}), \qquad \eta_g \mid \mathbf{y}\_g,\phi \sim \mathcal{N}(m_g, \sqrt{v_g}).
+
+Here v_g denotes the conditional variance and d_i counts the neighbours that touch segment i in its run. At the fitted correlation of 0.428, an isolated reading gets weight 1, an endpoint 0.70 and an interior reading 0.40.
+
+Each survey wave has its own cohorts. For the projection, the 2026 readings inform their cohort offsets without changing the global fit. The predictions average over 400 global draws, 100 from each chain.
+
+A roughness offset is not a measured wear rate. **The projection assumes that the cohort offset, size adjustment and frost effect all scale future wear.**
+
+It holds the last reading fixed and adds wear without further repairs. For segment i in cohort g, surveyed in year t_i, the scenario gives:
+
+\text{IRI}\_i(t) = \text{IRI}\_i + \exp\\\big(s_g + \eta_g + \beta\_{\text{frost}}\\\text{frost}\_i\big)\\\text{wear}\_{10,g} \left\[\left(\frac{a_g + (t - t_i)}{10}\right)^{\gamma} - \left(\frac{a_g}{10}\right)^{\gamma}\right\].
+
+Both segments have asphalt concrete and the same C3 cutoff of 3.8 mm/m. Their readings differ by just 0.01 mm/m, but the second road has an extra year to reach the cutoff.
 
 Code
 
@@ -550,33 +585,36 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-twin-roads-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 4: Two real Group C3 local asphalt-concrete segments carrying virtually identical file roughness (3.16 vs 3.17 mm/m). Age, stretch history, and survey date drive diverging 2031 trajectories; the posterior expresses that difference as 6% versus 85% odds of crossing 3.8 mm/m.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-twin-roads-output-1.png" class="img-fluid figure-img" alt="The probability of exceeding 3.8 mm/m by 2031 is 6.2% for road A and 84.5% for road B." />
+<figcaption>Figure 4: Each projection starts at the last survey. Shading shows the middle 80% of projected roughness without further repairs.</figcaption>
 </figure>
 
-| Segment | Road | Family & class | File IRI | Survey year | Age | Stretch length | Vehicles/day | 2031 80% interval | P(\> 3.8 by 2031) |
-|----|----|----|---:|---:|---:|---:|---:|----|---:|
-| A | `20170 Märjamaa-Konuvere tee` | Asphalt concrete (local) | 3.16 | 2026 | 8 yrs | 3 segs | 709 | 3.59–3.77 | **6%** |
-| B | `16136 Taebla-Kullamaa tee` | Asphalt concrete (local) | 3.17 | 2025 | 5 yrs | 9 segs | 640 | 3.78–3.96 | **85%** |
+| Segment | Road | Vehicles/day | Cohort size | 2031 IRI, middle 80% | Chance above 3.8 |
+|----|----|---:|---:|---:|---:|
+| A | `20170 Märjamaa-Konuvere tee` | 709 | 3 | 3.58–3.78 | **6.2%** |
+| B | `16136 Taebla-Kullamaa tee` | 640 | 9 | 3.78–4.00 | **84.5%** |
 
-Credit belongs to the right mechanism. The posterior distribution does not *create* the gap between these two roads, nor does it by itself decide that a paving crew should drive to Taebla-Kullamaa tomorrow. Three physical facts in the register create the difference: Segment B reached `3.17` in only five years along a nine-segment stretch that is rough for its age, and its laser reading is already a year older (six years of wear to 2031 instead of five). The model translates those facts into **6% versus 85% odds** of crossing the critical threshold. Whether a repair crew goes to either road still depends on repair cost and traffic value, which come later.
+Segment B would merit a second look under these assumptions. It has younger pavement and an older reading. The fitted curve assigns more wear to those early years. Neither segment has a second reading to check that prediction.
 
-Across the entire modeled network, **1,275.9 km** carry at least 50% odds of sitting past their critical limit by 2031. Of that total, **184.6 km** still appear acceptable in today’s file. Those 184.6 silent kilometres are invisible to any rule that waits for a road to cross its threshold before flagging it.
+The grouping matters too. The three sections in A’s cohort start at kilometres 0, 6.0 and 6.1. Daily traffic ranges from 709 to 3,798 vehicles. Fitting and predicting with the same cohort average keeps the comparison consistent. It does not make these sections interchangeable.
 
-## Auditing on 63,335 unseen 2026 roads
+## What the 2026 survey can test
 
-Before trusting any probability, check what we can test directly. The model above was fit strictly on segments measured in **2025 or earlier** (`63,598` segments). No roughness measurement from the **2026 survey wave** (`63,335` segments) touched training.
+Now set aside the 2026 roughness readings. Can the models predict which segments exceeded their thresholds that year, using only the other fields in the snapshot?
 
-Be precise about what this 2026 holdout tests and what it does **not** test:
+The training set contains 63,598 readings from 2023–2025. The holdout contains 63,335 segments on 638 roads. Both sets include 77 of the same road numbers. This is a new survey wave, not a set of entirely new roads. The predictors come from the assembled snapshot, not an archive of what planners knew before each survey.
 
-- **What it tests:** Given only covariates (pavement family, age, region, road class, heavy traffic, and frost flag, **without** observing 2026 roughness or updating stretch temperament \eta_g), how well does each model predict roughness, construct 80% uncertainty intervals, calibrate threshold probabilities, and rank unseen roads for inspection?
-- **What it does not test:** It does **not** validate the five-year longitudinal 2031 probabilities above (we lack repeated multi-year measurements of the same 100 m segments in the public WFS snapshot), and it does **not** validate the €50M benefit-per-euro portfolio ranking below.
+The 2026 errors prompted two changes. All three models gained a cohort size predictor, and the Bayesian model now accounts for neighbouring errors. None uses the 2026 roughness readings for fitting. An independent test would need a new survey wave.
 
-Two standard baselines sit the exact same 2026 exam on the exact same features: a log-linear **OLS** regression (with per-family residual SDs) and a **LightGBM** suite given every practical advantage (a dedicated L1 median regressor, separate 10th and 90th quantile regressors for 80% intervals, and a dedicated binary classifier fed the official critical limit `iri_crit`).
+For this comparison, the Bayesian prediction averages over the unknown cohort offset and the noise in one reading. It uses no neighbouring readings from 2026. **This comparison cannot validate the five-year projections or the budget ranking.**
 
-### Coherence versus accuracy on one held-out road
+Two baselines use segment traffic instead of cohort averages. Both include age, log age, log cohort size, material, region, class and frost. The log-linear baseline uses a small ridge penalty (`1e-6`) and a residual standard deviation for each family. The tables label this near-OLS fit “OLS”.
 
-Before the full 63,335-segment scorecard, inspect a single held-out 2026 segment (`22252 Lohkva-Kabina-Vanamõisa tee`, local stabilised mix, age 41, critical limit `3.8`, measured 2026 IRI `3.82`).
+LightGBM fits separate models for the median and the 10th and 90th percentiles. Its binary classifier also gets the segment’s proxy threshold. The other methods evaluate their predictive distributions at that threshold.
+
+### Coherence versus accuracy on one held-out segment
+
+Consider `22252 Lohkva-Kabina-Vanamõisa tee`. The segment has a stabilised surface, an age of 41 years and a cutoff of 3.8. The 2026 survey recorded 3.82 mm/m.
 
 Code
 
@@ -586,15 +624,34 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 5: One unseen 2026 road (22252 Lohkva-Kabina-Vanamõisa tee, critical limit 3.8, actual 3.82). LightGBM’s 90th-percentile model reaches 4.13 (past 3.8) while its separate binary classifier claims only a 6.3% chance of exceeding 3.8. The Bayesian posterior produces every summary from one joint distribution.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-1.png" class="img-fluid figure-img" alt="Median and interval predictions for a held-out segment, with the Bayesian density shaded above the cutoff." />
+<figcaption>Figure 5: Three predictions for the same segment. The shaded area under the Bayesian density gives the probability of exceeding the cutoff.</figcaption>
 </figure>
 
-Look closely at what this picture proves and what it does not. All three methods land near the same median (`2.88` to `2.98 mm/m`), so this example demonstrates **internal consistency**, not higher point accuracy. LightGBM’s 90th-percentile model places the upper end of its 80% interval at **`4.13 mm/m`** (well past `3.8`, which mathematically requires more than a 10% tail probability above `3.8`), yet its separate classifier outputs **`6.3%`**. Stitching separate models for point guesses, quantiles, and threshold probabilities allows those models to contradict one another. In the Bayesian model, the median (`2.91`), the 80% range, and the threshold probability (`28.5%`) are all read off one simulated predictive density, so they cannot disagree.
+LightGBM puts the 90th percentile at 4.25 mm/m. Its separate classifier gives a 17.6% probability of exceeding 3.8. Those two predictions agree on this segment.
+
+Across the survey, they disagree on **5,018 segments (7.9%)**. A 90th percentile above the cutoff implies at least a 10% chance of crossing it. The classifier can give less than 10%, or make the opposite error when the percentile falls below the cutoff.
+
+Code
+
+``` sourceCode
+cutoff = audit_df["iri_crit"]
+for model in ("lgb", "ols", "bayes"):
+    upper = audit_df[f"{model}_q90"]
+    risk = audit_df[f"{model}_p_crit"]
+    conflicts = ((upper > cutoff) & (risk < .1)) | ((upper < cutoff) & (risk > .1))
+    print(f"{model}: {conflicts.sum():,} / {len(conflicts):,}")
+```
+
+    lgb: 5,018 / 63,335
+    ols: 0 / 63,335
+    bayes: 0 / 63,335
+
+The Bayesian median of 3.29, the 80% interval of 2.07–5.25 and the crossing probability of 34.8% come from one distribution. As with OLS, the estimates agree by construction. That does not make them accurate.
 
 ### Full 2026 holdout scorecard
 
-Across all **63,335** unseen 2026 segments, the three forecasters separate along clear lines:
+A calibration slope describes how much the predicted log-odds need to spread or shrink. It cannot tell whether the model predicts too many crossings on average. For that, compare each model’s mean probability with the observed share of **9.23%**.
 
 Code
 
@@ -608,25 +665,23 @@ for name in ["OLS", "LightGBM", "Bayesian (pymc.dims)"]:
         "MAE (IRI)": f"{m['mae']:.3f}",
         "80% coverage": f"{m['cov80']*100:.1f}%",
         "Brier (crit)": f"{m['brier']:.4f}",
-        "Calib. slope": f"{m['calib_slope']:.2f}",
-        "5-yr healing": f"{m['heal_5yr_pct']:.1f}%",
-        "Top-10% crit. capture": f"{m['top10_crit_capture']*100:.1f}%",
-        "Top-10% cost (P × traffic)": f"{m['top10_ruc_capture_traffic_weighted_rank']*100:.1f}%",
+        "Mean risk": f"{m['predicted_prevalence']*100:.2f}%",
+        "Intercept": f"{m['calib_intercept']:+.2f}",
+        "Slope": f"{m['calib_slope']:.2f}",
     })
 md_table(pd.DataFrame(audit_rows))
 ```
 
 <figure class="quarto-float quarto-float-tbl figure">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small" style="width:96%;">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small" style="width:98%;">
 <colgroup>
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -634,46 +689,42 @@ md_table(pd.DataFrame(audit_rows))
 <th>MAE (IRI)</th>
 <th>80% coverage</th>
 <th>Brier (crit)</th>
-<th>Calib. slope</th>
-<th>5-yr healing</th>
-<th>Top-10% crit. capture</th>
-<th>Top-10% cost (P × traffic)</th>
+<th>Mean risk</th>
+<th>Intercept</th>
+<th>Slope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>OLS</td>
-<td>0.651</td>
-<td>81.8%</td>
-<td>0.0768</td>
-<td>0.68</td>
-<td>0.0%</td>
-<td>33.6%</td>
-<td>31.8%</td>
+<td>0.644</td>
+<td>81.3%</td>
+<td>0.0754</td>
+<td>10.26%</td>
+<td>-0.58</td>
+<td>0.69</td>
 </tr>
 <tr class="even">
 <td>LightGBM</td>
-<td>0.648</td>
-<td>69.8%</td>
-<td>0.0812</td>
-<td>0.65</td>
-<td>33.3%</td>
-<td>28.1%</td>
-<td>26.0%</td>
+<td>0.614</td>
+<td>68.2%</td>
+<td>0.0746</td>
+<td>8.58%</td>
+<td>-0.42</td>
+<td>0.68</td>
 </tr>
 <tr class="odd">
 <td>Bayesian (pymc.dims)</td>
-<td>0.712</td>
-<td>82.0%</td>
-<td>0.0806</td>
-<td>1.04</td>
-<td>0.0%</td>
-<td>30.8%</td>
-<td>30.0%</td>
+<td>0.647</td>
+<td>82.3%</td>
+<td>0.0744</td>
+<td>8.71%</td>
+<td>-0.32</td>
+<td>0.76</td>
 </tr>
 </tbody>
 </table>
-<figcaption>Table 2: Out-of-sample 2026 audit across 63,335 unseen segments (covariates only). Counterfactual 5-yr healing measures the share of segments predicted to get smoother when age increases by 5 years.</figcaption>
+<figcaption>Table 2: Accuracy and calibration for 63,335 segments in the 2026 survey. Lower mean absolute error (MAE) and Brier scores are better.</figcaption>
 </figure>
 
 Code
@@ -684,27 +735,101 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-2026-audit-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 6: Held-out 2026 wave audit (63,335 segments). Left: reliability curves against the ideal diagonal. The stretch-hierarchical Bayesian model keeps a near-unit calibration slope (1.04 vs 0.68 OLS and 0.65 LightGBM) without flattening in the upper tail, though its intercept sits slightly high because equal-weighted stretches average rougher than segment-weighted highways. Right: share of measured 2026 excess road-user cost captured when inspecting by P(critical) × AADT.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-2026-audit-output-1.png" class="img-fluid figure-img" alt="Reliability curves and the share of estimated excess user cost captured at different inspection budgets." />
+<figcaption>Figure 6: The Bayesian model underestimates risk in several groups but overestimates it in the highest decile. The second panel ranks segments by crossing probability times traffic.</figcaption>
 </figure>
 
-Read the scorecard honestly, warts and all:
+**The average hides errors in both directions.** In the highest risk decile, the Bayesian model predicts 35.7% above the threshold. Only 31.3% exceed it. The calibration slope is 0.76 and the intercept is −0.32.
 
-1.  **Calibration slope is where hierarchy pays off immediately.** OLS (`slope = 0.68`) and LightGBM (`slope = 0.65`) flatten out in the upper tail because they treat 63,598 correlated 100 m segments on 2,844 stretches as independent observations. Our stretch-hierarchical model knows unseen stretches carry between-stretch spread `s_eta = 0.32`, keeping a near-unit logistic calibration slope (**`1.04`**) and holding **`82.0%`** empirical coverage on its 80% intervals (versus LightGBM’s **`69.8%`**). Its curve sits slightly below the diagonal in level because equal-weighted stretches are rougher on average than long highway stretches.
-2.  **Segment-level MAE and Brier show a real tradeoff.** OLS achieves slightly lower segment-level MAE (`0.651` vs `0.712`) and Brier (`0.0768` vs `0.0806`; paired difference `+0.0038 ± 0.0003`), while the Bayesian model edges out LightGBM on Brier (`-0.0006 ± 0.0003`), critical-segment detection (`30.8%` vs `28.1%`), and both cost-capture rankings. Why does OLS slightly beat the Bayesian model on raw segment-level MAE? Because our stretch hierarchy weights each of the 2,844 stretches equally when estimating global effects, whereas long smooth highway stretches contain far more 100 m segments than short rough local stretches. OLS weights every 100 m row equally, helping segment-weighted MAE at the cost of overconfident probabilities.
-3.  **Counterfactual aging splits the models apart.** Add five years to every 2026 segment’s age while holding all other covariates fixed: **LightGBM predicts that 33.3% of the network gets smoother** (`delta_5yr < 0`), faithfully reproducing survivorship bias from the training snapshot. Both log-linear OLS and our Bayesian model predict **0.0% healing**, with the Bayesian model allowing stretch-specific wear clocks instead of one global log-linear slope.
-4.  **Inspection ranking survives contact with measured 2026 costs.** At a 10% inspection budget ranked by `P(critical) × traffic` and scored strictly against measured 2026 excess road-user cost (using Transpordiamet’s official Table 5), the Bayesian list captures **30.0%** of the wave’s excess cost (vs **26.0%** for LightGBM, **31.8%** for OLS, and **10.0%** for a random rota). Even ranking by unweighted `P(critical)` alone, it captures **23.9%** of measured excess user cost and **30.8%** of truly critical segments.
+Cohort size helps predict risk, but the model still overestimates it in small groups. For cohorts of two to five segments, the prediction is 25.8% against an observed 17.7%. Above 100 segments, the prediction falls to 1.6% against an observed 3.5%.
+
+**No clear winner on Brier score.** The Bayesian score minus OLS is −0.00099 (standard error 0.00088). Against LightGBM the difference is −0.00022 (standard error 0.00070). These paired estimates group errors by road number across 638 roads. They treat roads as independent and the fitted models as fixed.
+
+**LightGBM has the lowest MAE.** A separate check adds five years to pavement age and keeps other inputs fixed. LightGBM predicts smoother pavement for 29.3% of segments. Neither OLS nor the Bayesian model does so here. Only the Bayesian specification rules out that result by design.
+
+**Which segments would the van find?** Rank the segments by crossing probability and survey the top 10%. The Bayesian list would find 33.8% of the segments above the cutoff. OLS would find 34.1% and LightGBM 33.0%.
+
+Multiplying probability by daily traffic changes the objective. The Bayesian list then covers 33.9% of the estimated annual excess user cost. OLS covers 33.2% and LightGBM 32.4%. The estimate uses the measured 2026 roughness and the price schedule below. It totals €4.91 million for that survey wave.
+
+### How much can neighbouring readings predict?
+
+The Bayesian 80% intervals cover 82.3% of individual readings. What if the van surveyed only the first half of each cohort? This separate check orders the segments by carriageway and kilometre. The first half supplies the readings to predict the mean log IRI of the second.
+
+Across 1,389 cohorts with at least ten readings, the 80% intervals cover **76.2%** of the second-half means. Misses occur on both sides: 11.1% fall below the interval and 12.7% above it. Coverage drops to **70.7%** in the 399 cohorts with more than 50 readings.
+
+Predict the second half of a cohort from the first half
+
+``` sourceCode
+from scipy.special import ndtr
+from src.model import _cohort_means
+
+
+def split_coverage(frame, enc, draws):
+    codes, cohorts = cohort_design(frame, enc)
+    _, mu = _cohort_means(cohorts, draws)
+    ordered = frame.assign(cohort=codes).sort_values(["cohort", "soidutee_nr", "alguskm"])
+    rho = draws["rho"]
+    covered = []
+    for group, rows in ordered.groupby("cohort"):
+        n = len(rows)
+        if n < 10:
+            continue
+        half = n // 2
+        sigma2 = draws["sigma"][:, cohorts["fam"].iloc[group]] ** 2
+        linked = (
+            rows["soidutee_nr"].eq(rows["soidutee_nr"].shift())
+            & rows["alguskm"].eq(rows["loppkm"].shift())
+        ).to_numpy()
+        y = np.log(rows["iri"].to_numpy())
+        expected = mu[:, group] + rows["frost"].to_numpy()[:, None] * draws["b_frost"]
+
+        # First half: each innovation carries (1 - lag) times the cohort offset.
+        residual = y[:half, None] - expected[:half]
+        lag = linked[:half, None] * rho
+        errors = residual - lag * np.roll(residual, 1, axis=0)
+        precision = 1 / (sigma2 * (1 - lag**2))
+        var = 1 / (draws["s_eta"]**-2 + ((1 - lag)**2 * precision).sum(axis=0))
+        offset = var * ((1 - lag) * errors * precision).sum(axis=0)
+
+        # Work backwards to sum each innovation's effect on the second half.
+        weight = variance = 0
+        for i in range(n - 1, half - 1, -1):
+            r = rho * linked[i]
+            variance = variance + sigma2 * (1 - r**2) * (1 + weight)**2
+            weight = r * (1 + weight)
+        loading = n - half - weight
+        center = expected[half:].sum(axis=0) + weight * residual[-1] + loading * offset
+        scale = np.sqrt(variance + loading**2 * var)
+        # Sum and mean give the same percentile when both use the same divisor.
+        percentile = ndtr((y[half:].sum() - center) / scale).mean()
+        covered.append((n, .1 <= percentile <= .9))
+    return pd.DataFrame(covered, columns=["n", "covered"])
+
+
+halves = split_coverage(test_2026, enc, draws)
+for group in [halves, halves[halves.n > 50]]:
+    print(f"{len(group):,}: {group.covered.mean():.1%}")
+```
+
+    1,389: 76.2%
+    399: 70.7%
 
 ## Spending €50 million: separating traffic economics from forecasting
 
-Moving from auditing today’s roughness to spending a five-year repair budget introduces a different decision rule. Under `KT_025_J7_r1`, resurfacing prices scale by traffic class from **€19/m²** (`7 m` width, light surface) on roads under 500 vehicles/day up to **€52/m²** (`9 m` width, SMA) above 6,000 vehicles/day. Rough pavement raises fuel, tire, maintenance, and travel-time costs for every vehicle; Transpordiamet’s Table 5 prices a heavy truck-trailer (`AR`) at **€1.248/km** at IRI 5.0 versus **€1.104/km** at IRI 1.0 (**+13.1%** per kilometre).
+A rough kilometre on a busy road costs more users time and money. Table 5 of the agency guide puts truck-trailer costs at €1.104/km for IRI 1.0 and €1.248/km for IRI 5.0. These are schedule values, not observed expenses.
 
-To isolate what the Bayesian deterioration model adds, and to avoid conflating Bayesian inference with elementary cost-benefit arithmetic, we compare **four** ways to spend the same **€50 million**:
+The scenario applies Table 4 prices of €19–€52 per square metre before VAT. Widths range from 7 to 9 metres. It uses 9 metres even where the highest road class could need 10.75 metres per carriageway. The guide evaluates first-year benefits. The five-year extension here is a modeling choice.
 
-1.  **Worst first (file IRI):** sort by measured roughness in the register.
-2.  **Threshold first:** prioritize segments already past their critical limit, roughest first.
-3.  **Static benefit / EUR (file IRI × traffic):** rank by 5-year avoided user cost per repair euro assuming today’s file roughness stays frozen. This baseline uses traffic economics with *no* deterioration model.
-4.  **Bayesian benefit / EUR (2026–2031 posterior):** rank by expected 5-year avoided user cost per repair euro averaged over each segment’s anchored 2026–2031 posterior fan.
+The model treats the 2026 survey wave as a common starting point. The van took those readings between July and October. Scoring uses offsets of 0.5, 1.5, 2.5, 3.5 and 4.5 years from that baseline, not calendar midyears.
+
+At each step, the calculation compares projected IRI with a repaired surface held at its fresh IRI. It interpolates Table 5 by vehicle type and holds costs constant outside the tabulated range. Only positive savings count. The base case uses the full 2025 traffic count on each carriageway and no discounting.
+
+Each rule buys segments in order until the next one would exceed **€50 million**. This is a ranking exercise, not a search for the best combination.
+
+1.  **Worst first:** sort by the latest IRI, highest first.
+2.  **Threshold first:** put critical segments first, then sort within each group by IRI.
+3.  **Static benefit per euro:** hold IRI constant and rank five years of avoided user cost per repair euro.
+4.  **Bayesian benefit per euro:** use expected avoided cost under the no-repair projection instead.
 
 Code
 
@@ -714,8 +839,8 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 7: Expected 5-year avoided road-user cost across repair budgets up to €100M under four rankings (KT_025_J7_r1 prices and user-cost table). Including the static benefit-per-euro baseline reveals that traffic pricing drives most of the gain over worst-first sorting.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-1.png" class="img-fluid figure-img" alt="Four repair rankings compared across budgets from zero to one hundred million euros." />
+<figcaption>Figure 7: Under the projection, the two benefit-per-euro rules track one another closely. Both outperform ranking by roughness alone.</figcaption>
 </figure>
 
 Code
@@ -730,13 +855,14 @@ order_names = [
     "Bayesian benefit / EUR (2026-2031 posterior)",
 ]
 b_rows = []
-for nm in order_names:
+labels = ["Worst first", "Threshold first", "Static benefit per euro", "Projected benefit per euro"]
+for nm, label in zip(order_names, labels):
     b_rows.append({
-        "Ranking rule": nm,
+        "Ranking rule": label,
         "Resurfaced km": f"{f50_post.loc[nm, 'km']:.1f}",
         "Mean AADT": f"{f50_post.loc[nm, 'mean_aadt']:,.0f}",
-        "5-yr benefit (posterior)": f"€{f50_post.loc[nm, 'benefit_meur']:.2f}M",
-        "5-yr benefit (static check)": f"€{f50_stat.loc[nm, 'benefit_meur']:.2f}M",
+        "Projected wear": f"€{f50_post.loc[nm, 'benefit_meur']:.2f}M",
+        "Unchanged IRI": f"€{f50_stat.loc[nm, 'benefit_meur']:.2f}M",
     })
 md_table(pd.DataFrame(b_rows))
 ```
@@ -755,52 +881,57 @@ md_table(pd.DataFrame(b_rows))
 <th>Ranking rule</th>
 <th>Resurfaced km</th>
 <th>Mean AADT</th>
-<th>5-yr benefit (posterior)</th>
-<th>5-yr benefit (static check)</th>
+<th>Projected wear</th>
+<th>Unchanged IRI</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Worst first (file IRI)</td>
+<td>Worst first</td>
 <td>317.9</td>
 <td>341</td>
-<td>€8.78M</td>
+<td>€8.80M</td>
 <td>€8.56M</td>
 </tr>
 <tr class="even">
-<td>Threshold first (past critical, roughest)</td>
+<td>Threshold first</td>
 <td>317.8</td>
 <td>342</td>
-<td>€8.78M</td>
+<td>€8.81M</td>
 <td>€8.57M</td>
 </tr>
 <tr class="odd">
-<td>Static benefit / EUR (file IRI x traffic)</td>
+<td>Static benefit per euro</td>
 <td>238.9</td>
 <td>1,095</td>
-<td>€13.16M</td>
+<td>€13.21M</td>
 <td>€12.68M</td>
 </tr>
 <tr class="even">
-<td>Bayesian benefit / EUR (2026-2031 posterior)</td>
-<td>237.2</td>
-<td>1,130</td>
-<td>€13.20M</td>
-<td>€12.67M</td>
+<td>Projected benefit per euro</td>
+<td>236.3</td>
+<td>1,138</td>
+<td>€13.25M</td>
+<td>€12.66M</td>
 </tr>
 </tbody>
 </table>
-<figcaption>Table 3: What €50 million buys under four rankings, scored both under the 2026–2031 posterior and (as a non-circular check) under flat file-IRI user costs.</figcaption>
+<figcaption>Table 3: Five-year avoided user cost under two scenarios. Mean daily traffic weights each segment by length.</figcaption>
 </figure>
 
-Adding the static benefit-per-euro baseline keeps the conclusion honest:
+Under projected wear, the static rule lifts estimated benefits from **€8.80 million to €13.21 million** compared with worst first. Using the projections for ranking as well as scoring adds about **€32,000**. With unchanged roughness, the static rule leads by about **€22,500**.
 
-- **Most of the economic jump comes from pricing traffic, not from MCMC.** Switching from roughness-only sorting (`317.9 km` averaging `341` vehicles/day, **€8.78M** avoided cost) to static benefit-per-euro (`238.9 km` averaging `1,095` vehicles/day, **€13.16M**) captures almost the entire headline gain. Any analysis that compares a traffic-weighted Bayesian score only against unweighted file roughness would misattribute traffic weighting to Bayesian modeling.
-- **What the Bayesian model adds on top is targeted and specific.** Scoring on the 2026–2031 posterior, the Bayesian ranking edges ahead to **€13.20M** (`237.2 km`, shifting average daily traffic up to **`1,130`** vehicles/day) by pulling forward younger, faster-wearing stretches that have not yet peaked in today’s file. Scored on static flat IRI (the non-circular check), it stays virtually tied with the static optimum (`€12.67M` vs `€12.68M`), meaning forward-looking prioritization sacrifices almost nothing in immediate payoff.
+The scoring assumption changes the winner. Neither comparison shows that forecasting improves actual returns. The amounts are gross user benefits over five years, not net benefits after spending €50 million.
 
-## Where the silent kilometres live, and where to send the survey van
+**Does traffic cover one carriageway or both?** In 822 carriageway pairs, road numbers, kilometre intervals and counts match. If a count covers both directions, applying it twice overstates benefits.
 
-The model’s sharpest network-level contribution is surfacing the **184.6 km of silent risk**: segments that sit below their official critical limit in today’s register yet carry at least 50% posterior odds of crossing it by 2031.
+Splitting traffic equally within those pairs lowers projected benefits. The static rule now yields **€12.93 million** and the projection rule **€12.96 million**. This check recalculates both rankings but keeps wear, thresholds and repair prices fixed. The traffic assumption moves the estimates more than the choice between these rankings.
+
+## Which roads warrant another survey?
+
+At the last survey, **1,091.3 km** already exceeded the proxy. The projection flags every one of those kilometres because it assumes positive wear and no repairs.
+
+Another **208.0 km** met the cutoff at survey but have at least a 50% chance of exceeding it by 2031. The figure calls these “silent” kilometres. The 50% rule counts the whole length of each flagged segment. It does not estimate the expected length above the cutoff.
 
 Code
 
@@ -810,83 +941,137 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-silent-and-van-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figure 8: Left: exact breakdown of the 184.6 silent-risk kilometres (acceptable today, ≥50% risk by 2031) by national road class. Right: survey-van priority score highlighting borderline, higher-traffic, staler segments where a fresh laser pass most changes planning calls.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-silent-and-van-output-1.png" class="img-fluid figure-img" alt="Flagged kilometres by road class beside a map of candidate survey locations." />
+<figcaption>Figure 8: Most flagged kilometres lie on local roads. The survey heuristic gives extra weight to traffic and older readings.</figcaption>
 </figure>
 
-| Road class | Modeled network (km) | ≥50% critical by 2031 (km) | ≥50% critical, `b_heavy = 0` sensitivity (km) | Silent risk: acceptable now, ≥50% by 2031 (km) | Share of silent km |
-|----|---:|---:|---:|---:|---:|
-| Main corridors (`põhimaanteed`) | 1,795.4 | 4.7 | 5.0 | **0.4** | **0.2%** |
-| Secondary roads (`tugimaanteed`) | 2,329.3 | 109.2 | 109.9 | **14.3** | **7.7%** |
-| Local national roads (`kõrvalmaanteed`) | 8,457.4 | 1,162.0 | 1,154.1 | **169.9** | **92.1%** |
-| **Total** | **12,582.1** | **1,275.9** | **1,269.0** | **184.6** | **100.0%** |
+| Road class | Network (km) | Flagged for 2031 (km) | Flagged with `b_heavy = 0` (km) | Silent (km) |
+|----|---:|---:|---:|---:|
+| Main | 1,791.7 | 4.9 | 5.0 | 0.6 |
+| Secondary | 2,325.5 | 112.0 | 113.3 | 17.1 |
+| Local | 8,464.9 | 1,182.4 | 1,171.3 | 190.3 |
+| **Total** | **12,582.2** | **1,299.3** | **1,289.6** | **208.0** |
 
-Every column sums to 100%. Main corridors like Road 1 (Tallinn–Narva) and Road 4 (Via Baltica) contribute **0.4 km** (0.2%) of the silent-risk subset and **4.7 km** of total 2031 high-risk length. That figure barely moves (`5.0 km`) even when we switch off the protective `b_heavy` term completely, because main corridors currently sit far below their roughness limits. Nearly the entire silent-risk pool (**99.8%**, or **184.2 km**) sits one layer down on local and secondary feeder roads (`169.9 km` local, `14.3 km` secondary).
+Local roads account for 190.3 of the 208.0 km. Setting the traffic coefficient to zero changes the total flagged distance from 1,299.3 to 1,289.6 km. This sensitivity check updates the cohort offsets without refitting the model. It does not simulate removing trucks.
 
-One boundary matters here before translating roughness maps into European logistics or defense claims: **surface roughness (IRI) is not structural corridor resilience.** A low IRI score on a main highway tells you the asphalt rides smoothly today; it does not tell you whether bridges, culverts, or pavement sub-bases can carry sustained heavy military convoys or absorb diverted freight without cracking. What this model *does* show is where surface deterioration accumulates outside the trunk lines, on the feeder network connecting depots, farms, factories, and detour routes.
+Computing the silent distance separately with the 100 draws from each chain gives **206.4–209.4 km**. That spread measures Monte Carlo variation, not uncertainty about the future. Totals use unrounded lengths.
 
-Finally, calibrated uncertainty guides measurement as well as repair. Because half the register is at least one survey season old, we can score every segment with an explicit decision-uncertainty heuristic (distinct from a formal expected value of sample information, EVSI, which would require modeling the full future repair optimization), defined as:
+**Surface roughness is not structural resilience.** A smooth highway tells little about the load capacity of bridges or foundations.
 
-\text{van\\priority}\_i = p_i(1 - p_i) \cdot \text{AADT}\_i \cdot L_i \cdot \big(1 + 0.5\\\text{staleness}\_i\big),
+Where might a new laser reading help? The map uses this screening rule:
 
-where p_i is the segment’s 2031 critical probability, L_i is segment length in km, and \text{staleness}\_i = 2026 - t_i. The term p_i(1 - p_i) peaks at 50/50 borderline calls and vanishes where a road is clearly safe or clearly failed. The resulting map on the right of the figure above looks very different from the opening roughness map: the survey van goes where a fresh measurement can flip an active decision on a busy stretch, rather than re-confirming roads everyone already knows are broken.
+\text{van\\priority}\_i = p_i(1 - p_i) \cdot \text{AADT}\_i \cdot L_i \cdot \big(1 + 0.5\\\text{staleness}\_i\big).
+
+Here p_i is the scenario probability for 2031, L_i is length in kilometres, and \text{staleness}\_i = 2026 - t_i. The factor p_i(1-p_i) peaks at 50%. The rule favours uncertain cases on busy roads with old readings. It does not estimate whether a new measurement would change a repair decision.
 
 ## Considerations
 
-Five limits bound every number in this prototype:
-
-- **Space stands in for time.** The public WFS serves only each segment’s latest laser reading, not the historical archive of repeated surveys. Wear rates are inferred cross-sectionally across ages and pooled within construction stretches. Validating multi-year longitudinal trajectories requires Transpordiamet’s multi-wave archive.
-- **Anchored fans show parametric wear uncertainty, not random-walk volatility.** The 2031 projection holds each segment’s measured starting IRI fixed and propagates uncertainty in global parameters and stretch temperament \eta_g. Because long stretches (40–70 segments) pin \eta_g tightly, their wear-rate bands are narrow; unmodeled year-to-year weather or freeze-thaw shocks would widen real 2031 spreads.
-- **Survivorship bias makes forward risk conservative.** Fast-failing roads leave the sample via resurfacing, flattening \gamma to `0.40` and pushing `b_heavy` negative (`-0.25`). The 2031 high-risk and silent-risk totals should be read as lower bounds on what an unmaintained network would face.
-- **The 2026 audit validates cross-sectional detection, not 2031 forecasts or €50M budgets.** Holding out the unseen 2026 wave proves clean calibration (`slope = 1.04`) and zero-healing physics on unseen segments from covariates alone. Multi-year forecast calibration remains untested without longitudinal waves, and the posterior-scored €50M frontier evaluates the Bayesian ranking under its own posterior (which is why we also report the static-IRI score alongside it).
-- **Simplified economics and surface-only scope.** Costs use `KT_025_J7_r1` unit prices and user-cost tables without works bundling, detour delays, falling-weight deflectometer bearing capacity, or bridge inspection records.
+- **Selection:** A single snapshot cannot separate aging, construction choices and selective resurfacing. The bias could go in either direction. The projected distances are scenario estimates, not lower bounds.
+- **Timing:** Construction and survey years coincide for 239 segments. Their median IRI is 1.97, against 0.79 at ages one and two. The year alone cannot establish whether the van arrived before or after resurfacing. The half-year age assumption matters most on this steep part of the curve.
+- **Uncertainty:** The projection holds each starting measurement fixed. It includes global and cohort uncertainty but no future weather shocks or new measurement error. The split-half check suggests that the model’s intervals can be too narrow.
+- **Validation:** The 2026 audit tests a cross-section. Checking actual deterioration needs repeated surveys of the same segments and records of intervening repairs.
+- **Economics:** Neither scoring scenario represents an observed return. The calculation omits project bundling, detours and structural repairs. Traffic weighting can also give low-volume roads little priority even when residents have no alternative route.
 
 ## Conclusions
 
-1.  **Static asset registers record maintenance policy alongside physical wear.** Taking Estonia’s open road snapshot at face value suggests that heavy trucks smooth asphalt and that old pavements stop aging, causing unconstrained gradient boosting to predict that one third of the network heals over five years.
-2.  **Hierarchical structure in `pymc.dims` resolves both identifiability and calibration.** Placing temperament at the construction-stretch level across five named dimensions (`family`, `region`, `road_class`, `stretch`, `segment`) eliminates single-segment non-identifiability, converges in 47 seconds with `nutpie` (`max R-hat = 1.005`, `0` divergences), and yields well-calibrated unseen-wave probabilities (`slope = 1.04` vs `0.68` OLS and `0.65` LightGBM).
-3.  **Separate traffic economics from forecasting.** On a €50M repair budget, pricing traffic via static benefit-per-euro produces most of the gain over roughness-only sorting (€8.78M to €13.16M); the deterioration model’s distinct value lies in catching **184.6 km of silent-risk segments** (92% on local national roads), pulling forward faster-wearing stretches, and guiding borderline laser inspections.
-4.  **Transparency is reusable infrastructure.** Estonia publishes enough open pavement data to build and audit this entire pipeline in public view, and the same three-part structure (a material baseline, a strictly positive wear clock, and cohort-level temperament) transfers cleanly to any periodically inspected fleet of physical assets.
+For a repair list, the simplest useful change was to consider traffic and cost before ranking roads. For a survey list, the distinction between the two roads in the opening is worth testing.
+
+A second reading on Taebla-Kullamaa would help check the projection. So would a reading on Märjamaa-Konuvere, where the model expects little risk. Sampling only the roads the model flags would leave its misses hard to see.
+
+How much of the van’s next trip should cover roads the model thinks are safe?
 
 ## Appendix: diagnostics and reproducibility
 
 ### Full-fit sampling diagnostics
 
-| Metric | Value |
-|----|----|
-| Training segments (`<= 2025` waves) | 63,598 across 2,844 stretches |
-| Sampler | `nutpie` (4 chains × 2,000 draws, 1,500 tune) |
-| Wall-clock runtime (Apple Silicon) | 46.8 s |
-| Divergent transitions | 0 |
-| Worst R-hat (all global parameters) | 1.005 |
-| Minimum bulk ESS (all global parameters) | 558 (`r0`) |
+The pipeline stops before writing results if any diagnostic fails. It checks every parameter, including all 2,876 cohort effects, before subsampling draws for prediction.
+
+Code
+
+``` sourceCode
+md_table(pd.DataFrame([
+    ["Divergences", summary_meta["divergences"], "0"],
+    ["Maximum R-hat", f"{summary_meta['max_rhat']:.4f}", "< 1.01"],
+    ["Minimum bulk ESS", f"{summary_meta['min_ess_bulk']:.0f}", "≥ 400"],
+    ["Minimum tail ESS", f"{summary_meta['min_ess_tail']:.0f}", "≥ 400"],
+    ["Minimum E-BFMI", f"{summary_meta['min_bfmi']:.3f}", "≥ 0.30"],
+], columns=["Diagnostic", "Result", "Criterion"]))
+```
+
+<figure class="quarto-float quarto-float-tbl figure">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th>Diagnostic</th>
+<th>Result</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Divergences</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Maximum R-hat</td>
+<td>1.0042</td>
+<td>&lt; 1.01</td>
+</tr>
+<tr class="odd">
+<td>Minimum bulk ESS</td>
+<td>671</td>
+<td>≥ 400</td>
+</tr>
+<tr class="even">
+<td>Minimum tail ESS</td>
+<td>1049</td>
+<td>≥ 400</td>
+</tr>
+<tr class="odd">
+<td>Minimum E-BFMI</td>
+<td>0.886</td>
+<td>≥ 0.30</td>
+</tr>
+</tbody>
+</table>
+<figcaption>Table 4: Sampling diagnostics for the full fit, separate from the live example.</figcaption>
+</figure>
 
 ### Reproducibility pipeline
 
-All raw layers come from Transpordiamet’s public WFS (`teeregister.mnt.ee/290424/wfs`) and `KT_025_J7_r1` (2021), downloaded December 2026:
+Use the [article source, environment and December snapshot](https://github.com/cetagostini/cetagostini.github.io/tree/main/articles/when_old_roads_look_fine). The pinned environment targets macOS on Apple silicon. Other platforms may need different package builds. Start at the repository root with the article kernel and site environment installed. Load the site environment variables before rendering.
+
+**To reproduce the published figures**, run the notebook with the saved full fit. It checks the input files and results against their recorded hashes and runs the smaller demonstration from scratch. Skip `data.py`: that script replaces the snapshot with a fresh download.
 
 ``` sourceCode
-python articles/when_old_roads_look_fine/src/data.py          # WFS GeoJSON layers -> estonia_roads.parquet
-python articles/when_old_roads_look_fine/src/run_pipeline.py  # pymc.dims fit, 2026 audit, 2031 forecast, €50M frontier
-quarto render articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd --execute
+I18N_RENDER_ALL=1 conda run -n cetagostini_site quarto render articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd --execute --no-clean
 ```
+
+**For a fresh full fit**, run the next command in a separate copy of the repository. It replaces the saved results without updating the figures quoted in the text.
+
+``` sourceCode
+conda run -n when_old_roads_look_fine python articles/when_old_roads_look_fine/src/run_pipeline.py
+```
+
+A second fit with the same seed flagged 208.3 rather than 208.0 silent kilometres. The projected ranking gained about €36,000 over the static rule instead of €32,000. A small change in scores can move a repair across the budget cutoff.
 
 ### Glossary
 
-- **IRI (International Roughness Index):** Laser-measured vertical suspension bounce per unit distance, in mm/m; fresh highway asphalt sits near `0.8`, while critical limits range from `3.0` to `4.5`.
-- **Critical limit:** Official roughness threshold per maintenance group (`C1`–`C4`) signaling that reconstruction or resurfacing should be planned.
-- **Stretch (construction cohort):** Contiguous segments sharing road number, construction year, pavement family, and survey wave.
-- **Calibration slope:** Logistic recalibration slope linking predicted log-odds to observed outcomes (`1.0` is ideal; `< 1.0` signals overconfidence).
-- **Brier score:** Mean squared error of predicted event probabilities; lower is better.
-- **Space-for-time inference:** Estimating aging curves by comparing younger and older assets in one snapshot when longitudinal histories are unavailable.
+- **IRI (International Roughness Index):** Simulated suspension movement per unit distance along a measured road profile, in mm/m.
+- **Critical limit:** The rural proxy cutoff for the segment’s traffic and road class.
+- **Cohort:** Segments on one road that share construction year, material family, survey wave, region and class.
+- **Calibration:** Logistic recalibration relates observed outcomes to predicted log-odds. Ideal values are zero for the intercept and one for the slope.
+- **Brier score:** Mean squared error of event probabilities. Lower scores are better.
+- **Space-for-time inference:** Estimating aging curves from differences between younger and older assets in a snapshot.
 
 ## References
 
-1.  Transpordiamet, *Eesti teeregister* (Estonian Road Register), open dataset and public WFS service (`teeregister.mnt.ee/290424/wfs`). Estonian Open Data Portal: <https://andmed.eesti.ee/datasets/eesti-teeregister>
+1.  Transpordiamet, [*Eesti teeregister* (Estonian Road Register)](https://andmed.eesti.ee/datasets/eesti-teeregister) and [public WFS service](https://teeregister.mnt.ee/290424/wfs?service=WFS&version=1.1.0&request=GetCapabilities).
 2.  Transpordiamet, *Kattega teede rekonstrueerimise objektide valimine* (Paved road reconstruction selection methodology, `KT_025_J7_r1`, 20.12.2021): <https://transpordiamet.ee/media/163/download>
 3.  Transpordiamet, *Teeregister* portal and road condition reports: <https://www.transpordiamet.ee/en/node/143>
-4.  Mangel, M., & Samaniego, F. J. (1984). *Abraham Wald’s work on aircraft survivability*. Journal of the American Statistical Association, 79(386), 259–267.
-5.  Sayers, M. W., Gillespie, T. D., & Paterson, W. D. O. (1986). *Guidelines for Conducting and Calibrating Road Roughness Measurements*. World Bank Technical Paper No. 46.
+4.  Mangel and Samaniego (1984). *Abraham Wald’s work on aircraft survivability*. Journal of the American Statistical Association, 79(386), 259–267.
+5.  Sayers, Gillespie and Paterson (1986). *Guidelines for Conducting and Calibrating Road Roughness Measurements*. World Bank Technical Paper No. 46.
 6.  PyMC Developers, *`pymc.dims` — Dimension-aware probabilistic modeling in PyMC*: <https://www.pymc.io/projects/docs/en/stable/api/dims.html>
 
 Environment watermark
@@ -896,7 +1081,7 @@ Environment watermark
 %watermark -n -u -v -iv -w -p pymc,pytensor,nutpie,arviz,lightgbm,scikit-learn
 ```
 
-    Last updated: Fri, 18 Dec 2026
+    Last updated: Sat, 19 Dec 2026
 
     Python implementation: CPython
     Python version       : 3.12.16
@@ -910,8 +1095,6 @@ Environment watermark
     scikit-learn: 1.10.0
 
     IPython   : 9.19.1
-    arviz     : 1.3.0
-    json      : 2.0.9
     matplotlib: 3.11.2
     numpy     : 2.5.5
     pandas    : 3.1.2

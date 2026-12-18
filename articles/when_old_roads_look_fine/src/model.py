@@ -4,18 +4,17 @@ Named dimensions in `pymc.dims`:
 - `family`     : 5 pavement material families (`iri0`, `r_fam`, `sigma`)
 - `region`     : 4 Estonian road management regions (`u_reg`)
 - `road_class` : 3 national road classes (`main`, `secondary`, `local` -> `u_cls`)
-- `stretch`    : construction cohort x survey wave (`road x construction_year x family x wave`)
+- `stretch`    : road, construction year, material, wave, region and road class
 - `segment`    : 100 m laser-surveyed road segments
 
 Centered stretch-level parameterization:
     wear_10_g   = exp(r0 + r_fam[f_g] + u_reg[r_g] + u_cls[c_g] + b_heavy * heavy_z_g)
-    mu_g        = log(iri0[f_g] + wear_10_g * (age_g / 10)^gamma)
-    theta_g     ~ Normal(mu_g, s_eta)                     # stretch-level log roughness
-    log(IRI_i)  ~ Normal(theta_{g(i)} + b_frost * frost_i, sigma[f_i])
+    mu_g        = log(iri0[f_g] + wear_10_g * (age_g / 10)^gamma) + b_size * log(n_g / 10)
+    theta_g     ~ Normal(mu_g, s_eta)
+    log(IRI_i)  = theta_{g(i)} + b_frost * frost_i + epsilon_i
 
-Because repeated 100 m segments share each stretch `g` (median 11 segments/stretch),
-within-stretch variation identifies `sigma[family]` while between-stretch residuals
-`eta_g = theta_g - mu_g` identify `s_eta` cleanly with fast NUTS convergence.
+Within a cohort, contiguous segments of one carriageway have stationary AR(1)
+residuals with marginal SD sigma[f_i]. Gaps and carriageway changes reset the lag.
 """
 from __future__ import annotations
 
@@ -26,7 +25,9 @@ import pandas as pd
 import pymc as pm
 import pymc.dims as pmd
 
-from .data import RUC_AR, RUC_IRI_GRID, RUC_SAPA, RUC_VAAB, ruc_per_km
+from scipy.special import ndtr, ndtri, roots_hermitenorm
+
+from .data import ruc_per_km
 
 FAMILIES = [
     "stone_mastic",
@@ -49,7 +50,7 @@ ROAD_CLASSES = [
     "local",
 ]
 
-AGE_REF = 10.0  # Reference age (years) to orthogonalize wear level and age exponent
+AGE_REF = 10.0  # Wear scale in years
 
 
 def make_stretch_id(df: pd.DataFrame) -> pd.Series:
@@ -62,6 +63,10 @@ def make_stretch_id(df: pd.DataFrame) -> pd.Series:
         + df["family"].astype(str)
         + "_"
         + df["iriaasta"].astype(int).astype(str)
+        + "_"
+        + df["regioon_nimi"]
+        + "_"
+        + df["road_class"]
     )
 
 
@@ -104,9 +109,29 @@ class RoadEncoder:
         return np.clip(z, -self.heavy_clip, self.heavy_clip).astype(np.float64)
 
 
-def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
-    """Build the centered stretch-hierarchical deterioration model using `pymc.dims` (PyMC >= 6.5)."""
-    stretch_codes, stretch_labels = pd.factorize(make_stretch_id(df), sort=True)
+def cohort_index(df):
+    """Count complete survey cohorts without consulting any roughness readings."""
+    codes, labels = pd.factorize(make_stretch_id(df), sort=True)
+    return codes, labels, np.log(np.bincount(codes) / 10.0)
+
+
+def contiguous_pairs(df, codes):
+    """Return positional indices of touching segments on the same carriageway and cohort."""
+    carriageway = df["soidutee_nr"].to_numpy()
+    start = df["alguskm"].to_numpy()
+    end = df["loppkm"].to_numpy()
+    order = np.lexsort((start, carriageway, codes))
+    left, right = order[:-1], order[1:]
+    linked = (
+        (codes[left] == codes[right]) & (carriageway[left] == carriageway[right])
+        & (end[left] == start[right])
+    )
+    return left[linked], right[linked]
+
+
+def cohort_design(df: pd.DataFrame, enc: RoadEncoder) -> tuple[np.ndarray, pd.DataFrame]:
+    """Encode complete cohorts before batching. Only traffic varies within the design keys."""
+    stretch_codes, stretch_labels, log_size = cohort_index(df)
     tmp = pd.DataFrame({
         "sc": stretch_codes,
         "fam": enc.encode_family(df),
@@ -123,11 +148,22 @@ def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
         age_rel=("age_rel", "first"),
     )
 
+    st["log_size"] = log_size
+    st.index = stretch_labels
+    return stretch_codes, st
+
+
+def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
+    """Build the centered stretch-hierarchical deterioration model using `pymc.dims`."""
+    stretch_codes, st = cohort_design(df, enc)
+    left, right = contiguous_pairs(df, stretch_codes)
+    lag = np.arange(len(df), dtype=np.int32)
+    lag[right] = left
     coords = {
         "family": enc.families,
         "region": enc.regions,
         "road_class": enc.road_classes,
-        "stretch": stretch_labels.to_numpy(),
+        "stretch": st.index.to_numpy(),
         "segment": np.arange(len(df)),
     }
     with pm.Model(coords=coords) as model:
@@ -136,6 +172,7 @@ def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
         str_reg = pmd.Data("str_reg", st["reg"].to_numpy(dtype=np.int32), dims="stretch")
         str_cls = pmd.Data("str_cls", st["cls"].to_numpy(dtype=np.int32), dims="stretch")
         str_hz = pmd.Data("str_hz", st["hz"].to_numpy(dtype=float), dims="stretch")
+        log_size = pmd.Data("log_size", st["log_size"].to_numpy(), dims="stretch")
         str_age_rel = pmd.Data("str_age_rel", st["age_rel"].to_numpy(dtype=float), dims="stretch")
 
         # Segment-level covariates & log-IRI response
@@ -143,6 +180,8 @@ def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
         str_idx = pmd.Data("str_idx", stretch_codes.astype(np.int32), dims="segment")
         frost = pmd.Data("frost", df["frost"].to_numpy(dtype=float), dims="segment")
         log_iri_obs = pmd.Data("log_iri_obs", np.log(df["iri"].to_numpy(dtype=float)), dims="segment")
+        prev = pmd.Data("prev", lag, dims="segment")
+        linked = pmd.Data("linked", (lag != np.arange(len(df))).astype(float), dims="segment")
 
         # Pavement-family baseline roughness at construction (age -> 0)
         iri0 = pmd.LogNormal("iri0", mu=np.log(1.3), sigma=0.45, dims="family")
@@ -151,7 +190,9 @@ def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
         r0 = pmd.Normal("r0", mu=np.log(0.5), sigma=0.8)
         r_fam = pmd.ZeroSumNormal("r_fam", sigma=1.0, core_dims="family", dims="family")
         sigma_reg = pmd.HalfNormal("sigma_reg", sigma=0.3)
-        u_reg = pmd.ZeroSumNormal("u_reg", sigma=sigma_reg, core_dims="region", dims="region")
+        # The four regional offsets can collapse toward zero in small samples.
+        z_reg = pmd.ZeroSumNormal("z_reg", sigma=1.0, core_dims="region", dims="region")
+        u_reg = pmd.Deterministic("u_reg", sigma_reg * z_reg)
         u_cls = pmd.ZeroSumNormal("u_cls", sigma=0.6, core_dims="road_class", dims="road_class")
         b_heavy = pmd.Normal("b_heavy", mu=0.2, sigma=0.3)  # gentle physics prior: axles wear roads
         b_frost = pmd.Normal("b_frost", mu=0.2, sigma=0.3)  # gentle physics prior: frost heave adds roughness
@@ -160,17 +201,24 @@ def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
         wear_10 = pmd.math.exp(
             r0 + r_fam[str_fam] + u_reg[str_reg] + u_cls[str_cls] + b_heavy * str_hz
         )
-        mu_stretch = pmd.math.log(iri0[str_fam] + wear_10 * (str_age_rel ** gamma))
+        b_size = pmd.Normal("b_size", mu=0, sigma=0.2)
+        mu_stretch = pmd.math.log(iri0[str_fam] + wear_10 * (str_age_rel ** gamma)) + b_size * log_size
 
-        # Centered stretch-level log roughness (orthogonal NUTS geometry)
+        # Each reading in a cohort shares this latent log roughness.
         s_eta = pmd.HalfNormal("s_eta", sigma=0.5)
         theta_stretch = pmd.Normal("theta_stretch", mu=mu_stretch, sigma=s_eta, dims="stretch")
 
+        # Exact AR(1) likelihood factored in road order. Previous readings are
+        # conditioned on here only, never supplied to unseen-wave predictions.
         sigma = pmd.HalfNormal("sigma", sigma=0.4, dims="family")
+        rho = pmd.Beta("rho", alpha=2, beta=2)
+        r = rho * linked
+        theta = theta_stretch[str_idx]
+        previous_error = log_iri_obs[prev] - theta - b_frost * frost[prev]
         pmd.Normal(
             "log_iri",
-            mu=theta_stretch[str_idx] + b_frost * frost,
-            sigma=sigma[fam_idx],
+            mu=theta + b_frost * frost + r * previous_error,
+            sigma=sigma[fam_idx] * pmd.math.sqrt(1 - r**2),
             observed=log_iri_obs,
         )
 
@@ -178,13 +226,17 @@ def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
 
 
 def extract_global_draws(idata, max_draws: int = 500, seed: int = 42) -> dict[str, np.ndarray]:
-    """Flatten (chain, draw) -> draw and subsample global posterior draws."""
+    """Take an equal, reproducible subsample from each chain in chain-major order."""
     post = idata.posterior
     n_chains = post.sizes["chain"]
     n_draws = post.sizes["draw"]
     total = n_chains * n_draws
     rng = np.random.default_rng(seed)
-    idx = rng.choice(total, size=min(max_draws, total), replace=False) if total > max_draws else np.arange(total)
+    count = min(max_draws // n_chains, n_draws)
+    idx = np.concatenate([
+        chain * n_draws + rng.choice(n_draws, size=count, replace=False)
+        for chain in range(n_chains)
+    ])
 
     def _get(name: str) -> np.ndarray:
         arr = post[name].to_numpy()
@@ -198,86 +250,144 @@ def extract_global_draws(idata, max_draws: int = 500, seed: int = 42) -> dict[st
         "u_cls": _get("u_cls"),       # (S, C)
         "b_heavy": _get("b_heavy"),   # (S,)
         "b_frost": _get("b_frost"),   # (S,)
+        "b_size": _get("b_size"),
+        "rho": _get("rho"),
         "gamma": _get("gamma"),       # (S,)
         "s_eta": _get("s_eta"),       # (S,)
         "sigma": _get("sigma"),       # (S, F)
     }
 
 
-def predict_unseen_segments(
-    df: pd.DataFrame,
-    enc: RoadEncoder,
-    draws: dict[str, np.ndarray],
-    seed: int = 123,
-    batch_size: int = 5000,
-) -> dict[str, np.ndarray]:
-    """Out-of-sample posterior predictive for unseen segments from covariates alone:
-        log(IRI_new) = log(iri0_f + wear_10 * (age/10)^gamma) + b_frost * frost + eta_new + eps_new
-    where eta_new ~ Normal(0, s_eta) and eps_new ~ Normal(0, sigma_f).
-    """
-    rng = np.random.default_rng(seed)
-    n = len(df)
-    S = len(draws["r0"])
-    fam = enc.encode_family(df)
-    reg = enc.encode_region(df)
-    cls = enc.encode_road_class(df)
-    age = df["age_at_survey"].to_numpy(dtype=float)
-    hz = enc.encode_heavy(df)
-    fr = df["frost"].to_numpy(dtype=float)
-    crit = df["iri_crit"].to_numpy(dtype=float)
+def _cohort_means(st, draws, zero_heavy=False):
+    """Return log wear and log median IRI for each draw and cohort, before frost."""
+    fam = st["fam"].to_numpy()
+    log_wear = (
+        draws["r0"][:, None] + draws["r_fam"][:, fam]
+        + draws["u_reg"][:, st["reg"].to_numpy()]
+        + draws["u_cls"][:, st["cls"].to_numpy()]
+    )
+    if not zero_heavy:
+        log_wear += draws["b_heavy"][:, None] * st["hz"].to_numpy()
+    mu = np.log(
+        draws["iri0"][:, fam]
+        + np.exp(log_wear) * st["age_rel"].to_numpy() ** draws["gamma"][:, None]
+    )
+    size_effect = draws["b_size"][:, None] * st["log_size"].to_numpy()
+    return log_wear + size_effect, mu + size_effect
 
-    med = np.empty(n)
-    mean = np.empty(n)
-    q10 = np.empty(n)
-    q90 = np.empty(n)
-    p_crit = np.empty(n)
-    d5_med = np.empty(n)
 
-    for start in range(0, n, batch_size):
-        end = min(start + batch_size, n)
-        f = fam[start:end]
-        r = reg[start:end]
-        rc = cls[start:end]
-        a = age[start:end][None, :]
-        h = hz[start:end][None, :]
-        fr_b = fr[start:end][None, :]
-        c_b = crit[start:end][None, :]
+def _frost_groups(codes, frost, mu, sd, draws):
+    """Exploit the binary frost flag: at most two distributions per cohort."""
+    key, group = np.unique(2 * codes + frost, return_inverse=True)
+    loc = mu[:, key // 2] + draws["b_frost"][:, None] * (key % 2)
+    return loc, sd[:, key // 2], group
 
-        wear_10 = np.exp(
-            draws["r0"][:, None]
-            + draws["r_fam"][:, f]
-            + draws["u_reg"][:, r]
-            + draws["u_cls"][:, rc]
-            + draws["b_heavy"][:, None] * h
-        )
-        gamma = draws["gamma"][:, None]
-        iri0_b = draws["iri0"][:, f]
-        sig_b = draws["sigma"][:, f]
-        tot_sd = np.sqrt(draws["s_eta"][:, None] ** 2 + sig_b ** 2)
 
-        mu_now = np.log(iri0_b + wear_10 * ((a / AGE_REF) ** gamma)) + draws["b_frost"][:, None] * fr_b
-        eps = rng.normal(0.0, 1.0, size=(S, end - start)) * tot_sd
-        iri_pred = np.exp(mu_now + eps)
+def _unseen_mixture(codes, st, frost, draws):
+    _, mu = _cohort_means(st, draws)
+    sd = np.hypot(draws["s_eta"][:, None], draws["sigma"][:, st["fam"].to_numpy()])
+    return _frost_groups(codes, frost, mu, sd, draws)
 
-        # Counterfactual 5 years older, same covariates
-        mu_plus5 = np.exp(np.log(iri0_b + wear_10 * (((a + 5.0) / AGE_REF) ** gamma)) + draws["b_frost"][:, None] * fr_b)
-        mu_curr = np.exp(mu_now)
 
-        med[start:end] = np.median(iri_pred, axis=0)
-        mean[start:end] = np.mean(iri_pred, axis=0)
-        q10[start:end] = np.quantile(iri_pred, 0.10, axis=0)
-        q90[start:end] = np.quantile(iri_pred, 0.90, axis=0)
-        p_crit[start:end] = np.mean(iri_pred > c_b, axis=0)
-        d5_med[start:end] = np.median(mu_plus5 - mu_curr, axis=0)
+def unseen_components(df, enc, draws):
+    """Marginal log-IRI mixture for a new wave, without conditioning on any of its IRI."""
+    return _unseen_mixture(*cohort_design(df, enc), df["frost"].to_numpy(dtype=int), draws)
 
+
+def mixture_quantiles(mu, sd, probs=(0.1, 0.5, 0.9)):
+    """Invert the equal-weight lognormal mixture CDF on the original scale."""
+    result = []
+    for p in probs:
+        # The mixture quantile lies between the extreme component quantiles.
+        q = mu + ndtri(p) * sd
+        lo, hi = q.min(axis=0), q.max(axis=0)
+        for _ in range(24):
+            mid = (lo + hi) / 2
+            below = ndtr((mid - mu) / sd).mean(axis=0) < p
+            lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
+        result.append(np.exp((lo + hi) / 2))
+    return np.array(result)
+
+
+def predict_unseen_segments(df, enc, draws):
+    """Score each segment marginally under the complete wave's cohort design."""
+    codes, st = cohort_design(df, enc)
+    frost = df["frost"].to_numpy(dtype=int)
+    mu, sd, group = _unseen_mixture(codes, st, frost, draws)
+    q10, med, q90 = mixture_quantiles(mu, sd)
+    risk = np.empty(len(df))
+    limits = df["iri_crit"].to_numpy()
+    for limit in np.unique(limits):
+        idx = limits == limit
+        cols, inverse = np.unique(group[idx], return_inverse=True)
+        risk[idx] = ndtr((mu[:, cols] - np.log(limit)) / sd[:, cols]).mean(axis=0)[inverse]
+
+    st["age_rel"] += 5 / AGE_REF
+    older_mu, _, _ = _unseen_mixture(codes, st, frost, draws)
+    older_med, = mixture_quantiles(older_mu, sd, probs=(0.5,))
     return {
-        "pred_median": med,
-        "pred_mean": mean,
-        "q10": q10,
-        "q90": q90,
-        "p_crit": p_crit,
-        "delta_5yr_median": d5_med,
+        "pred_median": med[group],
+        "pred_mean": np.exp(mu + 0.5 * sd**2).mean(axis=0)[group],
+        "q10": q10[group],
+        "q90": q90[group],
+        "p_crit": risk,
+        "delta_5yr_median": (older_med - med)[group],
     }
+
+
+def anchored_components(df, enc, draws, zero_heavy=False):
+    """Conditional log wear by draw and cohort/frost group, given the latest surveys.
+
+    In each contiguous run, every edge reduces the precision weight of both
+    endpoints by rho/(1+rho). This is R^{-1} @ 1 for the AR correlation R.
+    """
+    codes, st = cohort_design(df, enc)
+    log_wear, mu = _cohort_means(st, draws, zero_heavy)
+    frost = df["frost"].to_numpy(dtype=int)
+    left, right = contiguous_pairs(df, codes)
+    degree = np.bincount(left, minlength=len(df)) + np.bincount(right, minlength=len(df))
+    rho = draws["rho"][:, None]
+    discount = rho / (1 + rho)
+
+    def weighted_sum(values):
+        return np.bincount(codes, weights=values) - discount * np.bincount(codes, weights=degree * values)
+
+    count = np.bincount(codes) - discount * np.bincount(codes, weights=degree)
+    sigma2 = draws["sigma"][:, st["fam"].to_numpy()] ** 2
+    var = 1 / (1 / draws["s_eta"][:, None] ** 2 + count / sigma2)
+    residual = weighted_sum(np.log(df["iri"].to_numpy())) - count * mu
+    residual -= draws["b_frost"][:, None] * weighted_sum(frost)
+    eta = var * residual / sigma2
+    return _frost_groups(codes, frost, log_wear + eta, np.sqrt(var), draws)
+
+
+def log_increment(mu, gamma, age, dt):
+    """Log location of positive no-repair wear over dt years from survey age."""
+    power = gamma[:, None]
+    return mu + np.log(((age + dt) / AGE_REF) ** power - (age / AGE_REF) ** power)
+
+
+def _expected_savings(df, mu, sd, group, gamma, years, batch_size, nodes=10):
+    """Integrate the nonlinear user-cost table over conditional wear at each midpoint."""
+    z, weights = roots_hermitenorm(nodes)
+    weights /= weights.sum()
+    shares = [df[c].to_numpy() for c in ("share_sapa", "share_vaab", "share_ar")]
+    fresh = ruc_per_km(df["repair_fresh_iri"].to_numpy(), *shares)
+    iri = df["iri"].to_numpy()
+    first = np.unique(group, return_index=True)[1]
+    age = df["age_at_survey"].to_numpy()[first]
+    survey = df["iriaasta"].to_numpy()[first]
+    savings = np.zeros(len(df))
+    for year in years:
+        loc = log_increment(mu, gamma, age, year - survey)
+        for node, weight in zip(z, weights):
+            increment = np.exp(loc + node * sd)
+            for start in range(0, len(df), batch_size):
+                sl = slice(start, start + batch_size)
+                future = iri[sl] + increment[:, group[sl]]
+                cost = ruc_per_km(future, *(s[sl] for s in shares))
+                savings[sl] += weight * np.maximum(cost - fresh[sl], 0).mean(axis=0)
+    return savings * df["kal"].to_numpy() * 365 * df["pikkus"].to_numpy() / 1000
 
 
 def forecast_anchored(
@@ -288,155 +398,46 @@ def forecast_anchored(
     horizon_years: int = 5,
     zero_heavy: bool = False,
     batch_size: int = 3000,
-    seed: int = 2026,
+    n_chains: int | None = None,
 ) -> dict[str, np.ndarray]:
-    """Exact conjugate Gaussian posterior update for each stretch's temperament `eta_g = theta_g - mu_g`,
-    followed by anchored forward projection to `target_year`:
+    """Project measured IRI under no repair. Integrate the cohort residual analytically."""
+    mu, sd, group = anchored_components(df, enc, draws, zero_heavy)
+    first = np.unique(group, return_index=True)[1]
+    survey = df["iriaasta"].to_numpy()[first]
+    age = df["age_at_survey"].to_numpy()[first]
+    if target_year <= survey.max() or (horizon_years and target_year - horizon_years < survey.max()):
+        raise ValueError("The projection must start at or after the last survey and end later.")
+    loc = log_increment(mu, draws["gamma"], age, target_year - survey)
+    iri = df["iri"].to_numpy()
+    margin = df["iri_crit"].to_numpy() - iri
+    # Positive wear guarantees a strict exceedance even at exact equality today.
+    risk = np.ones(len(df))
+    result = {"p_crit_target": risk}
+    if n_chains is not None:
+        result["p_crit_by_chain"] = np.ones((n_chains, len(df)))
+    above = np.flatnonzero(margin > 0)
+    for start in range(0, len(above), batch_size):
+        idx = above[start:start + batch_size]
+        cols = group[idx]
+        survival = ndtr((loc[:, cols] - np.log(margin[idx])) / sd[:, cols])
+        risk[idx] = survival.mean(axis=0)
+        if n_chains is not None:
+            result["p_crit_by_chain"][:, idx] = survival.reshape(n_chains, -1, len(idx)).mean(axis=1)
+    if zero_heavy:
+        return result
 
-        eta_g | {y_i}_{i in g} ~ Normal(m_g, v_g)     (exact conjugate Normal-Normal!)
-        IRI_i(t) = IRI_i + exp(eta_g + b_frost*frost_i) * wear_10,i
-                   * (((age_i + (t - t_survey))/10)^gamma - (age_i/10)^gamma)
-
-    Because the likelihood for `eta_g` is Gaussian in log-IRI, the posterior for `eta_g`
-    conditional on each MCMC draw of the global parameters has an EXACT closed-form Normal
-    distribution (no grid discretization needed, and runs across 127k segments in ~5 seconds!).
-    """
-    rng = np.random.default_rng(seed)
-    n = len(df)
-    S = len(draws["r0"])
-    fam = enc.encode_family(df)
-    reg = enc.encode_region(df)
-    cls = enc.encode_road_class(df)
-    stretch_codes, stretch_labels = pd.factorize(make_stretch_id(df), sort=True)
-    n_stretches = len(stretch_labels)
-
-    age = df["age_at_survey"].to_numpy(dtype=float)
-    hz = enc.encode_heavy(df)
-    fr = df["frost"].to_numpy(dtype=float)
-    iri_obs = df["iri"].to_numpy(dtype=float)
-    log_iri_obs = np.log(iri_obs)
-    survey_yr = df["iriaasta"].to_numpy(dtype=int)
-    crit = df["iri_crit"].to_numpy(dtype=float)
-    aadt = df["kal"].to_numpy(dtype=float)
-    length_km = df["pikkus"].to_numpy(dtype=float) / 1000.0
-    s_sapa = df["share_sapa"].to_numpy(dtype=float)
-    s_vaab = df["share_vaab"].to_numpy(dtype=float)
-    s_ar = df["share_ar"].to_numpy(dtype=float)
-    fresh_iri = df["repair_fresh_iri"].to_numpy(dtype=float)
-
-    b_heavy_use = np.zeros_like(draws["b_heavy"]) if zero_heavy else draws["b_heavy"]
-    s_eta_sq = draws["s_eta"] ** 2  # (S,)
-
-    # Pass 1: exact conjugate Normal-Normal posterior for each stretch's eta_g
-    # Accumulate sum(precision_i * residual_i) and sum(precision_i) per (draw, stretch)
-    prec_sum = np.zeros((S, n_stretches), dtype=np.float64)
-    prec_res_sum = np.zeros((S, n_stretches), dtype=np.float64)
-
-    for start in range(0, n, batch_size):
-        end = min(start + batch_size, n)
-        f = fam[start:end]
-        r = reg[start:end]
-        rc = cls[start:end]
-        sc = stretch_codes[start:end]
-        a = age[start:end]
-        h = hz[start:end]
-        fr_b = fr[start:end]
-        y_obs = log_iri_obs[start:end]
-
-        wear_10 = np.exp(
-            draws["r0"][:, None]
-            + draws["r_fam"][:, f]
-            + draws["u_reg"][:, r]
-            + draws["u_cls"][:, rc]
-            + b_heavy_use[:, None] * h[None, :]
+    q10, med, q90 = mixture_quantiles(loc, sd)
+    result.update(
+        iri_target_q10=iri + q10[group],
+        iri_target_med=iri + med[group],
+        iri_target_q90=iri + q90[group],
+        voi_score=risk * (1 - risk) * df["kal"].to_numpy() * df["pikkus"].to_numpy()
+        / 1000 * (1 + 0.5 * (2026 - df["iriaasta"].to_numpy())),
+        stretch_id=make_stretch_id(df).to_numpy(),
+    )
+    if horizon_years:
+        years = np.arange(target_year - horizon_years, target_year) + 0.5
+        result["exp_avoided_ruc_5yr"] = _expected_savings(
+            df, mu, sd, group, draws["gamma"], years, batch_size
         )
-        mu_det = (
-            np.log(draws["iri0"][:, f] + wear_10 * ((a[None, :] / AGE_REF) ** draws["gamma"][:, None]))
-            + draws["b_frost"][:, None] * fr_b[None, :]
-        )
-        res = y_obs[None, :] - mu_det
-        prec = 1.0 / (draws["sigma"][:, f] ** 2)
-        np.add.at(prec_sum, (slice(None), sc), prec)
-        np.add.at(prec_res_sum, (slice(None), sc), prec * res)
-
-    post_var = 1.0 / ((1.0 / s_eta_sq[:, None]) + prec_sum)      # (S, n_stretches)
-    post_mean = post_var * prec_res_sum                          # (S, n_stretches)
-    eta_str_draw = post_mean + rng.normal(0.0, 1.0, size=(S, n_stretches)) * np.sqrt(post_var)
-    eta_mean_seg = np.mean(post_mean, axis=0)[stretch_codes]
-
-    # Pass 2: anchored forward projection to target_year (and 5-yr avoided RUC)
-    p_crit = np.empty(n)
-    q10 = np.empty(n)
-    med = np.empty(n)
-    q90 = np.empty(n)
-    exp_saved_ruc = np.empty(n)
-    voi_score = np.empty(n)
-
-    eval_years = np.arange(target_year - horizon_years, target_year, dtype=float) + 0.5
-
-    for start in range(0, n, batch_size):
-        end = min(start + batch_size, n)
-        f = fam[start:end]
-        r = reg[start:end]
-        rc = cls[start:end]
-        sc = stretch_codes[start:end]
-        a = age[start:end]
-        h = hz[start:end]
-        fr_b = fr[start:end]
-        iri_b = iri_obs[start:end]
-        sy = survey_yr[start:end]
-        c_b = crit[start:end]
-
-        wear_eff = np.exp(
-            draws["r0"][:, None]
-            + draws["r_fam"][:, f]
-            + draws["u_reg"][:, r]
-            + draws["u_cls"][:, rc]
-            + b_heavy_use[:, None] * h[None, :]
-            + draws["b_frost"][:, None] * fr_b[None, :]
-            + eta_str_draw[:, sc]
-        )
-        gamma_b = draws["gamma"][:, None]
-        ag_now = (a[None, :] / AGE_REF) ** gamma_b
-
-        dt_target = np.maximum(target_year - sy, 0.0)[None, :]
-        ag_target = ((a[None, :] + dt_target) / AGE_REF) ** gamma_b
-        iri_target = iri_b[None, :] + wear_eff * (ag_target - ag_now)
-
-        p_crit[start:end] = np.mean(iri_target > c_b[None, :], axis=0)
-        q10[start:end] = np.quantile(iri_target, 0.10, axis=0)
-        med[start:end] = np.median(iri_target, axis=0)
-        q90[start:end] = np.quantile(iri_target, 0.90, axis=0)
-
-        ruc_fresh_base = ruc_per_km(
-            fresh_iri[start:end], s_sapa[start:end], s_vaab[start:end], s_ar[start:end]
-        )[None, :]
-        ann_vkm = (aadt[start:end] * 365.0 * length_km[start:end])[None, :]
-
-        saved_5yr_draws = np.zeros((S, end - start))
-        for yr in eval_years:
-            dt_yr = np.maximum(yr - sy, 0.0)[None, :]
-            iri_yr = iri_b[None, :] + wear_eff * (((a[None, :] + dt_yr) / AGE_REF) ** gamma_b - ag_now)
-            iri_c = np.clip(iri_yr, RUC_IRI_GRID[0], RUC_IRI_GRID[-1])
-            c_yr = (
-                s_sapa[start:end][None, :] * np.interp(iri_c, RUC_IRI_GRID, RUC_SAPA)
-                + s_vaab[start:end][None, :] * np.interp(iri_c, RUC_IRI_GRID, RUC_VAAB)
-                + s_ar[start:end][None, :] * np.interp(iri_c, RUC_IRI_GRID, RUC_AR)
-            )
-            saved_5yr_draws += np.maximum(c_yr - ruc_fresh_base, 0.0) * ann_vkm
-
-        exp_saved_ruc[start:end] = np.mean(saved_5yr_draws, axis=0)
-        p_b = p_crit[start:end]
-        staleness = np.maximum(2026 - sy, 0)
-        voi_score[start:end] = (p_b * (1.0 - p_b)) * (aadt[start:end] * length_km[start:end]) * (1.0 + 0.5 * staleness)
-
-    return {
-        "p_crit_target": p_crit,
-        "iri_target_q10": q10,
-        "iri_target_med": med,
-        "iri_target_q90": q90,
-        "exp_avoided_ruc_5yr": exp_saved_ruc,
-        "eta_post_mean": eta_mean_seg,
-        "voi_score": voi_score,
-        "stretch_id": make_stretch_id(df).to_numpy(),
-    }
+    return result

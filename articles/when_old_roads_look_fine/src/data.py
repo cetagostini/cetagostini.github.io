@@ -3,8 +3,8 @@
 Public WFS endpoint (documented at andmed.eesti.ee/datasets/eesti-teeregister):
     https://teeregister.mnt.ee/290424/wfs
 
-Official decision limits, repair unit prices (EUR/m^2, ex VAT), and road-user
-cost tables (EUR/veh-km by IRI) come verbatim from Transpordiamet methodology
+The rural C-group cutoffs, repair unit prices (EUR/m^2, ex VAT), and road-user
+cost tables (EUR/veh-km by IRI) come from Transpordiamet methodology
 KT_025_J7_r1 (20.12.2021):
     https://transpordiamet.ee/media/163/download
 """
@@ -63,11 +63,11 @@ GROUP_LIMITS = {
 
 def ruc_per_km(iri: np.ndarray, share_sapa: np.ndarray, share_vaab: np.ndarray, share_ar: np.ndarray) -> np.ndarray:
     """Weighted road-user cost (EUR / vehicle-km) at given IRI via linear interpolation of KT_025_J7_r1 Table 5."""
-    iri_c = np.clip(iri, RUC_IRI_GRID[0], RUC_IRI_GRID[-1])
-    c_sapa = np.interp(iri_c, RUC_IRI_GRID, RUC_SAPA)
-    c_vaab = np.interp(iri_c, RUC_IRI_GRID, RUC_VAAB)
-    c_ar = np.interp(iri_c, RUC_IRI_GRID, RUC_AR)
-    return share_sapa * c_sapa + share_vaab * c_vaab + share_ar * c_ar
+    # np.interp holds the endpoint costs outside the tabulated range.
+    cost = share_sapa * np.interp(iri, RUC_IRI_GRID, RUC_SAPA)
+    cost += share_vaab * np.interp(iri, RUC_IRI_GRID, RUC_VAAB)
+    cost += share_ar * np.interp(iri, RUC_IRI_GRID, RUC_AR)
+    return cost
 
 
 def fetch_wfs_layer(
@@ -234,7 +234,7 @@ def map_road_class(lg_jaotus: str | None, tee_number: int) -> str:
 
 
 def assign_maintenance_group(road_class: str, aadt: float) -> str:
-    """KT_025_J7_r1 Table 1 maintenance group (C1..C4) for rural highways."""
+    """Rural threshold proxy: the snapshot cannot identify built-up (D) sections."""
     if np.isnan(aadt):
         return "unknown"
     if road_class == "main":
@@ -242,6 +242,7 @@ def assign_maintenance_group(road_class: str, aadt: float) -> str:
             return "C1"
         if aadt > 500:
             return "C2"
+        # Table 1 has no assignment here. Extend C3 to low-traffic main roads.
         return "C3"
     # secondary, local, ramp
     if aadt > 6000:
@@ -254,7 +255,7 @@ def assign_maintenance_group(road_class: str, aadt: float) -> str:
 
 
 def assign_repair_spec(aadt: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """KT_025_J7_r1 §10.5 & Table 4: (price_eur_m2, width_m, fresh_iri)."""
+    """§10.5 and Table 4 scenario, using 9 m rather than distinguishing class I."""
     price = np.where(
         aadt > 6000, 52.0,
         np.where(aadt > 1500, 40.0,
@@ -376,7 +377,7 @@ def download_and_build(out_dir: Path) -> pd.DataFrame:
     df["share_vaab"] = np.where(s_tot > 0, df["vaab"].fillna(0) / s_tot, 0.07)
     df["share_ar"] = np.where(s_tot > 0, df["ar"].fillna(0) / s_tot, 0.05)
 
-    # Official maintenance group and limits
+    # Apply the same rural proxy to every row, including possible built-up sections.
     df["maint_group"] = [assign_maintenance_group(rc, a) for rc, a in zip(df["road_class"], df["kal"])]
     df["iri_warn"] = df["maint_group"].map(lambda g: GROUP_LIMITS.get(g, (np.nan, np.nan))[0])
     df["iri_crit"] = df["maint_group"].map(lambda g: GROUP_LIMITS.get(g, (np.nan, np.nan))[1])

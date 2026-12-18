@@ -1,7 +1,7 @@
 """Publication-grade figures for 'When Old Roads Look Fine' in the site palette.
 
 Palette strictly tracks styles.css :root design tokens, with one muted rust accent
-for official critical-threshold highlights.
+for rural critical-threshold proxies.
 """
 from __future__ import annotations
 
@@ -9,9 +9,10 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy.stats import gaussian_kde, norm, truncnorm
+from scipy.stats import gaussian_kde, lognorm, norm, truncnorm
 
-from .model import AGE_REF, FAMILIES, REGIONS, ROAD_CLASSES
+from .model import anchored_components, log_increment, mixture_quantiles, unseen_components
+from .run_pipeline import reliability_bins
 
 PALETTE = {
     "bg": "#FDF6ED",
@@ -74,11 +75,11 @@ def apply_style() -> None:
 
 
 def plot_network_map(df: pd.DataFrame) -> plt.Figure:
-    """Figure 1: Estonia's national paved network colored by IRI / critical limit."""
+    """Figure 1: Estonia's paved network colored by IRI relative to the rural threshold proxy."""
     apply_style()
     fig, ax = plt.subplots(figsize=(9.2, 6.2), dpi=160)
 
-    ratio = (df["iri"] / df["iri_crit"]).clip(0.15, 1.35).to_numpy()
+    ratio = (df["iri"] / df["iri_crit"]).to_numpy()
     # Order so rough/critical segments draw on top
     order = np.argsort(ratio)
     x = df["x_3301"].to_numpy()[order] / 1000.0
@@ -110,23 +111,23 @@ def plot_network_map(df: pd.DataFrame) -> plt.Figure:
     ax.set_title("Estonia's national paved network (126,933 segments, 12,582 km)", loc="left", pad=12)
 
     cbar = fig.colorbar(sc, ax=ax, fraction=0.03, pad=0.02, shrink=0.72)
-    cbar.set_label("Measured IRI / official critical limit", color=PALETTE["ink_muted"], fontsize=9.5)
+    cbar.set_label("Measured IRI / rural critical threshold (proxy)", color=PALETTE["ink_muted"], fontsize=9.5)
     cbar.set_ticks([0.3, 0.6, 1.0, 1.2])
-    cbar.set_ticklabels(["0.3×\n(smooth)", "0.6×", "1.0×\n(critical)", "1.2×+"])
+    cbar.set_ticklabels(["0.3×\n(smooth)", "0.6×", "1.0×\n(threshold)", "1.2×+"])
     cbar.outline.set_edgecolor(PALETTE["line"])
     fig.tight_layout()
     return fig
 
 
 def plot_naive_paradox(train: pd.DataFrame) -> plt.Figure:
-    """Figure 2: The two false lessons in the static snapshot (age flatness & heavy-traffic smoothness)."""
+    """Figure 2: Cross-sectional roughness patterns by pavement age, material, and heavy traffic."""
     apply_style()
     fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.3), dpi=160)
 
     # Left: median IRI by age bin for key families
     ax = axes[0]
     age_bins = [0, 3, 6, 10, 15, 22, 32, 45, 70]
-    age_mids = [1.5, 4.5, 8.0, 12.5, 18.5, 27.0, 38.5, 55.0]
+    age_mids = pd.IntervalIndex.from_breaks(age_bins).mid
     tmp = train.copy()
     tmp["abin"] = pd.cut(tmp["age_at_survey"], age_bins, labels=age_mids)
 
@@ -144,9 +145,8 @@ def plot_naive_paradox(train: pd.DataFrame) -> plt.Figure:
 
     ax.set_xlabel("Pavement age at survey (years)")
     ax.set_ylabel("Median measured IRI (mm/m)")
-    ax.set_title("Survivors flatten the age curve", loc="left")
+    ax.set_title("The age pattern varies by material", loc="left")
     ax.grid(axis="y", alpha=0.7)
-    ax.set_ylim(0.5, 3.8)
     ax.legend(loc="upper left", fontsize=8.8)
 
     # Right: median IRI across deciles of heavy vehicles/day
@@ -165,7 +165,6 @@ def plot_naive_paradox(train: pd.DataFrame) -> plt.Figure:
     ax.set_ylabel("Measured IRI (mm/m)")
     ax.set_title("Busiest corridors look smoothest", loc="left")
     ax.grid(axis="y", alpha=0.7)
-    ax.set_ylim(0.4, 4.1)
     ax.legend(loc="upper right", fontsize=8.8)
 
     fig.tight_layout(w_pad=2.4)
@@ -232,6 +231,18 @@ def plot_prior_vs_posterior(draws: dict[str, np.ndarray]) -> plt.Figure:
     return fig
 
 
+def _lognormal_mixture_curve(
+    mu: np.ndarray, sd: np.ndarray, limit: float, loc: float = 0.0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Evaluate the original-scale density through the visible tail of each component."""
+    upper = loc + np.exp(np.max(mu + 3.0 * sd))
+    grid = np.linspace(loc, upper, 400)
+    if loc < limit < upper:
+        grid = np.insert(grid, np.searchsorted(grid, limit), limit)
+    density = lognorm.pdf(grid[None, :], s=sd, scale=np.exp(mu), loc=loc).mean(axis=0)
+    return grid, density
+
+
 def plot_twin_roads(
     fc_df: pd.DataFrame,
     draws: dict[str, np.ndarray],
@@ -239,177 +250,130 @@ def plot_twin_roads(
     oid_a: int = 15029570,
     oid_b: int = 13657627,
 ) -> plt.Figure:
-    """Figure 4: Two roads, one number, different odds (anchored 2025/2026 -> 2031 trajectories)."""
+    """Figure 4: Two measured anchors with different projected exceedance probabilities."""
     apply_style()
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.3), dpi=160, gridspec_kw={"width_ratios": [1.55, 1.0]})
+    fig, (ax_fans, ax_density) = plt.subplots(
+        1, 2, figsize=(10.2, 4.3), dpi=160, sharey=True,
+        gridspec_kw={"width_ratios": [1.55, 1.0]},
+    )
 
-    row_a = fc_df[fc_df["oid"] == oid_a].iloc[0]
-    row_b = fc_df[fc_df["oid"] == oid_b].iloc[0]
-    crit = float(row_a["iri_crit"])
-    years = np.linspace(2025.0, 2031.0, 61)
-    rng = np.random.default_rng(7)
+    oids = fc_df["oid"].to_numpy()
+    idx_a = np.flatnonzero(oids == oid_a)[0]
+    idx_b = np.flatnonzero(oids == oid_b)[0]
+    wear_mu, wear_sd, group = anchored_components(fc_df, enc, draws)
 
-    def _sim_trajs(row: pd.Series):
-        sub_st = fc_df[fc_df["stretch_id"] == row["stretch_id"]]
-        f = enc.encode_family(sub_st)
-        r = enc.encode_region(sub_st)
-        rc = enc.encode_road_class(sub_st)
-        a_st = sub_st["age_at_survey"].to_numpy(dtype=float)
-        hz_st = enc.encode_heavy(sub_st)
-        fr_st = sub_st["frost"].to_numpy(dtype=float)
-        y_st = np.log(sub_st["iri"].to_numpy(dtype=float))
+    limit_a, limit_b = fc_df["iri_crit"].iloc[[idx_a, idx_b]]
+    shared_limit = limit_a == limit_b
+    if shared_limit:
+        ax_fans.axhline(limit_a, color=PALETTE["rust"], ls="--", lw=1.6,
+                        label=f"Rural threshold proxy ({limit_a:.1f})")
+        ax_density.axhline(limit_a, color=PALETTE["rust"], ls="--", lw=1.6)
 
-        w10_st = np.exp(
-            draws["r0"][:, None] + draws["r_fam"][:, f] + draws["u_reg"][:, r]
-            + draws["u_cls"][:, rc] + draws["b_heavy"][:, None] * hz_st[None, :]
+    for tag, idx, color, fill in [
+        ("A", idx_a, PALETTE["green_strong"], PALETTE["green_soft"]),
+        ("B", idx_b, PALETTE["rust"], PALETTE["rust_soft"]),
+    ]:
+        row = fc_df.iloc[idx]
+        survey_year = int(row["iriaasta"])
+        iri = float(row["iri"])
+        limit = float(row["iri_crit"])
+        years = np.linspace(survey_year, 2031.0, 61)
+        dt = years[1:] - survey_year
+        age = np.full_like(dt, row["age_at_survey"])
+        sd = wear_sd[:, group[idx], None]
+        log_inc = log_increment(wear_mu[:, group[idx], None], draws["gamma"], age, dt)
+
+        quantiles = np.empty((3, years.size))
+        quantiles[:, 0] = iri
+        quantiles[:, 1:] = iri + mixture_quantiles(log_inc, sd)
+        q10, median, q90 = quantiles
+
+        ax_fans.fill_between(years, q10, q90, color=fill, alpha=0.42)
+        ax_fans.plot(
+            years, median, color=color, lw=2.3,
+            label=f"{tag}: {int(row['tee_number'])} {row['tee_nimi']} ({survey_year}, age {int(row['age_at_survey'])})",
         )
-        mu_st = np.log(draws["iri0"][:, f] + w10_st * ((a_st[None, :] / AGE_REF) ** draws["gamma"][:, None])) + draws["b_frost"][:, None] * fr_st[None, :]
-        prec = 1.0 / (draws["sigma"][:, f] ** 2)
-        post_var = 1.0 / (1.0 / (draws["s_eta"] ** 2) + np.sum(prec, axis=1))
-        post_mean = post_var * np.sum(prec * (y_st[None, :] - mu_st), axis=1)
-        # Sample 15 draws per posterior draw for smooth, low-jitter crossing odds
-        eta_draw = (post_mean[:, None] + rng.normal(size=(len(post_mean), 15)) * np.sqrt(post_var)[:, None]).ravel()
+        ax_fans.scatter(survey_year, iri, color=color, s=45, zorder=5)
 
-        # Target segment wear_eff (broadcast across 15 replicates per posterior draw)
-        fi = enc.families.index(row["family"])
-        ri = enc.regions.index(row["regioon_nimi"])
-        ci = enc.road_classes.index(row["road_class"])
-        hi = enc.encode_heavy(pd.DataFrame([row]))[0]
-        base_lw = (
-            draws["r0"] + draws["r_fam"][:, fi] + draws["u_reg"][:, ri]
-            + draws["u_cls"][:, ci] + draws["b_heavy"] * hi
-            + draws["b_frost"] * float(row["frost"])
+        grid, density = _lognormal_mixture_curve(log_inc[:, -1:], sd, limit, loc=iri)
+        ax_density.plot(
+            density, grid, color=color, lw=2.0,
+            label=f"{tag}: {row['p_crit_target']:.1%} above {limit:.1f}",
         )
-        wear_eff = np.exp(np.repeat(base_lw, 15) + eta_draw)
-        sy = float(row["iriaasta"])
-        age0 = float(row["age_at_survey"])
-        iri0_obs = float(row["iri"])
-        gamma = np.repeat(draws["gamma"], 15)
+        ax_density.fill_betweenx(grid, 0, density, color=fill, alpha=0.42)
+        ax_density.fill_betweenx(grid, 0, density, where=grid >= limit, color=color, alpha=0.28)
+        if not shared_limit:
+            ax_fans.axhline(limit, color=color, ls="--", lw=1.6, label=f"{tag}: threshold proxy ({limit:.1f})")
+            ax_density.axhline(limit, color=color, ls="--", lw=1.6)
 
-        yrs_valid = years[years >= sy]
-        dt = yrs_valid[None, :] - sy
-        ag0 = (age0 / AGE_REF) ** gamma[:, None]
-        ag_t = ((age0 + dt) / AGE_REF) ** gamma[:, None]
-        trajs = iri0_obs + wear_eff[:, None] * (ag_t - ag0)
-        return yrs_valid, trajs
+    ax_fans.set_xlabel("Year")
+    ax_fans.set_ylabel("Anchored roughness IRI (mm/m)")
+    ax_fans.set_title("Anchored forward fans (80% interval)", loc="left")
+    ax_fans.xaxis.set_major_locator(mpl.ticker.MaxNLocator(integer=True))
+    ax_fans.grid(axis="y", alpha=0.6)
+    ax_fans.legend(loc="upper left", fontsize=8.3)
 
-    ya, ta = _sim_trajs(row_a)
-    yb, tb = _sim_trajs(row_b)
-
-    ax = axes[0]
-    ax.axhline(crit, color=PALETTE["rust"], ls="--", lw=1.6, label=f"Group {row_a['maint_group']} critical limit ({crit:.1f})")
-
-    # Segment A (calm)
-    ax.fill_between(ya, np.quantile(ta, 0.10, axis=0), np.quantile(ta, 0.90, axis=0), color=PALETTE["green_soft"], alpha=0.45)
-    ax.plot(ya, np.median(ta, axis=0), color=PALETTE["green_strong"], lw=2.3,
-            label=f"A: {int(row_a['tee_number'])} {row_a['tee_nimi']} (2026, age {int(row_a['age_at_survey'])})")
-    ax.scatter([row_a["iriaasta"]], [row_a["iri"]], color=PALETTE["green_strong"], s=45, zorder=5)
-
-    # Segment B (faster wear + older file)
-    ax.fill_between(yb, np.quantile(tb, 0.10, axis=0), np.quantile(tb, 0.90, axis=0), color=PALETTE["rust_soft"], alpha=0.42)
-    ax.plot(yb, np.median(tb, axis=0), color=PALETTE["rust"], lw=2.3,
-            label=f"B: {int(row_b['tee_number'])} {row_b['tee_nimi']} (2025, age {int(row_b['age_at_survey'])})")
-    ax.scatter([row_b["iriaasta"]], [row_b["iri"]], color=PALETTE["rust"], s=45, zorder=5)
-
-    ax.set_xlabel("Year")
-    ax.set_ylabel("Anchored roughness IRI (mm/m)")
-    ax.set_title("Anchored forward fans (80% interval)", loc="left")
-    ax.set_xlim(2024.8, 2031.2)
-    ax.set_ylim(3.05, 4.10)
-    ax.grid(axis="y", alpha=0.6)
-    ax.legend(loc="upper left", fontsize=8.3)
-
-    # Right: 2031 densities
-    ax = axes[1]
-    end_a = ta[:, -1]
-    end_b = tb[:, -1]
-    pa = float(np.mean(end_a > crit))
-    pb = float(np.mean(end_b > crit))
-    grid = np.linspace(3.40, 4.10, 250)
-    da = gaussian_kde(end_a)(grid)
-    db = gaussian_kde(end_b)(grid)
-
-    ax.plot(da, grid, color=PALETTE["green_strong"], lw=2.0)
-    ax.fill_betweenx(grid, 0, da, color=PALETTE["green_soft"], alpha=0.45)
-    ax.plot(db, grid, color=PALETTE["rust"], lw=2.0)
-    ax.fill_betweenx(grid, 0, db, color=PALETTE["rust_soft"], alpha=0.42)
-    ax.fill_betweenx(grid[grid >= crit], 0, db[grid >= crit], color=PALETTE["rust"], alpha=0.45)
-    ax.axhline(crit, color=PALETTE["rust"], ls="--", lw=1.6)
-
-    ax.text(da.max() * 0.56, 3.45, f"A: {pa:.0%} past {crit:.1f}", color=PALETTE["green_strong"], fontsize=9.2, fontweight="bold")
-    ax.text(db.max() * 0.50, 4.00, f"B: {pb:.0%} past {crit:.1f}", color=PALETTE["rust"], fontsize=9.2, fontweight="bold")
-    ax.set_ylim(3.05, 4.10)
-    ax.set_xticks([])
-    ax.set_xlabel("2031 posterior density")
-    ax.set_title("2031 crossing odds", loc="left")
-    ax.spines["left"].set_visible(False)
-    ax.set_yticks([])
+    ax_density.set_xlim(left=0)
+    ax_density.set_xticks([])
+    ax_density.set_xlabel("2031 predictive density")
+    ax_density.set_title("2031 exceedance probability", loc="left")
+    ax_density.spines["left"].set_visible(False)
+    ax_density.tick_params(axis="y", left=False, labelleft=False)
+    ax_density.legend(loc="upper right", fontsize=9.2, labelcolor="linecolor")
 
     fig.tight_layout(w_pad=1.2)
     return fig
 
 
 def plot_dot_vs_shape(audit_df: pd.DataFrame, draws: dict[str, np.ndarray], enc, oid: int = 15066018) -> plt.Figure:
-    """Figure 5: One held-out 2026 road — coherence of one joint distribution vs stitched models."""
+    """Figure 5: One held-out road's predictive distribution and baseline summaries."""
     apply_style()
-    row = audit_df[audit_df["oid"] == oid].iloc[0]
-    crit = float(row["iri_crit"])
+    idx = np.flatnonzero(audit_df["oid"].to_numpy() == oid)[0]
+    row = audit_df.iloc[idx]
+    limit = float(row["iri_crit"])
     actual = float(row["iri"])
-
-    # Simulate exact unseen posterior predictive draws for this road
-    rng = np.random.default_rng(123)
-    fi = enc.families.index(row["family"])
-    ri = enc.regions.index(row["regioon_nimi"])
-    ci = enc.road_classes.index(row["road_class"])
-    hi = enc.encode_heavy(pd.DataFrame([row]))[0]
-    wear_10 = np.exp(
-        draws["r0"] + draws["r_fam"][:, fi] + draws["u_reg"][:, ri]
-        + draws["u_cls"][:, ci] + draws["b_heavy"] * hi
-    )
-    mu_log = np.log(draws["iri0"][:, fi] + wear_10 * ((float(row["age_at_survey"]) / AGE_REF) ** draws["gamma"]))
-    tot_sd = np.sqrt(draws["s_eta"] ** 2 + draws["sigma"][:, fi] ** 2)
-    # 20 samples per posterior draw for smooth density
-    pred_draws = np.exp(mu_log[:, None] + rng.normal(size=(len(mu_log), 25)) * tot_sd[:, None]).ravel()
-    p_bayes = float(np.mean(pred_draws > crit))
+    mu, sd, group = unseen_components(audit_df, enc, draws)
+    xs, density = _lognormal_mixture_curve(mu[:, group[idx], None], sd[:, group[idx], None], limit)
 
     fig, axes = plt.subplots(2, 1, figsize=(9.4, 4.6), dpi=160, sharex=True, gridspec_kw={"height_ratios": [1.0, 1.35]})
 
-    # Top panel: OLS and LightGBM dots + bolted-on 80% bars
+    # Baseline medians and 80% intervals, with probabilities from the reported models.
     ax = axes[0]
     y_ols, y_lgb = 1.0, 0.0
     ax.hlines(y_ols, row["ols_q10"], row["ols_q90"], color=PALETTE["brown_strong"], lw=3.2)
-    ax.scatter([row["ols_med"]], [y_ols], color=PALETTE["brown_strong"], s=60, zorder=5)
-    ax.text(row["ols_q90"] + 0.12, y_ols, f"P(>{crit:.1f}) = {row['ols_p_crit']:.1%}", va="center", fontsize=9.2, color=PALETTE["brown_strong"])
+    ax.scatter(row["ols_med"], y_ols, color=PALETTE["brown_strong"], s=60, zorder=5)
+    ax.text(
+        1.02, y_ols, f"Above limit: {row['ols_p_crit']:.1%}", transform=ax.get_yaxis_transform(),
+        va="center", fontsize=9.2, color=PALETTE["brown_strong"],
+    )
 
     ax.hlines(y_lgb, row["lgb_q10"], row["lgb_q90"], color=PALETTE["green"], lw=3.2)
-    ax.scatter([row["lgb_med"]], [y_lgb], color=PALETTE["green"], s=60, zorder=5)
-    ax.text(row["lgb_q90"] + 0.12, y_lgb, f"Classifier P(>{crit:.1f}) = {row['lgb_p_crit']:.1%}  (yet 90th pct = {row['lgb_q90']:.2f} > {crit:.1f}!)",
-            va="center", fontsize=9.0, color=PALETTE["rust"], fontweight="bold")
+    ax.scatter(row["lgb_med"], y_lgb, color=PALETTE["green"], s=60, zorder=5)
+    ax.text(
+        1.02, y_lgb, f"Classifier: {row['lgb_p_crit']:.1%} above limit\n90th percentile: {row['lgb_q90']:.2f} mm/m",
+        transform=ax.get_yaxis_transform(), va="center", fontsize=9.0, color=PALETTE["rust"], fontweight="bold",
+    )
 
-    ax.axvline(crit, color=PALETTE["rust"], ls="--", lw=1.5)
+    ax.axvline(limit, color=PALETTE["rust"], ls="--", lw=1.5)
     ax.axvline(actual, color=PALETTE["ink"], ls=":", lw=1.3)
-    ax.set_yticks([y_lgb, y_ols])
-    ax.set_yticklabels(["LightGBM\n(stitched models)", "OLS\n(log-linear)"])
+    ax.set_yticks([y_lgb, y_ols], ["LightGBM\n(stitched models)", "OLS\n(log-linear)"])
     ax.set_ylim(-0.6, 1.6)
     ax.set_title(
-        f"Held-out 2026 road: {int(row['tee_number'])} {row['tee_nimi']} (actual 2026 IRI = {actual:.2f}, limit = {crit:.1f})",
+        f"Held-out 2026 road: {int(row['tee_number'])} {row['tee_nimi']}\n"
+        f"Measured IRI: {actual:.2f} mm/m; rural threshold proxy: {limit:.1f} mm/m",
         loc="left",
     )
 
-    # Bottom panel: single coherent Bayesian posterior predictive shape
     ax = axes[1]
-    xs = np.linspace(1.0, 6.8, 300)
-    kde = gaussian_kde(pred_draws[pred_draws < 8.5])(xs)
-    ax.plot(xs, kde, color=PALETTE["green_strong"], lw=2.2)
-    ax.fill_between(xs, 0, kde, color=PALETTE["green_soft"], alpha=0.40)
-    ax.fill_between(xs[xs >= crit], 0, kde[xs >= crit], color=PALETTE["rust"], alpha=0.45,
-                    label=f"Tail past {crit:.1f} = {p_bayes:.1%} (from the same distribution)")
-    ax.axvline(crit, color=PALETTE["rust"], ls="--", lw=1.5, label=f"Critical limit ({crit:.1f})")
+    ax.plot(xs, density, color=PALETTE["green_strong"], lw=2.2)
+    ax.fill_between(xs, 0, density, color=PALETTE["green_soft"], alpha=0.40)
+    ax.fill_between(xs, 0, density, where=xs >= limit, color=PALETTE["rust"], alpha=0.45,
+                    label=f"Tail probability: {row['bayes_p_crit']:.1%}")
+    ax.axvline(limit, color=PALETTE["rust"], ls="--", lw=1.5, label=f"Threshold proxy ({limit:.1f})")
     ax.axvline(actual, color=PALETTE["ink"], ls=":", lw=1.3, label=f"Measured 2026 IRI ({actual:.2f})")
     ax.set_xlabel("Predicted 2026 roughness IRI (mm/m)")
     ax.set_ylabel("Predictive density")
     ax.set_yticks([])
-    ax.set_xlim(1.2, 6.6)
     ax.legend(loc="upper right", fontsize=8.8)
 
     fig.tight_layout(h_pad=0.8)
@@ -417,12 +381,12 @@ def plot_dot_vs_shape(audit_df: pd.DataFrame, draws: dict[str, np.ndarray], enc,
 
 
 def plot_2026_audit(audit_df: pd.DataFrame) -> plt.Figure:
-    """Figure 6: Held-out 2026 reliability calibration & realised critical-segment / cost capture."""
+    """Figure 6: Held-out reliability and capture of estimated excess road-user cost."""
     apply_style()
     fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.4), dpi=160)
 
     y_crit = audit_df["is_critical"].to_numpy(dtype=int)
-    real_ruc = audit_df["real_ruc_1yr"].to_numpy(dtype=float)
+    estimated_cost = audit_df["real_ruc_1yr"].to_numpy(dtype=float)
     aadt = audit_df["kal"].to_numpy(dtype=float)
 
     specs = [
@@ -431,47 +395,37 @@ def plot_2026_audit(audit_df: pd.DataFrame) -> plt.Figure:
         ("Bayesian (pymc.dims)", "bayes_p_crit", PALETTE["green_strong"], "-"),
     ]
 
-    # Left: reliability diagram (10 quantile bins)
     ax = axes[0]
-    ax.plot([0, 0.65], [0, 0.65], color=PALETTE["line"], lw=1.5, ls="--", label="Perfect calibration")
+    ax.axline((0, 0), slope=1, color=PALETTE["line"], lw=1.5, ls="--", label="Perfect calibration")
     for name, col_p, color, ls in specs:
-        p = audit_df[col_p].to_numpy(dtype=float)
-        bins = np.quantile(p, np.linspace(0, 1, 11))
-        bins[0] -= 1e-6
-        bins[-1] += 1e-6
-        bx, by = [], []
-        for lo, hi in zip(bins[:-1], bins[1:]):
-            m = (p >= lo) & (p < hi)
-            if m.sum() >= 50:
-                bx.append(p[m].mean())
-                by.append(y_crit[m].mean())
-        ax.plot(bx, by, marker="o", ms=4.5, lw=2.1, color=color, ls=ls, label=name)
-    ax.set_xlabel("Predicted P(past critical)")
-    ax.set_ylabel("Observed 2026 critical share")
-    ax.set_title("Reliability on 63,335 unseen 2026 segments", loc="left")
-    ax.set_xlim(0, 0.58)
-    ax.set_ylim(0, 0.58)
+        predicted, observed = reliability_bins(y_crit, audit_df[col_p].to_numpy(dtype=float))
+        ax.plot(predicted, observed, marker="o", ms=4.5, lw=2.1, color=color, ls=ls, label=name)
+    xlo, xhi = ax.get_xlim()
+    ylo, yhi = ax.get_ylim()
+    bounds = (min(xlo, ylo), max(xhi, yhi))
+    ax.set(xlim=bounds, ylim=bounds)
+    ax.set_xlabel("Predicted probability of exceeding the proxy limit")
+    ax.set_ylabel("Observed share above the proxy limit")
+    ax.set_title(f"Reliability on {len(audit_df):,} held-out segments", loc="left")
     ax.grid(alpha=0.6)
     ax.legend(loc="upper left", fontsize=8.8)
 
-    # Right: realised 2026 excess user-cost capture under traffic-weighted risk ranking
+    # Score the inspection ranking against costs estimated from held-out IRI.
     ax = axes[1]
-    fracs = np.linspace(0.0, 1.0, 101)
-    ax.plot(fracs * 100, fracs * 100, color=PALETTE["line"], lw=1.4, ls="--", label="Random rota")
-    n = len(audit_df)
+    inspected_pct = np.arange(101)
+    inspected_n = inspected_pct * len(audit_df) // 100
+    total_cost = estimated_cost.sum()
+    ax.plot(inspected_pct, inspected_pct, color=PALETTE["line"], lw=1.4, ls="--", label="Random rota")
     for name, col_p, color, ls in specs:
         score = audit_df[col_p].to_numpy(dtype=float) * aadt
         order = np.argsort(-score)
-        cum_val = np.r_[0.0, np.cumsum(real_ruc[order]) / real_ruc.sum()]
-        idx = np.clip((fracs * n).astype(int), 0, n)
-        ax.plot(fracs * 100, cum_val[idx] * 100, lw=2.2, color=color, ls=ls, label=name)
+        cum_cost = np.r_[0.0, np.cumsum(estimated_cost[order])]
+        ax.plot(inspected_pct, cum_cost[inspected_n] / total_cost * 100, lw=2.2, color=color, ls=ls, label=name)
     ax.axvline(10.0, color=PALETTE["brown"], lw=1.0, ls=":")
-    ax.text(11.5, 16, "10% inspection\nbudget", fontsize=8.5, color=PALETTE["ink_muted"])
-    ax.set_xlabel("Share of 2026 network inspected (%)")
-    ax.set_ylabel("Share of measured 2026 excess user cost (%)")
-    ax.set_title("Realised 2026 cost capture (P × traffic rank)", loc="left")
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 100)
+    ax.text(11.5, 6, "10% of segments", fontsize=8.5, color=PALETTE["ink_muted"])
+    ax.set_xlabel("Share of 2026 segments inspected (%)")
+    ax.set_ylabel("Share of estimated excess road-user cost (%)")
+    ax.set_title("Estimated cost capture (P × traffic rank)", loc="left")
     ax.grid(alpha=0.6)
     ax.legend(loc="lower right", fontsize=8.8)
 
@@ -490,28 +444,29 @@ def plot_budget_frontier(frontier_df: pd.DataFrame) -> plt.Figure:
         "Static benefit / EUR (file IRI x traffic)": (PALETTE["rust_soft"], "-.", 2.2),
         "Bayesian benefit / EUR (2026-2031 posterior)": (PALETTE["green_strong"], "-", 2.6),
     }
+    f50 = frontier_df.loc[frontier_df["budget_meur"] == 50.0].set_index("ranking")["benefit_meur"]
+    ax.axvline(50.0, color=PALETTE["line"], lw=1.4, ls="--")
     for name, (col, ls, lw) in style_map.items():
         sub = frontier_df[frontier_df["ranking"] == name]
-        ax.plot(sub["budget_meur"], sub["benefit_meur"], color=col, ls=ls, lw=lw, label=name)
+        ax.plot(sub["budget_meur"], sub["benefit_meur"], color=col, ls=ls, lw=lw, label=name.split(" (")[0])
+        ax.scatter(50, f50.at[name], color=col, s=40, zorder=5)
 
-    ax.axvline(50.0, color=PALETTE["line"], lw=1.4, ls="--")
-    f50 = frontier_df[frontier_df["budget_meur"] == 50.0].set_index("ranking")
-    y_bay = f50.loc["Bayesian benefit / EUR (2026-2031 posterior)", "benefit_meur"]
-    y_sta = f50.loc["Static benefit / EUR (file IRI x traffic)", "benefit_meur"]
-    y_wor = f50.loc["Worst first (file IRI)", "benefit_meur"]
-    ax.scatter([50, 50, 50], [y_bay, y_sta, y_wor], color=[PALETTE["green_strong"], PALETTE["rust_soft"], PALETTE["brown_strong"]], s=40, zorder=5)
-    ax.annotate(f"Bayesian: €{y_bay:.2f}M\n(static: €{y_sta:.2f}M)", (50, y_bay), xytext=(52, y_bay + 4.4),
+    y_bay = f50.at["Bayesian benefit / EUR (2026-2031 posterior)"]
+    y_sta = f50.at["Static benefit / EUR (file IRI x traffic)"]
+    y_wor = f50.at["Worst first (file IRI)"]
+    y_thr = f50.at["Threshold first (past critical, roughest)"]
+    ax.annotate(f"Bayesian: €{y_bay:.2f}M\nStatic: €{y_sta:.2f}M", (50, y_bay),
+                xytext=(0.58, 0.90), textcoords="axes fraction", va="top",
                 fontsize=8.8, color=PALETTE["green_strong"], fontweight="bold",
                 arrowprops=dict(arrowstyle="-", color=PALETTE["green_strong"], lw=0.9))
-    ax.annotate(f"Worst / threshold first: €{y_wor:.2f}M", (50, y_wor), xytext=(56, y_wor - 2.3),
+    ax.annotate(f"Worst first: €{y_wor:.2f}M\nThreshold proxy first: €{y_thr:.2f}M", (50, y_wor),
+                xytext=(0.61, 0.08), textcoords="axes fraction",
                 fontsize=8.8, color=PALETTE["brown_strong"],
                 arrowprops=dict(arrowstyle="-", color=PALETTE["brown_strong"], lw=0.9))
 
     ax.set_xlabel("Repair budget (EUR million, KT_025_J7_r1 prices)")
-    ax.set_ylabel("Expected 5-year avoided road-user cost (EUR million)")
+    ax.set_ylabel("Estimated 5-year avoided road-user cost\n(EUR million)")
     ax.set_title("Separating traffic economics from deterioration forecasting", loc="left")
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, frontier_df["benefit_meur"].max() * 1.12)
     ax.grid(alpha=0.6)
     ax.legend(loc="upper left", fontsize=8.8)
     fig.tight_layout()
@@ -519,49 +474,49 @@ def plot_budget_frontier(frontier_df: pd.DataFrame) -> plt.Figure:
 
 
 def plot_silent_and_van(fc_df: pd.DataFrame) -> plt.Figure:
-    """Figure 8: Silent-risk km breakdown by road class + decision-value survey-van map."""
+    """Figure 8: Silent-risk kilometres by road class and a survey-priority heuristic."""
     apply_style()
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.6), dpi=160, gridspec_kw={"width_ratios": [1.0, 1.35]})
 
-    # Left: silent-risk km by road class (100% exact sum)
     ax = axes[0]
-    tmp = fc_df.copy()
-    tmp["len_km"] = tmp["pikkus"] / 1000.0
-    silent = tmp[(tmp["is_critical"] == 0) & (tmp["p_crit_target"] >= 0.50)]
+    silent = (fc_df["is_critical"] == 0) & (fc_df["p_crit_target"] >= 0.50)
     cls_order = ["local", "secondary", "main"]
-    vals = [silent.loc[silent["road_class"] == c, "len_km"].sum() for c in cls_order]
-    tot = sum(vals)
+    lengths = fc_df.loc[silent, ["road_class", "pikkus"]].groupby("road_class", observed=True)["pikkus"].sum()
+    vals = lengths.reindex(cls_order, fill_value=0).to_numpy() / 1000.0
+    total_km = vals.sum()
+    shares = vals / total_km if total_km > 0 else vals
     colors = [PALETTE["rust"], PALETTE["brown_strong"], PALETTE["green_strong"]]
     bars = ax.barh([CLASS_LABELS[c] for c in cls_order], vals, color=colors, height=0.52)
-    for bar, v in zip(bars, vals):
-        ax.text(v + tot * 0.02, bar.get_y() + bar.get_height() / 2, f"{v:.1f} km ({v/tot*100:.1f}%)",
-                va="center", fontsize=9.2, fontweight="bold", color=PALETTE["ink"])
+    ax.bar_label(
+        bars, labels=[f"{v:.1f} km ({s:.1%})" for v, s in zip(vals, shares)], padding=4,
+        fontsize=9.2, fontweight="bold", color=PALETTE["ink"],
+    )
     ax.invert_yaxis()
-    ax.set_xlim(0, max(vals) * 1.38)
-    ax.set_xlabel("Kilometres acceptable today, ≥50% risk by 2031")
-    ax.set_title(f"Where the {tot:.1f} silent km live", loc="left")
+    ax.set_xlim(0, vals.max() * 1.5 if total_km > 0 else 1.0)
+    ax.set_xlabel("File IRI ≤ proxy limit, 2031 probability ≥50%")
+    ax.set_title(f"Where the {total_km:.1f} silent km lie", loc="left")
     ax.grid(axis="x", alpha=0.6)
 
-    # Right: survey-van priority map (decision uncertainty x traffic stakes x staleness)
     ax = axes[1]
+    x = fc_df["x_3301"].to_numpy() / 1000.0
+    y = fc_df["y_3301"].to_numpy() / 1000.0
     score = fc_df["voi_score"].to_numpy(dtype=float)
-    pos = score > 0
-    # Draw quiet background network first
-    ax.scatter(fc_df["x_3301"] / 1000.0, fc_df["y_3301"] / 1000.0, s=0.18, color=PALETTE["brown"], alpha=0.42, linewidths=0, rasterized=True)
-    # Highlight top-priority survey-van segments
-    if pos.any():
-        sub = fc_df[pos].copy()
-        s_log = np.log1p(sub["voi_score"].to_numpy(dtype=float))
-        ord_s = np.argsort(s_log)
+    order = np.flatnonzero(score > 0)
+    order = order[np.argsort(score[order])]
+
+    ax.scatter(x, y, s=0.18, color=PALETTE["brown"], alpha=0.42, linewidths=0, rasterized=True)
+    if order.size:
         cmap = mpl.colors.LinearSegmentedColormap.from_list("van", [PALETTE["green_soft"], PALETTE["green_strong"], PALETTE["rust"]])
-        sc = ax.scatter(
-            sub["x_3301"].to_numpy()[ord_s] / 1000.0,
-            sub["y_3301"].to_numpy()[ord_s] / 1000.0,
-            c=s_log[ord_s], cmap=cmap, s=2.8, alpha=0.92, linewidths=0, rasterized=True,
+        points = ax.scatter(
+            x[order], y[order], c=np.log1p(score[order]), cmap=cmap,
+            s=2.8, alpha=0.92, linewidths=0, rasterized=True,
         )
+        bar = fig.colorbar(points, ax=ax, orientation="horizontal", pad=0.04, shrink=0.75, aspect=32)
+        bar.set_ticks(points.get_clim(), labels=["Lower priority", "Higher priority"])
+        bar.outline.set_edgecolor(PALETTE["line"])
     ax.set_aspect("equal")
     ax.set_axis_off()
-    ax.set_title("Where fresh laser surveys change borderline calls", loc="left")
+    ax.set_title("Survey-van priority (heuristic)", loc="left")
 
     fig.tight_layout(w_pad=1.6)
     return fig

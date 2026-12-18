@@ -1,15 +1,16 @@
-"""End-to-end modeling, 2026 holdout audit, 2031 anchored forecast, and €50M portfolio analysis.
+"""Refit from the committed snapshot and regenerate the audit, forecast, and portfolio results.
 
-Run from the article directory or repo root:
-    SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk \
-    conda run -n the_roads_have_to_hold python articles/the_roads_have_to_hold/src/run_pipeline.py
+Run from the repository root:
+    conda run -n when_old_roads_look_fine python articles/when_old_roads_look_fine/src/run_pipeline.py
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
-import time
+from hashlib import file_digest
 from pathlib import Path
+from time import perf_counter
 
 import arviz as az
 import lightgbm as lgb
@@ -22,23 +23,110 @@ from scipy.stats import norm
 from sklearn.linear_model import Ridge
 
 ARTICLE_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ARTICLE_DIR))
+if not __package__:
+    sys.path.insert(0, str(ARTICLE_DIR))
 
 from src.data import ruc_per_km
 from src.model import (
-    FAMILIES,
-    REGIONS,
     RoadEncoder,
     build_deterioration_model,
+    cohort_index,
     extract_global_draws,
     forecast_anchored,
     predict_unseen_segments,
 )
 
+SNAPSHOT = "data/estonia_roads.parquet"
+DRAWS_FILE = "results/posterior_global_draws.npz"
+POSTERIOR_TABLE = "results/posterior_summary.csv"
+FRONTIER_TABLE = "results/budget_frontier.csv"
+STATIC_FRONTIER_TABLE = "results/budget_frontier_static_scored.csv"
+SUMMARY_FILE = "results/summary.json"
+
+FIT_INPUTS = (SNAPSHOT, "src/data.py", "src/model.py", "src/run_pipeline.py")
+FIT_OUTPUTS = (DRAWS_FILE, POSTERIOR_TABLE, FRONTIER_TABLE, STATIC_FRONTIER_TABLE)
+
+TARGET_YEAR = 2031
+COST_HORIZON_YEARS = 5
+RISK_THRESHOLD = 0.50
+SEED = 42
+
+
+def _sha256(relative_path: str) -> str:
+    with (ARTICLE_DIR / relative_path).open("rb") as file:
+        return file_digest(file, "sha256").hexdigest()
+
+
+def verify_results() -> dict:
+    """Load the run summary only if its inputs and release artifacts still match."""
+    try:
+        summary = json.loads((ARTICLE_DIR / SUMMARY_FILE).read_text(encoding="utf-8"))
+        digests = summary.get("sha256", {})
+        for path in (*FIT_INPUTS, *FIT_OUTPUTS):
+            if path not in digests or digests[path] != _sha256(path):
+                raise RuntimeError(f"Missing or mismatched SHA-256 for {path}; rerun the snapshot refit.")
+    except FileNotFoundError as exc:
+        raise RuntimeError(f"Missing file {exc.filename}; rerun the snapshot refit.") from exc
+    return summary
+
+
+def check_fit(idata) -> dict[str, int | float]:
+    """Enforce the release gates on all parameters and chains before thinning."""
+    posterior = az.convert_to_dataset(idata["posterior"])
+    for name, param in posterior.data_vars.items():
+        if not np.isfinite(param.to_numpy()).all():
+            raise RuntimeError(f"Nonfinite posterior draws for {name}.")
+
+    def extreme(stats, label, reducer) -> float:
+        extrema = []
+        for name, param in stats.data_vars.items():
+            values = param.to_numpy()
+            if not np.isfinite(values).all():
+                raise RuntimeError(f"Nonfinite {label} for {name}.")
+            extrema.append(reducer(values))
+        return float(reducer(extrema))
+
+    sample_stats = idata["sample_stats"]
+    diverging = sample_stats["diverging"].to_numpy()
+    energy = sample_stats["energy"].transpose("chain", "draw").to_numpy()
+    if not np.isfinite(diverging).all() or not np.isfinite(energy).all():
+        raise RuntimeError("Nonfinite divergence or energy samples.")
+
+    energy_var = energy.var(axis=1, ddof=1)
+    if not np.isfinite(energy_var).all() or np.any(energy_var <= 0.0):
+        raise RuntimeError("E-BFMI requires finite, positive energy variance in every chain.")
+    bfmi = np.mean(np.diff(energy, axis=1) ** 2, axis=1) / energy_var
+    if not np.isfinite(bfmi).all():
+        raise RuntimeError("Nonfinite E-BFMI.")
+
+    diagnostics = {
+        "divergences": int(np.count_nonzero(diverging)),
+        "max_rhat": extreme(az.rhat(posterior), "R-hat", np.max),
+        "min_ess_bulk": extreme(az.ess(posterior, method="bulk"), "bulk ESS", np.min),
+        "min_ess_tail": extreme(az.ess(posterior, method="tail"), "tail ESS", np.min),
+        "min_bfmi": float(bfmi.min()),
+    }
+    if (
+        diagnostics["divergences"] != 0
+        or diagnostics["max_rhat"] >= 1.01
+        or diagnostics["min_ess_bulk"] < 400
+        or diagnostics["min_ess_tail"] < 400
+        or diagnostics["min_bfmi"] < 0.30
+    ):
+        raise RuntimeError(
+            "Fit failed the release gates (zero divergences, R-hat < 1.01, "
+            f"bulk/tail ESS >= 400, E-BFMI >= 0.30): {diagnostics}"
+        )
+    return diagnostics
+
 
 def make_design_matrix(df: pd.DataFrame, enc: RoadEncoder) -> pd.DataFrame:
-    """Shared feature table for OLS and LightGBM baselines (identical info to Bayesian model)."""
+    """Shared segment-level feature table for OLS and LightGBM."""
+    # Unlike the Bayesian model, these benchmarks use heavy traffic for each segment,
+    # not the mean of the encoded heavy traffic across its cohort.
+    codes, _, log_size = cohort_index(df)
     X = pd.DataFrame({
+        "log_size": log_size[codes],
         "age": df["age_at_survey"].to_numpy(dtype=float),
         "log_age": np.log(df["age_at_survey"].to_numpy(dtype=float)),
         "heavy_z": enc.encode_heavy(df),
@@ -75,12 +163,11 @@ def fit_and_predict_ols(train: pd.DataFrame, test: pd.DataFrame, enc: RoadEncode
     pred_med = np.exp(mu_te)
     q10 = np.exp(mu_te + norm.ppf(0.10) * sd_te)
     q90 = np.exp(mu_te + norm.ppf(0.90) * sd_te)
-    p_crit = 1.0 - norm.cdf((np.log(test["iri_crit"].to_numpy(dtype=float)) - mu_te) / sd_te)
+    p_crit = norm.sf((np.log(test["iri_crit"].to_numpy(dtype=float)) - mu_te) / sd_te)
 
     # Counterfactual +5 years
-    test5 = test.copy()
-    test5["age_at_survey"] = test5["age_at_survey"] + 5.0
-    mu_te5 = ols.predict(make_design_matrix(test5, enc))
+    age5 = X_te["age"] + 5
+    mu_te5 = ols.predict(X_te.assign(age=age5, log_age=np.log(age5)))
     delta_5yr = np.exp(mu_te5) - pred_med
 
     return {
@@ -108,7 +195,7 @@ def fit_and_predict_lgbm(train: pd.DataFrame, test: pd.DataFrame, enc: RoadEncod
         min_child_samples=40,
         subsample=0.8,
         colsample_bytree=0.8,
-        random_state=42,
+        random_state=SEED,
         n_jobs=-1,
         verbose=-1,
     )
@@ -125,7 +212,7 @@ def fit_and_predict_lgbm(train: pd.DataFrame, test: pd.DataFrame, enc: RoadEncod
     m_q90.fit(X_tr, y_tr)
     q90 = np.maximum(m_q90.predict(X_te), q10 + 0.05)
 
-    # Give classifier the maintenance group's official threshold so it has full information
+    # Give the classifier the segment's assigned rural critical limit explicitly.
     X_tr_c = X_tr.copy()
     X_te_c = X_te.copy()
     X_tr_c["iri_crit"] = train["iri_crit"].to_numpy(dtype=float)
@@ -135,9 +222,8 @@ def fit_and_predict_lgbm(train: pd.DataFrame, test: pd.DataFrame, enc: RoadEncod
     p_crit = np.clip(m_clf.predict_proba(X_te_c)[:, 1], 1e-6, 1.0 - 1e-6)
 
     # Counterfactual +5 years
-    test5 = test.copy()
-    test5["age_at_survey"] = test5["age_at_survey"] + 5.0
-    pred_med5 = np.clip(m_med.predict(make_design_matrix(test5, enc)), 0.2, None)
+    age5 = X_te["age"] + 5
+    pred_med5 = np.clip(m_med.predict(X_te.assign(age=age5, log_age=np.log(age5))), 0.2, None)
     delta_5yr = pred_med5 - pred_med
 
     return {
@@ -149,22 +235,42 @@ def fit_and_predict_lgbm(train: pd.DataFrame, test: pd.DataFrame, enc: RoadEncod
     }
 
 
-def calibration_slope(y_true: np.ndarray, p_pred: np.ndarray) -> float:
-    """Logistic recalibration slope: logit(P(y=1)) = a + b * logit(p_pred)."""
-    p_c = np.clip(p_pred, 1e-5, 1.0 - 1e-5)
-    lp = logit(p_c)
-    y = y_true.astype(float)
+def reliability_bins(y: np.ndarray, p: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Mean predicted and observed prevalence in nonempty probability quantile bins."""
+    if len(p) == 0:
+        return np.empty(0), np.empty(0)
 
-    def nll(theta: np.ndarray) -> float:
-        eta = theta[0] + theta[1] * lp
-        return float(np.sum(np.logaddexp(0.0, eta) - y * eta))
+    # Use interior cutoffs so extrema are included. Equal scores always stay together.
+    cutoffs = np.quantile(p, np.arange(1, 10) / 10)
+    bins = np.searchsorted(cutoffs, p, side="right")
+    counts = np.bincount(bins)
+    nonempty = counts > 0
+    return (
+        np.bincount(bins, weights=p)[nonempty] / counts[nonempty],
+        np.bincount(bins, weights=y)[nonempty] / counts[nonempty],
+    )
 
-    res = minimize(nll, np.array([0.0, 1.0]), method="BFGS")
-    return float(res.x[1])
+
+def _logistic_recalibration(y: np.ndarray, p: np.ndarray) -> tuple[float, float]:
+    """Fit an intercept and slope against the original probabilities on the logit scale."""
+    # Clip only for the logit, not for the audit scores or reliability bins.
+    lp = logit(np.clip(p, 1e-5, 1.0 - 1e-5))
+
+    def loss_and_gradient(coef: np.ndarray) -> tuple[float, np.ndarray]:
+        eta = coef[0] + coef[1] * lp
+        loss = np.mean(np.logaddexp(0.0, eta) - y * eta)
+        residual = expit(eta) - y
+        gradient = np.array([residual.mean(), (lp @ residual) / len(y)])
+        return float(loss), gradient
+
+    res = minimize(loss_and_gradient, [0.0, 1.0], jac=True, method="BFGS", options={"gtol": 1e-8})
+    if not res.success or not np.isfinite(res.fun) or not np.isfinite(res.x).all():
+        raise RuntimeError(f"Logistic recalibration did not converge: {res.message}")
+    return float(res.x[0]), float(res.x[1])
 
 
 def realised_excess_ruc_1yr(df: pd.DataFrame) -> np.ndarray:
-    """Realised annual excess road-user cost (EUR/yr) from measured IRI above post-repair fresh IRI."""
+    """Estimate annual excess user cost from measured IRI and the post-repair reference."""
     c_obs = ruc_per_km(
         df["iri"].to_numpy(dtype=float),
         df["share_sapa"].to_numpy(dtype=float),
@@ -179,6 +285,82 @@ def realised_excess_ruc_1yr(df: pd.DataFrame) -> np.ndarray:
     )
     ann_vkm = df["kal"].to_numpy(dtype=float) * 365.0 * (df["pikkus"].to_numpy(dtype=float) / 1000.0)
     return np.maximum(c_obs - c_fresh, 0.0) * ann_vkm
+
+
+def audit_table(
+    train: pd.DataFrame,
+    test: pd.DataFrame,
+    enc: RoadEncoder,
+    draws: dict[str, np.ndarray],
+) -> pd.DataFrame:
+    """Add covariate-only holdout predictions and measured-IRI cost estimates to all test rows."""
+    predictions = {
+        "ols": fit_and_predict_ols(train, test, enc),
+        "lgb": fit_and_predict_lgbm(train, test, enc),
+        "bayes": predict_unseen_segments(test, enc, draws),
+    }
+    fields = {
+        "med": "pred_median",
+        "q10": "q10",
+        "q90": "q90",
+        "p_crit": "p_crit",
+        "d5": "delta_5yr_median",
+    }
+    return test.assign(
+        real_ruc_1yr=realised_excess_ruc_1yr(test),
+        **{f"{tag}_{col}": pred[field] for tag, pred in predictions.items() for col, field in fields.items()},
+    )
+
+
+def _audit_scores(audit_df: pd.DataFrame) -> tuple[dict[str, dict[str, float]], dict[str, float], int]:
+    y_iri = audit_df["iri"].to_numpy(dtype=float)
+    y_crit = audit_df["is_critical"].to_numpy(dtype=int)
+    real_ruc = audit_df["real_ruc_1yr"].to_numpy()
+    aadt = audit_df["kal"].to_numpy(dtype=float)
+    n_crit = y_crit.sum()
+    total_ruc = real_ruc.sum()
+    k10 = len(audit_df) // 10
+
+    audit_metrics = {}
+    brier_errors = {}
+    for tag, name in [("ols", "OLS"), ("lgb", "LightGBM"), ("bayes", "Bayesian (pymc.dims)")]:
+        p = audit_df[f"{tag}_p_crit"].to_numpy()
+        brier_errors[tag] = (y_crit - p) ** 2
+        intercept, slope = _logistic_recalibration(y_crit, p)
+        bin_p, bin_y = reliability_bins(y_crit, p)
+
+        # The capture metrics spend a fixed segment-count budget, unlike reliability bins.
+        top10_p = np.argsort(-p)[:k10]
+        top10_pw = np.argsort(-(p * aadt))[:k10]
+        audit_metrics[name] = {
+            "mae": float(np.mean(np.abs(y_iri - audit_df[f"{tag}_med"].to_numpy()))),
+            "cov80": float(np.mean((y_iri >= audit_df[f"{tag}_q10"]) & (y_iri <= audit_df[f"{tag}_q90"]))),
+            "brier": float(brier_errors[tag].mean()),
+            "calib_intercept": intercept,
+            "calib_slope": slope,
+            "observed_prevalence": float(n_crit / len(y_crit)),
+            "predicted_prevalence": float(p.mean()),
+            "top_decile_predicted": float(bin_p[-1]),
+            "top_decile_observed": float(bin_y[-1]),
+            "heal_5yr_pct": float(np.mean(audit_df[f"{tag}_d5"] < 0) * 100.0),
+            "top10_crit_capture": float(y_crit[top10_p].sum() / n_crit),
+            "top10_ruc_capture_unweighted_rank": float(real_ruc[top10_p].sum() / total_ruc),
+            "top10_ruc_capture_traffic_weighted_rank": float(real_ruc[top10_pw].sum() / total_ruc),
+        }
+
+    road_codes, roads = pd.factorize(audit_df["tee_number"])
+    n_roads = len(roads)
+    paired_brier = {}
+    for tag in ("lgb", "ols"):
+        diff = brier_errors["bayes"] - brier_errors[tag]
+        mean = diff.mean()
+        cluster_residuals = np.bincount(road_codes, weights=diff - mean)
+        # CR1 for a regression on an intercept only: (n - 1)/(n - 1) cancels.
+        se = np.sqrt(n_roads / (n_roads - 1)) * np.linalg.norm(cluster_residuals) / len(diff)
+        paired_brier[f"bayes_minus_{tag}_mean"] = float(mean)
+        paired_brier[f"bayes_minus_{tag}_se"] = float(se)
+
+    return audit_metrics, paired_brier, n_roads
 
 
 def budget_frontier(
@@ -220,232 +402,170 @@ def budget_frontier(
 
 
 def main() -> None:
-    res_dir = ARTICLE_DIR / "results"
-    res_dir.mkdir(exist_ok=True)
-
-    df_all = pd.read_parquet(ARTICLE_DIR / "data" / "estonia_roads.parquet")
+    input_digests = {path: _sha256(path) for path in FIT_INPUTS}
+    df_all = pd.read_parquet(ARTICLE_DIR / SNAPSHOT)
     n_raw = len(df_all)
-    n_cobble = int((df_all["family"] == "other").sum())
-    df = df_all[df_all["family"] != "other"].reset_index(drop=True)
+    df = df_all.loc[df_all["family"] != "other"].reset_index(drop=True)
+    del df_all
 
-    train = df[df["iriaasta"] <= 2025].reset_index(drop=True)
-    test = df[df["iriaasta"] == 2026].reset_index(drop=True)
-    print(f"Total register: {n_raw:,} (excluded {n_cobble} cobblestone) -> modeled: {len(df):,}")
+    train = df.loc[df["iriaasta"] <= 2025]
+    test = df.loc[df["iriaasta"] == 2026]
+    print(f"Register: {n_raw:,} rows, {n_raw - len(df)} cobblestone excluded, {len(df):,} modeled.")
     print(f"Train (<=2025): {len(train):,} | Held-out test (2026): {len(test):,}")
 
     enc = RoadEncoder.fit(train)
 
-    # 1. Fit Bayesian pymc.dims model on <=2025 waves (or load cached global draws if --reuse-fit)
-    draws_path = res_dir / "posterior_global_draws.npz"
-    summ_path = res_dir / "posterior_summary.csv"
-    reuse_fit = "--reuse-fit" in sys.argv and draws_path.exists() and summ_path.exists()
-
-    if reuse_fit:
-        print("\n--- Reusing cached global posterior draws ---")
-        draws = {k: np.asarray(v) for k, v in np.load(draws_path).items()}
-        summ = pd.read_csv(summ_path, index_col=0)
-        prev_meta = json.loads((res_dir / "fit_meta.json").read_text()) if (res_dir / "fit_meta.json").exists() else {}
-        fit_sec = float(prev_meta.get("fit_seconds", 0.0))
-        divs = int(prev_meta.get("divergences", 0))
-        max_rhat = float(summ["r_hat"].max())
-        min_ess = float(summ["ess_bulk"].min())
-    else:
-        print("\n--- Fitting pymc.dims model on <=2025 training waves with nutpie ---")
-        t0 = time.time()
-        model = build_deterioration_model(train, enc)
-        with model:
-            idata = pm.sample(
-                nuts_sampler="nutpie",
-                draws=2000,
-                tune=1500,
-                chains=4,
-                target_accept=0.85,
-                progressbar=False,
-                random_seed=42,
-            )
-        fit_sec = time.time() - t0
-        print(f"Fit completed in {fit_sec:.1f}s")
-
-        # Save global draws immediately before summary formatting
-        draws = extract_global_draws(idata, max_draws=400, seed=42)
-        np.savez_compressed(draws_path, **draws)
-
-        global_vars = ["iri0", "r0", "r_fam", "sigma_reg", "u_reg", "u_cls", "b_heavy", "b_frost", "s_eta", "gamma", "sigma"]
-        summ = az.summary(idata, var_names=global_vars, kind="all")
-        summ.to_csv(summ_path)
-        print("\nGlobal posterior summary:")
-        print(summ.to_string())
-
-        divs = int(idata.sample_stats["diverging"].sum().item())
-        max_rhat = float(summ["r_hat"].max())
-        min_ess = float(summ["ess_bulk"].min())
-        (res_dir / "fit_meta.json").write_text(
-            json.dumps({"fit_seconds": fit_sec, "divergences": divs, "max_rhat": max_rhat, "min_ess_bulk": min_ess}, indent=2),
-            encoding="utf-8",
+    print("\n--- Fitting the cohort model with nutpie ---")
+    start = perf_counter()
+    model = build_deterioration_model(train, enc)
+    with model:
+        idata = pm.sample(
+            nuts_sampler="nutpie",
+            draws=4000,
+            tune=1500,
+            chains=4,
+            target_accept=0.90,
+            progressbar=False,
+            random_seed=SEED,
         )
-        print(f"\nDiagnostics: divergences={divs}, max_rhat={max_rhat:.3f}, min_ess_bulk={min_ess:.0f}")
+    fit_sec = perf_counter() - start
+    diagnostics = check_fit(idata)
+    n_chains = int(idata["posterior"].sizes["chain"])
+    n_draws_per_chain = int(idata["posterior"].sizes["draw"])
+    print(f"Fit completed in {fit_sec:.1f}s ({n_chains} chains × {n_draws_per_chain} draws).")
+    print("Full posterior diagnostics:", diagnostics)
 
-    # 2. Held-out 2026 cross-sectional audit (strictly unseen segments, covariates only)
-    print("\n--- Running held-out 2026 audit ---")
-    pred_bayes = predict_unseen_segments(test, enc, draws, seed=123)
-    pred_ols = fit_and_predict_ols(train, test, enc)
-    pred_lgb = fit_and_predict_lgbm(train, test, enc)
+    draws = extract_global_draws(idata, max_draws=400, seed=SEED)
+    global_vars = [
+        "iri0", "r0", "r_fam", "sigma_reg", "u_reg", "u_cls",
+        "b_heavy", "b_frost", "b_size", "rho", "s_eta", "gamma", "sigma",
+    ]
+    posterior_summary = az.summary(
+        idata, var_names=global_vars, kind="all", ci_prob=0.89, ci_kind="eti", round_to="none",
+    )
+    del idata, model
+    print("\nGlobal posterior summary:\n", posterior_summary.to_string())
 
-    y_iri = test["iri"].to_numpy(dtype=float)
-    y_crit = test["is_critical"].to_numpy(dtype=int)
-    real_ruc = realised_excess_ruc_1yr(test)
-
-    # Also compute expected 1-yr excess RUC from Bayesian unseen predictive (for traffic-weighted ranking check)
-    audit_metrics = {}
-    for name, p in [("OLS", pred_ols), ("LightGBM", pred_lgb), ("Bayesian (pymc.dims)", pred_bayes)]:
-        mae = float(np.mean(np.abs(y_iri - p["pred_median"])))
-        cov80 = float(np.mean((y_iri >= p["q10"]) & (y_iri <= p["q90"])))
-        brier_vec = (y_crit - p["p_crit"]) ** 2
-        brier = float(np.mean(brier_vec))
-        cslope = calibration_slope(y_crit, p["p_crit"])
-        heal_pct = float(np.mean(p["delta_5yr_median"] < 0) * 100.0)
-
-        # Top-10% ranking by unweighted P(critical)
-        k10 = int(0.10 * len(test))
-        ord_p = np.argsort(-p["p_crit"])
-        top10_crit_share = float(y_crit[ord_p[:k10]].sum() / y_crit.sum())
-        top10_ruc_share = float(real_ruc[ord_p[:k10]].sum() / real_ruc.sum())
-
-        # Top-10% ranking by P(critical) * annual traffic (traffic-weighted risk)
-        ord_pw = np.argsort(-(p["p_crit"] * test["kal"].to_numpy(dtype=float)))
-        top10_pw_ruc_share = float(real_ruc[ord_pw[:k10]].sum() / real_ruc.sum())
-
-        audit_metrics[name] = {
-            "mae": mae,
-            "cov80": cov80,
-            "brier": brier,
-            "calib_slope": cslope,
-            "heal_5yr_pct": heal_pct,
-            "top10_crit_capture": top10_crit_share,
-            "top10_ruc_capture_unweighted_rank": top10_ruc_share,
-            "top10_ruc_capture_traffic_weighted_rank": top10_pw_ruc_share,
-        }
-    print("\n2026 Held-out Audit Metrics:")
+    print("\n--- Running the covariate-only 2026 holdout audit ---")
+    audit_df = audit_table(train, test, enc, draws)
+    audit_metrics, paired_brier, n_test_roads = _audit_scores(audit_df)
+    test_ruc = float(audit_df["real_ruc_1yr"].sum())
+    del audit_df
     print(pd.DataFrame(audit_metrics).T.to_string())
+    print(f"Paired Brier differences (CR1 SEs, {n_test_roads} road clusters):", paired_brier)
+    print(f"Annual excess user cost estimated from 2026 IRI: €{test_ruc:,.0f} (not observed expenditure).")
 
-    # Paired Brier difference (Bayesian - LightGBM) and (Bayesian - OLS)
-    b_bayes = (y_crit - pred_bayes["p_crit"]) ** 2
-    b_lgb = (y_crit - pred_lgb["p_crit"]) ** 2
-    b_ols = (y_crit - pred_ols["p_crit"]) ** 2
-    diff_lgb = b_bayes - b_lgb
-    diff_ols = b_bayes - b_ols
-    paired_stats = {
-        "bayes_minus_lgb_mean": float(diff_lgb.mean()),
-        "bayes_minus_lgb_se": float(diff_lgb.std(ddof=1) / np.sqrt(len(diff_lgb))),
-        "bayes_minus_ols_mean": float(diff_ols.mean()),
-        "bayes_minus_ols_se": float(diff_ols.std(ddof=1) / np.sqrt(len(diff_ols))),
-    }
-    print("Paired Brier diffs:", paired_stats)
-
-    # Save audit predictions for plotting calibration curves, realised capture curves, & dot-vs-shape
-    audit_df = test[["oid", "tee_number", "tee_nimi", "family", "regioon_nimi", "road_class",
-                     "maint_group", "age_at_survey", "kal", "heavy_aadt", "iri", "iri_crit",
-                     "is_critical", "pikkus", "repair_fresh_iri", "share_sapa", "share_vaab", "share_ar"]].copy()
-    audit_df["real_ruc_1yr"] = real_ruc
-    for tag, p in [("ols", pred_ols), ("lgb", pred_lgb), ("bayes", pred_bayes)]:
-        audit_df[f"{tag}_med"] = p["pred_median"]
-        audit_df[f"{tag}_q10"] = p["q10"]
-        audit_df[f"{tag}_q90"] = p["q90"]
-        audit_df[f"{tag}_p_crit"] = p["p_crit"]
-        audit_df[f"{tag}_d5"] = p["delta_5yr_median"]
-    audit_df.to_parquet(res_dir / "audit_2026.parquet", index=False)
-
-    # 3. Full-network anchored 2031 projection (5 years from 2026 snapshot)
-    print("\n--- Computing anchored 2031 forecasts across full 126,933-segment network ---")
-    fc = forecast_anchored(df, enc, draws, target_year=2031, horizon_years=5, zero_heavy=False, seed=2026)
-    fc_no_heavy = forecast_anchored(df, enc, draws, target_year=2031, horizon_years=5, zero_heavy=True, seed=2026)
-
-    fc_df = df[["oid", "tee_number", "tee_nimi", "alguskm", "loppkm", "pikkus", "family",
-                "regioon_nimi", "road_class", "maint_group", "iriaasta", "kataasta",
-                "age_at_survey", "kal", "heavy_aadt", "frost", "iri", "iri_warn", "iri_crit",
-                "is_critical", "repair_cost_eur", "repair_fresh_iri",
-                "share_sapa", "share_vaab", "share_ar", "x_3301", "y_3301"]].copy()
-    for k, v in fc.items():
-        fc_df[k] = v
-    fc_df["p_crit_2031_no_heavy"] = fc_no_heavy["p_crit_target"]
-
-    # Static 5-yr avoided RUC (using today's file IRI flat over 5 years — traffic-weighted non-Bayesian baseline!)
-    c_today = ruc_per_km(
-        fc_df["iri"].to_numpy(dtype=float),
-        fc_df["share_sapa"].to_numpy(dtype=float),
-        fc_df["share_vaab"].to_numpy(dtype=float),
-        fc_df["share_ar"].to_numpy(dtype=float),
+    print(f"\n--- Anchored {TARGET_YEAR} no-resurfacing scenario across {len(df):,} segments ---")
+    forecast = forecast_anchored(
+        df, enc, draws, target_year=TARGET_YEAR, horizon_years=COST_HORIZON_YEARS, n_chains=n_chains,
     )
-    c_fresh = ruc_per_km(
-        fc_df["repair_fresh_iri"].to_numpy(dtype=float),
-        fc_df["share_sapa"].to_numpy(dtype=float),
-        fc_df["share_vaab"].to_numpy(dtype=float),
-        fc_df["share_ar"].to_numpy(dtype=float),
+    p_crit_by_chain = forecast.pop("p_crit_by_chain")
+    p_crit_no_heavy = forecast_anchored(
+        df, enc, draws, target_year=TARGET_YEAR, horizon_years=0, zero_heavy=True,
+    )["p_crit_target"]
+    fc_df = df.assign(**forecast)
+
+    length_km = fc_df["pikkus"] / 1000.0
+    classes = fc_df["road_class"]
+    acceptable = fc_df["is_critical"].to_numpy() == 0
+    high_risk = fc_df["p_crit_target"].to_numpy() >= RISK_THRESHOLD
+    high_risk_no_heavy = p_crit_no_heavy >= RISK_THRESHOLD
+    silent = acceptable & high_risk
+    silent_km_by_chain = [
+        float(length_km[acceptable & (chain_p >= RISK_THRESHOLD)].sum()) for chain_p in p_crit_by_chain
+    ]
+
+    def km_by_class(km: pd.Series) -> dict[str, float]:
+        return km.groupby(classes).sum().reindex(enc.road_classes, fill_value=0.0).to_dict()
+
+    high_risk_by_class = km_by_class(length_km[high_risk])
+    silent_by_class = km_by_class(length_km[silent])
+    no_heavy_by_class = km_by_class(length_km[high_risk_no_heavy])
+    print(f"High-risk km by class (P(critical) >= {RISK_THRESHOLD:.0%}):", high_risk_by_class)
+    print("High-risk km by class with the heavy-traffic coefficient set to zero:", no_heavy_by_class)
+    print("Silent-risk km by class:", silent_by_class)
+    print(
+        f"Silent-risk km range across chains: {min(silent_km_by_chain):,.1f}–"
+        f"{max(silent_km_by_chain):,.1f} km (Monte Carlo sensitivity, not a population interval)."
     )
-    ann_vkm_all = fc_df["kal"].to_numpy(dtype=float) * 365.0 * (fc_df["pikkus"].to_numpy(dtype=float) / 1000.0)
-    fc_df["static_avoided_ruc_5yr"] = np.maximum(c_today - c_fresh, 0.0) * ann_vkm_all * 5.0
-    fc_df.to_parquet(res_dir / "forecast_2031.parquet", index=False)
 
-    # Silent km & road-class breakdown (exact 100% sum!)
-    fc_df["len_km"] = fc_df["pikkus"] / 1000.0
-    high_risk = fc_df[fc_df["p_crit_target"] >= 0.50]
-    silent = fc_df[(fc_df["is_critical"] == 0) & (fc_df["p_crit_target"] >= 0.50)]
-    high_risk_no_heavy = fc_df[fc_df["p_crit_2031_no_heavy"] >= 0.50]
-
-    print("\n--- 2031 High-Risk (>=50% P(critical)) km by road_class ---")
-    print("Total >=50% km:", round(high_risk["len_km"].sum(), 1))
-    print(high_risk.groupby("road_class")["len_km"].sum().round(1))
-    print("\nTotal >=50% km (zero heavy coef):")
-    print(high_risk_no_heavy.groupby("road_class")["len_km"].sum().round(1))
-    print("\n--- Silent-Risk (acceptable today, >=50% by 2031) km by road_class ---")
-    print("Total silent km:", round(silent["len_km"].sum(), 1))
-    print(silent.groupby("road_class")["len_km"].sum().round(1))
-
-    # 4. €50M Budget Frontier (4 rankings: Worst-first, Threshold-first, Static benefit/EUR, Bayesian benefit/EUR)
+    # The static budget score holds the measured, possibly older, file IRI flat.
+    annual_file_ruc = realised_excess_ruc_1yr(fc_df)
+    static_value = annual_file_ruc * COST_HORIZON_YEARS
+    expected_value = fc_df["exp_avoided_ruc_5yr"].to_numpy()
     cost = fc_df["repair_cost_eur"].to_numpy(dtype=float)
+    iri = fc_df["iri"].to_numpy(dtype=float)
     scores_frontier = {
-        "Worst first (file IRI)": fc_df["iri"].to_numpy(dtype=float),
-        "Threshold first (past critical, roughest)": fc_df["is_critical"].to_numpy(dtype=float) * 100.0 + fc_df["iri"].to_numpy(dtype=float),
-        "Static benefit / EUR (file IRI x traffic)": fc_df["static_avoided_ruc_5yr"].to_numpy(dtype=float) / cost,
-        "Bayesian benefit / EUR (2026-2031 posterior)": fc_df["exp_avoided_ruc_5yr"].to_numpy(dtype=float) / cost,
+        "Worst first (file IRI)": iri,
+        "Threshold first (past critical, roughest)": fc_df["is_critical"].to_numpy() * 100.0 + iri,
+        "Static benefit / EUR (file IRI x traffic)": static_value / cost,
+        "Bayesian benefit / EUR (2026-2031 posterior)": expected_value / cost,
     }
-    frontier = budget_frontier(fc_df, scores_frontier, fc_df["exp_avoided_ruc_5yr"].to_numpy(dtype=float))
-    frontier.to_csv(res_dir / "budget_frontier.csv", index=False)
-    print("\n--- €50M Portfolio Comparison (scored on posterior expected 5-yr avoided RUC) ---")
-    print(frontier[frontier["budget_meur"] == 50.0].to_string(index=False))
+    frontier = budget_frontier(fc_df, scores_frontier, expected_value)
+    frontier_static = budget_frontier(fc_df, scores_frontier, static_value)
 
-    # Also score the same 4 rankings on STATIC 5-yr avoided RUC (non-circular sensitivity check!)
-    frontier_static_val = budget_frontier(fc_df, scores_frontier, fc_df["static_avoided_ruc_5yr"].to_numpy(dtype=float))
-    frontier_static_val.to_csv(res_dir / "budget_frontier_static_scored.csv", index=False)
-    print("\n--- €50M Portfolio Comparison (scored on static file-IRI 5-yr avoided RUC) ---")
-    print(frontier_static_val[frontier_static_val["budget_meur"] == 50.0].to_string(index=False))
+    # A recorded count may describe both carriageways. Change user exposure only:
+    # keep the fitted wear, repair specifications and rural thresholds fixed.
+    directions = fc_df.groupby(
+        ["tee_number", "alguskm", "loppkm", "kal"], sort=False
+    )["soidutee_nr"].transform("nunique").to_numpy()
+    shared_value = expected_value / directions
+    shared = budget_frontier(
+        fc_df,
+        {"static": static_value / directions / cost, "projected": shared_value / cost},
+        shared_value, max_budget_eur=50e6, step_eur=50e6,
+    )
+    shared_benefits = shared.loc[shared["budget_meur"] == 50].set_index("ranking")["benefit_meur"]
+    print("€50M benefit (millions), splitting traffic across matching carriageways:", shared_benefits.to_dict())
+    print("\n--- €50M portfolios scored on modeled five-year avoided user cost ---")
+    print(frontier.loc[frontier["budget_meur"] == 50.0].to_string(index=False))
+    print("\n--- Same rankings scored on static file-IRI cost estimates ---")
+    print(frontier_static.loc[frontier_static["budget_meur"] == 50.0].to_string(index=False))
 
-    # Save top-level summary metadata JSON
-    summary_meta = {
+    summary = {
         "n_raw": n_raw,
-        "n_cobble_excluded": n_cobble,
+        "n_cobble_excluded": n_raw - len(df),
         "n_modeled": len(df),
-        "total_km": float(fc_df["len_km"].sum()),
+        "total_km": float(length_km.sum()),
+        "total_km_by_class": km_by_class(length_km),
         "n_train": len(train),
         "n_test_2026": len(test),
+        "n_test_2026_roads": n_test_roads,
         "train_crit_share": float(train["is_critical"].mean()),
         "test_2026_crit_share": float(test["is_critical"].mean()),
-        "overall_crit_share": float(fc_df["is_critical"].mean()),
+        "overall_crit_share": float(df["is_critical"].mean()),
         "fit_seconds": fit_sec,
-        "divergences": divs,
-        "max_rhat": max_rhat,
-        "min_ess_bulk": min_ess,
+        "n_chains": n_chains,
+        "n_draws_per_chain": n_draws_per_chain,
+        "n_prediction_draws": len(draws["r0"]),
+        **diagnostics,
         "audit_metrics": audit_metrics,
-        "paired_brier": paired_stats,
-        "high_risk_2031_km_total": float(high_risk["len_km"].sum()),
-        "high_risk_2031_km_by_class": {k: float(v) for k, v in high_risk.groupby("road_class")["len_km"].sum().items()},
-        "high_risk_2031_no_heavy_by_class": {k: float(v) for k, v in high_risk_no_heavy.groupby("road_class")["len_km"].sum().items()},
-        "silent_2031_km_total": float(silent["len_km"].sum()),
-        "silent_2031_km_by_class": {k: float(v) for k, v in silent.groupby("road_class")["len_km"].sum().items()},
+        "paired_brier": paired_brier,
+        "test_2026_excess_ruc_eur": test_ruc,
+        "snapshot_excess_ruc_eur_per_year": float(annual_file_ruc.sum()),
+        "shared_traffic_sensitivity": {
+            "n_segments": int(np.count_nonzero(directions > 1)),
+            "benefit_meur_at_50m": shared_benefits.to_dict(),
+        },
+        "high_risk_2031_km_total": float(length_km[high_risk].sum()),
+        "high_risk_2031_km_by_class": high_risk_by_class,
+        "high_risk_2031_no_heavy_by_class": no_heavy_by_class,
+        "silent_2031_km_total": float(length_km[silent].sum()),
+        "silent_2031_km_by_class": silent_by_class,
+        "silent_2031_km_by_chain": silent_km_by_chain,
     }
-    (res_dir / "summary.json").write_text(json.dumps(summary_meta, indent=2), encoding="utf-8")
-    print("\nPipeline complete! Saved results to", res_dir)
+
+    summary_path = ARTICLE_DIR / SUMMARY_FILE
+    summary_path.parent.mkdir(exist_ok=True)
+    np.savez_compressed(ARTICLE_DIR / DRAWS_FILE, **draws)
+    posterior_summary.to_csv(ARTICLE_DIR / POSTERIOR_TABLE)
+    frontier.to_csv(ARTICLE_DIR / FRONTIER_TABLE, index=False)
+    frontier_static.to_csv(ARTICLE_DIR / STATIC_FRONTIER_TABLE, index=False)
+    summary["sha256"] = {**input_digests, **{path: _sha256(path) for path in FIT_OUTPUTS}}
+    summary_path.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print("\nPipeline complete. Wrote the results manifest to", summary_path)
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

@@ -24,18 +24,18 @@ Del más reciente al más antiguo, agrupados por año. La red de arriba es otra 
 
 ### 2026
 
-- [When Old Roads Look Fine: Modeling Road Deterioration with PyMC Dims](articles/when_old_roads_look_fine/when_old_roads_look_fine.html) December 2026
-- [Media Does Not Stop at the City Border: Cross-City Spillovers with PyMC-Marketing](articles/cross_city_media_spillovers/cross_city_media_spillovers.html) August 2026
-- [PyTensor Beyond PyMC: Building LLM Inference in Python](articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html) July 2026
-- [Can You Trust Your Quasi-Experiment? A Bayesian Framework for Auditing Time-Series Causal Estimates](articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html) April 2026
-- [Decision-Making Under Contradictions: Robust Budget Allocation When Your Models Disagree](articles/decision_making_under_contradictions/decision_making_under_contradictions.html) February 2026
-- [From Experiments to Priors: Eliciting Informative Priors for Your Marketing Mix Model](articles/from_experiments_to_priors/from_experiments_to_priors.html) February 2026
+- [Cuando las carreteras viejas parecen estar bien: modelado del deterioro vial con PyMC Dims](articles/when_old_roads_look_fine/when_old_roads_look_fine.html) diciembre 2026
+- [Los medios no se detienen en la frontera de la ciudad: derrames entre ciudades con PyMC-Marketing](articles/cross_city_media_spillovers/cross_city_media_spillovers.html) agosto 2026
+- [PyTensor más allá de PyMC: construyendo inferencia de LLM en Python](articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html) julio 2026
+- [¿Puedes confiar en tu cuasi-experimento? Un marco bayesiano para auditar estimaciones causales de series temporales](articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html) abril 2026
+- [Toma de decisiones bajo contradicciones: asignación robusta de presupuesto cuando tus modelos no se ponen de acuerdo](articles/decision_making_under_contradictions/decision_making_under_contradictions.html) febrero 2026
+- [De experimentos a priors: elicitation de priors informativos para tu modelo de mezcla de marketing](articles/from_experiments_to_priors/from_experiments_to_priors.html) febrero 2026
 
 ### 2025
 
-- [Bayesian Models and Risk Optimization](articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html) August 2025
-- [Media Mix Model calibration is useless without causal knowledge](articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html) April 2025
-- [Baby Steps for Causal Discovery](articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html) February 2025
+- [Modelos bayesianos y optimización de riesgo](articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html) agosto 2025
+- [La calibración del modelo de mezcla de marketing es inútil sin conocimiento causal](articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html) abril 2025
+- [Primeros pasos hacia el descubrimiento causal](articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html) febrero 2025
 
 ## ¿Quieres la versión corta?
 

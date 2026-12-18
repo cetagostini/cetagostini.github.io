@@ -1,6 +1,6 @@
 # Cuando las carreteras viejas parecen estar bien: modelado del deterioro vial con PyMC Dims
 
-> Modelo bayesiano jerárquico por tramos de deterioro vial construido con PyMC 6.5 (pymc.dims) y nutpie sobre el Registro Vial abierto de Estonia, auditado en 63,335 segmentos viales no vistos de 2026.
+> ¿Con qué precisión predice un modelo bayesiano en PyMC 6.5 la irregularidad del pavimento? Comparación con 63.335 mediciones de 2026 en Estonia que no se usaron para ajustar los modelos.
 
 By Carlos Trujillo
 
@@ -8,53 +8,49 @@ Source: https://cetagostini.github.io/es/articles/when_old_roads_look_fine/when_
 
 ## Introducción
 
-Un registro de mantenimiento vial está lleno de trampas silenciosas. Abre el Registro Vial público de Estonia cualquier mañana y podrás descargar la rugosidad superficial medida por láser de cada tramo de 100 metros de carretera nacional pavimentada. Ordena la tabla por edad del pavimento o por volumen de camiones pesados, y los números brutos te servirán en bandeja dos conclusiones tentadoras: los pavimentos más viejos apenas se vuelven más rugosos, y las autopistas que soportan el transporte de mercancías más pesado son las carreteras más lisas del país.
+Dos tramos de carretera en Estonia presentan casi la misma irregularidad superficial: 3,16 y 3,17 mm/m. Una lista de reparaciones ordenada por irregularidad los colocaría juntos. Pero la primera medición es de 2026, cuando el pavimento tenía ocho años. La segunda es de 2025, cuando solo tenía cinco.
 
-Ambos patrones aparecen en el archivo, pero ninguno refleja cómo se deteriora el asfalto. Los corredores pesados se ven lisos porque el Estado los construye con capas más resistentes y los reasfalta pronto. Las superficies de treinta años que siguen en el registro parecen tranquilas porque los tramos de desgaste rápido se repavimentaron hace años y volvieron a entrar en la tabla con edad cero. La fotografía registra cómo gestiona Estonia su red, junto con cualquier deterioro físico que haya sobrevivido lo suficiente para ser medido.
+¿Qué carretera debería visitar ahora la furgoneta de medición? El Registro Vial público de Estonia ofrece una medición láser por tramo, pero solo la más reciente. Un pavimento nuevo sustituye al antiguo en el registro. Los pavimentos antiguos que aún figuran en él hablan tanto del mantenimiento como del desgaste.
 
-Eso crea un quebradero de cabeza práctico para quien gestiona un presupuesto fijo de reparación. Dos secciones de carretera pueden mostrar casi la misma lectura de rugosidad en el archivo actual y encontrarse en trayectorias muy distintas: una medida este verano tras ocho años tranquilos en un tramo secundario, la otra medida un año antes en un tramo local más joven que se volvió rugoso rápidamente. Una ordenación estática por rugosidad las trata como idénticas.
+Un modelo bayesiano en **PyMC 6.5** reúne mediciones de carreteras de construcción similar. En un escenario sin más reparaciones, puede señalar tramos que hoy parecen aceptables. Una sola instantánea no basta para saber a qué ritmo se deteriorará cada una de las dos carreteras.
 
-En este artículo construyo un modelo bayesiano jerárquico de deterioro sobre el Registro Vial público y vivo de Estonia usando **PyMC 6.5** y su API consciente de las dimensiones **`pymc.dims`**, muestreado con **`nutpie`**. El flujo descarga seis capas WFS en vivo y la metodología oficial de reconstrucción de Transpordiamet, obliga a que las tasas de desgaste sean estrictamente positivas, pone a prueba con honestidad la generalización transversal en **63,335 segmentos no vistos de la campaña de medición de 2026**, proyecta toda la red de 126,933 segmentos hasta **2031** y comprueba qué compra un presupuesto de reparación de €50 millones una vez separadas con claridad la economía del tráfico y el pronóstico de deterioro.
-
-*(Todo lo que sigue es un prototipo exploratorio construido a partir de una única instantánea pública del registro descargada en diciembre de 2026. Su alcance y límites se recogen en [Consideraciones](#considerations).)*
+La instantánea de diciembre de 2026 permite contrastar las predicciones con las mediciones. El modelo se acerca al recuento total observado, pero sobrestima el riesgo en los tramos que sitúa en los primeros puestos. Esa diferencia importa a la hora de decidir adónde enviar la furgoneta o cómo gastar **50 millones de euros**.
 
 ## Resumen rápido
 
-Este artículo recorre cinco pasos desde los geodatos públicos hasta el análisis de decisiones:
-
-- **Tabla nacional de activos:** Cruzar seis capas WFS abiertas del Registro Vial de Estonia produce **126,933** segmentos pavimentados modelados de 100 m (**12,582 km**), con una cobertura del 100% de rugosidad (IRI), familia de pavimento, año de construcción, volumen de tráfico (AADT), historial de levantamiento por helada, región y clase de carretera.
-- **Por qué fallan los ajustes ingenuos:** Las instantáneas transversales confunden el envejecimiento del pavimento con la política de mantenimiento y la supervivencia, lo que lleva a modelos flexibles basados en árboles a predecir que un tercio de la red se vuelve más lisa al envejecer cinco años.
-- **Estructura consciente de las dimensiones en `pymc.dims`:** Modelar el desgaste a lo largo de cinco dimensiones con nombre (`family`, `region`, `road_class`, `stretch`, `segment`) con una jerarquía centrada por tramo constructivo resuelve la no identificabilidad por segmento individual y muestrea 63,598 segmentos de entrenamiento en menos de 50 segundos (`0` divergencias, `max R-hat = 1.005`).
-- **Separación honesta de las afirmaciones:** Una auditoría fuera de muestra sobre la campaña no vista de **2026** evalúa la detección de rugosidad basada en covariables y la calibración (`slope = 1.04` frente a `0.68` de OLS y `0.65` de LightGBM). Esa auditoría comprueba la generalización transversal; no pone a prueba directamente las proyecciones multianuales a 2031 ni la regla de cartera de €50M.
-- **Qué añade el modelo:** Con un presupuesto de €50M, pasar de ordenar solo por rugosidad a ordenar por beneficio por euro ponderado por tráfico genera la mayor parte de la ganancia económica (de €8.8M a €13.16M en coste evitado a 5 años para los usuarios). Las aportaciones diferenciales del modelo bayesiano son detectar **184.6 km de carreteras de riesgo silencioso** aceptables en el registro actual (el 92% de ellas carreteras nacionales locales), desplazar el capital marginal hacia tramos de desgaste más rápido y ofrecer probabilidades calibradas para dirigir la furgoneta de inspección el próximo verano.
+- **La comparación:** El modelo bayesiano estima que el 8,71 % de las 63.335 mediciones que no se usaron en el ajuste supera el umbral. La proporción observada es del 9,23 %. Los errores de predicción motivaron cambios en los modelos, así que la comparación es exploratoria.
+- **La proyección:** Sin reparaciones, el modelo señala 208,0 km que no superaban el umbral en la última medición. El registro no permite comprobar cuántos lo superarán para 2031.
+- **El presupuesto:** Ordenar las reparaciones por beneficio estimado por euro explica la mayor parte de la mejora respecto a ordenarlas por irregularidad. Con un presupuesto de 50 millones de euros, proyectar el desgaste añade unos 32.000 € al beneficio estimado.
 
 ## Qué publica Estonia sobre sus carreteras
 
-Pocas agencias nacionales de transporte publican el estado de sus activos a una resolución de 100 metros mediante un servicio cartográfico abierto. A través del [WFS público de Transpordiamet](https://andmed.eesti.ee/datasets/eesti-teeregister) (`teeregister.mnt.ee/290424/wfs`), cualquiera puede consultar seis capas y cruzarlas mediante el sistema nacional de direcciones viales (número de carretera, calzada e intervalo kilométrico):
+El [servicio WFS público de Transpordiamet](https://andmed.eesti.ee/datasets/eesti-teeregister) proporciona seis capas. Los registros se enlazan por número de carretera, calzada e intervalo kilométrico. Cuando no coinciden los datos de calzada, el cruce solo usa el número de carretera y el intervalo.
 
-1.  **`ms:n_tasas`** — Índice Internacional de Rugosidad (IRI, en mm/m; Sayers et al., 1986) medido por láser para cada sección pavimentada nacional de 100 m, además de la fecha de medición y la geometría EPSG:3301.
-2.  **`ms:n_kate`** — material de la superficie y año de construcción (`kataasta`).
-3.  **`ms:n_liiklussagedus`** — tráfico medio diario anual (AADT) desglosado en turismos y furgonetas (`SAPA`), camiones rígidos y autobuses (`VAAB`) y camiones pesados con remolque (`AR`).
-4.  **`ms:n_kulmakerked`** — intervalos cartografiados con daños por levantamiento por helada.
+1.  **`ms:n_tasas`** — Índice de Regularidad Internacional (IRI, mm/m), fecha de medición y geometría en EPSG:3301. El levantamiento láser mide la irregularidad de secciones de unos 100 m.
+2.  **`ms:n_kate`** — material del pavimento y año de construcción (`kataasta`).
+3.  **`ms:n_liiklussagedus`** — tráfico medio diario anual (AADT) de 2025. Los grupos de vehículos son turismos y furgonetas (`SAPA`), camiones rígidos y autobuses (`VAAB`), y camiones con remolque (`AR`).
+4.  **`ms:n_kulmakerked`** — daños cartografiados por levantamiento del terreno debido a heladas. Cualquier solapamiento en la misma carretera activa el indicador, con independencia de la fecha del registro.
 5.  **`ms:n_mnta_haldus`** — región de gestión (`Ida-Eesti`, `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).
-6.  **`ms:n_liigitus`** — clase oficial de carretera nacional (`main`, `secondary`, `local`).
+6.  **`ms:n_liigitus`** — todos los registros conservados indican `riigitee` (carretera nacional). El análisis clasifica como principales las carreteras 1–11 y la 92. Los demás números del 12 al 95 se agrupan como carreteras secundarias. Las restantes tienen cuatro o cinco dígitos en la instantánea y se consideran locales.
 
-Los límites oficiales de advertencia, los límites críticos, los precios unitarios de reasfaltado (€/m², sin IVA) y los baremos de costes de usuario (€/vehículo-km según IRI) proceden directamente de la metodología de reconstrucción [`KT_025_J7_r1`](https://transpordiamet.ee/media/163/download) de Transpordiamet. Para carreteras interurbanas, los grupos de mantenimiento `C1` a `C4` fijan límites críticos de rugosidad desde `3.0 mm/m` en corredores principales concurridos hasta `4.5 mm/m` en carreteras locales tranquilas. Cruzar el límite crítico implica que conviene planificar la actuación.
+**¿Qué se considera crítico?** Transpordiamet fija límites de IRI distintos para los tramos rurales y urbanizados en [KT_025_J7_r1, apartados 10.1–10.3](https://transpordiamet.ee/media/163/download). Por encima de 6.000 vehículos al día, el límite rural C1 es de 3,0 mm/m. El límite D1 para tramos urbanizados es de 4,0 mm/m.
+
+La instantánea no recoge esa distinción. El análisis usa **los umbrales rurales como aproximación** en toda la red. Los límites C1–C4 son 3,0, 3,5, 3,8 y 4,5 mm/m. La tabla 1 deja sin clasificar las carreteras principales con un máximo de 500 vehículos al día. El análisis asigna la categoría C3 a esos 19 tramos.
+
+Aquí, «crítico» significa que el IRI supera estrictamente el umbral de referencia. No significa que la agencia haya seleccionado el tramo para repararlo.
 
 Load assembled Estonia Road Register table and precomputed pipeline artifacts
 
 ``` sourceCode
-import json
+import inspect
 import sys
-import time
 from pathlib import Path
 
-import arviz as az
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pymc as pm
-import pymc.dims as pmd
+from IPython.display import Markdown, display
 
 ARTICLE_DIR = Path(".").resolve()
 if not (ARTICLE_DIR / "src").exists():
@@ -62,18 +58,15 @@ if not (ARTICLE_DIR / "src").exists():
 sys.path.insert(0, str(ARTICLE_DIR))
 
 from src.model import (
-    AGE_REF,
-    FAMILIES,
-    REGIONS,
-    ROAD_CLASSES,
     RoadEncoder,
     build_deterioration_model,
+    cohort_design,
+    cohort_index,
+    contiguous_pairs,
     forecast_anchored,
     make_stretch_id,
-    predict_unseen_segments,
 )
 from src.plots import (
-    FAMILY_LABELS,
     plot_2026_audit,
     plot_budget_frontier,
     plot_dot_vs_shape,
@@ -83,13 +76,7 @@ from src.plots import (
     plot_silent_and_van,
     plot_twin_roads,
 )
-from src.run_pipeline import (
-    fit_and_predict_lgbm,
-    fit_and_predict_ols,
-    realised_excess_ruc_1yr,
-)
-
-from IPython.display import Markdown
+from src.run_pipeline import audit_table, check_fit, verify_results
 
 
 def md_table(frame: pd.DataFrame) -> Markdown:
@@ -110,66 +97,34 @@ test_2026 = df[df["iriaasta"] == 2026].reset_index(drop=True)
 enc = RoadEncoder.fit(train)
 
 res_dir = ARTICLE_DIR / "results"
-summary_meta = json.loads((res_dir / "summary.json").read_text(encoding="utf-8"))
+summary_meta = verify_results()
 post_summary = pd.read_csv(res_dir / "posterior_summary.csv", index_col=0)
-draws = {k: np.asarray(v) for k, v in np.load(res_dir / "posterior_global_draws.npz").items()}
+with np.load(res_dir / "posterior_global_draws.npz") as archive:
+    draws = dict(archive)
 frontier_df = pd.read_csv(res_dir / "budget_frontier.csv")
 frontier_static_df = pd.read_csv(res_dir / "budget_frontier_static_scored.csv")
 
-# Recompute or load derived 2026 audit & 2031 forecast tables cleanly from cached draws
-audit_cache = res_dir / "audit_2026.parquet"
-fc_cache = res_dir / "forecast_2031.parquet"
-
-if audit_cache.exists():
-    audit_df = pd.read_parquet(audit_cache)
-else:
-    pred_bayes = predict_unseen_segments(test_2026, enc, draws, seed=123)
-    pred_ols = fit_and_predict_ols(train, test_2026, enc)
-    pred_lgb = fit_and_predict_lgbm(train, test_2026, enc)
-    audit_df = test_2026[[
-        "oid", "tee_number", "tee_nimi", "family", "regioon_nimi", "road_class",
-        "maint_group", "age_at_survey", "kal", "heavy_aadt", "iri", "iri_crit",
-        "is_critical", "pikkus", "repair_fresh_iri", "share_sapa", "share_vaab", "share_ar",
-    ]].copy()
-    audit_df["real_ruc_1yr"] = realised_excess_ruc_1yr(test_2026)
-    for tag, p in [("ols", pred_ols), ("lgb", pred_lgb), ("bayes", pred_bayes)]:
-        audit_df[f"{tag}_med"] = p["pred_median"]
-        audit_df[f"{tag}_q10"] = p["q10"]
-        audit_df[f"{tag}_q90"] = p["q90"]
-        audit_df[f"{tag}_p_crit"] = p["p_crit"]
-        audit_df[f"{tag}_d5"] = p["delta_5yr_median"]
-
-if fc_cache.exists():
-    fc_df = pd.read_parquet(fc_cache)
-else:
-    fc = forecast_anchored(df, enc, draws, target_year=2031, horizon_years=5, zero_heavy=False, seed=2026)
-    fc_df = df[[
-        "oid", "tee_number", "tee_nimi", "alguskm", "loppkm", "pikkus", "family",
-        "regioon_nimi", "road_class", "maint_group", "iriaasta", "kataasta",
-        "age_at_survey", "kal", "heavy_aadt", "frost", "iri", "iri_warn", "iri_crit",
-        "is_critical", "repair_cost_eur", "repair_fresh_iri",
-        "share_sapa", "share_vaab", "share_ar", "x_3301", "y_3301",
-    ]].copy()
-    for k, v in fc.items():
-        fc_df[k] = v
+# Rebuild the plotted predictions from the verified full fit.
+audit_df = audit_table(train, test_2026, enc, draws)
+fc_df = df.assign(**forecast_anchored(df, enc, draws, horizon_years=0))
 
 print(f"Register rows: {n_raw:,} | Excluded cobblestone: {n_cobble} | Modeled paved segments: {len(df):,}")
-print(f"Modeled length: {df['pikkus'].sum()/1000:,.1f} km | Past critical now: {df['is_critical'].mean()*100:.2f}%")
+print(f"Modeled length: {df['pikkus'].sum()/1000:,.1f} km | Above proxy at survey: {df['is_critical'].mean()*100:.2f}%")
 ```
 
     Register rows: 126,936 | Excluded cobblestone: 3 | Modeled paved segments: 126,933
-    Modeled length: 12,582.2 km | Past critical now: 8.91%
+    Modeled length: 12,582.2 km | Above proxy at survey: 8.91%
 
-Cada recuento cuadra con exactitud antes de empezar a modelar. La descarga WFS bruta contiene **126,936** segmentos; al excluir tres segmentos históricos de adoquín (`munakivitee`) quedan **126,933** segmentos pavimentados (**12,582.1 km**), sin ningún valor faltante en las covariables.
+La tabla resultante contiene 126.936 tramos. Al excluir tres secciones adoquinadas (`munakivitee`), quedan 126.933. Las variables predictoras registradas no tienen valores faltantes.
 
 | Métrica | Valor |
 |----|---:|
-| Segmentos nacionales pavimentados modelados (100 m) | 126,933 (3 de adoquín excluidos) |
-| Longitud de red modelada | 12,582.1 km |
+| Tramos pavimentados modelados de la red nacional (100 m) | 126,933 (se excluyen 3 tramos adoquinados) |
+| Longitud de red modelada | 12,582.2 km |
 | Cobertura de covariables (pavimento, edad, tráfico, región, clase) | 100.0% |
-| Campañas de medición: 2023 / 2024 / 2025 (partición de entrenamiento) | 429 / 439 / 62,730 (total 63,598) |
-| Campaña de medición: 2026 (auditoría reservada no vista) | 63,335 |
-| Por encima del límite crítico oficial de IRI en la medición | 8.91% (8.60% en ≤2025; 9.23% en 2026) |
+| Campañas de medición: 2023 / 2024 / 2025 (muestra de entrenamiento) | 429 / 439 / 62,730 (total 63,598) |
+| Campaña de medición: 2026 (excluida del ajuste) | 63,335 |
+| Por encima del umbral de referencia en la última medición | 8.91% (8.59% en 2023–2025; 9.23% en 2026) |
 
 Código
 
@@ -179,15 +134,15 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 1: Red nacional pavimentada de Estonia (126,933 segmentos, 12,582 km), trazada directamente a partir de los puntos medios de los segmentos WFS y coloreada según el IRI medido dividido por el límite crítico oficial de cada segmento.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-network-map-output-1.png" class="img-fluid figure-img" alt="Mapa de Estonia con la red vial pavimentada coloreada según el IRI en relación con el umbral rural." />
+<figcaption>Figura 1: Irregularidad medida en relación con el umbral rural de referencia. Un valor superior a uno indica que se superó el umbral en la última medición.</figcaption>
 </figure>
 
-Un detalle permanece invisible en un mapa estático: la cadencia de medición. Las furgonetas láser de Transpordiamet cubren aproximadamente la mitad de la red nacional cada verano. La mitad de las lecturas en la instantánea de diciembre de 2026 proceden del verano de 2026, y la otra mitad de 2025 (con 868 segmentos fechados todavía en 2023 o 2024). Un registro vial es siempre un mosaico de veranos de medición distintos, y el asfalto sigue envejeciendo cuando la furgoneta se marcha.
+El mapa combina cuatro años de mediciones. Aproximadamente la mitad son de 2026. La mayoría de las demás son de 2025, pero 868 aún datan de 2023 o 2024. El asfalto sigue envejeciendo cuando la furgoneta se marcha.
 
 ## Por qué las carreteras viejas parecen estar bien en el registro
 
-Supongamos que inspeccionamos los 63,598 segmentos de entrenamiento (campañas `<= 2025`) de la forma habitual: graficando la rugosidad frente a la edad del pavimento por material y la rugosidad frente al tráfico de vehículos pesados.
+El punto de partida son los 63.598 tramos medidos antes de 2026. ¿Cómo varía la irregularidad con la edad del pavimento y el tráfico pesado?
 
 Código
 
@@ -197,139 +152,192 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-naive-paradox-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 2: Dos patrones engañosos en el registro estático. Izquierda: la mediana del IRI medido por edad del pavimento se aplana a lo largo de décadas en superficies gestionadas. Derecha: los deciles con mayor tráfico son las carreteras más lisas de Estonia.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-naive-paradox-output-1.png" class="img-fluid figure-img" alt="Curvas por edad para cuatro familias de pavimentos e IRI mediano por decil de tráfico pesado." />
+<figcaption>Figura 2: Las curvas agrupan las edades hasta los 70 años y muestran solo intervalos con al menos 40 mediciones por material. El decil con más tráfico pesado tiene la menor mediana de irregularidad.</figcaption>
 </figure>
 
-Durante la Segunda Guerra Mundial, Abraham Wald examinó los mapas de impactos de bala en los aviones que regresaban y señaló que los analistas estaban estudiando a los supervivientes (Mangel & Samaniego, 1984). La tabla vial de Estonia tiene la misma geometría de selección. Una sección que se deteriora deprisa se fresa y se reasfalta, volviendo a entrar en el archivo con edad cero y rugosidad nueva cercana a `0.8 mm/m`. Un pavimento que sobrevive treinta años sin reasfaltarse pertenece desproporcionadamente a terrenos benignos, cargas más ligeras o estándares locales más permisivos. Mientras tanto, los corredores de carga más transitados se construyen con bases estructurales más profundas y asfalto mástico pétreo (`killustikmastiksasfalt`), y se reparan antes de que la rugosidad se dispare.
+El asfalto mástico pétreo presenta un IRI mediano de 0,82 mm/m hasta los tres años y de 0,75 en el intervalo de 16–22 años. En el hormigón asfáltico, la mediana pasa de 0,76 a 1,51 en esos mismos intervalos. El decil con más tráfico pesado tiene una mediana de 0,83, frente a 2,80 en el de menor tráfico pesado.
 
-Cualquier regresión sin restricciones o modelo de árboles potenciados entrenado directamente sobre esta instantánea absorbe esa política de gestión como si fuera desgaste físico. Pregúntale qué ocurre si un tramo se queda sin mantenimiento durante cinco años más, y un modelo de árboles predice tranquilamente que muchas carreteras se alisan por sí solas. Unos aprendices más flexibles no curan un problema estructural de identificación; el propio modelo debe codificar lo que el archivo estático oculta.
+Abraham Wald se enfrentó a un problema de selección similar al estudiar los daños en los aviones que regresaban del combate (Mangel & Samaniego, 1984). El registro también muestra los pavimentos que han sobrevivido. Si se renuevan pronto los que se desgastan deprisa, estos desaparecen de los grupos de mayor edad. Los corredores más transitados también pueden tener pavimentos más resistentes o reparaciones más frecuentes.
 
-## Un modelo de desgaste consciente de las dimensiones en `pymc.dims`
+Este patrón no implica que los camiones alisen el asfalto. Una regresión flexible puede captar estos patrones sin aprender qué ocurre cuando dejan de hacerse reparaciones.
 
-Tres hechos del dominio acotan el espacio de trayectorias plausibles antes de que MCMC extraiga una sola muestra:
+## Un modelo de desgaste con dimensiones nombradas en `pymc.dims`
 
-1.  **Los pavimentos no se curan sin reparación.** Las tasas de desgaste deben ser estrictamente positivas.
-2.  **Los materiales parten de niveles base distintos.** El asfalto mástico pétreo y el hormigón asfáltico denso se extienden cerca de `0.8 mm/m`, mientras que las mezclas estabilizadas con betún y la grava con tratamiento superficial ya arrancan más rugosas.
-3.  **Las carreteras se construyen por tramos, no como cubos aislados de 100 metros.** Los segmentos adyacentes de 100 m pavimentados el mismo año en la misma carretera comparten explanada, lote de mezcla y drenaje.
+¿Qué parte de un valor alto de irregularidad corresponde al tramo y qué parte comparte con otros tramos? Con una sola medición por tramo, un efecto propio del tramo y el ruido de medición compiten por explicar la misma variación.
 
-Ese tercer punto resuelve una trampa estadística sutil. Los primeros prototipos colocaban un efecto aleatorio latente \eta_i en cada segmento individual de 100 m (N = 1 observación por parámetro latente). Con una sola medición por segmento, el \eta_i por segmento compite directamente con el ruido observacional \sigma\_{f(i)}, generando crestas bimodales y un mezclado lento en MCMC. Agrupar los segmentos por **tramo constructivo** (número de carretera \times año de construcción \times familia de pavimento \times campaña de medición: **2,844 tramos** en entrenamiento y **5,242** en toda la red, con una mediana de **11 segmentos por tramo**) separa limpiamente la variación de rugosidad intratramo (\sigma\_{f}) del temperamento entre tramos (s\_\eta).
+Una **cohorte de construcción** agrupa tramos con el mismo número de carretera. Los tramos comparten año de construcción, familia de materiales, año de medición, región de gestión y clase de carretera. El modelo llama `stretch` a esta dimensión. Una cohorte puede incluir secciones separadas de la misma carretera. No tienen por qué ser contiguas ni pertenecer a la misma calzada.
 
-Para cada tramo constructivo g con familia f_g, región r_g, clase de carretera c_g, edad a_g y recuento logarítmico estandarizado de vehículos pesados h_g:
+El entrenamiento abarca **2.876 cohortes** con una mediana de 11 mediciones. De las 5.312 cohortes de todas las campañas, 907 tienen un solo tramo. Las cohortes con varias mediciones ayudan a estimar la variación dentro de los grupos y entre ellos. Las cohortes de un solo tramo aprovechan esas estimaciones.
+
+**El tamaño de la cohorte aporta información.** De los 502 tramos de entrenamiento que son los únicos de su cohorte, el 45,8 % supera el umbral. Entre los 11.341 tramos de cohortes de más de 100, solo lo supera el 1,4 %. Cada modelo usa el logaritmo del cociente entre el tamaño de la cohorte y diez mediciones. El recuento puede variar según la cobertura de la campaña y cómo se divida la carretera en tramos.
+
+El modelo supone que el desgaste es positivo si no hay reparaciones. Sean f_g, r_g, c_g y a_g la familia de materiales, la región, la clase y la edad de la cohorte g. La edad es el año de medición menos el año de construcción, con un mínimo de medio año.
+
+El tráfico pesado se mide por el número diario de camiones y autobuses. El codificador estandariza el logaritmo de uno más ese recuento con la media y la desviación estándar de los datos de entrenamiento. Limita el resultado a \[-2.5,2.5\] antes de promediarlo en cada cohorte. Esa media, h_g, entra en la escala de desgaste a diez años:
 
 \text{wear}\_{10,g} = \exp\\\big(r_0 + r\_{\text{fam}}\[f_g\] + u\_{\text{reg}}\[r_g\] + u\_{\text{cls}}\[c_g\] + \beta\_{\text{heavy}}\\ h_g\big)
 
-\mu_g = \log\\\Big(\text{iri0}\[f_g\] + \text{wear}\_{10,g} \cdot \left(\frac{a_g}{10}\right)^{\gamma}\Big)
+s_g = \beta\_{\text{size}}\log(n_g/10), \qquad \mu_g = \log\\\Big(\text{iri0}\[f_g\] + \text{wear}\_{10,g} \cdot \left(\frac{a_g}{10}\right)^{\gamma}\Big) + s_g
 
 \theta_g \sim \mathcal{N}(\mu_g,\\ s\_\eta), \qquad \log(\text{IRI}\_i) \sim \mathcal{N}\\\big(\theta\_{g(i)} + \beta\_{\text{frost}}\\\text{frost}\_i,\\ \sigma\[f_i\]\big)
 
-Dos decisiones de parametrización hacen que NUTS vuele aquí:
+El modelo mide la edad en décadas. El parámetro \gamma controla la curvatura del desgaste. El valor base \text{iri0} corresponde a una cohorte de diez tramos, en la que el ajuste por tamaño s_g es cero. Los tramos de la cohorte comparten un logaritmo del IRI \theta_g, y el indicador de heladas desplaza el valor previsto para cada medición. Las distribuciones normales anteriores se parametrizan con desviaciones estándar.
 
-- **El escalado de la edad a 10 años (`age / 10`)** centra \log(a_g / 10) cerca de cero, rompiendo la fuerte colinealidad entre el log-desgaste base r_0 y el exponente potencial \gamma.
-- **Las medias de tramo centradas (`theta_stretch ~ Normal(mu_stretch, s_eta)`)** aprovechan que cada tramo agrupa ~11–22 segmentos en promedio. Las 63,598 lecturas de segmento fijan directamente `theta_stretch`, dejando ortogonales y rápidos de muestrear a los parámetros globales (`iri0`, `r0`, `u_cls`, `b_heavy`, `gamma`).
+**Las mediciones de tramos contiguos aportan menos información que las independientes.** La última ecuación describe una medición a la vez. Dentro de cada cohorte y calzada, los residuos siguen un proceso autorregresivo de primer orden. La correlación es de \rho entre tramos contiguos y de \rho^2 entre los que están a dos pasos; una discontinuidad inicia una secuencia nueva. La muestra de entrenamiento contiene 60.146 pares de tramos contiguos.
 
-Escribir este modelo en **`pymc.dims` de PyMC 6.5** (`import pymc.dims as pmd`) hace explícitos los cinco ejes estructurales (`family`, `region`, `road_class`, `stretch` y `segment`), de modo que las restricciones de suma cero (`core_dims`) y la indexación entre niveles se autodocumentan sin manipulaciones manuales de dimensiones.
+El código usa cinco dimensiones con nombre: `family`, `region`, `road_class`, `stretch` y `segment`. El logaritmo del IRI de cada cohorte tiene una parametrización centrada. Los cuatro efectos regionales usan una parametrización no centrada para que el muestreador pueda explorar casos con poca variación regional.
 
 ``` sourceCode
-def build_dims_model(df_in: pd.DataFrame, encoder: RoadEncoder) -> pm.Model:
-    stretch_codes, stretch_labels = pd.factorize(make_stretch_id(df_in), sort=True)
+def cohort_index(df):
+    """Count complete survey cohorts without consulting any roughness readings."""
+    codes, labels = pd.factorize(make_stretch_id(df), sort=True)
+    return codes, labels, np.log(np.bincount(codes) / 10.0)
+```
+
+``` sourceCode
+def contiguous_pairs(df, codes):
+    """Return positional indices of touching segments on the same carriageway and cohort."""
+    carriageway = df["soidutee_nr"].to_numpy()
+    start = df["alguskm"].to_numpy()
+    end = df["loppkm"].to_numpy()
+    order = np.lexsort((start, carriageway, codes))
+    left, right = order[:-1], order[1:]
+    linked = (
+        (codes[left] == codes[right]) & (carriageway[left] == carriageway[right])
+        & (end[left] == start[right])
+    )
+    return left[linked], right[linked]
+```
+
+``` sourceCode
+def cohort_design(df: pd.DataFrame, enc: RoadEncoder) -> tuple[np.ndarray, pd.DataFrame]:
+    """Encode complete cohorts before batching. Only traffic varies within the design keys."""
+    stretch_codes, stretch_labels, log_size = cohort_index(df)
     tmp = pd.DataFrame({
         "sc": stretch_codes,
-        "fam": encoder.encode_family(df_in),
-        "reg": encoder.encode_region(df_in),
-        "cls": encoder.encode_road_class(df_in),
-        "hz": encoder.encode_heavy(df_in),
-        "age_rel": df_in["age_at_survey"].to_numpy(dtype=float) / AGE_REF,
+        "fam": enc.encode_family(df),
+        "reg": enc.encode_region(df),
+        "cls": enc.encode_road_class(df),
+        "hz": enc.encode_heavy(df),
+        "age_rel": df["age_at_survey"].to_numpy(dtype=float) / AGE_REF,
     })
     st = tmp.groupby("sc", sort=True).agg(
-        fam=("fam", "first"), reg=("reg", "first"), cls=("cls", "first"),
-        hz=("hz", "mean"), age_rel=("age_rel", "first"),
+        fam=("fam", "first"),
+        reg=("reg", "first"),
+        cls=("cls", "first"),
+        hz=("hz", "mean"),
+        age_rel=("age_rel", "first"),
     )
 
+    st["log_size"] = log_size
+    st.index = stretch_labels
+    return stretch_codes, st
+```
+
+``` sourceCode
+def build_deterioration_model(df: pd.DataFrame, enc: RoadEncoder) -> pm.Model:
+    """Build the centered stretch-hierarchical deterioration model using `pymc.dims`."""
+    stretch_codes, st = cohort_design(df, enc)
+    left, right = contiguous_pairs(df, stretch_codes)
+    lag = np.arange(len(df), dtype=np.int32)
+    lag[right] = left
     coords = {
-        "family": encoder.families,
-        "region": encoder.regions,
-        "road_class": encoder.road_classes,
-        "stretch": stretch_labels.to_numpy(),
-        "segment": np.arange(len(df_in)),
+        "family": enc.families,
+        "region": enc.regions,
+        "road_class": enc.road_classes,
+        "stretch": st.index.to_numpy(),
+        "segment": np.arange(len(df)),
     }
     with pm.Model(coords=coords) as model:
-        # Stretch-level named inputs
+        # Stretch-level covariates
         str_fam = pmd.Data("str_fam", st["fam"].to_numpy(dtype=np.int32), dims="stretch")
         str_reg = pmd.Data("str_reg", st["reg"].to_numpy(dtype=np.int32), dims="stretch")
         str_cls = pmd.Data("str_cls", st["cls"].to_numpy(dtype=np.int32), dims="stretch")
         str_hz = pmd.Data("str_hz", st["hz"].to_numpy(dtype=float), dims="stretch")
+        log_size = pmd.Data("log_size", st["log_size"].to_numpy(), dims="stretch")
         str_age_rel = pmd.Data("str_age_rel", st["age_rel"].to_numpy(dtype=float), dims="stretch")
 
-        # Segment-level named inputs
-        fam_idx = pmd.Data("fam_idx", encoder.encode_family(df_in), dims="segment")
+        # Segment-level covariates & log-IRI response
+        fam_idx = pmd.Data("fam_idx", enc.encode_family(df), dims="segment")
         str_idx = pmd.Data("str_idx", stretch_codes.astype(np.int32), dims="segment")
-        frost = pmd.Data("frost", df_in["frost"].to_numpy(dtype=float), dims="segment")
-        log_iri_obs = pmd.Data("log_iri_obs", np.log(df_in["iri"].to_numpy(dtype=float)), dims="segment")
+        frost = pmd.Data("frost", df["frost"].to_numpy(dtype=float), dims="segment")
+        log_iri_obs = pmd.Data("log_iri_obs", np.log(df["iri"].to_numpy(dtype=float)), dims="segment")
+        prev = pmd.Data("prev", lag, dims="segment")
+        linked = pmd.Data("linked", (lag != np.arange(len(df))).astype(float), dims="segment")
 
-        # Priors with explicit named dims and core_dims
+        # Pavement-family baseline roughness at construction (age -> 0)
         iri0 = pmd.LogNormal("iri0", mu=np.log(1.3), sigma=0.45, dims="family")
+
+        # Strictly positive 10-year wear scale on the log scale
         r0 = pmd.Normal("r0", mu=np.log(0.5), sigma=0.8)
         r_fam = pmd.ZeroSumNormal("r_fam", sigma=1.0, core_dims="family", dims="family")
         sigma_reg = pmd.HalfNormal("sigma_reg", sigma=0.3)
-        u_reg = pmd.ZeroSumNormal("u_reg", sigma=sigma_reg, core_dims="region", dims="region")
+        # The four regional offsets can collapse toward zero in small samples.
+        z_reg = pmd.ZeroSumNormal("z_reg", sigma=1.0, core_dims="region", dims="region")
+        u_reg = pmd.Deterministic("u_reg", sigma_reg * z_reg)
         u_cls = pmd.ZeroSumNormal("u_cls", sigma=0.6, core_dims="road_class", dims="road_class")
-        b_heavy = pmd.Normal("b_heavy", mu=0.2, sigma=0.3)  # physics prior: axles wear roads
-        b_frost = pmd.Normal("b_frost", mu=0.2, sigma=0.3)  # physics prior: frost heave adds roughness
+        b_heavy = pmd.Normal("b_heavy", mu=0.2, sigma=0.3)  # gentle physics prior: axles wear roads
+        b_frost = pmd.Normal("b_frost", mu=0.2, sigma=0.3)  # gentle physics prior: frost heave adds roughness
         gamma = pmd.TruncatedNormal("gamma", mu=1.0, sigma=0.4, lower=0.15, upper=2.5)
 
         wear_10 = pmd.math.exp(
             r0 + r_fam[str_fam] + u_reg[str_reg] + u_cls[str_cls] + b_heavy * str_hz
         )
-        mu_stretch = pmd.math.log(iri0[str_fam] + wear_10 * (str_age_rel ** gamma))
+        b_size = pmd.Normal("b_size", mu=0, sigma=0.2)
+        mu_stretch = pmd.math.log(iri0[str_fam] + wear_10 * (str_age_rel ** gamma)) + b_size * log_size
 
+        # Each reading in a cohort shares this latent log roughness.
         s_eta = pmd.HalfNormal("s_eta", sigma=0.5)
         theta_stretch = pmd.Normal("theta_stretch", mu=mu_stretch, sigma=s_eta, dims="stretch")
 
+        # Exact AR(1) likelihood factored in road order. Previous readings are
+        # conditioned on here only, never supplied to unseen-wave predictions.
         sigma = pmd.HalfNormal("sigma", sigma=0.4, dims="family")
+        rho = pmd.Beta("rho", alpha=2, beta=2)
+        r = rho * linked
+        theta = theta_stretch[str_idx]
+        previous_error = log_iri_obs[prev] - theta - b_frost * frost[prev]
         pmd.Normal(
             "log_iri",
-            mu=theta_stretch[str_idx] + b_frost * frost,
-            sigma=sigma[fam_idx],
+            mu=theta + b_frost * frost + r * previous_error,
+            sigma=sigma[fam_idx] * pmd.math.sqrt(1 - r**2),
             observed=log_iri_obs,
         )
-    return model
 
-# Live verification fit on a 10,000-segment sample of the <=2025 training waves
-demo_df = train.sample(n=10_000, random_state=42).reset_index(drop=True)
-t0 = time.time()
-demo_model = build_dims_model(demo_df, enc)
-with demo_model:
-    demo_idata = pm.sample(
-        nuts_sampler="nutpie",
-        draws=500,
-        tune=500,
-        chains=4,
-        progressbar=False,
-        random_seed=42,
-    )
-demo_sec = time.time() - t0
-demo_summ = az.summary(demo_idata, var_names=["b_heavy", "b_frost", "gamma", "s_eta"])
-print(f"Live pymc.dims verification fit (10,000 segments, 4 chains): {demo_sec:.1f}s | "
-      f"divergences={int(demo_idata.sample_stats['diverging'].sum())} | "
-      f"max R-hat={demo_summ['r_hat'].max():.3f}")
-print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
+    return model
 ```
 
-    NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
+El ejemplo ejecutable selecciona 500 cohortes de entrenamiento completas, no tramos sueltos. Usa el mismo modelo que el ajuste completo. Las figuras y las tablas de decisión se basan en el ajuste completo realizado por separado.
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
-               mean      sd ess_bulk r_hat
-    b_heavy  -0.303   0.024      886  1.01
-    b_frost   0.056  0.0194     1470  1.00
-    gamma     0.679   0.042      226  1.02
-    s_eta    0.2408  0.0061      795  1.00
+``` sourceCode
+ids = make_stretch_id(train)
+sample = np.random.default_rng(42).choice(np.unique(ids), size=500, replace=False)
+demo = train[ids.isin(sample)].reset_index(drop=True)
+with build_deterioration_model(demo, enc):
+    demo_idata = pm.sample(
+        nuts_sampler="nutpie", draws=2000, tune=1500, chains=4,
+        target_accept=0.95, progressbar=False, random_seed=42,
+    )
+demo_stats = check_fit(demo_idata)
+print(f"Live fit: {len(demo):,} segments in {len(sample)} cohorts")
+print(f"Divergences: {demo_stats['divergences']} | Max R-hat: {demo_stats['max_rhat']:.4f}")
+print(f"Min ESS: bulk {demo_stats['min_ess_bulk']:.0f}, tail {demo_stats['min_ess_tail']:.0f}")
+print(f"Min E-BFMI: {demo_stats['min_bfmi']:.3f}")
+```
 
-En la partición completa de entrenamiento de **63,598 segmentos** (`2,000` muestras \times `4` cadenas, `1,500` pasos de ajuste), `nutpie` finaliza en **46.8 segundos** con **0 divergencias**, **`max R-hat = 1.005`** y **`min bulk ESS = 558`** en todos los parámetros globales.
+    NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, z_reg, u_cls, b_heavy, b_frost, gamma, b_size, s_eta, theta_stretch, sigma, rho]
 
-### Lo que 63,598 segmentos de entrenamiento enseñaron a la posterior
+    Live fit: 10,647 segments in 500 cohorts
+    Divergences: 0 | Max R-hat: 1.0058
+    Min ESS: bulk 593, tail 951
+    Min E-BFMI: 0.850
 
-A continuación se presenta cada parámetro global del ajuste completo de entrenamiento, incluyendo el levantamiento por helada, las cinco familias de pavimento, las cuatro regiones de gestión y las tres clases de carretera.
+El ajuste completo usa cuatro cadenas de `nutpie` con 1.500 pasos de adaptación y 4.000 muestras conservadas por cadena. El [apéndice](#full-fit-sampling-diagnostics) presenta diagnósticos de todos los parámetros, incluidos los efectos de cohorte.
+
+### Cómo cambia la distribución posterior con 63.598 tramos de entrenamiento
+
+La tabla muestra algunas estimaciones del ajuste completo. Los valores iniciales de los materiales describen el modelo a edad cero. Son extrapolaciones, en especial para los materiales que ya no se usan en carreteras nuevas.
 
 Código
 
@@ -349,9 +357,11 @@ show_rows = [
     ("u_reg[Põhja-Eesti]", "Region log-wear: Põhja-Eesti (North)"),
     ("b_heavy", "Heavy-vehicle log-wear (per SD log heavy AADT)"),
     ("b_frost", "Frost-heave offset on log IRI (+1 if flagged)"),
+    ("b_size", "Log cohort size coefficient"),
+    ("rho", "Adjacent residual correlation"),
     ("gamma", "Age curve exponent (gamma)"),
-    ("s_eta", "Between-stretch temperament spread (s_eta)"),
-    ("sigma[asphalt_concrete]", "Within-stretch log-IRI SD (asphalt concrete)"),
+    ("s_eta", "Between-cohort log-IRI SD"),
+    ("sigma[asphalt_concrete]", "Within-cohort log-IRI SD (asphalt concrete)"),
 ]
 tbl = pd.DataFrame([
     {
@@ -380,136 +390,150 @@ md_table(tbl)
 <th>Parámetro</th>
 <th>Media</th>
 <th>DE</th>
-<th>ESS (cuerpo)</th>
+<th>ESS (parte central)</th>
 <th>R-hat</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>IRI base nuevo: asfalto mástico pétreo (SMA)</td>
-<td>0.802</td>
-<td>0.067</td>
-<td>1,322</td>
+<td>IRI inicial: asfalto mástico pétreo (SMA)</td>
+<td>1.018</td>
+<td>0.054</td>
+<td>2,108</td>
+<td>1.001</td>
+</tr>
+<tr class="even">
+<td>IRI inicial: hormigón asfáltico</td>
+<td>1.059</td>
+<td>0.049</td>
+<td>970</td>
+<td>1.003</td>
+</tr>
+<tr class="odd">
+<td>IRI inicial: mezcla estabilizada</td>
+<td>2.279</td>
+<td>0.086</td>
+<td>1,466</td>
 <td>1.002</td>
 </tr>
 <tr class="even">
-<td>IRI base nuevo: hormigón asfáltico</td>
-<td>0.779</td>
-<td>0.062</td>
-<td>629</td>
-<td>1.003</td>
-</tr>
-<tr class="odd">
-<td>IRI base nuevo: mezcla estabilizada</td>
-<td>1.285</td>
-<td>0.119</td>
-<td>1,196</td>
-<td>1.005</td>
-</tr>
-<tr class="even">
-<td>IRI base nuevo: hormigón de esquisto*</td>
-<td>1.139</td>
-<td>0.322</td>
-<td>2,699</td>
+<td>IRI inicial: hormigón con cenizas de esquisto bituminoso*</td>
+<td>1.393</td>
+<td>0.404</td>
+<td>2,436</td>
 <td>1.001</td>
 </tr>
 <tr class="odd">
-<td>IRI base nuevo: grava con tratamiento superficial</td>
-<td>1.097</td>
-<td>0.174</td>
-<td>1,529</td>
-<td>1.001</td>
-</tr>
-<tr class="even">
-<td>Log-desgaste por clase: corredores principales</td>
-<td>-0.849</td>
-<td>0.150</td>
-<td>576</td>
-<td>1.003</td>
-</tr>
-<tr class="odd">
-<td>Log-desgaste por clase: carreteras secundarias</td>
-<td>+0.156</td>
-<td>0.071</td>
-<td>761</td>
+<td>IRI inicial: grava con tratamiento superficial</td>
+<td>1.924</td>
+<td>0.126</td>
+<td>1,736</td>
 <td>1.002</td>
 </tr>
 <tr class="even">
-<td>Log-desgaste por clase: carreteras nacionales locales</td>
-<td>+0.693</td>
-<td>0.087</td>
-<td>579</td>
+<td>Logaritmo del desgaste por clase: corredores principales</td>
+<td>-0.665</td>
+<td>0.134</td>
+<td>949</td>
 <td>1.003</td>
 </tr>
 <tr class="odd">
-<td>Log-desgaste regional: Ida-Eesti (Este)</td>
-<td>-0.033</td>
-<td>0.023</td>
-<td>11,979</td>
-<td>1.000</td>
+<td>Logaritmo del desgaste por clase: carreteras secundarias</td>
+<td>+0.142</td>
+<td>0.069</td>
+<td>1,218</td>
+<td>1.003</td>
 </tr>
 <tr class="even">
-<td>Log-desgaste regional: Lääne-Eesti (Oeste)</td>
-<td>+0.009</td>
-<td>0.017</td>
-<td>12,818</td>
-<td>1.001</td>
+<td>Logaritmo del desgaste por clase: carreteras locales de la red nacional</td>
+<td>+0.523</td>
+<td>0.075</td>
+<td>1,000</td>
+<td>1.002</td>
 </tr>
 <tr class="odd">
-<td>Log-desgaste regional: Lõuna-Eesti (Sur)</td>
-<td>+0.064</td>
-<td>0.019</td>
-<td>8,982</td>
-<td>1.000</td>
-</tr>
-<tr class="even">
-<td>Log-desgaste regional: Põhja-Eesti (Norte)</td>
-<td>-0.040</td>
-<td>0.021</td>
-<td>11,622</td>
-<td>1.000</td>
-</tr>
-<tr class="odd">
-<td>Log-desgaste por tráfico pesado (por DE de log AADT pesado)</td>
-<td>-0.249</td>
-<td>0.018</td>
-<td>2,807</td>
-<td>1.001</td>
-</tr>
-<tr class="even">
-<td>Desplazamiento por levantamiento por helada en log-IRI (+1 si marcado)</td>
-<td>+0.060</td>
-<td>0.008</td>
-<td>9,370</td>
-<td>1.000</td>
-</tr>
-<tr class="odd">
-<td>Exponente de la curva de edad (gamma)</td>
-<td>0.397</td>
+<td>Logaritmo del desgaste por región: Ida-Eesti (este)</td>
+<td>-0.003</td>
 <td>0.024</td>
-<td>833</td>
-<td>1.003</td>
+<td>8,649</td>
+<td>1.000</td>
 </tr>
 <tr class="even">
-<td>Dispersión del temperamento entre tramos (s_eta)</td>
-<td>0.318</td>
-<td>0.005</td>
-<td>9,427</td>
+<td>Logaritmo del desgaste por región: Lääne-Eesti (oeste)</td>
+<td>-0.033</td>
+<td>0.021</td>
+<td>10,690</td>
 <td>1.000</td>
 </tr>
 <tr class="odd">
-<td>DE de log-IRI intratramo (hormigón asfáltico)</td>
-<td>0.277</td>
-<td>0.001</td>
-<td>17,605</td>
+<td>Logaritmo del desgaste por región: Lõuna-Eesti (sur)</td>
+<td>+0.074</td>
+<td>0.022</td>
+<td>9,364</td>
+<td>1.000</td>
+</tr>
+<tr class="even">
+<td>Logaritmo del desgaste por región: Põhja-Eesti (norte)</td>
+<td>-0.039</td>
+<td>0.025</td>
+<td>8,946</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>Efecto del tráfico pesado en el logaritmo del desgaste (por DE del logaritmo del AADT de vehículos pesados)</td>
+<td>-0.225</td>
+<td>0.019</td>
+<td>6,637</td>
 <td>1.001</td>
+</tr>
+<tr class="even">
+<td>Ajuste del logaritmo del IRI por levantamiento debido a heladas (+1 en el indicador para tramos marcados)</td>
+<td>+0.057</td>
+<td>0.008</td>
+<td>18,128</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>Coeficiente del logaritmo del tamaño de la cohorte</td>
+<td>-0.168</td>
+<td>0.004</td>
+<td>7,428</td>
+<td>1.000</td>
+</tr>
+<tr class="even">
+<td>Correlación entre residuos de tramos contiguos</td>
+<td>0.428</td>
+<td>0.004</td>
+<td>11,928</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>Exponente de la curva de desgaste por edad (gamma)</td>
+<td>0.635</td>
+<td>0.042</td>
+<td>1,051</td>
+<td>1.003</td>
+</tr>
+<tr class="even">
+<td>DE del logaritmo del IRI entre cohortes</td>
+<td>0.233</td>
+<td>0.004</td>
+<td>10,022</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>DE del logaritmo del IRI dentro de la cohorte (hormigón asfáltico)</td>
+<td>0.284</td>
+<td>0.002</td>
+<td>18,140</td>
+<td>1.000</td>
 </tr>
 </tbody>
 </table>
-<figcaption>Tabla 1: Resumen posterior de los parámetros globales ajustados sobre los 63,598 segmentos de entrenamiento (campañas &lt;= 2025, 2,000 muestras x 4 cadenas mediante nutpie).</figcaption>
+<figcaption>Tabla 1: Estimaciones seleccionadas a partir de 16.000 muestras de las cuatro cadenas. La muestra de entrenamiento contiene 63.598 tramos.</figcaption>
 </figure>
 
-*\*El hormigón histórico de ceniza de esquisto bituminoso de época soviética en Estonia (`põlevkivituhkbetoon`) no tiene ningún segmento con menos de 20 años en el registro, lo que explica su mayor incertidumbre en el nivel base (`SD = 0.32`).*
+*\*El pavimento de hormigón con cenizas de esquisto bituminoso más joven de la instantánea tenía 34 años cuando se midió.*
 
 Código
 
@@ -519,28 +543,39 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-prior-vs-posterior-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 3: Prior frente a posterior en los parámetros donde los datos y la física discrepan (tráfico pesado y curvatura de la edad), junto con la jerarquía confirmada por clase de carretera y el efecto positivo del levantamiento por helada.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-prior-vs-posterior-output-1.png" class="img-fluid figure-img" alt="Distribuciones a priori y posteriores del coeficiente de tráfico pesado y del exponente de edad, con intervalos para la clase de carretera y las heladas." />
+<figcaption>Figura 3: El coeficiente ajustado del tráfico pesado cambia de signo respecto a la media a priori. La curva de desgaste por edad que resulta del ajuste es cóncava.</figcaption>
 </figure>
 
-Cuatro hallazgos destacan de inmediato:
+**La asociación con el tráfico persiste tras el ajuste.** El coeficiente del tráfico pesado tiene una media a priori de +0,2 y una media posterior de −0,225. Incluso dentro de una misma clase de carretera y familia de materiales, un mayor tráfico pesado predice una escala de desgaste menor. La instantánea no permite saber si la asociación se debe a la construcción, al mantenimiento o a otro factor.
 
-- **La clase de carretera domina sobre las diferencias regionales.** En cuanto `road_class` entra explícitamente, las carreteras nacionales locales (`u_cls = +0.69`) acumulan rugosidad aproximadamente **4.7 veces más rápido** que los corredores principales (`u_cls = -0.85`), a igualdad de material de pavimento, edad y tráfico. Las diferencias regionales se estrechan notablemente (`Lõuna-Eesti` la más alta con `+0.065`, `Põhja-Eesti` la más baja con `-0.040`).
-- **Dos priors perdieron la discusión contra los datos, abiertamente.** Colocamos una prior suavemente positiva sobre el tráfico pesado (`Normal(+0.2, 0.3)`), reflejando la física de las cargas por eje; 63,598 segmentos empujaron `b_heavy` a **`-0.249`**. Centramos el exponente de edad `gamma` en un desgaste lineal (`1.0`); la supervivencia lo aplanó hasta **`0.397`**. Ambas cifras miden la política activa de mantenimiento de Estonia dentro de la instantánea. Mantener `wear_10` estrictamente positivo garantiza que, incluso con `b_heavy < 0`, el modelo nunca prediga que el abandono cura una carretera, y un `gamma` aplanado convierte nuestras proyecciones futuras de desgaste en cotas inferiores conservadoras.
-- **El levantamiento por helada es claramente positivo.** Los segmentos que intersecan la capa de levantamiento por helada de Transpordiamet se sitúan **`+0.060`** más arriba en la escala log-IRI (alrededor de un **+6.2%** más rugosos, `ESS = 9,370`, `R-hat = 1.00`).
-- **El temperamento entre tramos se separa del ruido por segmento.** La dispersión entre tramos `s_eta = 0.318` (`ESS = 9,427`) y el ruido intratramo `sigma = 0.255–0.277` (`ESS > 17,000`) convergen con limpieza y sin ninguna patología de cresta.
+El exponente de la edad tiene una media posterior de 0,635. Con ese valor, la curva sube cada vez más despacio a medida que envejece el pavimento. El modelo descarta por construcción que el pavimento mejore por sí solo. Los datos no bastan para determinar la forma de la curva.
 
-## Dos carreteras, un mismo número, probabilidades distintas
+La clase de carretera marca más diferencias en la escala de desgaste ajustada que la región. Los coeficientes de las carreteras locales y principales difieren en 1,19 en la escala logarítmica. La mayor diferencia entre regiones es de 0,11. El indicador de heladas suma 0,057 al valor ajustado del logaritmo del IRI.
 
-¿Cómo convertimos un ajuste transversal en una proyección de rugosidad hacia **2031** (cinco años después de la instantánea de 2026)? Como \log(\text{IRI}\_i) es gaussiana dada la log-rugosidad del tramo \theta_g, el residuo de temperamento de cada tramo constructivo \eta_g = \theta_g - \mu_g tiene una **posterior Normal conjugada en forma cerrada exacta** dados todos los segmentos de 100 m observados \\y_i\\\_{i \in g} en ese tramo:
+El coeficiente del tamaño de la cohorte es de −0,168. Con las demás variables fijas, al duplicar el tamaño de la cohorte el modelo predice una mediana de irregularidad alrededor de un 11 % menor. Ampliar una campaña de medición no haría más liso el pavimento.
 
-v_g = \left(\frac{1}{s\_\eta^2} + \sum\_{i \in g}\frac{1}{\sigma\_{f(i)}^2}\right)^{-1}, \qquad m_g = v_g \sum\_{i \in g}\frac{y_i - \mu\_{\text{det},i}}{\sigma\_{f(i)}^2}, \qquad \eta_g \mid \mathbf{y}\_g \sim \mathcal{N}(m_g, v_g).
+## Dos carreteras, mediciones casi idénticas y riesgos distintos
 
-Condicionar en todo el tramo filtra los fallos aislados del láser en segmentos individuales al tiempo que detecta tramos que se desgastaron inusualmente rápido para su edad y clase. Para cualquier año objetivo t posterior al año de medición t_i, anclamos cada segmento en su rugosidad medida \text{IRI}\_i y sumamos un desgaste incremental estrictamente positivo:
+En las dos carreteras del inicio, ¿cuánto mayor es la irregularidad de cada cohorte de lo que predice el modelo a partir de sus características?
 
-\text{IRI}\_i(t) = \text{IRI}\_i + \exp\\\big(\eta\_{g(i)} + \beta\_{\text{frost}}\\\text{frost}\_i\big)\\\text{wear}\_{10,i} \left\[\left(\frac{a_i + (t - t_i)}{10}\right)^{\gamma} - \left(\frac{a_i}{10}\right)^{\gamma}\right\].
+Sean y_i = \log(\text{IRI}\_i) y \mu\_{\text{det},i} = \mu\_{g(i)} + \beta\_{\text{frost}}\\\text{frost}\_i. La desviación de la cohorte es \eta_g = \theta_g - \mu_g. Condicionada a una muestra de los parámetros globales \phi, la verosimilitud normal da una actualización exacta:
 
-Observa qué revela esa ecuación en dos segmentos reales de hormigón asfáltico locales del grupo de mantenimiento `C3` (límite crítico oficial `3.8 mm/m`), con una rugosidad casi idéntica en el registro actual (`3.16` frente a `3.17 mm/m`) y un tráfico diario comparable (`709` frente a `640` vehículos/día):
+w_i = 1 - d_i \frac{\rho}{1+\rho}, \qquad v_g = \left(\frac{1}{s\_\eta^2} + \frac{\sum\_{i \in g} w_i}{\sigma\_{f_g}^2}\right)^{-1}
+
+m_g = \frac{v_g}{\sigma\_{f_g}^2}\sum\_{i \in g} w_i(y_i - \mu\_{\text{det},i}), \qquad \eta_g \mid \mathbf{y}\_g,\phi \sim \mathcal{N}(m_g, \sqrt{v_g}).
+
+Aquí v_g denota la varianza condicional y d_i es el número de tramos contiguos al tramo i dentro de su secuencia. Con la correlación ajustada de 0,428, una medición aislada recibe un peso de 1; una en un extremo, de 0,70; y una interior, de 0,40.
+
+Cada campaña de medición tiene sus propias cohortes. Para la proyección, las mediciones de 2026 se usan para estimar las desviaciones de sus cohortes sin modificar el ajuste global. Las predicciones se promedian sobre 400 muestras de los parámetros globales, 100 por cadena.
+
+Una desviación respecto a la irregularidad esperada no es una tasa de desgaste medida. **La proyección supone que la desviación de la cohorte, el ajuste por tamaño y el efecto de las heladas modulan la magnitud del desgaste futuro.**
+
+La proyección mantiene fija la última medición y suma el desgaste sin más reparaciones. Para el tramo i de la cohorte g, medido en el año t_i, el escenario da:
+
+\text{IRI}\_i(t) = \text{IRI}\_i + \exp\\\big(s_g + \eta_g + \beta\_{\text{frost}}\\\text{frost}\_i\big)\\\text{wear}\_{10,g} \left\[\left(\frac{a_g + (t - t_i)}{10}\right)^{\gamma} - \left(\frac{a_g}{10}\right)^{\gamma}\right\].
+
+Ambos tramos son de hormigón asfáltico y comparten el umbral C3 de 3,8 mm/m. Sus mediciones difieren en solo 0,01 mm/m, pero la segunda carretera tiene un año más para alcanzar el umbral.
 
 Código
 
@@ -550,33 +585,36 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-twin-roads-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 4: Dos segmentos reales de hormigón asfáltico locales del Grupo C3 con una rugosidad prácticamente idéntica en el registro (3.16 frente a 3.17 mm/m). La edad, el historial del tramo y la fecha de medición generan trayectorias divergentes hacia 2031; la posterior expresa esa diferencia como un 6% frente a un 85% de probabilidad de superar 3.8 mm/m.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-twin-roads-output-1.png" class="img-fluid figure-img" alt="La probabilidad de superar los 3,8 mm/m para 2031 es del 6,2 % para la carretera A y del 84,5 % para la B." />
+<figcaption>Figura 4: Cada proyección parte de la última medición. El sombreado muestra el intervalo central del 80 % de las proyecciones de irregularidad si no se realizan más reparaciones.</figcaption>
 </figure>
 
-| Segmento | Carretera | Familia y clase | IRI del registro | Año de medición | Edad | Longitud del tramo | Vehículos/día | Intervalo del 80% (2031) | P(\> 3.8 para 2031) |
-|----|----|----|---:|---:|---:|---:|---:|----|---:|
-| A | `20170 Märjamaa-Konuvere tee` | Hormigón asfáltico (local) | 3.16 | 2026 | 8 años | 3 segs. | 709 | 3.59–3.77 | **6%** |
-| B | `16136 Taebla-Kullamaa tee` | Hormigón asfáltico (local) | 3.17 | 2025 | 5 años | 9 segs. | 640 | 3.78–3.96 | **85%** |
+| Tramo | Carretera | Vehículos/día | Tamaño de la cohorte | IRI en 2031, 80 % central | Probabilidad de superar 3.8 |
+|----|----|---:|---:|---:|---:|
+| A | `20170 Märjamaa-Konuvere tee` | 709 | 3 | 3.58–3.78 | **6.2%** |
+| B | `16136 Taebla-Kullamaa tee` | 640 | 9 | 3.78–4.00 | **84.5%** |
 
-El mérito corresponde al mecanismo correcto. La distribución posterior no *crea* la brecha entre estas dos carreteras, ni decide por sí sola que una brigada de asfaltado deba salir mañana hacia Taebla-Kullamaa. Tres hechos físicos presentes en el registro crean la diferencia: el Segmento B alcanzó `3.17` en solo cinco años dentro de un tramo de nueve segmentos que resulta rugoso para su edad, y su lectura láser ya tiene un año más de antigüedad (seis años de desgaste hasta 2031 en lugar de cinco). El modelo traduce esos hechos en una probabilidad del **6% frente al 85%** de superar el umbral crítico. Si una brigada acude a una carretera u otra sigue dependiendo del coste de reparación y del valor del tráfico, que llegan a continuación.
+Con estos supuestos, valdría la pena volver a medir el tramo B. Su pavimento es más joven y su medición, más antigua. La curva ajustada atribuye más desgaste a esos primeros años. Ninguno de los dos tramos tiene una segunda medición para comprobar la predicción.
 
-En el conjunto de la red modelada, **1,275.9 km** presentan al menos un 50% de probabilidad de situarse por encima de su límite crítico en 2031. De ese total, **184.6 km** siguen pareciendo aceptables en el registro actual. Esos 184.6 kilómetros silenciosos son invisibles para cualquier regla que espere a que una carretera cruce su umbral antes de señalarla.
+La agrupación también importa. Las tres secciones de la cohorte del tramo A empiezan en los puntos kilométricos 0, 6,0 y 6,1. El tráfico diario oscila entre 709 y 3.798 vehículos. Usar la misma media de cohorte al ajustar y predecir mantiene la coherencia de la comparación. Eso no hace intercambiables a las secciones.
 
-## Auditoría sobre 63,335 carreteras no vistas de 2026
+## Qué se puede comprobar con las mediciones de 2026
 
-Antes de confiar en ninguna probabilidad, comprobemos lo que podemos probar directamente. El modelo anterior se ajustó estrictamente con segmentos medidos en **2025 o antes** (`63,598` segmentos). Ninguna medición de rugosidad de la **campaña de 2026** (`63,335` segmentos) tocó el entrenamiento.
+La prueba reserva las mediciones de irregularidad de 2026. Con solo los demás campos de la instantánea, ¿pueden los modelos predecir qué tramos superaron su umbral ese año?
 
-Conviene ser precisos sobre qué pone a prueba este conjunto reservado de 2026 y qué **no** pone a prueba:
+El conjunto de entrenamiento contiene 63.598 mediciones de 2023–2025. La muestra de prueba reúne 63.335 tramos de 638 carreteras. Los dos conjuntos comparten 77 números de carretera. Es una nueva campaña de medición, no un conjunto de carreteras totalmente nuevas. Las variables predictoras proceden de la instantánea compilada, no de un archivo que documente qué sabían los responsables de planificación antes de cada campaña.
 
-- **Qué pone a prueba:** Dadas únicamente las covariables (familia de pavimento, edad, región, clase de carretera, tráfico pesado e indicador de helada, **sin** observar la rugosidad de 2026 ni actualizar el temperamento del tramo \eta_g), ¿qué tal predice cada modelo la rugosidad, construye intervalos de incertidumbre del 80%, calibra las probabilidades de umbral y ordena carreteras no vistas para su inspección?
-- **Qué no pone a prueba:** **No** valida las probabilidades longitudinales a cinco años para 2031 anteriores (carecemos de mediciones repetidas multianuales de los mismos segmentos de 100 m en la instantánea WFS pública), ni tampoco valida la ordenación de cartera de beneficio por euro de €50M que sigue.
+Los errores de predicción de 2026 motivaron dos cambios. Los tres modelos incorporaron el tamaño de la cohorte como predictor, y el modelo bayesiano tiene ahora en cuenta la relación entre los errores de tramos contiguos. Ninguno usa las mediciones de irregularidad de 2026 para el ajuste. Haría falta una nueva campaña de medición para una prueba independiente.
 
-Dos líneas base estándar se someten exactamente al mismo examen de 2026 con exactamente las mismas variables: una regresión **OLS** log-lineal (con desviaciones estándar residuales por familia) y una batería de **LightGBM** dotada de todas las ventajas prácticas (un regresor L1 dedicado para la mediana, regresores separados de cuantiles 10 y 90 para los intervalos del 80% y un clasificador binario dedicado al que se le proporciona el límite crítico oficial `iri_crit`).
+Para esta comparación, la predicción bayesiana integra tanto la desviación desconocida de la cohorte como el ruido de una sola medición. No usa ninguna medición de 2026 de los tramos contiguos. **Esta comparación no puede validar las proyecciones a cinco años ni el orden de prioridad de las reparaciones.**
 
-### Coherencia frente a precisión en una carretera reservada
+Los dos modelos de referencia usan el tráfico de cada tramo en lugar del promedio de su cohorte. Ambos incluyen la edad, el logaritmo de la edad, el logaritmo del tamaño de la cohorte, el material, la región, la clase y las heladas. El modelo log-lineal usa una pequeña penalización ridge (`1e-6`) y una desviación estándar residual por familia. En las tablas, este ajuste casi idéntico al de mínimos cuadrados ordinarios figura como «OLS».
 
-Antes del cuadro completo sobre 63,335 segmentos, examinemos un único segmento reservado de 2026 (`22252 Lohkva-Kabina-Vanamõisa tee`, mezcla estabilizada local, 41 años, límite crítico `3.8`, IRI medido en 2026 de `3.82`).
+LightGBM ajusta modelos separados para la mediana y los percentiles 10 y 90. Su clasificador binario recibe también el umbral de referencia del tramo. Los demás métodos evalúan sus distribuciones predictivas en ese umbral.
+
+### Coherencia frente a precisión en un tramo reservado para la prueba
+
+El tramo `22252 Lohkva-Kabina-Vanamõisa tee` tiene un pavimento estabilizado, 41 años de antigüedad y un umbral de 3,8. La medición de 2026 fue de 3,82 mm/m.
 
 Código
 
@@ -586,15 +624,34 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 5: Una carretera no vista de 2026 (22252 Lohkva-Kabina-Vanamõisa tee, límite crítico 3.8, valor real 3.82). El modelo del percentil 90 de LightGBM alcanza 4.13 (por encima de 3.8), mientras que su clasificador binario independiente afirma solo un 6.3% de probabilidad de superar 3.8. La posterior bayesiana genera todos los resúmenes a partir de una única distribución conjunta.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-dot-vs-shape-output-1.png" class="img-fluid figure-img" alt="Predicción mediana e intervalos para un tramo reservado para la prueba, con la densidad bayesiana sombreada por encima del umbral." />
+<figcaption>Figura 5: Tres predicciones para un mismo tramo. El área sombreada bajo la densidad bayesiana indica la probabilidad de superar el umbral.</figcaption>
 </figure>
 
-Mira con atención qué demuestra esta imagen y qué no. Los tres métodos aterrizan cerca de la misma mediana (`2.88` a `2.98 mm/m`), así que este ejemplo demuestra **coherencia interna**, no mayor precisión puntual. El modelo del percentil 90 de LightGBM coloca el extremo superior de su intervalo del 80% en **`4.13 mm/m`** (muy por encima de `3.8`, lo que matemáticamente exige una probabilidad de cola superior al 10% por encima de `3.8`), y sin embargo su clasificador independiente devuelve un **`6.3%`**. Coser modelos separados para estimaciones puntuales, cuantiles y probabilidades de umbral permite que esos modelos se contradigan entre sí. En el modelo bayesiano, la mediana (`2.91`), el rango del 80% y la probabilidad de umbral (`28.5%`) se leen todos de una misma densidad predictiva simulada, por lo que no pueden discrepar.
+LightGBM sitúa el percentil 90 en 4,25 mm/m. Su clasificador, ajustado por separado, da una probabilidad del 17,6 % de superar 3,8. Las dos predicciones concuerdan para este tramo.
 
-### Cuadro de resultados completo de la evaluación de 2026
+En toda la campaña, ambas predicciones discrepan en **5.018 tramos (7,9 %)**. Un percentil 90 por encima del umbral implica al menos un 10 % de probabilidad de superarlo. El clasificador puede dar una probabilidad inferior al 10 % o cometer el error contrario cuando el percentil queda por debajo del umbral.
 
-A lo largo de los **63,335** segmentos no vistos de 2026, los tres pronosticadores se separan siguiendo líneas muy claras:
+Código
+
+``` sourceCode
+cutoff = audit_df["iri_crit"]
+for model in ("lgb", "ols", "bayes"):
+    upper = audit_df[f"{model}_q90"]
+    risk = audit_df[f"{model}_p_crit"]
+    conflicts = ((upper > cutoff) & (risk < .1)) | ((upper < cutoff) & (risk > .1))
+    print(f"{model}: {conflicts.sum():,} / {len(conflicts):,}")
+```
+
+    lgb: 5,018 / 63,335
+    ols: 0 / 63,335
+    bayes: 0 / 63,335
+
+La mediana bayesiana de 3,29, el intervalo del 80 % (2,07–5,25) y la probabilidad del 34,8 % de superar el umbral provienen de una misma distribución. Como en OLS, las estimaciones concuerdan por construcción. Eso no garantiza su precisión.
+
+### Resultados completos de la prueba con las mediciones de 2026
+
+La pendiente de calibración indica en qué medida debe aumentar o disminuir la dispersión de los logits predichos. No revela si, en promedio, el modelo predice demasiadas superaciones del umbral. Para comprobarlo, se compara la probabilidad media de cada modelo con la proporción observada del **9,23 %**.
 
 Código
 
@@ -608,72 +665,66 @@ for name in ["OLS", "LightGBM", "Bayesian (pymc.dims)"]:
         "MAE (IRI)": f"{m['mae']:.3f}",
         "80% coverage": f"{m['cov80']*100:.1f}%",
         "Brier (crit)": f"{m['brier']:.4f}",
-        "Calib. slope": f"{m['calib_slope']:.2f}",
-        "5-yr healing": f"{m['heal_5yr_pct']:.1f}%",
-        "Top-10% crit. capture": f"{m['top10_crit_capture']*100:.1f}%",
-        "Top-10% cost (P × traffic)": f"{m['top10_ruc_capture_traffic_weighted_rank']*100:.1f}%",
+        "Mean risk": f"{m['predicted_prevalence']*100:.2f}%",
+        "Intercept": f"{m['calib_intercept']:+.2f}",
+        "Slope": f"{m['calib_slope']:.2f}",
     })
 md_table(pd.DataFrame(audit_rows))
 ```
 
 <figure class="quarto-float quarto-float-tbl figure">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small" style="width:96%;">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small" style="width:98%;">
 <colgroup>
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>Pronosticador</th>
+<th>Modelo predictivo</th>
 <th>MAE (IRI)</th>
-<th>Cobertura del 80%</th>
+<th>Cobertura del 80 %</th>
 <th>Brier (crít.)</th>
-<th>Pend. calib.</th>
-<th>Curación a 5 años</th>
-<th>Captura crít. top-10%</th>
-<th>Coste top-10% (P × tráfico)</th>
+<th>Riesgo medio</th>
+<th>Intercepto</th>
+<th>Pendiente</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>OLS</td>
-<td>0.651</td>
-<td>81.8%</td>
-<td>0.0768</td>
-<td>0.68</td>
-<td>0.0%</td>
-<td>33.6%</td>
-<td>31.8%</td>
+<td>0.644</td>
+<td>81.3%</td>
+<td>0.0754</td>
+<td>10.26%</td>
+<td>-0.58</td>
+<td>0.69</td>
 </tr>
 <tr class="even">
 <td>LightGBM</td>
-<td>0.648</td>
-<td>69.8%</td>
-<td>0.0812</td>
-<td>0.65</td>
-<td>33.3%</td>
-<td>28.1%</td>
-<td>26.0%</td>
+<td>0.614</td>
+<td>68.2%</td>
+<td>0.0746</td>
+<td>8.58%</td>
+<td>-0.42</td>
+<td>0.68</td>
 </tr>
 <tr class="odd">
 <td>Bayesiano (pymc.dims)</td>
-<td>0.712</td>
-<td>82.0%</td>
-<td>0.0806</td>
-<td>1.04</td>
-<td>0.0%</td>
-<td>30.8%</td>
-<td>30.0%</td>
+<td>0.647</td>
+<td>82.3%</td>
+<td>0.0744</td>
+<td>8.71%</td>
+<td>-0.32</td>
+<td>0.76</td>
 </tr>
 </tbody>
 </table>
-<figcaption>Tabla 2: Auditoría fuera de muestra de 2026 en 63,335 segmentos no vistos (solo covariables). La «curación» contrafactual a 5 años mide la proporción de segmentos para los que el modelo predice menor rugosidad cuando la edad aumenta en 5 años.</figcaption>
+<figcaption>Tabla 2: Precisión y calibración en los 63.335 tramos medidos en 2026. Cuanto menores sean el error absoluto medio (MAE) y la puntuación de Brier, mejor.</figcaption>
 </figure>
 
 Código
@@ -684,27 +735,101 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-2026-audit-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 6: Auditoría sobre la campaña reservada de 2026 (63,335 segmentos). Izquierda: curvas de fiabilidad frente a la diagonal ideal. El modelo bayesiano jerárquico por tramos mantiene una pendiente de calibración cercana a la unidad (1.04 frente a 0.68 de OLS y 0.65 de LightGBM) sin aplanarse en la cola superior, aunque su intercepto se sitúa ligeramente por encima porque los tramos ponderados por igual promedian una mayor rugosidad que las autopistas ponderadas por segmento. Derecha: proporción del sobrecoste medido en 2026 para los usuarios de la vía capturada al inspeccionar según P(crítico) × AADT.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-2026-audit-output-1.png" class="img-fluid figure-img" alt="Curvas de calibración y proporción del sobrecoste estimado para los usuarios que representan los tramos seleccionados con distintos presupuestos de inspección." />
+<figcaption>Figura 6: El modelo bayesiano subestima el riesgo en varios grupos, pero lo sobrestima en el decil de mayor riesgo. El segundo panel ordena los tramos por el producto de la probabilidad de superar el umbral y el tráfico.</figcaption>
 </figure>
 
-Leamos el cuadro de resultados con honestidad, con sus luces y sombras:
+**La media oculta errores en ambos sentidos.** En el decil de mayor riesgo, el modelo bayesiano predice que el 35,7 % de los tramos superará el umbral. Solo el 31,3 % lo supera. La pendiente de calibración es de 0,76 y el intercepto de −0,32.
 
-1.  **La pendiente de calibración es donde la jerarquía rinde fruto de inmediato.** OLS (`slope = 0.68`) y LightGBM (`slope = 0.65`) se aplanan en la cola superior porque tratan 63,598 segmentos correlacionados de 100 m repartidos en 2,844 tramos como observaciones independientes. Nuestro modelo jerárquico por tramos sabe que los tramos no vistos arrastran una dispersión entre tramos `s_eta = 0.32`, mantiene una pendiente de calibración logística cercana a la unidad (**`1.04`**) y conserva una cobertura empírica del **`82.0%`** en sus intervalos del 80% (frente al **`69.8%`** de LightGBM). Su curva queda ligeramente por debajo de la diagonal en nivel porque los tramos ponderados por igual son más rugosos en promedio que los tramos largos de autopista.
-2.  **El MAE y el Brier por segmento muestran un compromiso real.** OLS logra un MAE por segmento ligeramente menor (`0.651` frente a `0.712`) y mejor Brier (`0.0768` frente a `0.0806`; diferencia pareada `+0.0038 ± 0.0003`), mientras que el modelo bayesiano supera ligeramente a LightGBM en Brier (`-0.0006 ± 0.0003`), detección de segmentos críticos (`30.8%` frente a `28.1%`) y ambas ordenaciones de captura de costes. ¿Por qué OLS supera ligeramente al modelo bayesiano en el MAE bruto por segmento? Porque nuestra jerarquía por tramos pondera por igual cada uno de los 2,844 tramos al estimar los efectos globales, mientras que los tramos largos y lisos de autopista contienen muchos más segmentos de 100 m que los tramos cortos y rugosos locales. OLS pondera por igual cada fila de 100 m, lo que favorece el MAE ponderado por segmento a costa de probabilidades con exceso de confianza.
-3.  **El envejecimiento contrafactual separa claramente los modelos.** Al sumar cinco años a la edad de cada segmento de 2026 manteniendo fijas el resto de covariables, **LightGBM predice que el 33.3% de la red se vuelve más lisa** (`delta_5yr < 0`), reproduciendo fielmente el sesgo de supervivencia de la instantánea de entrenamiento. Tanto OLS log-lineal como nuestro modelo bayesiano predicen **0.0% de curación**, pero el modelo bayesiano permite relojes de desgaste específicos por tramo en lugar de una única pendiente log-lineal global.
-4.  **La ordenación para inspección resiste el contacto con los costes medidos de 2026.** Con un presupuesto de inspección del 10% ordenado por `P(critical) × traffic` y evaluado estrictamente frente al sobrecoste medido en 2026 para los usuarios de la vía (usando la Tabla 5 oficial de Transpordiamet), la lista bayesiana captura el **30.0%** del sobrecoste de la campaña (frente al **26.0%** de LightGBM, el **31.8%** de OLS y el **10.0%** de una ronda aleatoria). Incluso ordenando solo por `P(critical)` sin ponderar, captura el **23.9%** del sobrecoste medido para usuarios y el **30.8%** de los segmentos verdaderamente críticos.
+El tamaño de la cohorte ayuda a predecir el riesgo, pero el modelo sigue sobreestimándolo en grupos pequeños. En las cohortes de dos a cinco tramos, predice un 25,8 % frente al 17,7 % observado. En las de más de 100 tramos, la predicción baja al 1,6 % frente al 3,5 % observado.
 
-## Gastar €50 millones: separar la economía del tráfico del pronóstico
+**No hay un ganador claro según la puntuación de Brier.** La diferencia entre la puntuación bayesiana y la de OLS es de −0,00099 (error estándar de 0,00088). Frente a LightGBM, la diferencia es de −0,00022 (error estándar de 0,00070). Estas estimaciones pareadas agrupan los errores por número de carretera y abarcan 638 carreteras. El cálculo trata las carreteras como independientes y los modelos ajustados como fijos.
 
-Pasar de auditar la rugosidad de hoy a gastar un presupuesto de reparación a cinco años introduce una regla de decisión distinta. Bajo `KT_025_J7_r1`, los precios de reasfaltado escalan según la clase de tráfico desde **€19/m²** (`7 m` de anchura, firme ligero) en carreteras con menos de 500 vehículos/día hasta **€52/m²** (`9 m` de anchura, SMA) por encima de 6,000 vehículos/día. El pavimento rugoso encarece el combustible, los neumáticos, el mantenimiento y el tiempo de viaje de cada vehículo; la Tabla 5 de Transpordiamet valora un camión pesado con remolque (`AR`) en **€1.248/km** con IRI 5.0 frente a **€1.104/km** con IRI 1.0 (**+13.1%** por kilómetro).
+**LightGBM obtiene el menor MAE.** En una comprobación aparte se añaden cinco años a la edad del pavimento y se mantienen fijas las demás variables. LightGBM predice un pavimento más liso en el 29,3 % de los tramos. En esta comprobación no lo hacen ni OLS ni el modelo bayesiano. Solo la formulación bayesiana descarta ese resultado por construcción.
 
-Para aislar lo que aporta el modelo bayesiano de deterioro y evitar confundir la inferencia bayesiana con una aritmética elemental de coste-beneficio, comparamos **cuatro** formas de gastar los mismos **€50 millones**:
+**¿Qué tramos detectaría la furgoneta?** Si se ordenan los tramos por probabilidad de superar el umbral y solo se mide el 10 % con mayor riesgo, la lista bayesiana detectaría el 33,8 % de los tramos que superan el umbral. Con OLS se detectaría el 34,1 %, y con LightGBM, el 33,0 %.
 
-1.  **Los peores primero (IRI del registro):** ordenar según la rugosidad medida en el registro.
-2.  **Primero los que superan el umbral:** priorizar los segmentos que ya rebasan su límite crítico, empezando por los más rugosos.
-3.  **Beneficio estático / EUR (IRI del registro × tráfico):** ordenar por coste evitado a 5 años para los usuarios por euro de reparación suponiendo que la rugosidad actual del registro queda congelada. Esta línea base emplea economía del tráfico *sin* ningún modelo de deterioro.
-4.  **Beneficio bayesiano / EUR (posterior 2026–2031):** ordenar por coste evitado esperado a 5 años para los usuarios por euro de reparación, promediado sobre el abanico posterior anclado 2026–2031 de cada segmento.
+Multiplicar la probabilidad por el tráfico diario cambia el objetivo. La lista bayesiana pasa a cubrir el 33,9 % del sobrecoste anual estimado para los usuarios. OLS cubre el 33,2 % y LightGBM, el 32,4 %. La estimación se basa en la irregularidad medida en 2026 y en la tabla de precios que figura más abajo. El sobrecoste total estimado para esa campaña es de 4,91 millones de euros.
+
+### ¿Cuánto se puede predecir con las mediciones de tramos contiguos?
+
+Los intervalos bayesianos del 80 % abarcan el 82,3 % de las mediciones individuales. ¿Qué pasaría si la furgoneta solo midiera la primera mitad de cada cohorte? En esta comprobación aparte se ordenan los tramos por calzada y punto kilométrico. Las mediciones de la primera mitad sirven para predecir la media del logaritmo del IRI en la segunda.
+
+En las 1.389 cohortes con al menos diez mediciones, los intervalos del 80 % cubren el **76,2 %** de las medias de la segunda mitad. Hay errores en ambos sentidos: el 11,1 % de las medias queda por debajo del intervalo y el 12,7 % por encima. La cobertura baja al **70,7 %** en las 399 cohortes con más de 50 mediciones.
+
+Predict the second half of a cohort from the first half
+
+``` sourceCode
+from scipy.special import ndtr
+from src.model import _cohort_means
+
+
+def split_coverage(frame, enc, draws):
+    codes, cohorts = cohort_design(frame, enc)
+    _, mu = _cohort_means(cohorts, draws)
+    ordered = frame.assign(cohort=codes).sort_values(["cohort", "soidutee_nr", "alguskm"])
+    rho = draws["rho"]
+    covered = []
+    for group, rows in ordered.groupby("cohort"):
+        n = len(rows)
+        if n < 10:
+            continue
+        half = n // 2
+        sigma2 = draws["sigma"][:, cohorts["fam"].iloc[group]] ** 2
+        linked = (
+            rows["soidutee_nr"].eq(rows["soidutee_nr"].shift())
+            & rows["alguskm"].eq(rows["loppkm"].shift())
+        ).to_numpy()
+        y = np.log(rows["iri"].to_numpy())
+        expected = mu[:, group] + rows["frost"].to_numpy()[:, None] * draws["b_frost"]
+
+        # First half: each innovation carries (1 - lag) times the cohort offset.
+        residual = y[:half, None] - expected[:half]
+        lag = linked[:half, None] * rho
+        errors = residual - lag * np.roll(residual, 1, axis=0)
+        precision = 1 / (sigma2 * (1 - lag**2))
+        var = 1 / (draws["s_eta"]**-2 + ((1 - lag)**2 * precision).sum(axis=0))
+        offset = var * ((1 - lag) * errors * precision).sum(axis=0)
+
+        # Work backwards to sum each innovation's effect on the second half.
+        weight = variance = 0
+        for i in range(n - 1, half - 1, -1):
+            r = rho * linked[i]
+            variance = variance + sigma2 * (1 - r**2) * (1 + weight)**2
+            weight = r * (1 + weight)
+        loading = n - half - weight
+        center = expected[half:].sum(axis=0) + weight * residual[-1] + loading * offset
+        scale = np.sqrt(variance + loading**2 * var)
+        # Sum and mean give the same percentile when both use the same divisor.
+        percentile = ndtr((y[half:].sum() - center) / scale).mean()
+        covered.append((n, .1 <= percentile <= .9))
+    return pd.DataFrame(covered, columns=["n", "covered"])
+
+
+halves = split_coverage(test_2026, enc, draws)
+for group in [halves, halves[halves.n > 50]]:
+    print(f"{len(group):,}: {group.covered.mean():.1%}")
+```
+
+    1,389: 76.2%
+    399: 70.7%
+
+## Gastar 50 millones de euros: separar los costes de circulación del pronóstico
+
+Un kilómetro de pavimento irregular cuesta tiempo y dinero a más usuarios cuando la carretera tiene mucho tráfico. La tabla 5 de la guía de la agencia recoge el coste de circulación de los camiones con remolque. Con un IRI de 1,0, el coste es de 1,104 €/km. Con un IRI de 5,0, es de 1,248 €/km. Son valores de referencia de la guía, no gastos observados.
+
+El escenario aplica los precios de la tabla 4, de 19–52 € por metro cuadrado antes de IVA. Los anchos oscilan entre 7 y 9 metros. Se usan 9 metros incluso en los casos en que la clase de carretera más alta podría requerir 10,75 metros por calzada. La guía evalúa los beneficios del primer año. La extensión a cinco años es una decisión de modelado.
+
+El modelo toma la campaña de 2026 como punto de partida común. La furgoneta recogió esas mediciones entre julio y octubre. La evaluación se hace a los 0,5; 1,5; 2,5; 3,5 y 4,5 años desde ese punto de partida, no a mitad de cada año natural.
+
+En cada paso, el cálculo compara el IRI proyectado con el de un pavimento reparado, que se mantiene fijo en el valor que tenía justo después de la reparación. Interpola los costes de la tabla 5 para cada tipo de vehículo y los mantiene constantes fuera del intervalo tabulado. Solo cuentan los ahorros positivos. El caso base aplica el aforo completo de 2025 a cada calzada y no descuenta los ahorros futuros.
+
+Cada regla selecciona tramos por orden de prioridad hasta que añadir el siguiente superaría los **50 millones de euros**. Se comparan órdenes de prioridad, no se busca la mejor combinación.
+
+1.  **Mayor IRI primero:** ordenar los tramos de mayor a menor según su último IRI.
+2.  **Primero los tramos críticos:** priorizar los tramos críticos y ordenar por IRI dentro de cada grupo.
+3.  **Beneficio estático por euro:** mantener constante el IRI. Ordenar los tramos por el coste evitado a los usuarios en cinco años por cada euro de reparación.
+4.  **Beneficio bayesiano por euro:** usar en su lugar el coste evitado esperado según la proyección sin reparaciones.
 
 Código
 
@@ -714,8 +839,8 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 7: Coste evitado esperado a 5 años para los usuarios de la vía en presupuestos de reparación de hasta €100M bajo cuatro ordenaciones (precios y tabla de costes de usuario de KT_025_J7_r1). Incluir la línea base estática de beneficio por euro revela que valorar el tráfico explica la mayor parte de la ganancia frente a ordenar de peor a mejor.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-budget-frontier-output-1.png" class="img-fluid figure-img" alt="Comparación de cuatro reglas de priorización de reparaciones con presupuestos de cero a cien millones de euros." />
+<figcaption>Figura 7: En el escenario proyectado, las dos reglas de beneficio por euro dan resultados muy parecidos. Ambas superan a la regla basada solo en la irregularidad.</figcaption>
 </figure>
 
 Código
@@ -730,13 +855,14 @@ order_names = [
     "Bayesian benefit / EUR (2026-2031 posterior)",
 ]
 b_rows = []
-for nm in order_names:
+labels = ["Worst first", "Threshold first", "Static benefit per euro", "Projected benefit per euro"]
+for nm, label in zip(order_names, labels):
     b_rows.append({
-        "Ranking rule": nm,
+        "Ranking rule": label,
         "Resurfaced km": f"{f50_post.loc[nm, 'km']:.1f}",
         "Mean AADT": f"{f50_post.loc[nm, 'mean_aadt']:,.0f}",
-        "5-yr benefit (posterior)": f"€{f50_post.loc[nm, 'benefit_meur']:.2f}M",
-        "5-yr benefit (static check)": f"€{f50_stat.loc[nm, 'benefit_meur']:.2f}M",
+        "Projected wear": f"€{f50_post.loc[nm, 'benefit_meur']:.2f}M",
+        "Unchanged IRI": f"€{f50_stat.loc[nm, 'benefit_meur']:.2f}M",
     })
 md_table(pd.DataFrame(b_rows))
 ```
@@ -752,55 +878,60 @@ md_table(pd.DataFrame(b_rows))
 </colgroup>
 <thead>
 <tr class="header">
-<th>Regla de ordenación</th>
-<th>km reasfaltados</th>
+<th>Regla de priorización</th>
+<th>Renovación del pavimento (km)</th>
 <th>AADT medio</th>
-<th>Beneficio a 5 años (posterior)</th>
-<th>Beneficio a 5 años (chequeo estático)</th>
+<th>Desgaste proyectado</th>
+<th>IRI constante</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Los peores primero (IRI del registro)</td>
+<td>Mayor IRI primero</td>
 <td>317.9</td>
 <td>341</td>
-<td>€8.78M</td>
+<td>€8.80M</td>
 <td>€8.56M</td>
 </tr>
 <tr class="even">
-<td>Primero umbral (por encima del crítico, más rugosos)</td>
+<td>Primero los tramos críticos</td>
 <td>317.8</td>
 <td>342</td>
-<td>€8.78M</td>
+<td>€8.81M</td>
 <td>€8.57M</td>
 </tr>
 <tr class="odd">
-<td>Beneficio estático / EUR (IRI del registro x tráfico)</td>
+<td>Beneficio estático por euro</td>
 <td>238.9</td>
 <td>1,095</td>
-<td>€13.16M</td>
+<td>€13.21M</td>
 <td>€12.68M</td>
 </tr>
 <tr class="even">
-<td>Beneficio bayesiano / EUR (posterior 2026-2031)</td>
-<td>237.2</td>
-<td>1,130</td>
-<td>€13.20M</td>
-<td>€12.67M</td>
+<td>Beneficio proyectado por euro</td>
+<td>236.3</td>
+<td>1,138</td>
+<td>€13.25M</td>
+<td>€12.66M</td>
 </tr>
 </tbody>
 </table>
-<figcaption>Tabla 3: Lo que compran €50 millones bajo cuatro ordenaciones, evaluado tanto con la posterior 2026–2031 como (como comprobación no circular) con los costes de usuario del IRI plano del registro.</figcaption>
+<figcaption>Tabla 3: Coste evitado a los usuarios durante cinco años en dos escenarios. Cada tramo se pondera por su longitud y su tráfico medio diario.</figcaption>
 </figure>
 
-Añadir la línea base estática de beneficio por euro mantiene honesta la conclusión:
+Con el desgaste proyectado, la regla estática eleva los beneficios estimados de **8,80 a 13,21 millones de euros** respecto a priorizar los tramos con mayor IRI. Usar las proyecciones tanto para priorizar como para evaluar añade unos **32.000 €**. Si la irregularidad no cambia, la regla estática aventaja a la proyectada en unos **22.500 €**.
 
-- **La mayor parte del salto económico proviene de valorar el tráfico, no de MCMC.** Pasar de ordenar solo por rugosidad (`317.9 km` con una media de `341` vehículos/día, **€8.78M** en costes evitados) al beneficio estático por euro (`238.9 km` con una media de `1,095` vehículos/día, **€13.16M**) captura casi toda la ganancia titular. Cualquier análisis que compare una puntuación bayesiana ponderada por tráfico únicamente con la rugosidad sin ponderar del registro atribuiría erróneamente el peso del tráfico al modelado bayesiano.
-- **Lo que añade encima el modelo bayesiano es concreto y focalizado.** Evaluado con la posterior 2026–2031, la ordenación bayesiana avanza hasta **€13.20M** (`237.2 km`, elevando el tráfico medio diario hasta **`1,130`** vehículos/día) al adelantar tramos más jóvenes y de desgaste más rápido que aún no han alcanzado su pico en el registro actual. Evaluada con el IRI plano estático (la comprobación no circular), queda prácticamente empatada con el óptimo estático (`€12.67M` frente a `€12.68M`), lo que significa que priorizar mirando hacia delante apenas sacrifica retorno inmediato.
+La regla ganadora depende del supuesto con que se evalúen las reparaciones. Ninguna comparación muestra que hacer pronósticos mejore el rendimiento real. Los importes representan beneficios brutos para los usuarios durante cinco años, no beneficios netos tras gastar 50 millones de euros.
 
-## Dónde están los kilómetros silenciosos y adónde enviar la furgoneta de inspección
+**¿El aforo corresponde a una calzada o a las dos?** En 822 pares de calzadas coinciden el número de carretera, el intervalo kilométrico y el recuento de vehículos. Si el recuento abarca ambos sentidos, aplicarlo dos veces sobrestima los beneficios.
 
-La contribución más nítida del modelo a escala de red consiste en sacar a la luz los **184.6 km de riesgo silencioso**: segmentos que hoy están por debajo de su límite crítico oficial en el registro pero presentan al menos un 50% de probabilidad posterior de cruzarlo antes de 2031.
+Repartir el tráfico por igual entre las dos calzadas de cada par reduce los beneficios proyectados. La regla estática da **12,93 millones de euros** y la regla basada en la proyección, **12,96 millones de euros**. Esta comprobación recalcula ambos órdenes de prioridad sin cambiar el desgaste, los umbrales ni los precios de reparación. El supuesto sobre el tráfico influye más en las estimaciones que la elección entre ambas reglas.
+
+## ¿Qué carreteras conviene volver a medir?
+
+En la última medición, **1.091,3 km** ya superaban el umbral de referencia. La proyección señala todos esos kilómetros porque supone que el desgaste es positivo y que no hay reparaciones.
+
+En otros **208,0 km**, la última medición no superaba el umbral, pero la probabilidad de superarlo para 2031 es de al menos el 50 %. La figura los llama kilómetros «silenciosos». La regla del 50 % cuenta la longitud completa de cada tramo señalado. No estima la longitud esperada por encima del umbral.
 
 Código
 
@@ -810,83 +941,137 @@ plt.show()
 ```
 
 <figure class="quarto-float quarto-float-fig figure">
-<img src="when_old_roads_look_fine_files/figure-html/fig-silent-and-van-output-1.png" class="img-fluid figure-img" />
-<figcaption>Figura 8: Izquierda: desglose exacto de los 184.6 kilómetros de riesgo silencioso (aceptables hoy, riesgo ≥50% para 2031) por clase de carretera nacional. Derecha: puntuación de prioridad de la furgoneta de inspección que resalta segmentos fronterizos, con mayor tráfico y mediciones más antiguas, donde un nuevo barrido láser cambia más las decisiones de planificación.</figcaption>
+<img src="when_old_roads_look_fine_files/figure-html/fig-silent-and-van-output-1.png" class="img-fluid figure-img" alt="Kilómetros señalados por clase de carretera y mapa de los lugares propuestos para volver a medir." />
+<figcaption>Figura 8: La mayoría de los kilómetros señalados corresponden a carreteras locales. La regla de inspección favorece los tramos con más tráfico y mediciones más antiguas.</figcaption>
 </figure>
 
-| Clase de carretera | Red modelada (km) | ≥50% crítico para 2031 (km) | ≥50% crítico, sensibilidad `b_heavy = 0` (km) | Riesgo silencioso: aceptable hoy, ≥50% para 2031 (km) | Cuota de km silenciosos |
-|----|---:|---:|---:|---:|---:|
-| Corredores principales (`põhimaanteed`) | 1,795.4 | 4.7 | 5.0 | **0.4** | **0.2%** |
-| Carreteras secundarias (`tugimaanteed`) | 2,329.3 | 109.2 | 109.9 | **14.3** | **7.7%** |
-| Carreteras nacionales locales (`kõrvalmaanteed`) | 8,457.4 | 1,162.0 | 1,154.1 | **169.9** | **92.1%** |
-| **Total** | **12,582.1** | **1,275.9** | **1,269.0** | **184.6** | **100.0%** |
+| Clase de carretera | Red (km) | Señalados para 2031 (km) | Señalados con `b_heavy = 0` (km) | «Silenciosos» (km) |
+|----|---:|---:|---:|---:|
+| Principal | 1,791.7 | 4.9 | 5.0 | 0.6 |
+| Secundaria | 2,325.5 | 112.0 | 113.3 | 17.1 |
+| Local | 8,464.9 | 1,182.4 | 1,171.3 | 190.3 |
+| **Total** | **12,582.2** | **1,299.3** | **1,289.6** | **208.0** |
 
-Cada columna suma el 100%. Corredores principales como la Carretera 1 (Tallinn–Narva) y la Carretera 4 (Via Baltica) aportan **0.4 km** (0.2%) del subconjunto de riesgo silencioso y **4.7 km** de la longitud total de alto riesgo para 2031. Esa cifra apenas se mueve (`5.0 km`) incluso cuando desactivamos por completo el término protector `b_heavy`, porque los corredores principales se encuentran hoy muy por debajo de sus límites de rugosidad. Casi todo el conjunto de riesgo silencioso (**99.8%**, o **184.2 km**) se concentra un peldaño más abajo, en las carreteras alimentadoras locales y secundarias (`169.9 km` locales, `14.3 km` secundarias).
+Las carreteras locales suman 190,3 de los 208,0 km. Al fijar en cero el coeficiente del tráfico, la distancia total señalada pasa de 1.299,3 a 1.289,6 km. Este análisis de sensibilidad actualiza las desviaciones de las cohortes sin volver a ajustar el modelo. No simula un escenario sin camiones.
 
-Conviene marcar una frontera importante antes de traducir mapas de rugosidad en afirmaciones sobre logística o defensa europea: **la rugosidad superficial (IRI) no es resiliencia estructural del corredor.** Un IRI bajo en una carretera principal indica que el asfalto rueda suave hoy; no dice si los puentes, las obras de drenaje o las subbases del firme pueden soportar convoyes militares pesados sostenidos o absorber mercancías desviadas sin agrietarse. Lo que este modelo *sí* muestra es dónde se acumula el deterioro superficial fuera de los ejes troncales, en la red alimentadora que conecta depósitos, granjas, fábricas y rutas de desvío.
+Al calcular por separado la distancia silenciosa con las 100 muestras de cada cadena, se obtiene un intervalo de **206,4–209,4 km**. Esa dispersión mide la variación de Monte Carlo, no la incertidumbre sobre el futuro. Los totales se calculan con las longitudes sin redondear.
 
-Por último, la incertidumbre calibrada orienta tanto la medición como la reparación. Dado que la mitad del registro tiene al menos una temporada de medición de antigüedad, podemos puntuar cada segmento con una heurística explícita de incertidumbre de decisión (distinta de un valor esperado formal de la información muestral, EVSI, que exigiría modelar toda la optimización futura de reparaciones), definida como:
+**La irregularidad superficial no mide la resiliencia estructural.** Una carretera lisa dice poco sobre la capacidad de carga de los puentes o de los cimientos.
 
-\text{van\\priority}\_i = p_i(1 - p_i) \cdot \text{AADT}\_i \cdot L_i \cdot \big(1 + 0.5\\\text{staleness}\_i\big),
+¿Dónde ayudaría una nueva medición láser? El mapa usa esta regla de preselección:
 
-donde p_i es la probabilidad crítica del segmento en 2031, L_i es la longitud del segmento en km y \text{staleness}\_i = 2026 - t_i. El término p_i(1 - p_i) alcanza su máximo en los casos fronterizos 50/50 y se anula cuando una carretera está claramente sana o claramente deteriorada. El mapa resultante a la derecha de la figura anterior es muy distinto del mapa inicial de rugosidad: la furgoneta de inspección acude donde una medición nueva puede cambiar una decisión activa en un tramo transitado, en lugar de volver a confirmar carreteras que todo el mundo sabe ya que están estropeadas.
+\text{van\\priority}\_i = p_i(1 - p_i) \cdot \text{AADT}\_i \cdot L_i \cdot \big(1 + 0.5\\\text{staleness}\_i\big).
+
+Aquí p_i es la probabilidad en el escenario de 2031, L_i es la longitud en kilómetros y \text{staleness}\_i = 2026 - t_i. El factor p_i(1-p_i) alcanza su máximo cuando la probabilidad es del 50 %. La regla favorece los casos inciertos en carreteras transitadas con mediciones antiguas. No estima si una nueva medición cambiaría la decisión de reparar.
 
 ## Consideraciones
 
-Cinco límites acotan cada cifra de este prototipo:
-
-- **El espacio sustituye al tiempo.** El servicio WFS público ofrece únicamente la lectura láser más reciente de cada segmento, no el archivo histórico de campañas repetidas. Las tasas de desgaste se infieren transversalmente entre edades y se agrupan por tramos constructivos. Validar trayectorias longitudinales multianuales requiere el archivo multicampaña de Transpordiamet.
-- **Los abanicos anclados muestran incertidumbre paramétrica del desgaste, no volatilidad de caminata aleatoria.** La proyección a 2031 mantiene fijo el IRI inicial medido de cada segmento y propaga la incertidumbre en los parámetros globales y en el temperamento del tramo \eta_g. Como los tramos largos (40–70 segmentos) fijan \eta_g con gran precisión, sus bandas de tasa de desgaste son estrechas; choques climáticos interanuales o ciclos de hielo-deshielo no modelados ensancharían la dispersión real en 2031.
-- **El sesgo de supervivencia vuelve conservador el riesgo futuro.** Las carreteras que se deterioran rápido salen de la muestra al ser reasfaltadas, aplanando \gamma hasta `0.40` y empujando `b_heavy` a valores negativos (`-0.25`). Los totales de alto riesgo y riesgo silencioso para 2031 deben leerse como cotas inferiores de lo que enfrentaría una red sin mantenimiento.
-- **La auditoría de 2026 valida la detección transversal, no los pronósticos a 2031 ni los presupuestos de €50M.** Reservar la campaña no vista de 2026 demuestra una calibración limpia (`slope = 1.04`) y física sin curación en segmentos no vistos a partir únicamente de covariables. La calibración del pronóstico multianual sigue sin comprobarse a falta de campañas longitudinales, y la frontera de €50M evaluada con la posterior califica la ordenación bayesiana bajo su propia posterior (razón por la cual también presentamos junto a ella la puntuación con IRI estático).
-- **Economía simplificada y alcance limitado a la superficie.** Los costes utilizan precios unitarios y tablas de costes de usuario de `KT_025_J7_r1` sin agrupación de obras, demoras por desvíos, capacidad portante medida con deflectómetro de impacto ni informes de inspección de puentes.
+- **Sesgo de selección:** Una sola instantánea no permite distinguir el envejecimiento, las decisiones de construcción y la renovación selectiva del pavimento. El sesgo puede ir en cualquiera de los dos sentidos. Las distancias proyectadas son estimaciones de escenario, no límites inferiores.
+- **Momento de la medición:** Los años de construcción y medición coinciden en 239 tramos. Su IRI mediano es de 1,97, frente a 0,79 a las edades de uno y dos años. El año por sí solo no permite saber si la furgoneta pasó antes o después de renovar el pavimento. El supuesto de asignar medio año de edad importa más en esta parte de la curva, donde la pendiente es pronunciada.
+- **Incertidumbre:** La proyección mantiene fija la medición inicial de cada tramo. Incluye la incertidumbre global y la de las cohortes, pero no episodios meteorológicos imprevistos ni nuevos errores de medición. La comprobación por mitades sugiere que los intervalos del modelo pueden ser demasiado estrechos.
+- **Validación:** La auditoría de 2026 evalúa datos transversales. Para comprobar el deterioro real hacen falta mediciones repetidas de los mismos tramos y registros de las reparaciones efectuadas entre ellas.
+- **Economía:** Ninguno de los dos escenarios de evaluación representa un rendimiento observado. El cálculo omite la agrupación de obras, los desvíos y las reparaciones estructurales. Ponderar por tráfico también puede relegar a las carreteras menos transitadas, aunque quienes viven en la zona no dispongan de una ruta alternativa.
 
 ## Conclusiones
 
-1.  **Los registros estáticos de activos registran la política de mantenimiento junto al desgaste físico.** Tomar al pie de la letra la instantánea abierta de carreteras de Estonia sugiere que los camiones pesados alisan el asfalto y que los pavimentos viejos dejan de envejecer, llevando a un modelo de *gradient boosting* sin restricciones a predecir que un tercio de la red mejora espontáneamente en cinco años.
-2.  **La estructura jerárquica en `pymc.dims` resuelve a la vez la identificabilidad y la calibración.** Situar el temperamento al nivel de tramo constructivo en cinco dimensiones con nombre (`family`, `region`, `road_class`, `stretch`, `segment`) elimina la no identificabilidad por segmento individual, converge en 47 segundos con `nutpie` (`max R-hat = 1.005`, `0` divergencias) y produce probabilidades bien calibradas en la campaña no vista (`slope = 1.04` frente a `0.68` de OLS y `0.65` de LightGBM).
-3.  **Separar la economía del tráfico del pronóstico.** Con un presupuesto de reparación de €50M, valorar el tráfico mediante beneficio estático por euro genera la mayor parte de la ganancia frente a ordenar solo por rugosidad (de €8.78M a €13.16M); el valor diferencial del modelo de deterioro reside en detectar **184.6 km de segmentos de riesgo silencioso** (92% en carreteras nacionales locales), adelantar tramos de desgaste más rápido y orientar las inspecciones láser en casos fronterizos.
-4.  **La transparencia es infraestructura reutilizable.** Estonia publica suficientes datos abiertos de pavimentos como para construir y auditar todo este flujo a la vista de todos, y la misma estructura en tres partes (un nivel base por material, un reloj de desgaste estrictamente positivo y un temperamento a nivel de cohorte) se traslada con limpieza a cualquier parque de activos físicos inspeccionado periódicamente.
+Para decidir qué reparar, el cambio más sencillo y útil fue tener en cuenta el tráfico y el coste antes de ordenar las carreteras. Para decidir dónde volver a medir, conviene comprobar si se confirma la diferencia entre las dos carreteras del inicio.
+
+Una segunda medición en Taebla-Kullamaa ayudaría a comprobar la proyección. También ayudaría medir de nuevo Märjamaa-Konuvere, donde el modelo estima poco riesgo. Si solo se miden las carreteras señaladas, será difícil detectar los casos que el modelo pasa por alto.
+
+¿Qué parte del próximo recorrido de la furgoneta conviene dedicar a las carreteras que el modelo considera de bajo riesgo?
 
 ## Apéndice: diagnósticos y reproducibilidad
 
 ### Diagnósticos de muestreo del ajuste completo
 
-| Métrica | Valor |
-|----|----|
-| Segmentos de entrenamiento (campañas `<= 2025`) | 63,598 en 2,844 tramos |
-| Muestreador | `nutpie` (4 cadenas × 2,000 muestras, 1,500 ajuste) |
-| Tiempo de ejecución real (Apple Silicon) | 46.8 s |
-| Transiciones divergentes | 0 |
-| Peor R-hat (todos los parámetros globales) | 1.005 |
-| ESS mínimo en el cuerpo (todos los parámetros globales) | 558 (`r0`) |
+Si falla algún diagnóstico, el proceso se detiene antes de guardar resultados. Comprueba todos los parámetros, incluidos los 2.876 efectos de cohorte, antes de seleccionar un subconjunto de las muestras para predecir.
 
-### Flujo de reproducibilidad
-
-Todas las capas brutas proceden del servicio WFS público de Transpordiamet (`teeregister.mnt.ee/290424/wfs`) y de `KT_025_J7_r1` (2021), descargados en diciembre de 2026:
+Código
 
 ``` sourceCode
-python articles/when_old_roads_look_fine/src/data.py          # WFS GeoJSON layers -> estonia_roads.parquet
-python articles/when_old_roads_look_fine/src/run_pipeline.py  # pymc.dims fit, 2026 audit, 2031 forecast, €50M frontier
-quarto render articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd --execute
+md_table(pd.DataFrame([
+    ["Divergences", summary_meta["divergences"], "0"],
+    ["Maximum R-hat", f"{summary_meta['max_rhat']:.4f}", "< 1.01"],
+    ["Minimum bulk ESS", f"{summary_meta['min_ess_bulk']:.0f}", "≥ 400"],
+    ["Minimum tail ESS", f"{summary_meta['min_ess_tail']:.0f}", "≥ 400"],
+    ["Minimum E-BFMI", f"{summary_meta['min_bfmi']:.3f}", "≥ 0.30"],
+], columns=["Diagnostic", "Result", "Criterion"]))
 ```
+
+<figure class="quarto-float quarto-float-tbl figure">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th>Diagnóstico</th>
+<th>Resultado</th>
+<th>Criterio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Divergencias</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>R-hat máximo</td>
+<td>1.0042</td>
+<td>&lt; 1.01</td>
+</tr>
+<tr class="odd">
+<td>ESS mínimo en la parte central</td>
+<td>671</td>
+<td>≥ 400</td>
+</tr>
+<tr class="even">
+<td>ESS mínimo en las colas</td>
+<td>1049</td>
+<td>≥ 400</td>
+</tr>
+<tr class="odd">
+<td>E-BFMI mínimo</td>
+<td>0.886</td>
+<td>≥ 0.30</td>
+</tr>
+</tbody>
+</table>
+<figcaption>Tabla 4: Diagnósticos de muestreo del ajuste completo, no del ajuste del ejemplo ejecutable.</figcaption>
+</figure>
+
+### Flujo de trabajo para reproducir el análisis
+
+Use el [código fuente, el entorno y la instantánea de diciembre del artículo](https://github.com/cetagostini/cetagostini.github.io/tree/main/articles/when_old_roads_look_fine). El entorno con versiones fijadas está preparado para macOS en equipos con chip de Apple. Otras plataformas pueden necesitar compilaciones distintas de los paquetes. Empiece en la raíz del repositorio, con el kernel del artículo y el entorno del sitio instalados. Cargue las variables de entorno del sitio antes de renderizar.
+
+**Para reproducir las figuras publicadas**, ejecute el cuaderno con el ajuste completo guardado. El cuaderno compara los hashes de los archivos de entrada y de los resultados con los valores registrados y ejecuta desde cero la demostración reducida. No ejecute `data.py`: ese script reemplaza la instantánea por una nueva descarga.
+
+``` sourceCode
+I18N_RENDER_ALL=1 conda run -n cetagostini_site quarto render articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd --execute --no-clean
+```
+
+**Para repetir el ajuste completo**, ejecute el siguiente comando en una copia separada del repositorio. El comando reemplaza los resultados guardados, pero no actualiza las cifras que se citan en el texto.
+
+``` sourceCode
+conda run -n when_old_roads_look_fine python articles/when_old_roads_look_fine/src/run_pipeline.py
+```
+
+Un segundo ajuste con la misma semilla señaló 208,3 kilómetros silenciosos en vez de 208,0. La regla basada en la proyección aportó unos 36.000 € más que la regla estática, en lugar de 32.000 €. Una pequeña variación en las puntuaciones puede hacer que una reparación entre o quede fuera del presupuesto.
 
 ### Glosario
 
-- **IRI (Índice Internacional de Rugosidad):** Rebote vertical de suspensión medido por láser por unidad de distancia, en mm/m; el asfalto nuevo de autopista se sitúa cerca de `0.8`, mientras que los límites críticos oscilan entre `3.0` y `4.5`.
-- **Límite crítico:** Umbral oficial de rugosidad por grupo de mantenimiento (`C1`–`C4`) que indica que debe planificarse la reconstrucción o el reasfaltado.
-- **Tramo (cohorte constructiva):** Segmentos contiguos que comparten número de carretera, año de construcción, familia de pavimento y campaña de medición.
-- **Pendiente de calibración:** Pendiente de recalibración logística que vincula los log-odds predichos con los resultados observados (`1.0` es lo ideal; `< 1.0` señala exceso de confianza).
-- **Puntuación Brier:** Error cuadrático medio de las probabilidades predichas de un evento; cuanto menor, mejor.
-- **Inferencia espacio-por-tiempo:** Estimar curvas de envejecimiento comparando activos más jóvenes y más viejos en una sola instantánea cuando no existen historiales longitudinales.
+- **IRI (Índice de Regularidad Internacional):** Movimiento simulado de la suspensión por unidad de distancia sobre un perfil medido de la calzada, en mm/m.
+- **Límite crítico:** Umbral rural de referencia según el tráfico y la clase del tramo.
+- **Cohorte:** Tramos de una misma carretera que comparten año de construcción, familia de materiales, campaña de medición, región y clase.
+- **Calibración:** La recalibración logística relaciona los resultados observados con los logits de las probabilidades predichas. Los valores ideales son cero para el intercepto y uno para la pendiente.
+- **Puntuación de Brier:** Error cuadrático medio de las probabilidades del evento. Cuanto menor sea la puntuación, mejor.
+- **Sustitución del tiempo por el espacio:** Estimación de curvas de envejecimiento con una sola instantánea. Se basa en las diferencias entre infraestructuras de distinta edad.
 
 ## Referencias
 
-1.  Transpordiamet, *Eesti teeregister* (Registro Vial de Estonia), conjunto de datos abierto y servicio WFS público (`teeregister.mnt.ee/290424/wfs`). Portal de Datos Abiertos de Estonia: <https://andmed.eesti.ee/datasets/eesti-teeregister>
-2.  Transpordiamet, *Kattega teede rekonstrueerimise objektide valimine* (Metodología de selección de reconstrucción de carreteras pavimentadas, `KT_025_J7_r1`, 20.12.2021): <https://transpordiamet.ee/media/163/download>
+1.  Transpordiamet, [*Eesti teeregister* (Registro de Carreteras de Estonia)](https://andmed.eesti.ee/datasets/eesti-teeregister) y [servicio WFS público](https://teeregister.mnt.ee/290424/wfs?service=WFS&version=1.1.0&request=GetCapabilities).
+2.  Transpordiamet, *Kattega teede rekonstrueerimise objektide valimine* (Metodología para seleccionar proyectos de reconstrucción de carreteras pavimentadas, `KT_025_J7_r1`, 20.12.2021): <https://transpordiamet.ee/media/163/download>
 3.  Transpordiamet, portal *Teeregister* e informes de estado de las carreteras: <https://www.transpordiamet.ee/en/node/143>
-4.  Mangel, M., & Samaniego, F. J. (1984). *Abraham Wald’s work on aircraft survivability*. Journal of the American Statistical Association, 79(386), 259–267.
-5.  Sayers, M. W., Gillespie, T. D., & Paterson, W. D. O. (1986). *Guidelines for Conducting and Calibrating Road Roughness Measurements*. World Bank Technical Paper No. 46.
+4.  Mangel y Samaniego (1984). *Abraham Wald’s work on aircraft survivability*. Journal of the American Statistical Association, 79(386), 259–267.
+5.  Sayers, Gillespie y Paterson (1986). *Guidelines for Conducting and Calibrating Road Roughness Measurements*. Documento técnico n.º 46 del Banco Mundial.
 6.  PyMC Developers, *`pymc.dims` — Dimension-aware probabilistic modeling in PyMC*: <https://www.pymc.io/projects/docs/en/stable/api/dims.html>
 
 Environment watermark
@@ -896,7 +1081,7 @@ Environment watermark
 %watermark -n -u -v -iv -w -p pymc,pytensor,nutpie,arviz,lightgbm,scikit-learn
 ```
 
-    Last updated: Fri, 18 Dec 2026
+    Last updated: Sat, 19 Dec 2026
 
     Python implementation: CPython
     Python version       : 3.12.16
@@ -910,8 +1095,6 @@ Environment watermark
     scikit-learn: 1.10.0
 
     IPython   : 9.19.1
-    arviz     : 1.3.0
-    json      : 2.0.9
     matplotlib: 3.11.2
     numpy     : 2.5.5
     pandas    : 3.1.2

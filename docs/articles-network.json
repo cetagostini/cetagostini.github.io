@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "articles": [
   {
    "slug": "when_old_roads_look_fine",
@@ -9,7 +9,7 @@
    "date": "2026-12-18",
    "year": 2026,
    "month": "December 2026",
-   "description": "A stretch-hierarchical Bayesian road deterioration model built with PyMC 6.5 (pymc.dims) and nutpie on Estonia's open Road Register, audited on 63,335 unseen 2026 road segments.",
+   "description": "How well does a Bayesian road model in PyMC 6.5 predict roughness? A comparison with 63,335 readings from Estonia’s 2026 survey that the models did not use for fitting.",
    "topics": [
     "bayesian",
     "pymc",

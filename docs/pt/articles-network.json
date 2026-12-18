@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "articles": [
   {
    "slug": "when_old_roads_look_fine",
@@ -9,7 +9,7 @@
    "date": "2026-12-18",
    "year": 2026,
    "month": "December 2026",
-   "description": "Um modelo bayesiano hierárquico por troços de deterioração rodoviária construído com PyMC 6.5 (pymc.dims) e nutpie sobre o Registo Rodoviário aberto da Estónia, auditado em 63,335 segmentos rodoviários não vistos de 2026.",
+   "description": "Com que precisão prevê um modelo bayesiano em PyMC 6.5 a irregularidade do pavimento? Comparação com 63 335 medições de 2026 na Estónia que não entraram no ajuste dos modelos.",
    "topics": [
     "bayesian",
     "pymc",
