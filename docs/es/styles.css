@@ -256,6 +256,18 @@ body:is(.home-page, .about-page, .articles-page) .quarto-title-block { display: 
 /* Hide the visible description subtitle globally; keep <meta name="description"> for SEO */
 .quarto-title-block .description { display: none; }
 
+/* Let narrow article titles use the full line before the code menu. */
+@media (max-width: 575px) {
+  body.article-page .quarto-title-block > div:has(> .code-tools-button) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  body.article-page .quarto-title-block .code-tools-button {
+    margin-left: 0;
+    padding-inline: 0;
+  }
+}
+
 /* Buttons */
 .btn {
   border-radius: var(--radius-sm);

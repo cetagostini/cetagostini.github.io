@@ -1,0 +1,121 @@
+{
+  "n_raw": 126936,
+  "n_cobble_excluded": 3,
+  "n_modeled": 126933,
+  "total_km": 12582.161000000002,
+  "total_km_by_class": {
+    "main": 1791.7250000000001,
+    "secondary": 2325.514,
+    "local": 8464.922
+  },
+  "n_train": 63598,
+  "n_test_2026": 63335,
+  "n_test_2026_roads": 638,
+  "train_crit_share": 0.08594609893392874,
+  "test_2026_crit_share": 0.09228704507776112,
+  "overall_crit_share": 0.08911000291492362,
+  "fit_seconds": 139.8503997089574,
+  "n_chains": 4,
+  "n_draws_per_chain": 4000,
+  "n_prediction_draws": 400,
+  "divergences": 0,
+  "max_rhat": 1.0041787242559006,
+  "min_ess_bulk": 670.9559528844075,
+  "min_ess_tail": 1049.2597848205933,
+  "min_bfmi": 0.885823557840945,
+  "audit_metrics": {
+    "OLS": {
+      "mae": 0.6440518957948015,
+      "cov80": 0.81319965264072,
+      "brier": 0.07541352179619969,
+      "calib_intercept": -0.5770821227854095,
+      "calib_slope": 0.6919090050669654,
+      "observed_prevalence": 0.09228704507776112,
+      "predicted_prevalence": 0.10264220774703031,
+      "top_decile_predicted": 0.4372011123660553,
+      "top_decile_observed": 0.31354330708661415,
+      "heal_5yr_pct": 0.0,
+      "top10_crit_capture": 0.34063301967493587,
+      "top10_ruc_capture_unweighted_rank": 0.2534583380702656,
+      "top10_ruc_capture_traffic_weighted_rank": 0.33175611312427283
+    },
+    "LightGBM": {
+      "mae": 0.6143416552006149,
+      "cov80": 0.6820241572590195,
+      "brier": 0.07464142558417186,
+      "calib_intercept": -0.42014674103821453,
+      "calib_slope": 0.6828286529221693,
+      "observed_prevalence": 0.09228704507776112,
+      "predicted_prevalence": 0.08578390806100071,
+      "top_decile_predicted": 0.3830902293911105,
+      "top_decile_observed": 0.304244910841092,
+      "heal_5yr_pct": 29.277650588142418,
+      "top10_crit_capture": 0.3298545765611634,
+      "top10_ruc_capture_unweighted_rank": 0.23987362415420704,
+      "top10_ruc_capture_traffic_weighted_rank": 0.32435505143791654
+    },
+    "Bayesian (pymc.dims)": {
+      "mae": 0.6473284016809918,
+      "cov80": 0.8232888608194521,
+      "brier": 0.0744249905075715,
+      "calib_intercept": -0.32391589147661065,
+      "calib_slope": 0.7619529811213426,
+      "observed_prevalence": 0.09228704507776112,
+      "predicted_prevalence": 0.08710686502926711,
+      "top_decile_predicted": 0.3568524152208833,
+      "top_decile_observed": 0.3131186174391202,
+      "heal_5yr_pct": 0.0,
+      "top10_crit_capture": 0.3378956372968349,
+      "top10_ruc_capture_unweighted_rank": 0.2519793234265973,
+      "top10_ruc_capture_traffic_weighted_rank": 0.3386657297902558
+    }
+  },
+  "paired_brier": {
+    "bayes_minus_lgb_mean": -0.00021643507660037465,
+    "bayes_minus_lgb_se": 0.0007014531197789545,
+    "bayes_minus_ols_mean": -0.0009885312886282111,
+    "bayes_minus_ols_se": 0.0008759722500832013
+  },
+  "test_2026_excess_ruc_eur": 4911030.302868942,
+  "snapshot_excess_ruc_eur_per_year": 8843790.670290414,
+  "shared_traffic_sensitivity": {
+    "n_segments": 1644,
+    "benefit_meur_at_50m": {
+      "static": 12.925768340024925,
+      "projected": 12.9633386790813
+    }
+  },
+  "high_risk_2031_km_total": 1299.2940000000003,
+  "high_risk_2031_km_by_class": {
+    "main": 4.905,
+    "secondary": 111.965,
+    "local": 1182.424
+  },
+  "high_risk_2031_no_heavy_by_class": {
+    "main": 5.005,
+    "secondary": 113.298,
+    "local": 1171.337
+  },
+  "silent_2031_km_total": 207.975,
+  "silent_2031_km_by_class": {
+    "main": 0.5830000000000001,
+    "secondary": 17.067,
+    "local": 190.32500000000002
+  },
+  "silent_2031_km_by_chain": [
+    207.775,
+    209.375,
+    208.975,
+    206.414
+  ],
+  "sha256": {
+    "data/estonia_roads.parquet": "3950de386339d29558d928b63888c4f24716e0297bb5999260b8ab985882d0de",
+    "src/data.py": "2fdfed8340929ca8903cd83e921317b71919a68e683352e33c2311673bb1c37d",
+    "src/model.py": "616e69ba35c3d7395dca848b311d74de72650b79772626420dcbc1c2af55cf98",
+    "src/run_pipeline.py": "1943200d27ac4e2c4ca22d2fa0b481290f4fde8deee0236bd6805e118fdc27fc",
+    "results/posterior_global_draws.npz": "9da38a352b82a3953088c0557d156da40a0eb007da104aa2ae459a51ec2c67ab",
+    "results/posterior_summary.csv": "98a247f2cafc00510cb38883d3f4b905598b6b658d842301905614f0c2fbff1f",
+    "results/budget_frontier.csv": "2206e1ce74a5fa3c87b424d0e5faee732c2ba648a48c58e9989914eeb725ded0",
+    "results/budget_frontier_static_scored.csv": "b73e23e07ed69db0c096b200a8369835b8a0c1bb00722efaa468478b68f561c9"
+  }
+}

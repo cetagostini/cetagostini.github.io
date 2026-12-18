@@ -1,8 +1,8 @@
 schema_version: 4
 language: es
 source: articles.qmd
-source_sha256: 29694b46395b543f2e5809c6e1a22ae1299ed401e82e9ec6e7667e48a4b47433
-qmd_sha256: 17e961121eb2d92d107af5b80403694721b3fc74d290246e96936e1648d95175
+source_sha256: 6cbfcf48f1b9d016c1d64815938f6f441e4201150c522976072194157723ca67
+qmd_sha256: 818c1d146e270cd837047ff6c389c5c0288c9b6ef5071d46f3d163f2172304a4
 quarto_version: 1.7.31
 meta:
   title:
@@ -44,12 +44,13 @@ blocks:
     en: The index
     es: El índice
 raw_blocks:
-  raw-82f216063968:
+  raw-8d213d58fa45:
     en: |-
       <div class="rule-columns articles-index">
         <div class="rule-card">
           <h3>2026</h3>
           <ul class="rule-list">
+            <li><a href="articles/when_old_roads_look_fine/when_old_roads_look_fine.html">When Old Roads Look Fine: Modeling Road Deterioration with PyMC Dims</a> <span class="index-date">December 2026</span></li>
             <li><a href="articles/cross_city_media_spillovers/cross_city_media_spillovers.html">Media Does Not Stop at the City Border: Cross-City Spillovers with PyMC-Marketing</a> <span class="index-date">August 2026</span></li>
             <li><a href="articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html">PyTensor Beyond PyMC: Building LLM Inference in Python</a> <span class="index-date">July 2026</span></li>
             <li><a href="articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html">Can You Trust Your Quasi-Experiment? A Bayesian Framework for Auditing Time-Series Causal Estimates</a> <span class="index-date">April 2026</span></li>
@@ -71,6 +72,7 @@ raw_blocks:
         <div class="rule-card">
           <h3>2026</h3>
           <ul class="rule-list">
+            <li><a href="articles/when_old_roads_look_fine/when_old_roads_look_fine.html">Cuando las carreteras viejas parecen estar bien: modelado del deterioro vial con PyMC Dims</a> <span class="index-date">diciembre 2026</span></li>
             <li><a href="articles/cross_city_media_spillovers/cross_city_media_spillovers.html">Los medios no se detienen en la frontera de la ciudad: derrames entre ciudades con PyMC-Marketing</a> <span class="index-date">agosto 2026</span></li>
             <li><a href="articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html">PyTensor más allá de PyMC: construyendo inferencia de LLM en Python</a> <span class="index-date">julio 2026</span></li>
             <li><a href="articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html">¿Puedes confiar en tu cuasi-experimento? Un marco bayesiano para auditar estimaciones causales de series temporales</a> <span class="index-date">abril 2026</span></li>
@@ -87,7 +89,7 @@ raw_blocks:
           </ul>
         </div>
       </div>
-    structure_sha256: fb310451eda265d1ee23a911853df2856bdad367d75dc9e11bad80bb62270d55
+    structure_sha256: fd5b43c788a0e26041ec0d58eeedafe4614a76c86713b37fd2b03b4134f46268
   raw-e3fa5a7bfea1:
     en: |-
       <section class="articles-strip" aria-labelledby="articles-connect">
@@ -240,6 +242,50 @@ envelope:
     es: Artículos — Carlos Trujillo
 overrides: []
 obsolete:
+  raw-82f216063968:
+    en: |-
+      <div class="rule-columns articles-index">
+        <div class="rule-card">
+          <h3>2026</h3>
+          <ul class="rule-list">
+            <li><a href="articles/cross_city_media_spillovers/cross_city_media_spillovers.html">Media Does Not Stop at the City Border: Cross-City Spillovers with PyMC-Marketing</a> <span class="index-date">August 2026</span></li>
+            <li><a href="articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html">PyTensor Beyond PyMC: Building LLM Inference in Python</a> <span class="index-date">July 2026</span></li>
+            <li><a href="articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html">Can You Trust Your Quasi-Experiment? A Bayesian Framework for Auditing Time-Series Causal Estimates</a> <span class="index-date">April 2026</span></li>
+            <li><a href="articles/decision_making_under_contradictions/decision_making_under_contradictions.html">Decision-Making Under Contradictions: Robust Budget Allocation When Your Models Disagree</a> <span class="index-date">February 2026</span></li>
+            <li><a href="articles/from_experiments_to_priors/from_experiments_to_priors.html">From Experiments to Priors: Eliciting Informative Priors for Your Marketing Mix Model</a> <span class="index-date">February 2026</span></li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h3>2025</h3>
+          <ul class="rule-list">
+            <li><a href="articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html">Bayesian Models and Risk Optimization</a> <span class="index-date">August 2025</span></li>
+            <li><a href="articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html">Media Mix Model calibration is useless without causal knowledge</a> <span class="index-date">April 2025</span></li>
+            <li><a href="articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html">Baby Steps for Causal Discovery</a> <span class="index-date">February 2025</span></li>
+          </ul>
+        </div>
+      </div>
+    es: |-
+      <div class="rule-columns articles-index">
+        <div class="rule-card">
+          <h3>2026</h3>
+          <ul class="rule-list">
+            <li><a href="articles/cross_city_media_spillovers/cross_city_media_spillovers.html">Los medios no se detienen en la frontera de la ciudad: derrames entre ciudades con PyMC-Marketing</a> <span class="index-date">agosto 2026</span></li>
+            <li><a href="articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html">PyTensor más allá de PyMC: construyendo inferencia de LLM en Python</a> <span class="index-date">julio 2026</span></li>
+            <li><a href="articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html">¿Puedes confiar en tu cuasi-experimento? Un marco bayesiano para auditar estimaciones causales de series temporales</a> <span class="index-date">abril 2026</span></li>
+            <li><a href="articles/decision_making_under_contradictions/decision_making_under_contradictions.html">Toma de decisiones bajo contradicciones: asignación robusta de presupuesto cuando tus modelos no se ponen de acuerdo</a> <span class="index-date">febrero 2026</span></li>
+            <li><a href="articles/from_experiments_to_priors/from_experiments_to_priors.html">De experimentos a priors: elicitation de priors informativos para tu modelo de mezcla de marketing</a> <span class="index-date">febrero 2026</span></li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h3>2025</h3>
+          <ul class="rule-list">
+            <li><a href="articles/bayesian_models_and_risk_optimization/bayesian_models_and_risk_optimization.html">Modelos bayesianos y optimización de riesgo</a> <span class="index-date">agosto 2025</span></li>
+            <li><a href="articles/nomore_experiments_without_causality/nomore_experiments_without_causality.html">La calibración del modelo de mezcla de marketing es inútil sin conocimiento causal</a> <span class="index-date">abril 2025</span></li>
+            <li><a href="articles/baby_steps_for_causal_discovery/baby_steps_for_causal_discovery.html">Primeros pasos hacia el descubrimiento causal</a> <span class="index-date">febrero 2025</span></li>
+          </ul>
+        </div>
+      </div>
+    structure_sha256: fb310451eda265d1ee23a911853df2856bdad367d75dc9e11bad80bb62270d55
   cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU==:
     en: Articles — Carlos Trujillo
     es: Artículos — Carlos Trujillo

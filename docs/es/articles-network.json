@@ -1,6 +1,27 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-19",
  "articles": [
+  {
+   "slug": "when_old_roads_look_fine",
+   "title": "Cuando las carreteras viejas parecen estar bien: modelado del deterioro vial con PyMC Dims",
+   "shortTitle": "Cuando las carreteras viejas parecen estar bien",
+   "url": "articles/when_old_roads_look_fine/when_old_roads_look_fine.html",
+   "date": "2026-12-18",
+   "year": 2026,
+   "month": "December 2026",
+   "description": "¿Con qué precisión predice un modelo bayesiano en PyMC 6.5 la irregularidad del pavimento? Comparación con 63.335 mediciones de 2026 en Estonia que no se usaron para ajustar los modelos.",
+   "topics": [
+    "bayesian",
+    "pymc",
+    "python",
+    "decision-theory",
+    "optimization"
+   ],
+   "image": "images/network/when_old_roads_look_fine.jpg",
+   "imageSource": "articles/when_old_roads_look_fine/images/when_old_roads_look_fine.png",
+   "imageAlt": "Una carretera verde salvia entra en un único círculo y se bifurca en un ramal tranquilo de línea discontinua y un nudo de desgaste dibujado a mano que rodea un círculo de color topo cálido.",
+   "audio": null
+  },
   {
    "slug": "cross_city_media_spillovers",
    "title": "Los medios no se detienen en la frontera de la ciudad: derrames entre ciudades con PyMC-Marketing",
@@ -185,11 +206,16 @@
   {
    "id": "python",
    "label": "Python",
-   "count": 8
+   "count": 9
   },
   {
    "id": "bayesian",
    "label": "Bayesian",
+   "count": 8
+  },
+  {
+   "id": "pymc",
+   "label": "PyMC",
    "count": 7
   },
   {
@@ -198,14 +224,14 @@
    "count": 6
   },
   {
-   "id": "pymc",
-   "label": "PyMC",
-   "count": 6
-  },
-  {
    "id": "experimentation",
    "label": "Experimentation",
    "count": 4
+  },
+  {
+   "id": "optimization",
+   "label": "Optimization",
+   "count": 3
   },
   {
    "id": "talk",
@@ -213,8 +239,8 @@
    "count": 3
   },
   {
-   "id": "optimization",
-   "label": "Optimization",
+   "id": "decision-theory",
+   "label": "Decision theory",
    "count": 2
   },
   {
@@ -225,11 +251,6 @@
   {
    "id": "causalpy",
    "label": "CausalPy",
-   "count": 1
-  },
-  {
-   "id": "decision-theory",
-   "label": "Decision theory",
    "count": 1
   },
   {

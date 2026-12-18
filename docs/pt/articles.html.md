@@ -24,6 +24,7 @@ Mais recentes primeiro, agrupados por ano. A rede acima é outra forma de ver es
 
 ### 2026
 
+- [Quando as estradas velhas parecem estar bem: modelação da deterioração rodoviária com PyMC Dims](articles/when_old_roads_look_fine/when_old_roads_look_fine.html) dezembro 2026
 - [Os media não param na fronteira da cidade: transbordamentos entre cidades com PyMC-Marketing](articles/cross_city_media_spillovers/cross_city_media_spillovers.html) agosto 2026
 - [PyTensor para além do PyMC: construir inferência de LLM em Python](articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html) julho 2026
 - [Pode confiar no seu quase-experimento? Uma abordagem bayesiana para auditar estimativas causais em séries temporais](articles/placebo_bayesian_quasi_experiments/placebo_bayesian_quasi_experiments.html) abril 2026

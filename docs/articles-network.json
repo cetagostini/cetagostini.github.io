@@ -1,6 +1,27 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-19",
  "articles": [
+  {
+   "slug": "when_old_roads_look_fine",
+   "title": "When Old Roads Look Fine: Modeling Road Deterioration with PyMC Dims",
+   "shortTitle": "When Old Roads Look Fine",
+   "url": "articles/when_old_roads_look_fine/when_old_roads_look_fine.html",
+   "date": "2026-12-18",
+   "year": 2026,
+   "month": "December 2026",
+   "description": "How well does a Bayesian road model in PyMC 6.5 predict roughness? A comparison with 63,335 readings from Estonia’s 2026 survey that the models did not use for fitting.",
+   "topics": [
+    "bayesian",
+    "pymc",
+    "python",
+    "decision-theory",
+    "optimization"
+   ],
+   "image": "images/network/when_old_roads_look_fine.jpg",
+   "imageSource": "articles/when_old_roads_look_fine/images/when_old_roads_look_fine.png",
+   "imageAlt": "A calm sage-green road enters a single circle and splits into a quiet dashed branch and a tangled hand-drawn wear knot around a warm taupe circle.",
+   "audio": null
+  },
   {
    "slug": "cross_city_media_spillovers",
    "title": "Media Does Not Stop at the City Border: Cross-City Spillovers with PyMC-Marketing",
@@ -185,11 +206,16 @@
   {
    "id": "python",
    "label": "Python",
-   "count": 8
+   "count": 9
   },
   {
    "id": "bayesian",
    "label": "Bayesian",
+   "count": 8
+  },
+  {
+   "id": "pymc",
+   "label": "PyMC",
    "count": 7
   },
   {
@@ -198,14 +224,14 @@
    "count": 6
   },
   {
-   "id": "pymc",
-   "label": "PyMC",
-   "count": 6
-  },
-  {
    "id": "experimentation",
    "label": "Experimentation",
    "count": 4
+  },
+  {
+   "id": "optimization",
+   "label": "Optimization",
+   "count": 3
   },
   {
    "id": "talk",
@@ -213,8 +239,8 @@
    "count": 3
   },
   {
-   "id": "optimization",
-   "label": "Optimization",
+   "id": "decision-theory",
+   "label": "Decision theory",
    "count": 2
   },
   {
@@ -225,11 +251,6 @@
   {
    "id": "causalpy",
    "label": "CausalPy",
-   "count": 1
-  },
-  {
-   "id": "decision-theory",
-   "label": "Decision theory",
    "count": 1
   },
   {
