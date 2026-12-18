@@ -30,16 +30,16 @@ This article covers five steps from public geodata to decision analysis:
 
 ## What Estonia publishes about its roads
 
-Few national transport agencies expose asset condition data at 100-metre resolution through an open map service \[1\]. Through Transpordiamet’s public WFS (`teeregister.mnt.ee/290424/wfs`), anyone can query six layers and join them along the national road address system (road number, carriageway, and kilometre interval):
+Few national transport agencies expose asset condition data at 100-metre resolution through an open map service. Through [Transpordiamet’s public WFS](https://andmed.eesti.ee/datasets/eesti-teeregister) (`teeregister.mnt.ee/290424/wfs`), anyone can query six layers and join them along the national road address system (road number, carriageway, and kilometre interval):
 
-1.  **`ms:n_tasas`** — laser-measured International Roughness Index (IRI, in mm/m) for every 100 m national paved section, plus survey date and EPSG:3301 geometry \[5\].
+1.  **`ms:n_tasas`** — laser-measured International Roughness Index (IRI, in mm/m; Sayers et al., 1986) for every 100 m national paved section, plus survey date and EPSG:3301 geometry.
 2.  **`ms:n_kate`** — surface material and construction year (`kataasta`).
 3.  **`ms:n_liiklussagedus`** — annual average daily traffic (AADT) split into passenger cars/vans (`SAPA`), rigid trucks and buses (`VAAB`), and heavy truck-trailers (`AR`).
 4.  **`ms:n_kulmakerked`** — mapped frost-heave damage intervals.
 5.  **`ms:n_mnta_haldus`** — management region (`Ida-Eesti`, `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).
 6.  **`ms:n_liigitus`** — official national road class (`main`, `secondary`, `local`).
 
-Official warning limits, critical limits, unit resurfacing prices (€/m², ex VAT), and road-user cost schedules (€/vehicle-km by IRI) come directly from Transpordiamet’s reconstruction methodology `KT_025_J7_r1` \[2\]. For rural highways, maintenance groups `C1` through `C4` set critical roughness limits from `3.0 mm/m` on busy main corridors to `4.5 mm/m` on quiet local roads. Crossing the critical limit means work needs to be planned.
+Official warning limits, critical limits, unit resurfacing prices (€/m², ex VAT), and road-user cost schedules (€/vehicle-km by IRI) come directly from Transpordiamet’s reconstruction methodology [`KT_025_J7_r1`](https://transpordiamet.ee/media/163/download). For rural highways, maintenance groups `C1` through `C4` set critical roughness limits from `3.0 mm/m` on busy main corridors to `4.5 mm/m` on quiet local roads. Crossing the critical limit means work needs to be planned.
 
 Load assembled Estonia Road Register table and precomputed pipeline artifacts
 
@@ -201,7 +201,7 @@ plt.show()
 <figcaption>Figure 2: Two misleading patterns in the static register. Left: median measured IRI by pavement age flattens across decades for managed surfaces. Right: the heaviest-trafficked deciles are the smoothest roads in Estonia.</figcaption>
 </figure>
 
-During the Second World War, Abraham Wald examined bullet-hole maps on returning aircraft and pointed out that analysts were studying the survivors \[4\]. Estonia’s road table has the same selection geometry. A section that deteriorates quickly is milled and resurfaced, re-entering the file at age zero with fresh roughness near `0.8 mm/m`. A pavement that survives thirty years without resurfacing belongs disproportionately to gentle ground, lighter loads, or forgiving local standards. Meanwhile, the busiest freight corridors are built with deeper structural bases and stone-mastic asphalt (`killustikmastiksasfalt`), then repaired before roughness climbs.
+During the Second World War, Abraham Wald examined bullet-hole maps on returning aircraft and pointed out that analysts were studying the survivors (Mangel & Samaniego, 1984). Estonia’s road table has the same selection geometry. A section that deteriorates quickly is milled and resurfaced, re-entering the file at age zero with fresh roughness near `0.8 mm/m`. A pavement that survives thirty years without resurfacing belongs disproportionately to gentle ground, lighter loads, or forgiving local standards. Meanwhile, the busiest freight corridors are built with deeper structural bases and stone-mastic asphalt (`killustikmastiksasfalt`), then repaired before roughness climbs.
 
 Any unconstrained regression or gradient-boosted tree trained directly on this snapshot absorbs that management policy as if it were physical wear. Ask it what happens if a stretch is left unmaintained for five more years, and a tree model happily predicts that many roads get smoother on their own. More flexible learners cannot cure a structural identification problem; the model itself has to encode what the static file hides.
 
@@ -318,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 10.2s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00

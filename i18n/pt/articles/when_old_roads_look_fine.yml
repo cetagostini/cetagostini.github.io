@@ -1,8 +1,8 @@
 schema_version: 4
 language: pt
 source: articles/when_old_roads_look_fine/when_old_roads_look_fine.qmd
-source_sha256: 69037ea5053e8d12df712f150cbb19c40f84936a8246762eaa34aa6cf1191ecc
-qmd_sha256: 6a1886a019b0019a00963a2cf414ae0145c88bd00278e0e32fe047faae866188
+source_sha256: e1063777762026a6556586b557647e0de5a846c672a56ad03404d1f445342e57
+qmd_sha256: 00c12f1e56eb80a30ab7030209e5915126eb09688d2c069aa3dc089259abb70d
 quarto_version: 1.7.31
 meta:
   title:
@@ -40,21 +40,24 @@ blocks:
   figure-caption-c1197281c6b8:
     kind: figure-caption
     context: figure
-    en: |-
-      Estonia's national paved network (126,933 segments, 12,582 km), drawn
+    en: 'Estonia''s national paved network (126,933 segments, 12,582 km), drawn
+
       directly from WFS segment midpoints and coloured by measured IRI divided
-      by each segment's official critical limit.
+
+      by each segment''s official critical limit.'
     es: Rede rodoviária nacional pavimentada da Estónia (126,933 segmentos, 12,582 km), desenhada diretamente
       a partir dos pontos médios dos segmentos WFS e colorida pelo IRI medido dividido pelo limite crítico
       oficial de cada segmento.
   figure-caption-4971c4da4364:
     kind: figure-caption
     context: figure
-    en: |-
-      Expected 5-year avoided road-user cost across repair budgets up to €100M
+    en: 'Expected 5-year avoided road-user cost across repair budgets up to €100M
+
       under four rankings (KT_025_J7_r1 prices and user-cost table). Including
+
       the static benefit-per-euro baseline reveals that traffic pricing drives
-      most of the gain over worst-first sorting.
+
+      most of the gain over worst-first sorting.'
     es: Custo esperado evitado para os utilizadores rodoviários a 5 anos em orçamentos de reparação até
       €100M segundo quatro ordenações (preços e tabela de custos para o utilizador da KT_025_J7_r1). Incluir
       a referência estática de benefício por euro revela que a valorização do tráfego explica a maior
@@ -62,14 +65,19 @@ blocks:
   figure-caption-6717239bc64d:
     kind: figure-caption
     context: figure
-    en: |-
-      Held-out 2026 wave audit (63,335 segments). Left: reliability curves
+    en: 'Held-out 2026 wave audit (63,335 segments). Left: reliability curves
+
       against the ideal diagonal. The stretch-hierarchical Bayesian model
+
       keeps a near-unit calibration slope (1.04 vs 0.68 OLS and 0.65 LightGBM)
+
       without flattening in the upper tail, though its intercept sits slightly
+
       high because equal-weighted stretches average rougher than
+
       segment-weighted highways. Right: share of measured 2026 excess
-      road-user cost captured when inspecting by P(critical) × AADT.
+
+      road-user cost captured when inspecting by P(critical) × AADT.'
     es: 'Auditoria na vaga reservada de 2026 (63,335 segmentos). Esquerda: curvas de fiabilidade face
       à diagonal ideal. O modelo bayesiano hierárquico por troços mantém um declive de calibração próximo
       da unidade (1.04 vs 0.68 em OLS e 0.65 em LightGBM) sem achatar na cauda superior, embora a sua
@@ -79,11 +87,13 @@ blocks:
   figure-caption-16a56d083740:
     kind: figure-caption
     context: figure
-    en: |-
-      Left: exact breakdown of the 184.6 silent-risk kilometres (acceptable
+    en: 'Left: exact breakdown of the 184.6 silent-risk kilometres (acceptable
+
       today, ≥50% risk by 2031) by national road class. Right: survey-van
+
       priority score highlighting borderline, higher-traffic, staler segments
-      where a fresh laser pass most changes planning calls.
+
+      where a fresh laser pass most changes planning calls.'
     es: 'Esquerda: distribuição exata dos 184.6 quilómetros de risco silencioso (aceitáveis hoje, risco
       ≥50% até 2031) por classe de estrada nacional. Direita: pontuação de prioridade da carrinha de auscultação,
       destacando segmentos limítrofes, com maior tráfego e medições mais antigas, onde uma nova passagem
@@ -91,12 +101,15 @@ blocks:
   figure-caption-8a075b84cd8d:
     kind: figure-caption
     context: figure
-    en: |-
-      One unseen 2026 road (22252 Lohkva-Kabina-Vanamõisa tee, critical limit
-      3.8, actual 3.82). LightGBM's 90th-percentile model reaches 4.13 (past
+    en: 'One unseen 2026 road (22252 Lohkva-Kabina-Vanamõisa tee, critical limit
+
+      3.8, actual 3.82). LightGBM''s 90th-percentile model reaches 4.13 (past
+
       3.8) while its separate binary classifier claims only a 6.3% chance of
+
       exceeding 3.8. The Bayesian posterior produces every summary from one
-      joint distribution.
+
+      joint distribution.'
     es: Uma estrada não vista de 2026 (22252 Lohkva-Kabina-Vanamõisa tee, limite crítico 3.8, valor real
       3.82). O modelo de percentil 90 do LightGBM atinge 4.13 (acima de 3.8), enquanto o seu classificador
       binário separado indica apenas 6.3% de probabilidade de ultrapassar 3.8. A posterior bayesiana produz
@@ -104,49 +117,54 @@ blocks:
   figure-caption-a7866887f548:
     kind: figure-caption
     context: figure
-    en: |-
-      Out-of-sample 2026 audit across 63,335 unseen segments (covariates
+    en: 'Out-of-sample 2026 audit across 63,335 unseen segments (covariates
+
       only). Counterfactual 5-yr healing measures the share of segments
-      predicted to get smoother when age increases by 5 years.
+
+      predicted to get smoother when age increases by 5 years.'
     es: Auditoria fora da amostra de 2026 em 63,335 segmentos não vistos (apenas covariáveis). A regeneração
       contrafactual a 5 anos mede a proporção de segmentos previstos como ficando mais regulares quando
       a idade aumenta 5 anos.
   figure-caption-2436577b4774:
     kind: figure-caption
     context: figure
-    en: |-
-      Posterior summary of global parameters fit on the 63,598 training
-      segments (\<= 2025 waves, 2,000 draws x 4 chains via nutpie).
+    en: 'Posterior summary of global parameters fit on the 63,598 training
+
+      segments (\<= 2025 waves, 2,000 draws x 4 chains via nutpie).'
     es: Resumo da posterior dos parâmetros globais ajustados nos 63,598 segmentos de treino (vagas \<=
       2025, 2,000 amostras x 4 cadeias via nutpie).
   figure-caption-731e86f76e28:
     kind: figure-caption
     context: figure
-    en: |-
-      Prior versus posterior on the parameters where data and physics argue
+    en: 'Prior versus posterior on the parameters where data and physics argue
+
       (heavy traffic and age curvature), alongside the confirmed road-class
-      hierarchy and positive frost-heave effect.
+
+      hierarchy and positive frost-heave effect.'
     es: Prior versus posterior nos parâmetros em que os dados e a física divergem (tráfego pesado e curvatura
       da idade), juntamente com a hierarquia confirmada de classes de estrada e o efeito positivo do empolamento
       por geada.
   figure-caption-4902b4497234:
     kind: figure-caption
     context: figure
-    en: |-
-      Two misleading patterns in the static register. Left: median measured
+    en: 'Two misleading patterns in the static register. Left: median measured
+
       IRI by pavement age flattens across decades for managed surfaces. Right:
-      the heaviest-trafficked deciles are the smoothest roads in Estonia.
+
+      the heaviest-trafficked deciles are the smoothest roads in Estonia.'
     es: 'Dois padrões enganadores no registo estático. Esquerda: a mediana do IRI medido por idade do
       pavimento achata ao longo das décadas nas superfícies geridas. Direita: os decis com maior tráfego
       são as estradas mais regulares da Estónia.'
   figure-caption-544545ee0706:
     kind: figure-caption
     context: figure
-    en: |-
-      Two real Group C3 local asphalt-concrete segments carrying virtually
+    en: 'Two real Group C3 local asphalt-concrete segments carrying virtually
+
       identical file roughness (3.16 vs 3.17 mm/m). Age, stretch history, and
+
       survey date drive diverging 2031 trajectories; the posterior expresses
-      that difference as 6% versus 85% odds of crossing 3.8 mm/m.
+
+      that difference as 6% versus 85% odds of crossing 3.8 mm/m.'
     es: Dois segmentos reais locais de betão asfáltico do Grupo C3 com irregularidade praticamente idêntica
       no ficheiro (3.16 vs 3.17 mm/m). A idade, o histórico do troço e a data da auscultação geram trajetórias
       divergentes para 2031; a posterior exprime essa diferença como 6% versus 85% de probabilidade de
@@ -154,10 +172,11 @@ blocks:
   figure-caption-e06432c8af47:
     kind: figure-caption
     context: figure
-    en: |-
-      What €50 million buys under four rankings, scored both under the
+    en: 'What €50 million buys under four rankings, scored both under the
+
       2026--2031 posterior and (as a non-circular check) under flat file-IRI
-      user costs.
+
+      user costs.'
     es: O que €50 milhões compram segundo quatro ordenações, avaliadas tanto sob a posterior de 2026--2031
       como (enquanto verificação não circular) sob custos para o utilizador com IRI constante do ficheiro.
   header-04c1eec34df6:
@@ -258,23 +277,29 @@ blocks:
   list-item-44c64af5368f:
     kind: list-item
     context: list
-    en: |-
-      **Age scaling at 10 years (`age / 10`)** centers $\log(a_g / 10)$ near
+    en: '**Age scaling at 10 years (`age / 10`)** centers $\log(a_g / 10)$ near
+
       zero, breaking the strong collinearity between baseline log-wear $r_0$
-      and the power-law exponent $\gamma$.
+
+      and the power-law exponent $\gamma$.'
     es: '**Escalonamento da idade a 10 anos (`age / 10`)** centra $\log(a_g / 10)$ perto de zero, quebrando
       a forte colinearidade entre o log-desgaste base $r_0$ e o expoente de lei de potência $\gamma$.'
   list-item-d1622791ae6f:
     kind: list-item
     context: list
-    en: |-
-      **Anchored fans show parametric wear uncertainty, not random-walk
-      volatility.** The 2031 projection holds each segment's measured starting
+    en: '**Anchored fans show parametric wear uncertainty, not random-walk
+
+      volatility.** The 2031 projection holds each segment''s measured starting
+
       IRI fixed and propagates uncertainty in global parameters and stretch
+
       temperament $\eta_g$. Because long stretches (40--70 segments) pin
+
       $\eta_g$ tightly, their wear-rate bands are narrow; unmodeled
+
       year-to-year weather or freeze-thaw shocks would widen real 2031
-      spreads.
+
+      spreads.'
     es: '**Os leques ancorados mostram incerteza paramétrica do desgaste, não volatilidade de passeio
       aleatório.** A projeção para 2031 mantém fixo o IRI inicial medido de cada segmento e propaga a
       incerteza nos parâmetros globais e no temperamento do troço $\eta_g$. Como troços longos (40--70
@@ -283,46 +308,57 @@ blocks:
   list-item-10c2b3b3f01d:
     kind: list-item
     context: list
-    en: |-
-      **Bayesian benefit / EUR (2026--2031 posterior):** rank by expected
-      5-year avoided user cost per repair euro averaged over each segment's
-      anchored 2026--2031 posterior fan.
+    en: '**Bayesian benefit / EUR (2026--2031 posterior):** rank by expected
+
+      5-year avoided user cost per repair euro averaged over each segment''s
+
+      anchored 2026--2031 posterior fan.'
     es: '**Benefício bayesiano / EUR (posterior 2026--2031):** ordenar pelo custo esperado evitado para
       o utilizador a 5 anos por euro de reparação, calculado em média sobre o leque posterior ancorado
       de 2026--2031 de cada segmento.'
   list-item-212fb3049727:
     kind: list-item
     context: list
-    en: |-
-      **Between-stretch temperament separates from segment noise.**
+    en: '**Between-stretch temperament separates from segment noise.**
+
       Between-stretch spread `s_eta = 0.318` (`ESS = 9,427`) and
+
       within-stretch noise `sigma = 0.255–0.277` (`ESS > 17,000`) converge
-      cleanly with zero ridge pathology.
+
+      cleanly with zero ridge pathology.'
     es: '**O temperamento entre troços separa-se do ruído por segmento.** A dispersão entre troços `s_eta
       = 0.318` (`ESS = 9,427`) e o ruído dentro do troço `sigma = 0.255–0.277` (`ESS > 17,000`) convergem
       de forma limpa, sem qualquer patologia de crista.'
   list-item-6025ac467e7c:
     kind: list-item
     context: list
-    en: |-
-      **Brier score:** Mean squared error of predicted event probabilities;
-      lower is better.
+    en: '**Brier score:** Mean squared error of predicted event probabilities;
+
+      lower is better.'
     es: '**Pontuação de Brier:** Erro quadrático médio das probabilidades previstas de eventos; quanto
       mais baixo, melhor.'
   list-item-9bc5efaf6d33:
     kind: list-item
     context: list
-    en: |-
-      **Calibration slope is where hierarchy pays off immediately.** OLS
+    en: '**Calibration slope is where hierarchy pays off immediately.** OLS
+
       (`slope = 0.68`) and LightGBM (`slope = 0.65`) flatten out in the upper
+
       tail because they treat 63,598 correlated 100 m segments on 2,844
+
       stretches as independent observations. Our stretch-hierarchical model
+
       knows unseen stretches carry between-stretch spread `s_eta = 0.32`,
+
       keeping a near-unit logistic calibration slope (**`1.04`**) and holding
-      **`82.0%`** empirical coverage on its 80% intervals (versus LightGBM's
+
+      **`82.0%`** empirical coverage on its 80% intervals (versus LightGBM''s
+
       **`69.8%`**). Its curve sits slightly below the diagonal in level
+
       because equal-weighted stretches are rougher on average than long
-      highway stretches.
+
+      highway stretches.'
     es: '**O declive de calibração é onde a hierarquia compensa de imediato.** O OLS (`slope = 0.68`)
       e o LightGBM (`slope = 0.65`) achatam na cauda superior porque tratam 63,598 segmentos correlacionados
       de 100 m distribuídos por 2,844 troços como observações independentes. O nosso modelo hierárquico
@@ -334,21 +370,25 @@ blocks:
   list-item-a665a49649e9:
     kind: list-item
     context: list
-    en: |-
-      **Calibration slope:** Logistic recalibration slope linking predicted
+    en: '**Calibration slope:** Logistic recalibration slope linking predicted
+
       log-odds to observed outcomes (`1.0` is ideal; `< 1.0` signals
-      overconfidence).
+
+      overconfidence).'
     es: '**Declive de calibração:** Declive de recalibração logística que liga os log-odds previstos aos
       resultados observados (`1.0` é ideal; `< 1.0` sinaliza excesso de confiança).'
   list-item-7dbcb0be069a:
     kind: list-item
     context: list
-    en: |-
-      **Centered stretch means (`theta_stretch ~ Normal(mu_stretch, s_eta)`)**
+    en: '**Centered stretch means (`theta_stretch ~ Normal(mu_stretch, s_eta)`)**
+
       exploit the fact that each stretch holds \~11--22 segments on average.
+
       The 63,598 segment readings pin `theta_stretch` directly, leaving global
+
       parameters (`iri0`, `r0`, `u_cls`, `b_heavy`, `gamma`) orthogonal and
-      fast to sample.
+
+      fast to sample.'
     es: '**Médias centradas por troço (`theta_stretch ~ Normal(mu_stretch, s_eta)`)** tiram partido do
       facto de cada troço conter \~11--22 segmentos em média. As 63,598 leituras de segmentos fixam `theta_stretch`
       diretamente, deixando os parâmetros globais (`iri0`, `r0`, `u_cls`, `b_heavy`, `gamma`) ortogonais
@@ -356,14 +396,19 @@ blocks:
   list-item-2409e576028a:
     kind: list-item
     context: list
-    en: |-
-      **Counterfactual aging splits the models apart.** Add five years to
-      every 2026 segment's age while holding all other covariates fixed:
+    en: '**Counterfactual aging splits the models apart.** Add five years to
+
+      every 2026 segment''s age while holding all other covariates fixed:
+
       **LightGBM predicts that 33.3% of the network gets smoother**
+
       (`delta_5yr < 0`), faithfully reproducing survivorship bias from the
+
       training snapshot. Both log-linear OLS and our Bayesian model predict
+
       **0.0% healing**, with the Bayesian model allowing stretch-specific wear
-      clocks instead of one global log-linear slope.
+
+      clocks instead of one global log-linear slope.'
     es: '**O envelhecimento contrafactual separa os modelos.** Acrescente cinco anos à idade de cada segmento
       de 2026 mantendo todas as outras covariáveis fixas: **o LightGBM prevê que 33.3% da rede fica mais
       regular** (`delta_5yr < 0`), reproduzindo fielmente o viés de sobrevivência do registo de treino.
@@ -373,21 +418,25 @@ blocks:
   list-item-01cc82132724:
     kind: list-item
     context: list
-    en: |-
-      **Critical limit:** Official roughness threshold per maintenance group
+    en: '**Critical limit:** Official roughness threshold per maintenance group
+
       (`C1`--`C4`) signaling that reconstruction or resurfacing should be
-      planned.
+
+      planned.'
     es: '**Limite crítico:** Limiar oficial de irregularidade por grupo de manutenção (`C1`--`C4`) que
       sinaliza que deve ser planeada reconstrução ou repavimentação.'
   list-item-1d7f6f620063:
     kind: list-item
     context: list
-    en: |-
-      **Dimension-aware structure in `pymc.dims`:** Modeling wear across five
+    en: '**Dimension-aware structure in `pymc.dims`:** Modeling wear across five
+
       named dimensions (`family`, `region`, `road_class`, `stretch`,
+
       `segment`) with a centered construction-stretch hierarchy resolves
+
       single-segment non-identifiability and samples 63,598 training segments
-      in under 50 seconds (`0` divergences, `max R-hat = 1.005`).
+
+      in under 50 seconds (`0` divergences, `max R-hat = 1.005`).'
     es: '**Estrutura consciente das dimensões em `pymc.dims`:** Modelar o desgaste ao longo de cinco dimensões
       nomeadas (`family`, `region`, `road_class`, `stretch`, `segment`) com uma hierarquia centrada por
       troço de construção resolve a não identificabilidade ao nível do segmento individual e amostra 63,598
@@ -395,24 +444,30 @@ blocks:
   list-item-db6bd983e772:
     kind: list-item
     context: list
-    en: |-
-      **Frost heave is cleanly positive.** Segments intersecting
-      Transpordiamet's frost-heave layer sit **`+0.060`** higher on the
-      log-IRI scale (about **+6.2%** rougher, `ESS = 9,370`, `R-hat = 1.00`).
+    en: '**Frost heave is cleanly positive.** Segments intersecting
+
+      Transpordiamet''s frost-heave layer sit **`+0.060`** higher on the
+
+      log-IRI scale (about **+6.2%** rougher, `ESS = 9,370`, `R-hat = 1.00`).'
     es: '**O empolamento por geada é claramente positivo.** Os segmentos que intersetam a camada de empolamento
       por geada da Transpordiamet situam-se **`+0.060`** acima na escala log-IRI (cerca de **+6.2%** mais
       irregulares, `ESS = 9,370`, `R-hat = 1.00`).'
   list-item-bc29a8e24f4d:
     kind: list-item
     context: list
-    en: |-
-      **Hierarchical structure in `pymc.dims` resolves both identifiability
+    en: '**Hierarchical structure in `pymc.dims` resolves both identifiability
+
       and calibration.** Placing temperament at the construction-stretch level
+
       across five named dimensions (`family`, `region`, `road_class`,
+
       `stretch`, `segment`) eliminates single-segment non-identifiability,
+
       converges in 47 seconds with `nutpie` (`max R-hat = 1.005`, `0`
+
       divergences), and yields well-calibrated unseen-wave probabilities
-      (`slope = 1.04` vs `0.68` OLS and `0.65` LightGBM).
+
+      (`slope = 1.04` vs `0.68` OLS and `0.65` LightGBM).'
     es: '**A estrutura hierárquica em `pymc.dims` resolve tanto a identificabilidade como a calibração.**
       Colocar o temperamento ao nível do troço de construção em cinco dimensões nomeadas (`family`, `region`,
       `road_class`, `stretch`, `segment`) elimina a não identificabilidade ao nível do segmento individual,
@@ -421,12 +476,15 @@ blocks:
   list-item-b8b55ea69526:
     kind: list-item
     context: list
-    en: |-
-      **Honest separation of claims:** An out-of-sample audit on the unseen
+    en: '**Honest separation of claims:** An out-of-sample audit on the unseen
+
       **2026 wave** evaluates covariate-based roughness detection and
+
       calibration (`slope = 1.04` vs `0.68` OLS and `0.65` LightGBM). That
+
       audit checks cross-sectional generalization; it does not directly test
-      multiyear 2031 projections or the €50M portfolio rule.
+
+      multiyear 2031 projections or the €50M portfolio rule.'
     es: '**Separação honesta das afirmações:** Uma auditoria fora da amostra na **vaga de 2026** não vista
       avalia a deteção de irregularidade e a calibração baseadas em covariáveis (`slope = 1.04` vs `0.68`
       em OLS e `0.65` em LightGBM). Essa auditoria verifica a generalização transversal; não testa diretamente
@@ -434,25 +492,32 @@ blocks:
   list-item-b90b57afe7c2:
     kind: list-item
     context: list
-    en: |-
-      **IRI (International Roughness Index):** Laser-measured vertical
+    en: '**IRI (International Roughness Index):** Laser-measured vertical
+
       suspension bounce per unit distance, in mm/m; fresh highway asphalt sits
-      near `0.8`, while critical limits range from `3.0` to `4.5`.
+
+      near `0.8`, while critical limits range from `3.0` to `4.5`.'
     es: '**IRI (Índice de Irregularidade Internacional):** Oscilação vertical da suspensão medida a laser
       por unidade de distância, em mm/m; o asfalto novo de autoestrada situa-se perto de `0.8`, enquanto
       os limites críticos variam entre `3.0` e `4.5`.'
   list-item-eb00852c03b8:
     kind: list-item
     context: list
-    en: |-
-      **Inspection ranking survives contact with measured 2026 costs.** At a
+    en: '**Inspection ranking survives contact with measured 2026 costs.** At a
+
       10% inspection budget ranked by `P(critical) × traffic` and scored
+
       strictly against measured 2026 excess road-user cost (using
-      Transpordiamet's official Table 5), the Bayesian list captures **30.0%**
-      of the wave's excess cost (vs **26.0%** for LightGBM, **31.8%** for OLS,
+
+      Transpordiamet''s official Table 5), the Bayesian list captures **30.0%**
+
+      of the wave''s excess cost (vs **26.0%** for LightGBM, **31.8%** for OLS,
+
       and **10.0%** for a random rota). Even ranking by unweighted
+
       `P(critical)` alone, it captures **23.9%** of measured excess user cost
-      and **30.8%** of truly critical segments.
+
+      and **30.8%** of truly critical segments.'
     es: '**A ordenação de inspeções sobrevive ao contacto com os custos medidos de 2026.** Com um orçamento
       de inspeção de 10% ordenado por `P(critical) × traffic` e avaliado estritamente face ao custo excedentário
       medido de 2026 para os utilizadores rodoviários (usando a Tabela 5 oficial da Transpordiamet), a
@@ -463,24 +528,30 @@ blocks:
   list-item-12700470d77c:
     kind: list-item
     context: list
-    en: |-
-      **Materials start at different baselines.** Stone-mastic asphalt and
+    en: '**Materials start at different baselines.** Stone-mastic asphalt and
+
       dense asphalt concrete are laid near `0.8 mm/m`, whereas
-      bitumen-stabilised mixes and surface-dressed gravel start rougher.
+
+      bitumen-stabilised mixes and surface-dressed gravel start rougher.'
     es: '**Os materiais partem de patamares diferentes.** O asfalto mastique pétreo e o betão asfáltico
       denso são aplicados perto de `0.8 mm/m`, ao passo que as misturas estabilizadas com betume e a gravilha
       com tratamento superficial começam mais irregulares.'
   list-item-077a41cdd663:
     kind: list-item
     context: list
-    en: |-
-      **Most of the economic jump comes from pricing traffic, not from MCMC.**
+    en: '**Most of the economic jump comes from pricing traffic, not from MCMC.**
+
       Switching from roughness-only sorting (`317.9 km` averaging `341`
+
       vehicles/day, **€8.78M** avoided cost) to static benefit-per-euro
+
       (`238.9 km` averaging `1,095` vehicles/day, **€13.16M**) captures almost
+
       the entire headline gain. Any analysis that compares a traffic-weighted
+
       Bayesian score only against unweighted file roughness would misattribute
-      traffic weighting to Bayesian modeling.
+
+      traffic weighting to Bayesian modeling.'
     es: '**A maior parte do salto económico vem da valorização do tráfego, não do MCMC.** Passar de uma
       ordenação baseada apenas na irregularidade (`317.9 km` com média de `341` veículos/dia, **€8.78M**
       em custos evitados) para o benefício estático por euro (`238.9 km` com média de `1,095` veículos/dia,
@@ -490,12 +561,15 @@ blocks:
   list-item-76268051a470:
     kind: list-item
     context: list
-    en: |-
-      **National asset table:** Joining six live WFS layers from Estonia's
+    en: '**National asset table:** Joining six live WFS layers from Estonia''s
+
       Road Register yields **126,933** modeled 100 m paved segments (**12,582
+
       km**), with 100% coverage of roughness (IRI), pavement family,
+
       construction year, traffic volume (AADT), frost-heave history, region,
-      and road class.
+
+      and road class.'
     es: '**Tabela nacional de ativos:** A junção de seis camadas WFS em direto do Registo Rodoviário da
       Estónia produz **126,933** segmentos pavimentados modelados de 100 m (**12,582 km**), com 100% de
       cobertura de irregularidade (IRI), família de pavimento, ano de construção, volume de tráfego (AADT),
@@ -503,21 +577,25 @@ blocks:
   list-item-e993c2c30774:
     kind: list-item
     context: list
-    en: |-
-      **Pavements do not heal without repair.** Wear rates must be strictly
-      positive.
+    en: '**Pavements do not heal without repair.** Wear rates must be strictly
+
+      positive.'
     es: '**Os pavimentos não se regeneram sem reparação.** As taxas de desgaste têm de ser estritamente
       positivas.'
   list-item-b9ecfcada6e5:
     kind: list-item
     context: list
-    en: |-
-      **Road class dominates regional differences.** Once `road_class` enters
+    en: '**Road class dominates regional differences.** Once `road_class` enters
+
       explicitly, local national roads (`u_cls = +0.69`) accumulate roughness
+
       roughly **4.7 times faster** than main corridors (`u_cls = -0.85`),
+
       holding pavement material, age, and traffic equal. Regional spreads
+
       tighten considerably (`Lõuna-Eesti` highest at `+0.065`, `Põhja-Eesti`
-      lowest at `-0.040`).
+
+      lowest at `-0.040`).'
     es: '**A classe de estrada domina as diferenças regionais.** Assim que `road_class` entra explicitamente,
       as estradas nacionais locais (`u_cls = +0.69`) acumulam irregularidade cerca de **4.7 vezes mais
       depressa** do que os corredores principais (`u_cls = -0.85`), mantendo iguais o material do pavimento,
@@ -526,27 +604,37 @@ blocks:
   list-item-67caf53e4be8:
     kind: list-item
     context: list
-    en: |-
-      **Roads are built in stretches, not isolated 100-metre cubes.** Adjacent
+    en: '**Roads are built in stretches, not isolated 100-metre cubes.** Adjacent
+
       100 m segments paved in the same year on the same road share subgrade,
-      mix batch, and drainage.
+
+      mix batch, and drainage.'
     es: '**As estradas constroem-se em troços, não em cubos isolados de 100 metros.** Segmentos adjacentes
       de 100 m pavimentados no mesmo ano e na mesma estrada partilham subleito, lote de mistura e drenagem.'
   list-item-73e5586dde59:
     kind: list-item
     context: list
-    en: |-
-      **Segment-level MAE and Brier show a real tradeoff.** OLS achieves
+    en: '**Segment-level MAE and Brier show a real tradeoff.** OLS achieves
+
       slightly lower segment-level MAE (`0.651` vs `0.712`) and Brier
+
       (`0.0768` vs `0.0806`; paired difference `+0.0038 ± 0.0003`), while the
+
       Bayesian model edges out LightGBM on Brier (`-0.0006 ± 0.0003`),
+
       critical-segment detection (`30.8%` vs `28.1%`), and both cost-capture
+
       rankings. Why does OLS slightly beat the Bayesian model on raw
+
       segment-level MAE? Because our stretch hierarchy weights each of the
+
       2,844 stretches equally when estimating global effects, whereas long
+
       smooth highway stretches contain far more 100 m segments than short
+
       rough local stretches. OLS weights every 100 m row equally, helping
-      segment-weighted MAE at the cost of overconfident probabilities.
+
+      segment-weighted MAE at the cost of overconfident probabilities.'
     es: '**O MAE por segmento e o Brier mostram um compromisso real.** O OLS alcança um MAE por segmento
       (`0.651` vs `0.712`) e um Brier (`0.0768` vs `0.0806`; diferença emparelhada `+0.0038 ± 0.0003`)
       ligeiramente mais baixos, enquanto o modelo bayesiano supera ligeiramente o LightGBM no Brier (`-0.0006
@@ -559,13 +647,17 @@ blocks:
   list-item-4e94c9f319a6:
     kind: list-item
     context: list
-    en: |-
-      **Separate traffic economics from forecasting.** On a €50M repair
+    en: '**Separate traffic economics from forecasting.** On a €50M repair
+
       budget, pricing traffic via static benefit-per-euro produces most of the
+
       gain over roughness-only sorting (€8.78M to €13.16M); the deterioration
-      model's distinct value lies in catching **184.6 km of silent-risk
+
+      model''s distinct value lies in catching **184.6 km of silent-risk
+
       segments** (92% on local national roads), pulling forward faster-wearing
-      stretches, and guiding borderline laser inspections.
+
+      stretches, and guiding borderline laser inspections.'
     es: '**Separar a economia do tráfego da previsão.** Num orçamento de reparação de €50M, valorizar
       o tráfego através do benefício estático por euro produz a maior parte do ganho face à ordenação
       apenas por irregularidade (de €8.78M para €13.16M); o valor distinto do modelo de deterioração reside
@@ -574,23 +666,28 @@ blocks:
   list-item-53698f635339:
     kind: list-item
     context: list
-    en: |-
-      **Simplified economics and surface-only scope.** Costs use
+    en: '**Simplified economics and surface-only scope.** Costs use
+
       `KT_025_J7_r1` unit prices and user-cost tables without works bundling,
+
       detour delays, falling-weight deflectometer bearing capacity, or bridge
-      inspection records.
+
+      inspection records.'
     es: '**Economia simplificada e âmbito limitado à superfície.** Os custos usam preços unitários e tabelas
       de custos para o utilizador da `KT_025_J7_r1` sem agrupamento de empreitadas, atrasos por desvios,
       capacidade de carga medida por defletómetro de impacto ou registos de inspeção de pontes.'
   list-item-c325e8220c51:
     kind: list-item
     context: list
-    en: |-
-      **Space stands in for time.** The public WFS serves only each segment's
+    en: '**Space stands in for time.** The public WFS serves only each segment''s
+
       latest laser reading, not the historical archive of repeated surveys.
+
       Wear rates are inferred cross-sectionally across ages and pooled within
+
       construction stretches. Validating multi-year longitudinal trajectories
-      requires Transpordiamet's multi-wave archive.
+
+      requires Transpordiamet''s multi-wave archive.'
     es: '**O espaço substitui o tempo.** O WFS público disponibiliza apenas a leitura a laser mais recente
       de cada segmento, e não o arquivo histórico de auscultações repetidas. As taxas de desgaste são
       inferidas transversalmente entre idades e agregadas dentro dos troços de construção. Validar trajetórias
@@ -598,21 +695,25 @@ blocks:
   list-item-eb4d8e406d6f:
     kind: list-item
     context: list
-    en: |-
-      **Space-for-time inference:** Estimating aging curves by comparing
+    en: '**Space-for-time inference:** Estimating aging curves by comparing
+
       younger and older assets in one snapshot when longitudinal histories are
-      unavailable.
+
+      unavailable.'
     es: '**Inferência espaço-por-tempo:** Estimar curvas de envelhecimento comparando ativos mais jovens
       e mais velhos num único registo instantâneo quando não existem históricos longitudinais.'
   list-item-8a363e2ba190:
     kind: list-item
     context: list
-    en: |-
-      **Static asset registers record maintenance policy alongside physical
-      wear.** Taking Estonia's open road snapshot at face value suggests that
+    en: '**Static asset registers record maintenance policy alongside physical
+
+      wear.** Taking Estonia''s open road snapshot at face value suggests that
+
       heavy trucks smooth asphalt and that old pavements stop aging, causing
+
       unconstrained gradient boosting to predict that one third of the network
-      heals over five years.
+
+      heals over five years.'
     es: '**Os registos estáticos de ativos registam a política de manutenção a par do desgaste físico.**
       Tomar pelo valor facial o registo rodoviário aberto da Estónia sugere que os camiões pesados alisam
       o asfalto e que os pavimentos velhos deixam de envelhecer, levando o gradient boosting sem restrições
@@ -620,30 +721,34 @@ blocks:
   list-item-9d09eebb56d5:
     kind: list-item
     context: list
-    en: |-
-      **Static benefit / EUR (file IRI × traffic):** rank by 5-year avoided
-      user cost per repair euro assuming today's file roughness stays frozen.
-      This baseline uses traffic economics with *no* deterioration model.
+    en: '**Static benefit / EUR (file IRI × traffic):** rank by 5-year avoided
+
+      user cost per repair euro assuming today''s file roughness stays frozen.
+
+      This baseline uses traffic economics with *no* deterioration model.'
     es: '**Benefício estático / EUR (IRI do ficheiro × tráfego):** ordenar pelo custo evitado para o utilizador
       a 5 anos por euro de reparação assumindo que a irregularidade atual do ficheiro permanece congelada.
       Esta referência utiliza economia do tráfego *sem* qualquer modelo de deterioração.'
   list-item-70a6f6737b37:
     kind: list-item
     context: list
-    en: |-
-      **Stretch (construction cohort):** Contiguous segments sharing road
-      number, construction year, pavement family, and survey wave.
+    en: '**Stretch (construction cohort):** Contiguous segments sharing road
+
+      number, construction year, pavement family, and survey wave.'
     es: '**Troço (coorte de construção):** Segmentos contíguos que partilham número de estrada, ano de
       construção, família de pavimento e vaga de auscultação.'
   list-item-222f72c61309:
     kind: list-item
     context: list
-    en: |-
-      **Survivorship bias makes forward risk conservative.** Fast-failing
+    en: '**Survivorship bias makes forward risk conservative.** Fast-failing
+
       roads leave the sample via resurfacing, flattening $\gamma$ to `0.40`
+
       and pushing `b_heavy` negative (`-0.25`). The 2031 high-risk and
+
       silent-risk totals should be read as lower bounds on what an
-      unmaintained network would face.
+
+      unmaintained network would face.'
     es: '**O viés de sobrevivência torna conservador o risco prospetivo.** As estradas que se degradam
       depressa saem da amostra por repavimentação, achatando $\gamma$ para `0.40` e empurrando `b_heavy`
       para terreno negativo (`-0.25`). Os totais de risco elevado e de risco silencioso para 2031 devem
@@ -651,14 +756,19 @@ blocks:
   list-item-a8e0b6ce603f:
     kind: list-item
     context: list
-    en: |-
-      **The 2026 audit validates cross-sectional detection, not 2031 forecasts
+    en: '**The 2026 audit validates cross-sectional detection, not 2031 forecasts
+
       or €50M budgets.** Holding out the unseen 2026 wave proves clean
+
       calibration (`slope = 1.04`) and zero-healing physics on unseen segments
+
       from covariates alone. Multi-year forecast calibration remains untested
+
       without longitudinal waves, and the posterior-scored €50M frontier
+
       evaluates the Bayesian ranking under its own posterior (which is why we
-      also report the static-IRI score alongside it).
+
+      also report the static-IRI score alongside it).'
     es: '**A auditoria de 2026 valida a deteção transversal, não as previsões de 2031 nem os orçamentos
       de €50M.** Reservar a vaga não vista de 2026 comprova uma calibração limpa (`slope = 1.04`) e física
       sem regeneração em segmentos não vistos apenas a partir de covariáveis. A calibração de previsões
@@ -668,20 +778,23 @@ blocks:
   list-item-a4ff12eece22:
     kind: list-item
     context: list
-    en: |-
-      **Threshold first:** prioritize segments already past their critical
-      limit, roughest first.
+    en: '**Threshold first:** prioritize segments already past their critical
+
+      limit, roughest first.'
     es: '**Limiar primeiro:** dar prioridade aos segmentos que já ultrapassaram o seu limite crítico,
       dos mais irregulares para os menos irregulares.'
   list-item-54168f695613:
     kind: list-item
     context: list
-    en: |-
-      **Transparency is reusable infrastructure.** Estonia publishes enough
+    en: '**Transparency is reusable infrastructure.** Estonia publishes enough
+
       open pavement data to build and audit this entire pipeline in public
+
       view, and the same three-part structure (a material baseline, a strictly
+
       positive wear clock, and cohort-level temperament) transfers cleanly to
-      any periodically inspected fleet of physical assets.
+
+      any periodically inspected fleet of physical assets.'
     es: '**A transparência é infraestrutura reutilizável.** A Estónia publica dados abertos sobre pavimentos
       suficientes para construir e auditar todo este pipeline em público, e a mesma estrutura em três
       partes (um patamar base por material, um relógio de desgaste estritamente positivo e temperamento
@@ -690,16 +803,23 @@ blocks:
   list-item-b3c6f27f3f66:
     kind: list-item
     context: list
-    en: |-
-      **Two priors lost arguments with the data, openly.** We placed a gentle
+    en: '**Two priors lost arguments with the data, openly.** We placed a gentle
+
       positive prior on heavy traffic (`Normal(+0.2, 0.3)`), reflecting
+
       axle-load physics; 63,598 segments pushed `b_heavy` to **`-0.249`**. We
+
       centered the age exponent `gamma` on linear wear (`1.0`); survivorship
-      flattened it to **`0.397`**. Both numbers measure Estonia's active
+
+      flattened it to **`0.397`**. Both numbers measure Estonia''s active
+
       maintenance policy inside the snapshot. Keeping `wear_10` strictly
+
       positive ensures that even with `b_heavy < 0`, the model never predicts
+
       that neglect heals a road, and the flattened `gamma` makes our forward
-      wear projections conservative lower bounds.
+
+      wear projections conservative lower bounds.'
     es: '**Duas priors perderam a discussão com os dados, às claras.** Colocámos uma prior positiva moderada
       no tráfego pesado (`Normal(+0.2, 0.3)`), refletindo a física das cargas por eixo; 63,598 segmentos
       empurraram `b_heavy` para **`-0.249`**. Centrámos o expoente de idade `gamma` num desgaste linear
@@ -710,24 +830,30 @@ blocks:
   list-item-d1524d9a55d7:
     kind: list-item
     context: list
-    en: |-
-      **What it does not test:** It does **not** validate the five-year
+    en: '**What it does not test:** It does **not** validate the five-year
+
       longitudinal 2031 probabilities above (we lack repeated multi-year
+
       measurements of the same 100 m segments in the public WFS snapshot), and
+
       it does **not** validate the €50M benefit-per-euro portfolio ranking
-      below.
+
+      below.'
     es: '**O que não testa:** **Não** valida as probabilidades longitudinais a cinco anos para 2031 apresentadas
       acima (faltam medições repetidas ao longo de vários anos dos mesmos segmentos de 100 m no registo
       WFS público), e **não** valida a ordenação de carteira de benefício por euro de €50M abaixo.'
   list-item-5353aea26202:
     kind: list-item
     context: list
-    en: |-
-      **What it tests:** Given only covariates (pavement family, age, region,
+    en: '**What it tests:** Given only covariates (pavement family, age, region,
+
       road class, heavy traffic, and frost flag, **without** observing 2026
+
       roughness or updating stretch temperament $\eta_g$), how well does each
+
       model predict roughness, construct 80% uncertainty intervals, calibrate
-      threshold probabilities, and rank unseen roads for inspection?
+
+      threshold probabilities, and rank unseen roads for inspection?'
     es: '**O que testa:** Dadas apenas as covariáveis (família de pavimento, idade, região, classe de
       estrada, tráfego pesado e indicador de geada, **sem** observar a irregularidade de 2026 nem atualizar
       o temperamento do troço $\eta_g$), quão bem prevê cada modelo a irregularidade, constrói intervalos
@@ -735,15 +861,21 @@ blocks:
   list-item-6f1d71ac6665:
     kind: list-item
     context: list
-    en: |-
-      **What the Bayesian model adds on top is targeted and specific.**
+    en: '**What the Bayesian model adds on top is targeted and specific.**
+
       Scoring on the 2026--2031 posterior, the Bayesian ranking edges ahead to
+
       **€13.20M** (`237.2 km`, shifting average daily traffic up to
+
       **`1,130`** vehicles/day) by pulling forward younger, faster-wearing
-      stretches that have not yet peaked in today's file. Scored on static
+
+      stretches that have not yet peaked in today''s file. Scored on static
+
       flat IRI (the non-circular check), it stays virtually tied with the
+
       static optimum (`€12.67M` vs `€12.68M`), meaning forward-looking
-      prioritization sacrifices almost nothing in immediate payoff.
+
+      prioritization sacrifices almost nothing in immediate payoff.'
     es: '**O que o modelo bayesiano acrescenta por cima é cirúrgico e específico.** Avaliada na posterior
       de 2026--2031, a ordenação bayesiana adianta-se ligeiramente para **€13.20M** (`237.2 km`, elevando
       o tráfego médio diário para **`1,130`** veículos/dia) ao antecipar troços mais jovens e de desgaste
@@ -753,15 +885,21 @@ blocks:
   list-item-e05ef1626e0d:
     kind: list-item
     context: list
-    en: |-
-      **What the model adds:** On a €50M budget, moving from roughness-only
+    en: '**What the model adds:** On a €50M budget, moving from roughness-only
+
       sorting to traffic-weighted benefit-per-euro produces most of the
+
       economic gain (€8.8M to €13.16M in 5-year avoided user cost). The
-      Bayesian model's distinct contributions are catching **184.6 km of
-      silent-risk roads** acceptable in today's file (92% of them local
+
+      Bayesian model''s distinct contributions are catching **184.6 km of
+
+      silent-risk roads** acceptable in today''s file (92% of them local
+
       national roads), shifting marginal capital toward faster-wearing
+
       stretches, and providing calibrated probabilities to target next
-      summer's survey van.
+
+      summer''s survey van.'
     es: '**O que o modelo acrescenta:** Num orçamento de €50M, passar da ordenação apenas por irregularidade
       para o benefício por euro ponderado pelo tráfego produz a maior parte do ganho económico (de €8.8M
       para €13.16M em custos evitados para o utilizador a 5 anos). As contribuições distintas do modelo
@@ -772,11 +910,13 @@ blocks:
   list-item-02496aa47d98:
     kind: list-item
     context: list
-    en: |-
-      **Why naive fits fail:** Cross-sectional snapshots confound pavement
+    en: '**Why naive fits fail:** Cross-sectional snapshots confound pavement
+
       aging with maintenance policy and survivorship, leading flexible tree
+
       models to predict that one third of the network gets smoother when aged
-      five years.
+
+      five years.'
     es: '**Porque falham os ajustes ingénuos:** Os registos transversais confundem o envelhecimento do
       pavimento com a política de manutenção e a sobrevivência, levando modelos de árvores flexíveis a
       prever que um terço da rede fica mais regular ao envelhecer cinco anos.'
@@ -798,117 +938,131 @@ blocks:
   list-item-5160286ac755:
     kind: list-item
     context: list
-    en: |-
-      **`ms:n_liigitus`** --- official national road class (`main`,
-      `secondary`, `local`).
+    en: '**`ms:n_liigitus`** --- official national road class (`main`,
+
+      `secondary`, `local`).'
     es: '**`ms:n_liigitus`** --- classe oficial de estrada nacional (`main`, `secondary`, `local`).'
   list-item-ee6dad5b4ec2:
     kind: list-item
     context: list
-    en: |-
-      **`ms:n_liiklussagedus`** --- annual average daily traffic (AADT) split
+    en: '**`ms:n_liiklussagedus`** --- annual average daily traffic (AADT) split
+
       into passenger cars/vans (`SAPA`), rigid trucks and buses (`VAAB`), and
-      heavy truck-trailers (`AR`).
+
+      heavy truck-trailers (`AR`).'
     es: '**`ms:n_liiklussagedus`** --- tráfego médio diário anual (AADT) dividido em ligeiros de passageiros/carrinhas
       (`SAPA`), camiões rígidos e autocarros (`VAAB`), e conjuntos pesados camião-reboque (`AR`).'
   list-item-da713163123e:
     kind: list-item
     context: list
-    en: |-
-      **`ms:n_mnta_haldus`** --- management region (`Ida-Eesti`,
-      `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).
+    en: '**`ms:n_mnta_haldus`** --- management region (`Ida-Eesti`,
+
+      `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).'
     es: '**`ms:n_mnta_haldus`** --- região de gestão (`Ida-Eesti`, `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).'
-  list-item-5924fef069de:
+  list-item-7a263d66974e:
     kind: list-item
     context: list
-    en: |-
-      **`ms:n_tasas`** --- laser-measured International Roughness Index (IRI,
-      in mm/m) for every 100 m national paved section, plus survey date and
-      EPSG:3301 geometry \[5\].
-    es: '**`ms:n_tasas`** --- Índice de Irregularidade Internacional medido a laser (IRI, em mm/m) para
-      cada secção nacional pavimentada de 100 m, além da data da auscultação e da geometria EPSG:3301
-      \[5\].'
+    en: '**`ms:n_tasas`** --- laser-measured International Roughness Index (IRI,
+
+      in mm/m; Sayers et al., 1986) for every 100 m national paved section,
+
+      plus survey date and EPSG:3301 geometry.'
+    es: '**`ms:n_tasas`** --- Índice de Irregularidade Internacional medido a laser (IRI, em mm/m; Sayers
+      et al., 1986) para cada secção nacional pavimentada de 100 m, além da data da auscultação e da geometria
+      EPSG:3301.'
   list-item-65ce42821286:
     kind: list-item
     context: list
-    en: |-
-      Mangel, M., & Samaniego, F. J. (1984). *Abraham Wald's work on aircraft
+    en: 'Mangel, M., & Samaniego, F. J. (1984). *Abraham Wald''s work on aircraft
+
       survivability*. Journal of the American Statistical Association,
-      79(386), 259--267.
+
+      79(386), 259--267.'
     es: Mangel, M., & Samaniego, F. J. (1984). *Abraham Wald's work on aircraft survivability*. Journal
       of the American Statistical Association, 79(386), 259--267.
   list-item-d6d6af875900:
     kind: list-item
     context: list
-    en: |-
-      PyMC Developers, *`pymc.dims` --- Dimension-aware probabilistic modeling
-      in PyMC*: <https://www.pymc.io/projects/docs/en/stable/api/dims.html>
+    en: 'PyMC Developers, *`pymc.dims` --- Dimension-aware probabilistic modeling
+
+      in PyMC*: <https://www.pymc.io/projects/docs/en/stable/api/dims.html>'
     es: 'PyMC Developers, *`pymc.dims` --- Dimension-aware probabilistic modeling in PyMC*: <https://www.pymc.io/projects/docs/en/stable/api/dims.html>'
   list-item-bc6734365ee0:
     kind: list-item
     context: list
-    en: |-
-      Sayers, M. W., Gillespie, T. D., & Paterson, W. D. O. (1986).
+    en: 'Sayers, M. W., Gillespie, T. D., & Paterson, W. D. O. (1986).
+
       *Guidelines for Conducting and Calibrating Road Roughness Measurements*.
-      World Bank Technical Paper No. 46.
+
+      World Bank Technical Paper No. 46.'
     es: Sayers, M. W., Gillespie, T. D., & Paterson, W. D. O. (1986). *Guidelines for Conducting and Calibrating
       Road Roughness Measurements*. World Bank Technical Paper No. 46.
   list-item-6575e6e1e1d1:
     kind: list-item
     context: list
-    en: |-
-      Transpordiamet, *Eesti teeregister* (Estonian Road Register), open
+    en: 'Transpordiamet, *Eesti teeregister* (Estonian Road Register), open
+
       dataset and public WFS service (`teeregister.mnt.ee/290424/wfs`).
+
       Estonian Open Data Portal:
-      <https://andmed.eesti.ee/datasets/eesti-teeregister>
+
+      <https://andmed.eesti.ee/datasets/eesti-teeregister>'
     es: 'Transpordiamet, *Eesti teeregister* (Registo Rodoviário da Estónia), conjunto de dados aberto
       e serviço WFS público (`teeregister.mnt.ee/290424/wfs`). Portal de Dados Abertos da Estónia: <https://andmed.eesti.ee/datasets/eesti-teeregister>'
   list-item-8cf7a33b1b13:
     kind: list-item
     context: list
-    en: |-
-      Transpordiamet, *Kattega teede rekonstrueerimise objektide valimine*
+    en: 'Transpordiamet, *Kattega teede rekonstrueerimise objektide valimine*
+
       (Paved road reconstruction selection methodology, `KT_025_J7_r1`,
-      20.12.2021): <https://transpordiamet.ee/media/163/download>
+
+      20.12.2021): <https://transpordiamet.ee/media/163/download>'
     es: 'Transpordiamet, *Kattega teede rekonstrueerimise objektide valimine* (Metodologia de seleção
       de objetos para reconstrução de estradas pavimentadas, `KT_025_J7_r1`, 20.12.2021): <https://transpordiamet.ee/media/163/download>'
   list-item-e6a66d3413fb:
     kind: list-item
     context: list
-    en: |-
-      Transpordiamet, *Teeregister* portal and road condition reports:
-      <https://www.transpordiamet.ee/en/node/143>
+    en: 'Transpordiamet, *Teeregister* portal and road condition reports:
+
+      <https://www.transpordiamet.ee/en/node/143>'
     es: 'Transpordiamet, portal *Teeregister* e relatórios de estado das estradas: <https://www.transpordiamet.ee/en/node/143>'
   para-af5db8676e3e:
     kind: para
     context: body
-    en: |-
-      *(Everything below is an exploratory prototype built from a single
+    en: '*(Everything below is an exploratory prototype built from a single
+
       public snapshot of the register downloaded in December 2026. Its scope
-      and limits are collected in [Considerations](#considerations).)*
+
+      and limits are collected in [Considerations](#considerations).)*'
     es: '*(Tudo o que se segue é um protótipo exploratório construído a partir de um único registo instantâneo
       público descarregado em dezembro de 2026. O seu âmbito e os seus limites estão reunidos em [Considerações](#considerations).)*'
   para-2fc9a22dbafe:
     kind: para
     context: body
-    en: |-
-      *\*Estonia's legacy Soviet-era oil-shale ash concrete
+    en: '*\*Estonia''s legacy Soviet-era oil-shale ash concrete
+
       (`põlevkivituhkbetoon`) has zero segments younger than 20 years in the
-      register, which explains its wider baseline uncertainty (`SD = 0.32`).*
+
+      register, which explains its wider baseline uncertainty (`SD = 0.32`).*'
     es: '*\*O betão histórico de cinzas de xisto betuminoso da era soviética na Estónia (`põlevkivituhkbetoon`)
       não tem nenhum segmento com menos de 20 anos no registo, o que explica a sua maior incerteza no
       patamar base (`SD = 0.32`).*'
   para-b353890e5bc5:
     kind: para
     context: body
-    en: |-
-      A highway maintenance register is full of quiet traps. Open Estonia's
+    en: 'A highway maintenance register is full of quiet traps. Open Estonia''s
+
       public Road Register on any morning and you can pull laser-measured
+
       surface roughness for every 100-metre stretch of national paved road.
+
       Sort the table by pavement age or heavy-truck volume, and the raw
+
       numbers hand you two tempting conclusions: older pavements barely get
+
       rougher, and the highways carrying the heaviest freight are the
-      smoothest roads in the country.
+
+      smoothest roads in the country.'
     es: 'Um registo de manutenção rodoviária está cheio de armadilhas silenciosas. Abra o Registo Rodoviário
       público da Estónia numa manhã qualquer e pode obter a irregularidade da superfície medida a laser
       para cada troço de 100 metros da rede nacional pavimentada. Ordene a tabela pela idade do pavimento
@@ -918,20 +1072,23 @@ blocks:
   para-9da91657b5d3:
     kind: para
     context: body
-    en: |-
-      Across all **63,335** unseen 2026 segments, the three forecasters
-      separate along clear lines:
+    en: 'Across all **63,335** unseen 2026 segments, the three forecasters
+
+      separate along clear lines:'
     es: 'Ao longo dos **63,335** segmentos não vistos de 2026, os três modelos de previsão separam-se
       segundo linhas claras:'
   para-dde2fbb95032:
     kind: para
     context: body
-    en: |-
-      Across the entire modeled network, **1,275.9 km** carry at least 50%
+    en: 'Across the entire modeled network, **1,275.9 km** carry at least 50%
+
       odds of sitting past their critical limit by 2031. Of that total,
-      **184.6 km** still appear acceptable in today's file. Those 184.6 silent
+
+      **184.6 km** still appear acceptable in today''s file. Those 184.6 silent
+
       kilometres are invisible to any rule that waits for a road to cross its
-      threshold before flagging it.
+
+      threshold before flagging it.'
     es: Em toda a rede modelada, **1,275.9 km** apresentam pelo menos 50% de probabilidade de ultrapassar
       o seu limite crítico até 2031. Desse total, **184.6 km** ainda parecem aceitáveis no ficheiro de
       hoje. Esses 184.6 quilómetros silenciosos são invisíveis para qualquer regra que espere que uma
@@ -944,23 +1101,29 @@ blocks:
   para-22355c6267db:
     kind: para
     context: body
-    en: |-
-      All raw layers come from Transpordiamet's public WFS
+    en: 'All raw layers come from Transpordiamet''s public WFS
+
       (`teeregister.mnt.ee/290424/wfs`) and `KT_025_J7_r1` (2021), downloaded
-      December 2026:
+
+      December 2026:'
     es: 'Todas as camadas em bruto provêm do serviço WFS público da Transpordiamet (`teeregister.mnt.ee/290424/wfs`)
       e da metodologia `KT_025_J7_r1` (2021), descarregados em dezembro de 2026:'
   para-66cdfbcc8dca:
     kind: para
     context: body
-    en: |-
-      Any unconstrained regression or gradient-boosted tree trained directly
+    en: 'Any unconstrained regression or gradient-boosted tree trained directly
+
       on this snapshot absorbs that management policy as if it were physical
+
       wear. Ask it what happens if a stretch is left unmaintained for five
+
       more years, and a tree model happily predicts that many roads get
+
       smoother on their own. More flexible learners cannot cure a structural
+
       identification problem; the model itself has to encode what the static
-      file hides.
+
+      file hides.'
     es: Qualquer regressão sem restrições ou árvore com gradient boosting treinada diretamente neste registo
       absorve essa política de gestão como se fosse desgaste físico. Pergunte-lhe o que acontece se um
       troço ficar sem manutenção durante mais cinco anos e um modelo de árvores prevê alegremente que
@@ -970,28 +1133,31 @@ blocks:
   para-4d4c2d6b0d54:
     kind: para
     context: body
-    en: |-
-      Be precise about what this 2026 holdout tests and what it does **not**
-      test:
+    en: 'Be precise about what this 2026 holdout tests and what it does **not**
+
+      test:'
     es: 'Sejamos precisos quanto ao que esta amostra reservada de 2026 testa e quanto ao que **não** testa:'
   para-f202c1ee5229:
     kind: para
     context: body
-    en: |-
-      Before the full 63,335-segment scorecard, inspect a single held-out 2026
+    en: 'Before the full 63,335-segment scorecard, inspect a single held-out 2026
+
       segment (`22252 Lohkva-Kabina-Vanamõisa tee`, local stabilised mix, age
-      41, critical limit `3.8`, measured 2026 IRI `3.82`).
+
+      41, critical limit `3.8`, measured 2026 IRI `3.82`).'
     es: Antes do quadro completo de avaliação dos 63,335 segmentos, inspecione um único segmento reservado
       de 2026 (`22252 Lohkva-Kabina-Vanamõisa tee`, mistura estabilizada local, idade 41, limite crítico
       `3.8`, IRI medido em 2026 de `3.82`).
   para-183cce60758c:
     kind: para
     context: body
-    en: |-
-      Before trusting any probability, check what we can test directly. The
+    en: 'Before trusting any probability, check what we can test directly. The
+
       model above was fit strictly on segments measured in **2025 or earlier**
+
       (`63,598` segments). No roughness measurement from the **2026 survey
-      wave** (`63,335` segments) touched training.
+
+      wave** (`63,335` segments) touched training.'
     es: Antes de confiar em qualquer probabilidade, verifique o que podemos testar diretamente. O modelo
       acima foi ajustado estritamente em segmentos medidos em **2025 ou antes** (`63,598` segmentos).
       Nenhuma medição de irregularidade da **vaga de auscultação de 2026** (`63,335` segmentos) entrou
@@ -999,32 +1165,46 @@ blocks:
   para-af292a233b5e:
     kind: para
     context: body
-    en: |-
-      Both patterns show up in the file, yet neither reflects how asphalt
+    en: 'Both patterns show up in the file, yet neither reflects how asphalt
+
       deteriorates. Heavy corridors look smooth because the state builds them
+
       with stronger layers and resurfaces them early. Thirty-year-old surfaces
+
       still standing in the register look calm because the fast-wearing
+
       stretches were paved over years ago and re-entered the table at age
+
       zero. The snapshot records how Estonia manages its network, alongside
-      whatever physical decay survived long enough to be measured.
-    es: |-
-      Ambos os padrões aparecem no ficheiro, mas nenhum reflete como o
+
+      whatever physical decay survived long enough to be measured.'
+    es: 'Ambos os padrões aparecem no ficheiro, mas nenhum reflete como o
+
       asfalto se deteriora. Os corredores pesados parecem lisos porque o
+
       Estado os constrói com camadas mais resistentes e os repavimenta cedo.
+
       As superfícies com trinta anos que ainda constam no registo parecem
+
       calmas porque os troços de desgaste rápido foram repavimentados há
+
       anos e voltaram a entrar na tabela com idade zero. O retrato regista
+
       como a Estónia gere a sua rede, a par de qualquer desgaste físico que
-      tenha sobrevivido o suficiente para ser medido.
+
+      tenha sobrevivido o suficiente para ser medido.'
   para-8fb2a9c6050e:
     kind: para
     context: body
-    en: |-
-      Conditioning on the whole stretch pools away single-segment laser
+    en: 'Conditioning on the whole stretch pools away single-segment laser
+
       glitches while picking up stretches that wore unusually fast for their
+
       age and class. For any target year $t$ after survey year $t_i$, we
+
       anchor each segment at its measured roughness $\text{IRI}_i$ and add
-      strictly positive incremental wear:
+
+      strictly positive incremental wear:'
     es: 'Condicionar em todo o troço dilui ruídos pontuais do laser num segmento individual, ao mesmo
       tempo que capta troços que se desgastaram invulgarmente depressa para a sua idade e classe. Para
       qualquer ano-alvo $t$ posterior ao ano de auscultação $t_i$, ancoramos cada segmento na sua irregularidade
@@ -1032,17 +1212,25 @@ blocks:
   para-b39716a046a0:
     kind: para
     context: body
-    en: |-
-      Credit belongs to the right mechanism. The posterior distribution does
+    en: 'Credit belongs to the right mechanism. The posterior distribution does
+
       not *create* the gap between these two roads, nor does it by itself
+
       decide that a paving crew should drive to Taebla-Kullamaa tomorrow.
+
       Three physical facts in the register create the difference: Segment B
+
       reached `3.17` in only five years along a nine-segment stretch that is
+
       rough for its age, and its laser reading is already a year older (six
+
       years of wear to 2031 instead of five). The model translates those facts
+
       into **6% versus 85% odds** of crossing the critical threshold. Whether
+
       a repair crew goes to either road still depends on repair cost and
-      traffic value, which come later.
+
+      traffic value, which come later.'
     es: 'O mérito pertence ao mecanismo certo. A distribuição posterior não *cria* o fosso entre estas
       duas estradas, nem decide por si só que uma equipa de pavimentação deva rumar a Taebla-Kullamaa
       amanhã. Três factos físicos presentes no registo criam a diferença: o Segmento B atingiu `3.17`
@@ -1051,40 +1239,54 @@ blocks:
       factos em **6% versus 85% de probabilidade** de ultrapassar o limiar crítico. A decisão de enviar
       ou não uma equipa de reparação para uma das estradas continua a depender do custo de reparação e
       do valor do tráfego, que entram mais adiante.'
-  para-2bdffb92b53a:
+  para-3bb75aa9edc4:
     kind: para
     context: body
-    en: |-
-      During the Second World War, Abraham Wald examined bullet-hole maps on
+    en: 'During the Second World War, Abraham Wald examined bullet-hole maps on
+
       returning aircraft and pointed out that analysts were studying the
-      survivors \[4\]. Estonia's road table has the same selection geometry. A
-      section that deteriorates quickly is milled and resurfaced, re-entering
-      the file at age zero with fresh roughness near `0.8 mm/m`. A pavement
-      that survives thirty years without resurfacing belongs
-      disproportionately to gentle ground, lighter loads, or forgiving local
-      standards. Meanwhile, the busiest freight corridors are built with
+
+      survivors (Mangel & Samaniego, 1984). Estonia''s road table has the same
+
+      selection geometry. A section that deteriorates quickly is milled and
+
+      resurfaced, re-entering the file at age zero with fresh roughness near
+
+      `0.8 mm/m`. A pavement that survives thirty years without resurfacing
+
+      belongs disproportionately to gentle ground, lighter loads, or forgiving
+
+      local standards. Meanwhile, the busiest freight corridors are built with
+
       deeper structural bases and stone-mastic asphalt
-      (`killustikmastiksasfalt`), then repaired before roughness climbs.
+
+      (`killustikmastiksasfalt`), then repaired before roughness climbs.'
     es: Durante a Segunda Guerra Mundial, Abraham Wald examinou mapas de buracos de bala em aviões que
-      regressavam e assinalou que os analistas estavam a estudar os sobreviventes \[4\]. A tabela rodoviária
-      da Estónia tem a mesma geometria de seleção. Uma secção que se deteriora depressa é fresada e repavimentada,
-      voltando a entrar no ficheiro com idade zero e uma irregularidade fresca perto de `0.8 mm/m`. Um
-      pavimento que sobrevive trinta anos sem repavimentação pertence desproporcionadamente a solos estáveis,
-      cargas mais ligeiras ou padrões locais mais tolerantes. Entretanto, os corredores de mercadorias
-      mais movimentados são construídos com sub-bases estruturais mais profundas e asfalto mastique pétreo
-      (`killustikmastiksasfalt`), sendo reparados antes que a irregularidade suba.
+      regressavam e assinalou que os analistas estavam a estudar os sobreviventes (Mangel & Samaniego,
+      1984). A tabela rodoviária da Estónia tem a mesma geometria de seleção. Uma secção que se deteriora
+      depressa é fresada e repavimentada, voltando a entrar no ficheiro com idade zero e uma irregularidade
+      fresca perto de `0.8 mm/m`. Um pavimento que sobrevive trinta anos sem repavimentação pertence desproporcionadamente
+      a solos estáveis, cargas mais ligeiras ou padrões locais mais tolerantes. Entretanto, os corredores
+      de mercadorias mais movimentados são construídos com sub-bases estruturais mais profundas e asfalto
+      mastique pétreo (`killustikmastiksasfalt`), sendo reparados antes que a irregularidade suba.
   para-77c72013d42b:
     kind: para
     context: body
-    en: |-
-      Every column sums to 100%. Main corridors like Road 1 (Tallinn--Narva)
+    en: 'Every column sums to 100%. Main corridors like Road 1 (Tallinn--Narva)
+
       and Road 4 (Via Baltica) contribute **0.4 km** (0.2%) of the silent-risk
+
       subset and **4.7 km** of total 2031 high-risk length. That figure barely
+
       moves (`5.0 km`) even when we switch off the protective `b_heavy` term
+
       completely, because main corridors currently sit far below their
+
       roughness limits. Nearly the entire silent-risk pool (**99.8%**, or
+
       **184.2 km**) sits one layer down on local and secondary feeder roads
-      (`169.9 km` local, `14.3 km` secondary).
+
+      (`169.9 km` local, `14.3 km` secondary).'
     es: Cada coluna soma 100%. Os corredores principais como a Estrada 1 (Tallinn--Narva) e a Estrada
       4 (Via Baltica) contribuem com **0.4 km** (0.2%) do subconjunto de risco silencioso e **4.7 km**
       do comprimento total de risco elevado em 2031. Esse número mal se mexe (`5.0 km`) mesmo quando desligamos
@@ -1095,48 +1297,60 @@ blocks:
   para-559714d965a4:
     kind: para
     context: body
-    en: |-
-      Every count reconciles exactly before modeling begins. The raw WFS pull
+    en: 'Every count reconciles exactly before modeling begins. The raw WFS pull
+
       contains **126,936** segments; excluding three legacy cobblestone
+
       (`munakivitee`) segments leaves **126,933** paved segments (**12,582.1
-      km**), with zero missing covariates.
+
+      km**), with zero missing covariates.'
     es: Todas as contagens reconciliam-se com exatidão antes de começar a modelação. A extração WFS em
       bruto contém **126,936** segmentos; excluindo três segmentos históricos em calçada (`munakivitee`),
       restam **126,933** segmentos pavimentados (**12,582.1 km**), sem qualquer covariável em falta.
   para-908829f00a2c:
     kind: para
     context: body
-    en: |-
-      Every global parameter from the full training fit is reported below,
+    en: 'Every global parameter from the full training fit is reported below,
+
       including frost heave, all five pavement families, all four management
-      regions, and all three road classes.
+
+      regions, and all three road classes.'
     es: Todos os parâmetros globais do ajuste de treino completo são apresentados abaixo, incluindo o
       empolamento por geada, as cinco famílias de pavimento, as quatro regiões de gestão e as três classes
       de estrada.
-  para-09aaeb0e2dec:
+  para-171c4e02df3f:
     kind: para
     context: body
-    en: |-
-      Few national transport agencies expose asset condition data at 100-metre
-      resolution through an open map service \[1\]. Through Transpordiamet's
-      public WFS (`teeregister.mnt.ee/290424/wfs`), anyone can query six
-      layers and join them along the national road address system (road
-      number, carriageway, and kilometre interval):
+    en: 'Few national transport agencies expose asset condition data at 100-metre
+
+      resolution through an open map service. Through [Transpordiamet''s public
+
+      WFS](https://andmed.eesti.ee/datasets/eesti-teeregister)
+
+      (`teeregister.mnt.ee/290424/wfs`), anyone can query six layers and join
+
+      them along the national road address system (road number, carriageway,
+
+      and kilometre interval):'
     es: 'Poucas agências nacionais de transportes expõem dados sobre o estado dos ativos com resolução
-      de 100 metros através de um serviço de mapas aberto \[1\]. Através do serviço WFS público da Transpordiamet
+      de 100 metros através de um serviço de mapas aberto. Através do [serviço WFS público da Transpordiamet](https://andmed.eesti.ee/datasets/eesti-teeregister)
       (`teeregister.mnt.ee/290424/wfs`), qualquer pessoa pode consultar seis camadas e juntá-las ao longo
       do sistema nacional de endereçamento rodoviário (número da estrada, faixa de rodagem e intervalo
       quilométrico):'
   para-56f78aad596c:
     kind: para
     context: body
-    en: |-
-      Finally, calibrated uncertainty guides measurement as well as repair.
+    en: 'Finally, calibrated uncertainty guides measurement as well as repair.
+
       Because half the register is at least one survey season old, we can
+
       score every segment with an explicit decision-uncertainty heuristic
+
       (distinct from a formal expected value of sample information, EVSI,
+
       which would require modeling the full future repair optimization),
-      defined as:
+
+      defined as:'
     es: 'Por fim, a incerteza calibrada orienta tanto a medição como a reparação. Como metade do registo
       tem pelo menos uma época de auscultação de antiguidade, podemos pontuar cada segmento com uma heurística
       explícita de incerteza de decisão (distinta de um valor esperado formal da informação amostral,
@@ -1149,9 +1363,9 @@ blocks:
   para-1a938c7f7635:
     kind: para
     context: body
-    en: |-
-      For each construction stretch $g$ with family $f_g$, region $r_g$, road
-      class $c_g$, age $a_g$, and standardised log heavy-vehicle count $h_g$:
+    en: 'For each construction stretch $g$ with family $f_g$, region $r_g$, road
+
+      class $c_g$, age $a_g$, and standardised log heavy-vehicle count $h_g$:'
     es: 'Para cada troço de construção $g$ com família $f_g$, região $r_g$, classe de estrada $c_g$, idade
       $a_g$ e contagem logarítmica padronizada de veículos pesados $h_g$:'
   para-1d7524eb225f:
@@ -1162,14 +1376,19 @@ blocks:
   para-f67c2a6fb144:
     kind: para
     context: body
-    en: |-
-      How do we turn a cross-sectional fit into a forward roughness projection
+    en: 'How do we turn a cross-sectional fit into a forward roughness projection
+
       to **2031** (five years past the 2026 snapshot)? Because
+
       $\log(\text{IRI}_i)$ is Gaussian given stretch log-roughness $\theta_g$,
-      each construction stretch's temperament residual
+
+      each construction stretch''s temperament residual
+
       $\eta_g = \theta_g - \mu_g$ has an **exact closed-form conjugate Normal
+
       posterior** given all observed 100 m segments $\{y_i\}_{i \in g}$ on
-      that stretch:
+
+      that stretch:'
     es: 'Como transformamos um ajuste transversal numa projeção prospetiva da irregularidade para **2031**
       (cinco anos após o registo de 2026)? Como $\log(\text{IRI}_i)$ é gaussiano dada a log-irregularidade
       do troço $\theta_g$, o resíduo de temperamento de cada troço de construção $\eta_g = \theta_g -
@@ -1178,17 +1397,25 @@ blocks:
   para-8dabc9388985:
     kind: para
     context: body
-    en: |-
-      In this article I build a hierarchical Bayesian deterioration model on
-      Estonia's live public Road Register using **PyMC 6.5** and its
+    en: 'In this article I build a hierarchical Bayesian deterioration model on
+
+      Estonia''s live public Road Register using **PyMC 6.5** and its
+
       dimension-aware **`pymc.dims`** API, sampled with **`nutpie`**. The
-      workflow pulls six live WFS layers and Transpordiamet's official
+
+      workflow pulls six live WFS layers and Transpordiamet''s official
+
       reconstruction methodology, forces wear rates to stay strictly positive,
+
       tests cross-sectional generalization honestly on **63,335 unseen
+
       segments from the 2026 survey wave**, projects the full 126,933-segment
+
       network forward to **2031**, and checks what a €50 million repair budget
+
       buys once traffic economics and deterioration forecasting are separated
-      cleanly.
+
+      cleanly.'
     es: Neste artigo construo um modelo bayesiano hierárquico de deterioração sobre o Registo Rodoviário
       público da Estónia utilizando o **PyMC 6.5** e a sua API consciente das dimensões **`pymc.dims`**,
       amostrado com **`nutpie`**. O fluxo de trabalho extrai seis camadas WFS em direto e a metodologia
@@ -1200,29 +1427,40 @@ blocks:
   para-1c7996aa3b47:
     kind: para
     context: body
-    en: |-
-      Look at what that equation reveals on two real local asphalt-concrete
+    en: 'Look at what that equation reveals on two real local asphalt-concrete
+
       segments in maintenance group `C3` (official critical limit `3.8 mm/m`),
-      carrying nearly identical roughness in today's register (`3.16` vs
-      `3.17 mm/m`) and comparable daily traffic (`709` vs `640` vehicles/day):
+
+      carrying nearly identical roughness in today''s register (`3.16` vs
+
+      `3.17 mm/m`) and comparable daily traffic (`709` vs `640` vehicles/day):'
     es: 'Veja o que essa equação revela em dois segmentos reais locais de betão asfáltico no grupo de
       manutenção `C3` (limite crítico oficial `3.8 mm/m`), com irregularidade quase idêntica no registo
       de hoje (`3.16` vs `3.17 mm/m`) e tráfego diário comparável (`709` vs `640` veículos/dia):'
   para-6ae5bb4236d0:
     kind: para
     context: body
-    en: |-
-      Look closely at what this picture proves and what it does not. All three
+    en: 'Look closely at what this picture proves and what it does not. All three
+
       methods land near the same median (`2.88` to `2.98 mm/m`), so this
+
       example demonstrates **internal consistency**, not higher point
-      accuracy. LightGBM's 90th-percentile model places the upper end of its
+
+      accuracy. LightGBM''s 90th-percentile model places the upper end of its
+
       80% interval at **`4.13 mm/m`** (well past `3.8`, which mathematically
+
       requires more than a 10% tail probability above `3.8`), yet its separate
+
       classifier outputs **`6.3%`**. Stitching separate models for point
+
       guesses, quantiles, and threshold probabilities allows those models to
+
       contradict one another. In the Bayesian model, the median (`2.91`), the
+
       80% range, and the threshold probability (`28.5%`) are all read off one
-      simulated predictive density, so they cannot disagree.
+
+      simulated predictive density, so they cannot disagree.'
     es: Olhe com atenção para o que esta figura prova e para o que não prova. Os três métodos chegam perto
       da mesma mediana (`2.88` a `2.98 mm/m`), pelo que este exemplo demonstra **consistência interna**,
       e não maior exatidão pontual. O modelo de percentil 90 do LightGBM coloca o extremo superior do
@@ -1235,15 +1473,21 @@ blocks:
   para-d3e5b31388ac:
     kind: para
     context: body
-    en: |-
-      Moving from auditing today's roughness to spending a five-year repair
+    en: 'Moving from auditing today''s roughness to spending a five-year repair
+
       budget introduces a different decision rule. Under `KT_025_J7_r1`,
+
       resurfacing prices scale by traffic class from **€19/m²** (`7 m` width,
+
       light surface) on roads under 500 vehicles/day up to **€52/m²** (`9 m`
+
       width, SMA) above 6,000 vehicles/day. Rough pavement raises fuel, tire,
-      maintenance, and travel-time costs for every vehicle; Transpordiamet's
+
+      maintenance, and travel-time costs for every vehicle; Transpordiamet''s
+
       Table 5 prices a heavy truck-trailer (`AR`) at **€1.248/km** at IRI 5.0
-      versus **€1.104/km** at IRI 1.0 (**+13.1%** per kilometre).
+
+      versus **€1.104/km** at IRI 1.0 (**+13.1%** per kilometre).'
     es: Passar de auditar a irregularidade de hoje para gastar um orçamento de reparação a cinco anos
       introduz uma regra de decisão diferente. Ao abrigo da `KT_025_J7_r1`, os preços de repavimentação
       escalam consoante a classe de tráfego, de **€19/m²** (`7 m` de largura, camada ligeira) em estradas
@@ -1251,47 +1495,63 @@ blocks:
       pavimento irregular aumenta os custos de combustível, pneus, manutenção e tempo de viagem para cada
       veículo; a Tabela 5 da Transpordiamet avalia um conjunto pesado camião-reboque (`AR`) em **€1.248/km**
       a IRI 5.0 face a **€1.104/km** a IRI 1.0 (**+13.1%** por quilómetro).
-  para-c839b716f08a:
+  para-5386e3421fac:
     kind: para
     context: body
-    en: |-
-      Official warning limits, critical limits, unit resurfacing prices (€/m²,
+    en: 'Official warning limits, critical limits, unit resurfacing prices (€/m²,
+
       ex VAT), and road-user cost schedules (€/vehicle-km by IRI) come
-      directly from Transpordiamet's reconstruction methodology `KT_025_J7_r1`
-      \[2\]. For rural highways, maintenance groups `C1` through `C4` set
-      critical roughness limits from `3.0 mm/m` on busy main corridors to
-      `4.5 mm/m` on quiet local roads. Crossing the critical limit means work
-      needs to be planned.
+
+      directly from Transpordiamet''s reconstruction methodology
+
+      [`KT_025_J7_r1`](https://transpordiamet.ee/media/163/download). For
+
+      rural highways, maintenance groups `C1` through `C4` set critical
+
+      roughness limits from `3.0 mm/m` on busy main corridors to `4.5 mm/m` on
+
+      quiet local roads. Crossing the critical limit means work needs to be
+
+      planned.'
     es: Os limites oficiais de aviso, os limites críticos, os preços unitários de repavimentação (€/m²,
       sem IVA) e as tabelas de custos para o utilizador rodoviário (€/veículo-km por IRI) provêm diretamente
-      da metodologia de reconstrução `KT_025_J7_r1` da Transpordiamet \[2\]. Para estradas rurais, os
-      grupos de manutenção `C1` a `C4` fixam limites críticos de irregularidade entre `3.0 mm/m` nos corredores
-      principais movimentados e `4.5 mm/m` nas estradas locais calmas. Ultrapassar o limite crítico significa
-      que é necessário planear intervenção.
+      da metodologia de reconstrução [`KT_025_J7_r1`](https://transpordiamet.ee/media/163/download) da
+      Transpordiamet. Para estradas rurais, os grupos de manutenção `C1` a `C4` fixam limites críticos
+      de irregularidade entre `3.0 mm/m` nos corredores principais movimentados e `4.5 mm/m` nas estradas
+      locais calmas. Ultrapassar o limite crítico significa que é necessário planear intervenção.
   para-07e8beaa6dc0:
     kind: para
     context: body
-    en: |-
-      On the full **63,598-segment** training split (`2,000` draws $\times$
+    en: 'On the full **63,598-segment** training split (`2,000` draws $\times$
+
       `4` chains, `1,500` tune steps), `nutpie` completes in **46.8 seconds**
+
       with **0 divergences**, **`max R-hat = 1.005`**, and
-      **`min bulk ESS = 558`** across every global parameter.
+
+      **`min bulk ESS = 558`** across every global parameter.'
     es: Na partição completa de treino de **63,598 segmentos** (`2,000` amostras $\times$ `4` cadeias,
       `1,500` passos de afinação), o `nutpie` conclui em **46.8 segundos** com **0 divergências**, **`max
       R-hat = 1.005`** e **`min bulk ESS = 558`** em todos os parâmetros globais.
   para-a0ca50931661:
     kind: para
     context: body
-    en: |-
-      One boundary matters here before translating roughness maps into
+    en: 'One boundary matters here before translating roughness maps into
+
       European logistics or defense claims: **surface roughness (IRI) is not
+
       structural corridor resilience.** A low IRI score on a main highway
+
       tells you the asphalt rides smoothly today; it does not tell you whether
+
       bridges, culverts, or pavement sub-bases can carry sustained heavy
+
       military convoys or absorb diverted freight without cracking. What this
+
       model *does* show is where surface deterioration accumulates outside the
+
       trunk lines, on the feeder network connecting depots, farms, factories,
-      and detour routes.
+
+      and detour routes.'
     es: 'Importa marcar aqui uma fronteira antes de traduzir mapas de irregularidade em afirmações sobre
       logística ou defesa europeia: **a irregularidade da superfície (IRI) não é resiliência estrutural
       de um corredor.** Uma pontuação baixa de IRI numa autoestrada principal diz-lhe que o asfalto proporciona
@@ -1302,14 +1562,19 @@ blocks:
   para-afd95b78420f:
     kind: para
     context: body
-    en: |-
-      One detail stays invisible on a static map: the survey cadence.
-      Transpordiamet's laser vans cover roughly half of the national network
+    en: 'One detail stays invisible on a static map: the survey cadence.
+
+      Transpordiamet''s laser vans cover roughly half of the national network
+
       each summer. Half of the readings in the December 2026 snapshot come
+
       from summer 2026, and the other half come from 2025 (with 868 segments
+
       still dated 2023 or 2024). A road register is always a composite of
+
       different survey summers, and the asphalt keeps aging after the van
-      moves on.
+
+      moves on.'
     es: 'Um detalhe permanece invisível num mapa estático: a cadência de auscultação. As carrinhas a laser
       da Transpordiamet cobrem aproximadamente metade da rede nacional em cada verão. Metade das leituras
       no registo instantâneo de dezembro de 2026 provém do verão de 2026 e a outra metade de 2025 (com
@@ -1323,23 +1588,28 @@ blocks:
   para-98d311085ac7:
     kind: para
     context: body
-    en: |-
-      Suppose we inspect the 63,598 training segments (`<= 2025` waves) the
+    en: 'Suppose we inspect the 63,598 training segments (`<= 2025` waves) the
+
       standard way: plot roughness against pavement age by material, and plot
-      roughness against heavy-vehicle traffic.
+
+      roughness against heavy-vehicle traffic.'
     es: 'Suponha que inspecionamos os 63,598 segmentos de treino (vagas `<= 2025`) da forma habitual:
       representar graficamente a irregularidade em função da idade do pavimento por material, e a irregularidade
       em função do tráfego de veículos pesados.'
   para-39c4839878b1:
     kind: para
     context: body
-    en: |-
-      That creates a practical headache for anyone holding a fixed repair
+    en: 'That creates a practical headache for anyone holding a fixed repair
+
       budget. Two road sections can carry nearly the same roughness reading in
-      today's file while sitting on very different trajectories: one measured
+
+      today''s file while sitting on very different trajectories: one measured
+
       this summer after eight calm years on a secondary stretch, the other
+
       measured a year earlier on a younger local stretch that roughened
-      quickly. A static roughness ranking treats them as identical.
+
+      quickly. A static roughness ranking treats them as identical.'
     es: 'Isto cria uma dor de cabeça prática para quem gere um orçamento fixo de reparações. Duas secções
       de estrada podem apresentar quase a mesma leitura de irregularidade no ficheiro de hoje enquanto
       seguem trajetórias muito distintas: uma medida este verão após oito anos tranquilos num troço secundário,
@@ -1348,17 +1618,25 @@ blocks:
   para-ec860a976be0:
     kind: para
     context: body
-    en: |-
-      That third point solves a subtle statistical pitfall. Earlier prototypes
+    en: 'That third point solves a subtle statistical pitfall. Earlier prototypes
+
       placed a latent random effect $\eta_i$ on every single 100 m segment
+
       ($N = 1$ observation per latent parameter). With only one measurement
+
       per segment, per-segment $\eta_i$ competes directly with observation
+
       noise $\sigma_{f(i)}$, creating bimodal ridges and slow MCMC mixing.
+
       Grouping segments by **construction stretch** (road number $\times$
+
       construction year $\times$ pavement family $\times$ survey wave: **2,844
+
       stretches** in training and **5,242** across the full network, median
+
       **11 segments per stretch**) cleanly separates within-stretch roughness
-      variation ($\sigma_{f}$) from between-stretch temperament ($s_\eta$).
+
+      variation ($\sigma_{f}$) from between-stretch temperament ($s_\eta$).'
     es: 'Esse terceiro ponto resolve uma armadilha estatística subtil. Protótipos anteriores colocavam
       um efeito aleatório latente $\eta_i$ em cada segmento individual de 100 m ($N = 1$ observação por
       parâmetro latente). Com apenas uma medição por segmento, $\eta_i$ por segmento compete diretamente
@@ -1370,11 +1648,13 @@ blocks:
   para-c72ebbf831c6:
     kind: para
     context: body
-    en: |-
-      The model's sharpest network-level contribution is surfacing the **184.6
+    en: 'The model''s sharpest network-level contribution is surfacing the **184.6
+
       km of silent risk**: segments that sit below their official critical
-      limit in today's register yet carry at least 50% posterior odds of
-      crossing it by 2031.
+
+      limit in today''s register yet carry at least 50% posterior odds of
+
+      crossing it by 2031.'
     es: 'A contribuição mais incisiva do modelo à escala da rede é trazer à superfície os **184.6 km de
       risco silencioso**: segmentos que se situam abaixo do seu limite crítico oficial no registo atual,
       mas apresentam pelo menos 50% de probabilidade posterior de o ultrapassar até 2031.'
@@ -1386,18 +1666,19 @@ blocks:
   para-78c4e7d9ee7b:
     kind: para
     context: body
-    en: |-
-      Three domain facts narrow the space of plausible trajectories before
-      MCMC draws a single sample:
+    en: 'Three domain facts narrow the space of plausible trajectories before
+
+      MCMC draws a single sample:'
     es: 'Três factos do domínio restringem o espaço de trajetórias plausíveis antes de o MCMC extrair
       uma única amostra:'
   para-fc79dfa5ef61:
     kind: para
     context: body
-    en: |-
-      To isolate what the Bayesian deterioration model adds, and to avoid
+    en: 'To isolate what the Bayesian deterioration model adds, and to avoid
+
       conflating Bayesian inference with elementary cost-benefit arithmetic,
-      we compare **four** ways to spend the same **€50 million**:
+
+      we compare **four** ways to spend the same **€50 million**:'
     es: 'Para isolar o que o modelo bayesiano de deterioração acrescenta, e evitar confundir inferência
       bayesiana com aritmética elementar de custo-benefício, comparamos **quatro** formas de gastar os
       mesmos **€50 milhões**:'
@@ -1409,13 +1690,17 @@ blocks:
   para-33e7082ca6b1:
     kind: para
     context: body
-    en: |-
-      Two standard baselines sit the exact same 2026 exam on the exact same
+    en: 'Two standard baselines sit the exact same 2026 exam on the exact same
+
       features: a log-linear **OLS** regression (with per-family residual SDs)
+
       and a **LightGBM** suite given every practical advantage (a dedicated L1
+
       median regressor, separate 10th and 90th quantile regressors for 80%
+
       intervals, and a dedicated binary classifier fed the official critical
-      limit `iri_crit`).
+
+      limit `iri_crit`).'
     es: 'Duas referências padrão realizam exatamente o mesmo exame de 2026 com exatamente as mesmas variáveis:
       uma regressão **OLS** log-linear (com desvios-padrão residuais por família) e um conjunto **LightGBM**
       dotado de todas as vantagens práticas (um regressor de mediana L1 dedicado, regressores de quantis
@@ -1424,12 +1709,15 @@ blocks:
   para-5316b796d49b:
     kind: para
     context: body
-    en: |-
-      Writing this model in **PyMC 6.5's `pymc.dims`**
+    en: 'Writing this model in **PyMC 6.5''s `pymc.dims`**
+
       (`import pymc.dims as pmd`) makes all five structural axes explicit
+
       (`family`, `region`, `road_class`, `stretch`, and `segment`), so
+
       zero-sum constraints (`core_dims`) and cross-level indexing stay
-      self-documenting without manual shape manipulation.
+
+      self-documenting without manual shape manipulation.'
     es: Escrever este modelo em **`pymc.dims` do PyMC 6.5** (`import pymc.dims as pmd`) torna explícitos
       todos os cinco eixos estruturais (`family`, `region`, `road_class`, `stretch` e `segment`), de modo
       que as restrições de soma nula (`core_dims`) e a indexação entre níveis se mantêm autodocumentadas
@@ -1437,15 +1725,21 @@ blocks:
   para-d9e1269111a4:
     kind: para
     context: body
-    en: |-
-      where $p_i$ is the segment's 2031 critical probability, $L_i$ is segment
+    en: 'where $p_i$ is the segment''s 2031 critical probability, $L_i$ is segment
+
       length in km, and $\text{staleness}_i = 2026 - t_i$. The term
+
       $p_i(1 - p_i)$ peaks at 50/50 borderline calls and vanishes where a road
+
       is clearly safe or clearly failed. The resulting map on the right of the
+
       figure above looks very different from the opening roughness map: the
+
       survey van goes where a fresh measurement can flip an active decision on
+
       a busy stretch, rather than re-confirming roads everyone already knows
-      are broken.
+
+      are broken.'
     es: 'onde $p_i$ é a probabilidade crítica do segmento em 2031, $L_i$ é o comprimento do segmento em
       km e $\text{staleness}_i = 2026 - t_i$. O termo $p_i(1 - p_i)$ atinge o máximo em casos limítrofes
       50/50 e anula-se quando uma estrada está claramente segura ou claramente degradada. O mapa resultante
@@ -1615,21 +1909,24 @@ blocks:
   plain-42cc01792629:
     kind: plain
     context: body
-    en: |-
-      Estonia's national paved network (126,933 segments, 12,582 km), drawn
+    en: 'Estonia''s national paved network (126,933 segments, 12,582 km), drawn
+
       directly from WFS segment midpoints and coloured by measured IRI divided
-      by each segment's official critical limit.
+
+      by each segment''s official critical limit.'
     es: Rede rodoviária nacional pavimentada da Estónia (126,933 segmentos, 12,582 km), desenhada diretamente
       a partir dos pontos médios dos segmentos WFS e colorida pelo IRI medido dividido pelo limite crítico
       oficial de cada segmento.
   plain-292838111cc1:
     kind: plain
     context: body
-    en: |-
-      Expected 5-year avoided road-user cost across repair budgets up to €100M
+    en: 'Expected 5-year avoided road-user cost across repair budgets up to €100M
+
       under four rankings (KT_025_J7_r1 prices and user-cost table). Including
+
       the static benefit-per-euro baseline reveals that traffic pricing drives
-      most of the gain over worst-first sorting.
+
+      most of the gain over worst-first sorting.'
     es: Custo esperado evitado para os utilizadores rodoviários a 5 anos em orçamentos de reparação até
       €100M segundo quatro ordenações (preços e tabela de custos para o utilizador da KT_025_J7_r1). Incluir
       a referência estática de benefício por euro revela que a valorização do tráfego explica a maior
@@ -1687,14 +1984,19 @@ blocks:
   plain-4d2f5eb8ffe6:
     kind: plain
     context: body
-    en: |-
-      Held-out 2026 wave audit (63,335 segments). Left: reliability curves
+    en: 'Held-out 2026 wave audit (63,335 segments). Left: reliability curves
+
       against the ideal diagonal. The stretch-hierarchical Bayesian model
+
       keeps a near-unit calibration slope (1.04 vs 0.68 OLS and 0.65 LightGBM)
+
       without flattening in the upper tail, though its intercept sits slightly
+
       high because equal-weighted stretches average rougher than
+
       segment-weighted highways. Right: share of measured 2026 excess
-      road-user cost captured when inspecting by P(critical) × AADT.
+
+      road-user cost captured when inspecting by P(critical) × AADT.'
     es: 'Auditoria na vaga reservada de 2026 (63,335 segmentos). Esquerda: curvas de fiabilidade face
       à diagonal ideal. O modelo bayesiano hierárquico por troços mantém um declive de calibração próximo
       da unidade (1.04 vs 0.68 em OLS e 0.65 em LightGBM) sem achatar na cauda superior, embora a sua
@@ -1704,11 +2006,13 @@ blocks:
   plain-e54224aa4b3b:
     kind: plain
     context: body
-    en: |-
-      Left: exact breakdown of the 184.6 silent-risk kilometres (acceptable
+    en: 'Left: exact breakdown of the 184.6 silent-risk kilometres (acceptable
+
       today, ≥50% risk by 2031) by national road class. Right: survey-van
+
       priority score highlighting borderline, higher-traffic, staler segments
-      where a fresh laser pass most changes planning calls.
+
+      where a fresh laser pass most changes planning calls.'
     es: 'Esquerda: distribuição exata dos 184.6 quilómetros de risco silencioso (aceitáveis hoje, risco
       ≥50% até 2031) por classe de estrada nacional. Direita: pontuação de prioridade da carrinha de auscultação,
       destacando segmentos limítrofes, com maior tráfego e medições mais antigas, onde uma nova passagem
@@ -1776,12 +2080,15 @@ blocks:
   plain-8a8bf1ea7c1f:
     kind: plain
     context: body
-    en: |-
-      One unseen 2026 road (22252 Lohkva-Kabina-Vanamõisa tee, critical limit
-      3.8, actual 3.82). LightGBM's 90th-percentile model reaches 4.13 (past
+    en: 'One unseen 2026 road (22252 Lohkva-Kabina-Vanamõisa tee, critical limit
+
+      3.8, actual 3.82). LightGBM''s 90th-percentile model reaches 4.13 (past
+
       3.8) while its separate binary classifier claims only a 6.3% chance of
+
       exceeding 3.8. The Bayesian posterior produces every summary from one
-      joint distribution.
+
+      joint distribution.'
     es: Uma estrada não vista de 2026 (22252 Lohkva-Kabina-Vanamõisa tee, limite crítico 3.8, valor real
       3.82). O modelo de percentil 90 do LightGBM atinge 4.13 (acima de 3.8), enquanto o seu classificador
       binário separado indica apenas 6.3% de probabilidade de ultrapassar 3.8. A posterior bayesiana produz
@@ -1789,10 +2096,11 @@ blocks:
   plain-9d8828f0aae7:
     kind: plain
     context: body
-    en: |-
-      Out-of-sample 2026 audit across 63,335 unseen segments (covariates
+    en: 'Out-of-sample 2026 audit across 63,335 unseen segments (covariates
+
       only). Counterfactual 5-yr healing measures the share of segments
-      predicted to get smoother when age increases by 5 years.
+
+      predicted to get smoother when age increases by 5 years.'
     es: Auditoria fora da amostra de 2026 em 63,335 segmentos não vistos (apenas covariáveis). A regeneração
       contrafactual a 5 anos mede a proporção de segmentos previstos como ficando mais regulares quando
       a idade aumenta 5 anos.
@@ -1809,18 +2117,19 @@ blocks:
   plain-2d1fe8137031:
     kind: plain
     context: body
-    en: |-
-      Posterior summary of global parameters fit on the 63,598 training
-      segments (\<= 2025 waves, 2,000 draws x 4 chains via nutpie).
+    en: 'Posterior summary of global parameters fit on the 63,598 training
+
+      segments (\<= 2025 waves, 2,000 draws x 4 chains via nutpie).'
     es: Resumo da posterior dos parâmetros globais ajustados nos 63,598 segmentos de treino (vagas \<=
       2025, 2,000 amostras x 4 cadeias via nutpie).
   plain-55df6c028989:
     kind: plain
     context: body
-    en: |-
-      Prior versus posterior on the parameters where data and physics argue
+    en: 'Prior versus posterior on the parameters where data and physics argue
+
       (heavy traffic and age curvature), alongside the confirmed road-class
-      hierarchy and positive frost-heave effect.
+
+      hierarchy and positive frost-heave effect.'
     es: Prior versus posterior nos parâmetros em que os dados e a física divergem (tráfego pesado e curvatura
       da idade), juntamente com a hierarquia confirmada de classes de estrada e o efeito positivo do empolamento
       por geada.
@@ -1962,21 +2271,24 @@ blocks:
   plain-391015df1252:
     kind: plain
     context: body
-    en: |-
-      Two misleading patterns in the static register. Left: median measured
+    en: 'Two misleading patterns in the static register. Left: median measured
+
       IRI by pavement age flattens across decades for managed surfaces. Right:
-      the heaviest-trafficked deciles are the smoothest roads in Estonia.
+
+      the heaviest-trafficked deciles are the smoothest roads in Estonia.'
     es: 'Dois padrões enganadores no registo estático. Esquerda: a mediana do IRI medido por idade do
       pavimento achata ao longo das décadas nas superfícies geridas. Direita: os decis com maior tráfego
       são as estradas mais regulares da Estónia.'
   plain-6fc4a5f7e969:
     kind: plain
     context: body
-    en: |-
-      Two real Group C3 local asphalt-concrete segments carrying virtually
+    en: 'Two real Group C3 local asphalt-concrete segments carrying virtually
+
       identical file roughness (3.16 vs 3.17 mm/m). Age, stretch history, and
+
       survey date drive diverging 2031 trajectories; the posterior expresses
-      that difference as 6% versus 85% odds of crossing 3.8 mm/m.
+
+      that difference as 6% versus 85% odds of crossing 3.8 mm/m.'
     es: Dois segmentos reais locais de betão asfáltico do Grupo C3 com irregularidade praticamente idêntica
       no ficheiro (3.16 vs 3.17 mm/m). A idade, o histórico do troço e a data da auscultação geram trajetórias
       divergentes para 2031; a posterior exprime essa diferença como 6% versus 85% de probabilidade de
@@ -1999,10 +2311,11 @@ blocks:
   plain-28afd6d35e9d:
     kind: plain
     context: body
-    en: |-
-      What €50 million buys under four rankings, scored both under the
+    en: 'What €50 million buys under four rankings, scored both under the
+
       2026--2031 posterior and (as a non-circular check) under flat file-IRI
-      user costs.
+
+      user costs.'
     es: O que €50 milhões compram segundo quatro ordenações, avaliadas tanto sob a posterior de 2026--2031
       como (enquanto verificação não circular) sob custos para o utilizador com IRI constante do ficheiro.
   plain-3e097eed0210:
@@ -2134,17 +2447,102 @@ envelope:
       – Blog de ciência do marketing'
 overrides: []
 obsolete:
+  list-item-5924fef069de:
+    kind: list-item
+    context: list
+    en: '**`ms:n_tasas`** --- laser-measured International Roughness Index (IRI,
+
+      in mm/m) for every 100 m national paved section, plus survey date and
+
+      EPSG:3301 geometry \[5\].'
+    es: '**`ms:n_tasas`** --- Índice de Irregularidade Internacional medido a laser (IRI, em mm/m) para
+      cada secção nacional pavimentada de 100 m, além da data da auscultação e da geometria EPSG:3301
+      \[5\].'
+  para-2bdffb92b53a:
+    kind: para
+    context: body
+    en: 'During the Second World War, Abraham Wald examined bullet-hole maps on
+
+      returning aircraft and pointed out that analysts were studying the
+
+      survivors \[4\]. Estonia''s road table has the same selection geometry. A
+
+      section that deteriorates quickly is milled and resurfaced, re-entering
+
+      the file at age zero with fresh roughness near `0.8 mm/m`. A pavement
+
+      that survives thirty years without resurfacing belongs
+
+      disproportionately to gentle ground, lighter loads, or forgiving local
+
+      standards. Meanwhile, the busiest freight corridors are built with
+
+      deeper structural bases and stone-mastic asphalt
+
+      (`killustikmastiksasfalt`), then repaired before roughness climbs.'
+    es: Durante a Segunda Guerra Mundial, Abraham Wald examinou mapas de buracos de bala em aviões que
+      regressavam e assinalou que os analistas estavam a estudar os sobreviventes \[4\]. A tabela rodoviária
+      da Estónia tem a mesma geometria de seleção. Uma secção que se deteriora depressa é fresada e repavimentada,
+      voltando a entrar no ficheiro com idade zero e uma irregularidade fresca perto de `0.8 mm/m`. Um
+      pavimento que sobrevive trinta anos sem repavimentação pertence desproporcionadamente a solos estáveis,
+      cargas mais ligeiras ou padrões locais mais tolerantes. Entretanto, os corredores de mercadorias
+      mais movimentados são construídos com sub-bases estruturais mais profundas e asfalto mastique pétreo
+      (`killustikmastiksasfalt`), sendo reparados antes que a irregularidade suba.
+  para-09aaeb0e2dec:
+    kind: para
+    context: body
+    en: 'Few national transport agencies expose asset condition data at 100-metre
+
+      resolution through an open map service \[1\]. Through Transpordiamet''s
+
+      public WFS (`teeregister.mnt.ee/290424/wfs`), anyone can query six
+
+      layers and join them along the national road address system (road
+
+      number, carriageway, and kilometre interval):'
+    es: 'Poucas agências nacionais de transportes expõem dados sobre o estado dos ativos com resolução
+      de 100 metros através de um serviço de mapas aberto \[1\]. Através do serviço WFS público da Transpordiamet
+      (`teeregister.mnt.ee/290424/wfs`), qualquer pessoa pode consultar seis camadas e juntá-las ao longo
+      do sistema nacional de endereçamento rodoviário (número da estrada, faixa de rodagem e intervalo
+      quilométrico):'
+  para-c839b716f08a:
+    kind: para
+    context: body
+    en: 'Official warning limits, critical limits, unit resurfacing prices (€/m²,
+
+      ex VAT), and road-user cost schedules (€/vehicle-km by IRI) come
+
+      directly from Transpordiamet''s reconstruction methodology `KT_025_J7_r1`
+
+      \[2\]. For rural highways, maintenance groups `C1` through `C4` set
+
+      critical roughness limits from `3.0 mm/m` on busy main corridors to
+
+      `4.5 mm/m` on quiet local roads. Crossing the critical limit means work
+
+      needs to be planned.'
+    es: Os limites oficiais de aviso, os limites críticos, os preços unitários de repavimentação (€/m²,
+      sem IVA) e as tabelas de custos para o utilizador rodoviário (€/veículo-km por IRI) provêm diretamente
+      da metodologia de reconstrução `KT_025_J7_r1` da Transpordiamet \[2\]. Para estradas rurais, os
+      grupos de manutenção `C1` a `C4` fixam limites críticos de irregularidade entre `3.0 mm/m` nos corredores
+      principais movimentados e `4.5 mm/m` nas estradas locais calmas. Ultrapassar o limite crítico significa
+      que é necessário planear intervenção.
   para-a7f4435d2c1d:
     kind: para
     context: body
-    en: |-
-      Both patterns are real in the file, and both are false as physics. Heavy
+    en: 'Both patterns are real in the file, and both are false as physics. Heavy
+
       corridors look smooth because the state builds them with stronger layers
+
       and resurfaces them early. Thirty-year-old surfaces still standing in
+
       the register look calm because the fast-wearing stretches were paved
+
       over years ago and re-entered the table at age zero. The snapshot
+
       records how Estonia manages its network, alongside whatever physical
-      decay survived long enough to be measured.
+
+      decay survived long enough to be measured.'
     es: Ambos os padrões são reais no ficheiro e ambos são falsos enquanto física. Os corredores pesados
       parecem regulares porque o Estado os constrói com camadas mais robustas e os repavimenta cedo. As
       superfícies com trinta anos ainda de pé no registo parecem calmas porque os troços de desgaste rápido
@@ -2154,33 +2552,45 @@ obsolete:
   figure-caption-e6e2d3c233f3:
     kind: figure-caption
     context: figure
-    en: |-
-      Two real Group C3 local asphalt-concrete segments carrying virtually
+    en: 'Two real Group C3 local asphalt-concrete segments carrying virtually
+
       identical file roughness (3.16 vs 3.17 mm/m). Age, stretch history, and
+
       survey date drive diverging 2031 trajectories; the posterior expresses
-      that difference as 5% versus 82% odds of crossing 3.8 mm/m.
+
+      that difference as 5% versus 82% odds of crossing 3.8 mm/m.'
     es: ''
   para-96c8d7d1330d:
     kind: para
     context: body
-    en: |-
-      Credit belongs to the right mechanism. The posterior distribution does
+    en: 'Credit belongs to the right mechanism. The posterior distribution does
+
       not *create* the gap between these two roads, nor does it by itself
+
       decide that a paving crew should drive to Taebla-Kullamaa tomorrow.
+
       Three physical facts in the register create the difference: Segment B
+
       reached `3.17` in only five years along a nine-segment stretch that is
+
       rough for its age, and its laser reading is already a year older (six
+
       years of wear to 2031 instead of five). The model translates those facts
+
       into **5% versus 82% odds** of crossing the critical threshold. Whether
+
       a repair crew goes to either road still depends on repair cost and
-      traffic value, which come later.
+
+      traffic value, which come later.'
     es: ''
   plain-96590a54c3f3:
     kind: plain
     context: body
-    en: |-
-      Two real Group C3 local asphalt-concrete segments carrying virtually
+    en: 'Two real Group C3 local asphalt-concrete segments carrying virtually
+
       identical file roughness (3.16 vs 3.17 mm/m). Age, stretch history, and
+
       survey date drive diverging 2031 trajectories; the posterior expresses
-      that difference as 5% versus 82% odds of crossing 3.8 mm/m.
+
+      that difference as 5% versus 82% odds of crossing 3.8 mm/m.'
     es: ''

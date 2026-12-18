@@ -30,16 +30,16 @@ Este artigo percorre cinco passos, dos dados geográficos públicos à análise 
 
 ## O que a Estónia publica sobre as suas estradas
 
-Poucas agências nacionais de transportes expõem dados sobre o estado dos ativos com resolução de 100 metros através de um serviço de mapas aberto \[1\]. Através do serviço WFS público da Transpordiamet (`teeregister.mnt.ee/290424/wfs`), qualquer pessoa pode consultar seis camadas e juntá-las ao longo do sistema nacional de endereçamento rodoviário (número da estrada, faixa de rodagem e intervalo quilométrico):
+Poucas agências nacionais de transportes expõem dados sobre o estado dos ativos com resolução de 100 metros através de um serviço de mapas aberto. Através do [serviço WFS público da Transpordiamet](https://andmed.eesti.ee/datasets/eesti-teeregister) (`teeregister.mnt.ee/290424/wfs`), qualquer pessoa pode consultar seis camadas e juntá-las ao longo do sistema nacional de endereçamento rodoviário (número da estrada, faixa de rodagem e intervalo quilométrico):
 
-1.  **`ms:n_tasas`** — Índice de Irregularidade Internacional medido a laser (IRI, em mm/m) para cada secção nacional pavimentada de 100 m, além da data da auscultação e da geometria EPSG:3301 \[5\].
+1.  **`ms:n_tasas`** — Índice de Irregularidade Internacional medido a laser (IRI, em mm/m; Sayers et al., 1986) para cada secção nacional pavimentada de 100 m, além da data da auscultação e da geometria EPSG:3301.
 2.  **`ms:n_kate`** — material de revestimento e ano de construção (`kataasta`).
 3.  **`ms:n_liiklussagedus`** — tráfego médio diário anual (AADT) dividido em ligeiros de passageiros/carrinhas (`SAPA`), camiões rígidos e autocarros (`VAAB`), e conjuntos pesados camião-reboque (`AR`).
 4.  **`ms:n_kulmakerked`** — intervalos cartografados de danos por empolamento por geada.
 5.  **`ms:n_mnta_haldus`** — região de gestão (`Ida-Eesti`, `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).
 6.  **`ms:n_liigitus`** — classe oficial de estrada nacional (`main`, `secondary`, `local`).
 
-Os limites oficiais de aviso, os limites críticos, os preços unitários de repavimentação (€/m², sem IVA) e as tabelas de custos para o utilizador rodoviário (€/veículo-km por IRI) provêm diretamente da metodologia de reconstrução `KT_025_J7_r1` da Transpordiamet \[2\]. Para estradas rurais, os grupos de manutenção `C1` a `C4` fixam limites críticos de irregularidade entre `3.0 mm/m` nos corredores principais movimentados e `4.5 mm/m` nas estradas locais calmas. Ultrapassar o limite crítico significa que é necessário planear intervenção.
+Os limites oficiais de aviso, os limites críticos, os preços unitários de repavimentação (€/m², sem IVA) e as tabelas de custos para o utilizador rodoviário (€/veículo-km por IRI) provêm diretamente da metodologia de reconstrução [`KT_025_J7_r1`](https://transpordiamet.ee/media/163/download) da Transpordiamet. Para estradas rurais, os grupos de manutenção `C1` a `C4` fixam limites críticos de irregularidade entre `3.0 mm/m` nos corredores principais movimentados e `4.5 mm/m` nas estradas locais calmas. Ultrapassar o limite crítico significa que é necessário planear intervenção.
 
 Load assembled Estonia Road Register table and precomputed pipeline artifacts
 
@@ -201,7 +201,7 @@ plt.show()
 <figcaption>Figura 2: Dois padrões enganadores no registo estático. Esquerda: a mediana do IRI medido por idade do pavimento achata ao longo das décadas nas superfícies geridas. Direita: os decis com maior tráfego são as estradas mais regulares da Estónia.</figcaption>
 </figure>
 
-Durante a Segunda Guerra Mundial, Abraham Wald examinou mapas de buracos de bala em aviões que regressavam e assinalou que os analistas estavam a estudar os sobreviventes \[4\]. A tabela rodoviária da Estónia tem a mesma geometria de seleção. Uma secção que se deteriora depressa é fresada e repavimentada, voltando a entrar no ficheiro com idade zero e uma irregularidade fresca perto de `0.8 mm/m`. Um pavimento que sobrevive trinta anos sem repavimentação pertence desproporcionadamente a solos estáveis, cargas mais ligeiras ou padrões locais mais tolerantes. Entretanto, os corredores de mercadorias mais movimentados são construídos com sub-bases estruturais mais profundas e asfalto mastique pétreo (`killustikmastiksasfalt`), sendo reparados antes que a irregularidade suba.
+Durante a Segunda Guerra Mundial, Abraham Wald examinou mapas de buracos de bala em aviões que regressavam e assinalou que os analistas estavam a estudar os sobreviventes (Mangel & Samaniego, 1984). A tabela rodoviária da Estónia tem a mesma geometria de seleção. Uma secção que se deteriora depressa é fresada e repavimentada, voltando a entrar no ficheiro com idade zero e uma irregularidade fresca perto de `0.8 mm/m`. Um pavimento que sobrevive trinta anos sem repavimentação pertence desproporcionadamente a solos estáveis, cargas mais ligeiras ou padrões locais mais tolerantes. Entretanto, os corredores de mercadorias mais movimentados são construídos com sub-bases estruturais mais profundas e asfalto mastique pétreo (`killustikmastiksasfalt`), sendo reparados antes que a irregularidade suba.
 
 Qualquer regressão sem restrições ou árvore com gradient boosting treinada diretamente neste registo absorve essa política de gestão como se fosse desgaste físico. Pergunte-lhe o que acontece se um troço ficar sem manutenção durante mais cinco anos e um modelo de árvores prevê alegremente que muitas estradas ficam mais regulares por si sós. Aprendizes mais flexíveis não conseguem curar um problema estrutural de identificação; o próprio modelo tem de codificar aquilo que o ficheiro estático esconde.
 
@@ -318,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 10.2s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00

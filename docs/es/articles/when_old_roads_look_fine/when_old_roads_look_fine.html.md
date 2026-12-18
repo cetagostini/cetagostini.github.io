@@ -30,16 +30,16 @@ Este artículo recorre cinco pasos desde los geodatos públicos hasta el anális
 
 ## Qué publica Estonia sobre sus carreteras
 
-Pocas agencias nacionales de transporte publican el estado de sus activos a una resolución de 100 metros mediante un servicio cartográfico abierto \[1\]. A través del WFS público de Transpordiamet (`teeregister.mnt.ee/290424/wfs`), cualquiera puede consultar seis capas y cruzarlas mediante el sistema nacional de direcciones viales (número de carretera, calzada e intervalo kilométrico):
+Pocas agencias nacionales de transporte publican el estado de sus activos a una resolución de 100 metros mediante un servicio cartográfico abierto. A través del [WFS público de Transpordiamet](https://andmed.eesti.ee/datasets/eesti-teeregister) (`teeregister.mnt.ee/290424/wfs`), cualquiera puede consultar seis capas y cruzarlas mediante el sistema nacional de direcciones viales (número de carretera, calzada e intervalo kilométrico):
 
-1.  **`ms:n_tasas`** — Índice Internacional de Rugosidad (IRI, en mm/m) medido por láser para cada sección pavimentada nacional de 100 m, además de la fecha de medición y la geometría EPSG:3301 \[5\].
+1.  **`ms:n_tasas`** — Índice Internacional de Rugosidad (IRI, en mm/m; Sayers et al., 1986) medido por láser para cada sección pavimentada nacional de 100 m, además de la fecha de medición y la geometría EPSG:3301.
 2.  **`ms:n_kate`** — material de la superficie y año de construcción (`kataasta`).
 3.  **`ms:n_liiklussagedus`** — tráfico medio diario anual (AADT) desglosado en turismos y furgonetas (`SAPA`), camiones rígidos y autobuses (`VAAB`) y camiones pesados con remolque (`AR`).
 4.  **`ms:n_kulmakerked`** — intervalos cartografiados con daños por levantamiento por helada.
 5.  **`ms:n_mnta_haldus`** — región de gestión (`Ida-Eesti`, `Lääne-Eesti`, `Lõuna-Eesti`, `Põhja-Eesti`).
 6.  **`ms:n_liigitus`** — clase oficial de carretera nacional (`main`, `secondary`, `local`).
 
-Los límites oficiales de advertencia, los límites críticos, los precios unitarios de reasfaltado (€/m², sin IVA) y los baremos de costes de usuario (€/vehículo-km según IRI) proceden directamente de la metodología de reconstrucción `KT_025_J7_r1` de Transpordiamet \[2\]. Para carreteras interurbanas, los grupos de mantenimiento `C1` a `C4` fijan límites críticos de rugosidad desde `3.0 mm/m` en corredores principales concurridos hasta `4.5 mm/m` en carreteras locales tranquilas. Cruzar el límite crítico implica que conviene planificar la actuación.
+Los límites oficiales de advertencia, los límites críticos, los precios unitarios de reasfaltado (€/m², sin IVA) y los baremos de costes de usuario (€/vehículo-km según IRI) proceden directamente de la metodología de reconstrucción [`KT_025_J7_r1`](https://transpordiamet.ee/media/163/download) de Transpordiamet. Para carreteras interurbanas, los grupos de mantenimiento `C1` a `C4` fijan límites críticos de rugosidad desde `3.0 mm/m` en corredores principales concurridos hasta `4.5 mm/m` en carreteras locales tranquilas. Cruzar el límite crítico implica que conviene planificar la actuación.
 
 Load assembled Estonia Road Register table and precomputed pipeline artifacts
 
@@ -201,7 +201,7 @@ plt.show()
 <figcaption>Figura 2: Dos patrones engañosos en el registro estático. Izquierda: la mediana del IRI medido por edad del pavimento se aplana a lo largo de décadas en superficies gestionadas. Derecha: los deciles con mayor tráfico son las carreteras más lisas de Estonia.</figcaption>
 </figure>
 
-Durante la Segunda Guerra Mundial, Abraham Wald examinó los mapas de impactos de bala en los aviones que regresaban y señaló que los analistas estaban estudiando a los supervivientes \[4\]. La tabla vial de Estonia tiene la misma geometría de selección. Una sección que se deteriora deprisa se fresa y se reasfalta, volviendo a entrar en el archivo con edad cero y rugosidad nueva cercana a `0.8 mm/m`. Un pavimento que sobrevive treinta años sin reasfaltarse pertenece desproporcionadamente a terrenos benignos, cargas más ligeras o estándares locales más permisivos. Mientras tanto, los corredores de carga más transitados se construyen con bases estructurales más profundas y asfalto mástico pétreo (`killustikmastiksasfalt`), y se reparan antes de que la rugosidad se dispare.
+Durante la Segunda Guerra Mundial, Abraham Wald examinó los mapas de impactos de bala en los aviones que regresaban y señaló que los analistas estaban estudiando a los supervivientes (Mangel & Samaniego, 1984). La tabla vial de Estonia tiene la misma geometría de selección. Una sección que se deteriora deprisa se fresa y se reasfalta, volviendo a entrar en el archivo con edad cero y rugosidad nueva cercana a `0.8 mm/m`. Un pavimento que sobrevive treinta años sin reasfaltarse pertenece desproporcionadamente a terrenos benignos, cargas más ligeras o estándares locales más permisivos. Mientras tanto, los corredores de carga más transitados se construyen con bases estructurales más profundas y asfalto mástico pétreo (`killustikmastiksasfalt`), y se reparan antes de que la rugosidad se dispare.
 
 Cualquier regresión sin restricciones o modelo de árboles potenciados entrenado directamente sobre esta instantánea absorbe esa política de gestión como si fuera desgaste físico. Pregúntale qué ocurre si un tramo se queda sin mantenimiento durante cinco años más, y un modelo de árboles predice tranquilamente que muchas carreteras se alisan por sí solas. Unos aprendices más flexibles no curan un problema estructural de identificación; el propio modelo debe codificar lo que el archivo estático oculta.
 
@@ -318,7 +318,7 @@ print(demo_summ[["mean", "sd", "ess_bulk", "r_hat"]].to_string())
 
     NUTS[nutpie]: [iri0, r0, r_fam, sigma_reg, u_reg, u_cls, b_heavy, b_frost, gamma, s_eta, theta_stretch, sigma]
 
-    Live pymc.dims verification fit (10,000 segments, 4 chains): 10.2s | divergences=11 | max R-hat=1.024
+    Live pymc.dims verification fit (10,000 segments, 4 chains): 8.0s | divergences=11 | max R-hat=1.024
                mean      sd ess_bulk r_hat
     b_heavy  -0.303   0.024      886  1.01
     b_frost   0.056  0.0194     1470  1.00
