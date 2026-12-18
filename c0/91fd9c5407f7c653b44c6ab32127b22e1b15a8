@@ -1,0 +1,40 @@
+_freeze/articles/when_old_roads_look_fine/when_old_roads_look_fine/execute-results/html.json
+  h_d36ca8649a0e95 5
+articles/when_old_roads_look_fine/src/plots.py
+  h_d36ca8649a0e95 58,68,105,339-340,387,504,538
+docs/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 395,408,536,551,565,597,622
+docs/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 540,557-558,602-684,689,704-733,890-891,932-933,1020-1021,1027,1044-1058,1131-1132,1169-1170,1176,1188-1205,1279-1280,1419-1421,1448-1449,1937-2553
+docs/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 182,321,589,717
+docs/es/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/es/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 539,556-557,601-683,688,703-732,889-890,931-932,1019-1020,1026,1043-1057,1130-1131,1168-1169,1175,1187-1204,1278-1279,1418-1420,1447-1448,1936-2552
+docs/es/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 182,321,589,717
+docs/es/search.json
+  h_d36ca8649a0e95 616,630,644,651
+docs/pt/articles/alchemize_pytensor_mlx_gemma_3n/alchemize_pytensor_mlx_gemma_3n.html
+  h_d36ca8649a0e95 394,407,535,550,564,596,621
+docs/pt/articles/when_old_roads_look_fine/when_old_roads_look_fine.html
+  h_d36ca8649a0e95 539,556-557,601-683,688,703-732,889-890,931-932,1019-1020,1026,1043-1057,1130-1131,1168-1169,1175,1187-1204,1278-1279,1418-1420,1447-1448,1936-2552
+docs/pt/articles/when_old_roads_look_fine/when_old_roads_look_fine.html.md
+  h_d36ca8649a0e95 182,321,589,717
+docs/pt/search.json
+  h_d36ca8649a0e95 616,630,644,651
+docs/search.json
+  h_d36ca8649a0e95 616,630,644,651
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c091fd9c5407f7c653b44c6ab32127b22e1b15a8",
+  "prompts": {},
+  "humans": {
+    "h_d36ca8649a0e95": {
+      "author": "Carlos Trujillo <carlangastr@gmail.com>"
+    }
+  }
+}
